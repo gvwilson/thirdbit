@@ -1,7 +1,7 @@
 ---
 title: "Remembrance"
 date: 2016-12-06
-category: personal
+categories: [personal]
 ---
 <p>
   Twenty-seven years on,
@@ -36,7 +36,7 @@ category: personal
 </tr>
 </tbody></table>
 <p>
-  <img src="@root/files/dec-6.png" alt="The 14" class="centered">
+  <img src="/files/dec-6.png" alt="The 14" class="centered">
 </p>
 <p>
   Qu'elles reposent en paix.

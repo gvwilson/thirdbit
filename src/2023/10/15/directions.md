@@ -1,7 +1,7 @@
 ---
 title: "Directions"
 date: 2023-10-15
-category: career
+categories: [career]
 ---
 
 Summer has rather suddenly turned to autumn
@@ -98,12 +98,12 @@ but unfortunately,
   </li>
 </ol>
 
-[10x]: @root/2022/08/14/ese-vignette/
-[25years]: @root/2023/07/19/twenty-five-years-and-counting/
+[10x]: /2022/08/14/ese-vignette/
+[25years]: /2023/07/19/twenty-five-years-and-counting/
 [aosa]: https://aosabook.org/
 [bc]: https://www.oreilly.com/library/view/beautiful-code/9780596510046/
 [carpentries]: https://carpentries.org/workshops/
-[course]: @root/2023/10/02/two-unfunded-proposals/
+[course]: /2023/10/02/two-unfunded-proposals/
 [dg]: https://deepgenomics.com/
 [gsoc]: https://summerofcode.withgoogle.com/
 [nwit]: https://neverworkintheory.org/

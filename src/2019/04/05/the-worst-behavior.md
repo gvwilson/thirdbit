@@ -1,7 +1,7 @@
 ---
 title: "The Worst Behavior"
 date: 2019-04-05
-category: career ethics
+categories: [career, ethics]
 ---
 
 > two years after the incident and DataCamp is here to collect their reward for doing the absolute bare minimum.
@@ -39,6 +39,6 @@ the person who assaulted her is still a senior executive at DataCamp.
 deliberately tried to bury their acknowledgment of the incident
 (see [this post](https://rud.is/b/2019/04/12/a-note-to-our-community-on-how-to-hide-your-content-from-search-engines/) for more on the details).
 
-**Update:** please see [this update](@root/2019/04/15/an-exchange-with-datacamp/) on my story
+**Update:** please see [this update](/2019/04/15/an-exchange-with-datacamp/) on my story
 and [this well-researched article](https://www.buzzfeednews.com/article/daveyalba/datacamp-sexual-harassment-metoo-tech-startup)
 by Buzzfeed's Davey Alba.

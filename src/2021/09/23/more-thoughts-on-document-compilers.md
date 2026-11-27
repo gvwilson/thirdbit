@@ -1,7 +1,7 @@
 ---
 title: "More Thoughts on Document Compilers"
 date: 2021-09-23
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
 I let fly with some half-baked complaints about the state of document compilers on Twitter yesterday,
@@ -9,7 +9,7 @@ so I'd like to try to get some more organized thoughts down before I'm distracte
 
 1. By now we should all be using WYSIWYG tools.
    We don't because version control tools refuse to diff and merge them.
-   I've ranted about this [before](@root/2011/09/16/extensible-programming-a-new-hope/);
+   I've ranted about this [before](/2011/09/16/extensible-programming-a-new-hope/);
    I no longer believe it's going to be fixed in my working lifetime,
    so I'll move on.
 

@@ -1,7 +1,7 @@
 ---
 title: "The Other Examples"
 date: 2024-01-03
-category: technical-writing
+categories: [technical-writing]
 ---
 
 I'm not going to write another book in the *Software Design by Example* series,
@@ -68,13 +68,13 @@ and so on.
 I *really* wish I knew enough to write this book…
 
 [email]: mailto:gvwilson@third-bit.com
-[fourth-example]:  @root/2024/01/04/the-fourth-example/
+[fourth-example]:  /2024/01/04/the-fourth-example/
 [erlang]: https://www.erlang.org/
 [gleam]: https://gleam.run/
 [haskell]: https://www.haskell.org/
 [pony]: https://www.ponylang.io/
 [roc]: https://www.roc-lang.org/
 [rsdx]: https://gvwilson.github.io/rsdx/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
 [solastalgia]: https://en.wikipedia.org/wiki/Solastalgia

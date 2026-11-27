@@ -1,7 +1,7 @@
 ---
 title: "Splitting the Shell Window"
 date: 2015-06-21
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Raniere Silva

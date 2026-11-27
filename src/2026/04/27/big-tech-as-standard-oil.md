@@ -1,7 +1,7 @@
 ---
 title: "Big Tech is Like Standard Oil"
 date: 2026-04-27
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Venture-funded platform competition is a tontine.
@@ -115,7 +115,7 @@ before they could grow large enough to threaten market share.
 The current debate over platform regulation is therefore partly a debate about
 whether antitrust law should return to its original concern with concentration of power.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Doctorow2025">Doctorow2025</span>
 :   Cory Doctorow:
@@ -139,4 +139,4 @@ whether antitrust law should return to its original concern with concentration o
     978-0307390998.
 
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

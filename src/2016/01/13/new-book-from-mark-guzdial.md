@@ -1,7 +1,7 @@
 ---
 title: "A New Book from Mark Guzdial"
 date: 2016-01-13
-category: book-reviews education
+categories: [book-reviews, education]
 ---
 
 Regular readers will know that I am a huge fan of Mark Guzdial,
@@ -23,4 +23,4 @@ His answers are based on both his own experience and his comprehensive knowledge
 and is a solid, readable, and purposeful introduction to the latter.
 It's definitely going to be on the reading list for future instructor training classes…
 
-<img src="@root/files/2016/01/guzdial-lcd-cover.png" alt="book cover" class="centered" width="50%">
+<img src="/files/2016/01/guzdial-lcd-cover.png" alt="book cover" class="centered" width="50%">

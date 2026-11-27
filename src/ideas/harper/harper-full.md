@@ -1,6 +1,5 @@
 ---
 title: "Harper: Lesson Discovery and Aggregation"
-template: page
 ---
 
 > Please see the description of [Harper-Lite][harper-lite] for a first step.
@@ -502,7 +501,7 @@ Our delivery mechanisms for getting lessons to learners are:
 [folksonomy]: https://en.wikipedia.org/wiki/Folksonomy
 [fourteen-percent]: http://third-bit.com/2018/12/19/fourteen-percent/
 [guardians-video]: https://www.youtube.com/watch?v=XC8qrH3Zwog
-[harper-lite]: @root/ideas/harper/
+[harper-lite]: /ideas/harper/
 [harper-william]: https://en.wikipedia.org/wiki/William_Rainey_Harper
 [hidden-lives]: https://www.amazon.com/Hidden-Lives-Learners-Graham-Nuthall/dp/1877398241/
 [huston-book]: https://www.amazon.com/Teaching-What-You-Dont-Know/dp/0674066170/

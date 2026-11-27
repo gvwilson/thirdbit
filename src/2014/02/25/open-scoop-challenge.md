@@ -1,7 +1,7 @@
 ---
 title: "The Open Scoop Challenge"
 date: 2014-02-25
-category: open-source
+categories: [open-source]
 ---
 <p>
   Sooner or later,

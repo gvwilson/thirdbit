@@ -1,7 +1,7 @@
 ---
 title: "Big Tech is Like a Fast Food Franchise"
 date: 2026-04-25
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 A McDonald's franchisee invests several hundred thousand dollars building and equipping a restaurant,
@@ -75,7 +75,7 @@ And it does not account for the fact that the "voluntary" choice
 is often a choice between accepting a bad deal
 or having none at all.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Schlosser2001">Schlosser2001</span>
 :   Eric Schlosser:
@@ -91,4 +91,4 @@ or having none at all.
     2019,
     978-1501183089.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

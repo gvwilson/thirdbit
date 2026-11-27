@@ -1,6 +1,5 @@
 ---
 title: "Staying Safe Online"
-template: slides
 date: "2024-09-24"
 ---
 
@@ -458,7 +457,7 @@ We wear masks to keep others safe, too.
 ## Thank You
 
 <div class="center">
-  <p><img src="@root/files/talks/gvwilson.png" width="40%"></p>
+  <p><img src="/files/talks/gvwilson.png" width="40%"></p>
   <p>
     <a href="http://third-bit.com">Greg Wilson</a>
     <br>

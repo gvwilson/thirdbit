@@ -1,7 +1,7 @@
 ---
 title: "Building Powerful Community Organizations"
 date: 2018-11-09
-category: book-reviews community
+categories: [book-reviews, community]
 ---
 
 I've written about the book *[Building Powerful Community Organizations][bpco]* before,
@@ -19,6 +19,6 @@ and you found it useful,
 please share it with anyone you know
 who wants a better world but isn't sure where to start.
 
-<img alt="Building Powerful Community Organizations" src="@root/files/talks/bpco.jpg" class="centered">
+<img alt="Building Powerful Community Organizations" src="/files/talks/bpco.jpg" class="centered">
 
 [bpco]: https://www.amazon.com/Building-Powerful-Community-Organizations-Personal/dp/0977151808/

@@ -1,7 +1,7 @@
 ---
 title: "Rebooting Instructor Training"
 date: 2015-09-14
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Instructor training has been key to Software Carpentry's growth,

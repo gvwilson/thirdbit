@@ -1,14 +1,14 @@
 ---
 title: "How Do You Tell?"
 date: 2019-09-05
-category: education
+categories: [education]
 ---
 
 I had another good conversation yesterday with [Prof. Sally Fincher](https://www.cs.kent.ac.uk/people/staff/saf/),
 whose work was a big influence on [*Teaching Tech Together*](http://teachtogether.tech).
 The subject was
-[notional](@root/2018/04/12/notional-machine-for-python/)
-[machines](@root/2019/07/15/notional-machine-for-r/),
+[notional](/2018/04/12/notional-machine-for-python/)
+[machines](/2019/07/15/notional-machine-for-r/),
 and in particular how to figure out as quickly as possible what someone's mental model of program execution includes.
 For example:
 

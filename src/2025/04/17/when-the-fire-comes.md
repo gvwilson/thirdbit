@@ -1,7 +1,7 @@
 ---
 title: When the Fire Comes
 date: 2025-04-17
-category: politics workshops
+categories: [politics, workshops]
 ---
 
 I grew up in a logging town in British Columbia.
@@ -133,7 +133,7 @@ Later: see also [A Dollar a Minute][dollar] and this partial list of places to r
 
 [biotorrents]: https://doi.org/10.1371/journal.pone.0010071
 [data-rescue]: https://www.datarescueproject.org/
-[dollar]: @root/2025/04/18/a-dollar-a-minute/
+[dollar]: /2025/04/18/a-dollar-a-minute/
 [littauer]: https://www.burntfen.com/
 [signal]: https://signal.org/
 [sync]: https://www.sync.com/

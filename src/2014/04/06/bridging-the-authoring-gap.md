@@ -1,7 +1,7 @@
 ---
 title: "Bridging the Writing Gap"
 date: 2014-04-06
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   A few months ago,

@@ -1,7 +1,7 @@
 ---
 title: "Eight Hours and After"
 date: 2026-05-07
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 On April 21, 1856,
@@ -186,7 +186,7 @@ The organizational capacity takes years to build.
 The lesson from the eight-hour day is not that patience pays off.
 It is that you need to be organized before the opening arrives.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Beckerman2022">Beckerman2022</span>
 :   Gal Beckerman:
@@ -216,4 +216,4 @@ It is that you need to be organized before the opening arrives.
     1966,
     [9780394703220](https://isbnsearch.org/isbn/9780394703220).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

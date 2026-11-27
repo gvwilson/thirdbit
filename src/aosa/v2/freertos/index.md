@@ -1,6 +1,5 @@
 ---
 title: "FreeRTOS"
-template: "page"
 ---
 
 *by Christopher Svec*

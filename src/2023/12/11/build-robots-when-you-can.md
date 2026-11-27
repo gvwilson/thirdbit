@@ -1,7 +1,7 @@
 ---
 title: "Build Robots When You Can"
 date: 2023-12-11
-category: anecdote
+categories: [anecdote]
 ---
 
 Years ago, when we were living in England,
@@ -9,7 +9,7 @@ I came across this wonderful guide
 to building carboard box robot costumes for children:
 
 <div class="center">
-  <img src="@root/files/2023/awesome-robot.png" alt="Welcome to Your Awesome Robot"/>
+  <img src="/files/2023/awesome-robot.png" alt="Welcome to Your Awesome Robot"/>
 </div>
 
 After we got back to Canada and found a house to live in,

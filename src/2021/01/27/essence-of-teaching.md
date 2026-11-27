@@ -1,7 +1,7 @@
 ---
 title: "The Essence of Teaching"
 date: 2021-01-27
-category: book-reviews
+categories: [book-reviews]
 ---
 
 David Rozenshtein's *[The Essence of SQL](https://www.worldcat.org/title/essence-of-sql-a-guide-to-learning-the-most-sql-in-the-least-amount-of-time/oclc/1024095343)*
@@ -10,7 +10,7 @@ It's been out of print for years,
 but if you're writing lessons on technical topics,
 I think it's still worth getting, studying, and emulating.
 
-<img src="@root/files/2021/essence-of-sql.jpg" alt="Essence of SQL cover" class="centered">
+<img src="/files/2021/essence-of-sql.jpg" alt="Essence of SQL cover" class="centered">
 
 It's a small book:
 paperback-sized and only 119 pages long.
@@ -63,14 +63,14 @@ and I find the language overly formal in some places—but it's a very good one,
 and the closest thing I've seen in the wild
 to Carroll's [minimal manual](http://teachtogether.tech/en/index.html#s:architecture-load) approach to lesson design.
 It isn't the right approach for every situation,
-but I could have written [*Software Design by Example Using JavaScript*](@root/sdxjs/) this way,
+but I could have written [*Software Design by Example Using JavaScript*](/sdxjs/) this way,
 I would have.
 
 All of which brings me to the point of this post,
-which is that I *couldn't* write [*SDXJS*](@root/sdxjs/) that way.
-We couldn't have written [*JavaScript for Data Science*](@root/js4ds/) in this style either,
+which is that I *couldn't* write [*SDXJS*](/sdxjs/) that way.
+We couldn't have written [*JavaScript for Data Science*](/js4ds/) in this style either,
 though we could use it for some parts of
-*[Research Software Engineering with Python](@root/py-rse/)*,
+*[Research Software Engineering with Python](/py-rse/)*,
 such as the introduction to the Unix shell and the introduction to Make.
 The difference is that there are learning paths for the shell and Make that are
 *continuously incrementally useful to the learner*,
@@ -95,7 +95,7 @@ you have to explain callbacks and promises
 (which are super-useful in the same way that [Homelander](https://the-boys.fandom.com/wiki/Homelander) is a super-hero).
 The tool simply doesn't permit the same kind of learning ramp as some other systems.
 
-Which brings me back to [my favorite *Twilight Zone* episode](@root/2021/01/23/but-can-she-type/).
+Which brings me back to [my favorite *Twilight Zone* episode](/2021/01/23/but-can-she-type/).
 I know of languages that were designed for teaching,
 but I don't know of a mainstream language whose creators asked instructional designers,
 "Can you see a ramp here?"

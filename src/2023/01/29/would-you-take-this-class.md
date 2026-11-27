@@ -1,7 +1,7 @@
 ---
 title: "Would You Take This Class?"
 date: 2023-01-29
-category: technical-writing
+categories: [technical-writing]
 ---
 
 I <s>plan</s> hope to spend February and March revising
@@ -97,4 +97,4 @@ Slicing another way, participants should be able to:
 -   Explain what a tree is and process one recursively.
     (This is the most complicated data structure and algorithm we *don't* explain.)
 
-[sdxjs]: @root/sdxjs/
+[sdxjs]: /sdxjs/

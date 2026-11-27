@@ -1,6 +1,5 @@
 ---
 title: "Python Packaging"
-template: "page"
 ---
 
 *by Tarek Ziadé*

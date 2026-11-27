@@ -1,6 +1,5 @@
 ---
 title: "SocialCalc"
-template: "page"
 ---
 
 *by Audrey Tang*

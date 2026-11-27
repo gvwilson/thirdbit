@@ -1,7 +1,7 @@
 ---
 title: "What Else Should I Read?"
 date: 2026-08-21
-category: education
+categories: [education]
 ---
 I would be very grateful for pointers to other recent empirical studies of
 the impact of AI on programming education
@@ -403,4 +403,4 @@ I'd be particularly grateful for studies that show negative or neutral results.
 }
 ```
 
-[bib]: @root/files/2026/papers-2026-08.bib
+[bib]: /files/2026/papers-2026-08.bib

@@ -1,7 +1,7 @@
 ---
 title: What Does Done Look Like?
 date: 2013-05-26
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   After recent posts about
@@ -88,7 +88,7 @@ category: software-carpentry
   <p>
     The bootcamp takes place:
   </p>
-  <img src="@root/files/2013/05/miracle.jpg" alt="Copyright 2006, Sidney Harris" class="centered">
+  <img src="/files/2013/05/miracle.jpg" alt="Copyright 2006, Sidney Harris" class="centered">
   <p>
     Once it's over,
     Paula and her hosts are contacted for feedback.

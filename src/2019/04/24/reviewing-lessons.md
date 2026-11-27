@@ -1,7 +1,7 @@
 ---
 title: "Ten Quick Tips for Reviewing Lessons"
 date: 2019-04-24
-category: education favorite technical-writing
+categories: [education, favorite, technical-writing]
 ---
 
 If you do a degree in English literature,
@@ -32,7 +32,7 @@ because you can't choose examples unless you have some idea what they're example
 What follows is my first attempt at defining those rules.
 It doesn't cover spelling and grammar or the logical flow of the lesson—I will try
 to work up a separate checkable list for that—but I think it's more useful than
-[my earlier post](@root/2019/04/20/questions-for-learning-commons/).
+[my earlier post](/2019/04/20/questions-for-learning-commons/).
 I hope that people who are sharing lessons freely available online will find it useful,
 and I'd be very grateful for feedback.
 (I have once again had to disable comments on this blog,
@@ -129,7 +129,7 @@ so please [send me ideas by email](mailto:gvwilson@third-bit.com).)
     and playing basketball isn't the best (or only) way to teach people how to play.
     Every lesson should *include exercises of several different kinds*
     to keep learners engaged and to provide a variety of feedback.
-    [This post](@root/2017/10/16/exercise-types/) describes some that can be used in programming classes,
+    [This post](/2017/10/16/exercise-types/) describes some that can be used in programming classes,
     while *[Teaching for Learning][t4l]* and *[The Discussion Book][discussion]* present many others.
 
 [10-lesson]: https://journals.plos.org/ploscompbiol/article/authors?id=10.1371/journal.pcbi.1006915
@@ -137,7 +137,7 @@ so please [send me ideas by email](mailto:gvwilson@third-bit.com).)
 [dublin-core]: http://dublincore.org/
 [good-enough]: https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005510#sec014
 [happy-git]: https://happygitwithr.com/
-[harper]: @root/ideas/harper/
+[harper]: /ideas/harper/
 [kerb-cuts]: https://medium.com/@mosaicofminds/the-curb-cut-effect-how-making-public-spaces-accessible-to-people-with-disabilities-helps-everyone-d69f24c58785
 [scorm]: https://scorm.com/
 [t3-objectives]: http://teachtogether.tech/en/process/#s:process-objectives

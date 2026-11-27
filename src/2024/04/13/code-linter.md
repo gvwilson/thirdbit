@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 13: A Code Linter"
 date: 2024-04-13
-category: technical-writing
+categories: [technical-writing]
 ---
 
 The [HTML validator example][sdxpy_check] in Chapter 11 has two natural follow-ons.
@@ -29,16 +29,16 @@ In particular, if you have a tool that will convert the SVG produced by [draw.io
 and some CSS to select them in place of the black-on-white versions,
 please [get in touch](mailto:gvwilson@third-bit.com).*
 
-<img class="centered" src="@root/sdxpy/lint/concept_map.svg" alt="Concept map for a code linter"/>
+<img class="centered" src="/sdxpy/lint/concept_map.svg" alt="Concept map for a code linter"/>
 
 > Terms defined: false negative, linter.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
 [draw_io]: https://app.diagrams.net/
 [ruff]: https://docs.astral.sh/ruff/
-[sdxpy]: @root/sdxpy/
-[sdxpy_check]: @root/sdxpy/check/
-[sdxpy_lint]: @root/sdxpy/lint/
-[sdxpy_template]: @root/sdxpy/template/
+[sdxpy]: /sdxpy/
+[sdxpy_check]: /sdxpy/check/
+[sdxpy_lint]: /sdxpy/lint/
+[sdxpy_template]: /sdxpy/template/

@@ -1,7 +1,7 @@
 ---
 title: "The First Six Questions"
 date: 2024-01-17
-category: humanities-writing technical-writing
+categories: [humanities-writing, technical-writing]
 ---
 
 > Please see [the bottom of this page](#faq)
@@ -173,5 +173,5 @@ The person you just described isn't going to sit through a lecture on sociology.
 
 [bryson]: https://en.wikipedia.org/wiki/A_Short_History_of_Nearly_Everything
 [carpentries]: https://carpentries.org/
-[like-scratch]: @root/2024/01/13/whats-the-scratch-of-the-social-sciences/
+[like-scratch]: /2024/01/13/whats-the-scratch-of-the-social-sciences/
 [meetings]: https://docs.google.com/presentation/d/1HSdgVQjq0d3UYh-aA4uWHXxYYpySn_xXwfn_M4Ms8Ts/

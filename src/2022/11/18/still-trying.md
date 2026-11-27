@@ -1,7 +1,7 @@
 ---
 title: "Still Trying"
 date: 2022-11-18
-category: personal
+categories: [personal]
 ---
 
 Years ago,
@@ -14,4 +14,4 @@ When I said,
 "Ouch," he said,
 "Because if you try and keep trying maybe you'll _become_ someone better."
 
-So happy birthday, [Jeff](@root/2018/03/20/goodbye-jeff/) - I'm still trying.
+So happy birthday, [Jeff](/2018/03/20/goodbye-jeff/) - I'm still trying.

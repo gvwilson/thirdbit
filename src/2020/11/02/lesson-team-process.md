@@ -1,7 +1,7 @@
 ---
 title: "A Lightweight Process for Lesson Teams"
 date: 2020-11-02
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
 Over the course of my last several jobs,
@@ -64,4 +64,4 @@ Nothing in this process is revolutionary,
 but it seems to work reasonably well.
 I'd be grateful for feedback on what other people have come up with and how well it's working.
 
-[concept-maps]: @root/ideas/concept-maps/
+[concept-maps]: /ideas/concept-maps/

@@ -1,7 +1,7 @@
 ---
 title: "Resignation from Shopify"
 date: 2017-02-18
-category: career ethics
+categories: [career, ethics]
 ---
 
 I have resigned my position at Shopify

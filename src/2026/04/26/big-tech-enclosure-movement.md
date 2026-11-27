@@ -1,7 +1,7 @@
 ---
 title: "Big Tech is Like the Enclosure Movement"
 date: 2026-04-26
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Email, RSS, the open hyperlink, and the early web were commons:
@@ -58,7 +58,7 @@ extinguish practices that had sustained communities for generations,
 convert resource into commodities that could be extracted or sold,
 and make the people dependent on their new overlords.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Linebaugh2014">Linebaugh2014</span>
 :   Peter Linebaugh:
@@ -81,4 +81,4 @@ and make the people dependent on their new overlords.
     2015,
     978-1107569782.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

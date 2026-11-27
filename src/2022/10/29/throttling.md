@@ -1,7 +1,7 @@
 ---
 title: "Throttling"
 date: 2022-10-29
-category: community management programming
+categories: [community, management, programming]
 ---
 
 I used to belong to an online group that had a rule:

@@ -1,7 +1,7 @@
 ---
 title: "Announcing the Creation of the Software Carpentry Foundation"
 date: 2014-10-08
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   In order to foster Software Carpentry's continued growth,

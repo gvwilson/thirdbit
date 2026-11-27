@@ -1,7 +1,7 @@
 ---
 title: "Behind the Scenes"
 date: 2014-05-20
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   A lot of people work behind the scenes to organize bootcamps,

@@ -1,7 +1,7 @@
 ---
 title: "Announcing Two More WiSE Bootcamps"
 date: 2014-05-26
-category: diversity software-carpentry
+categories: [diversity, software-carpentry]
 ---
 <p>
   Thanks to generous support from
@@ -28,6 +28,6 @@ category: diversity software-carpentry
   so please sign up early.
 </p>
 <div class="row">
-  <div class="col-6"><a href="http://www.scm-lp.com/"><img src="@root/files/2014/05/stevens-capital-management.jpg" alt="Stevens Capital Management" class="center"></a></div>
-  <div class="col-6"><a href="http://www.wil.com/"><img src="@root/files/2014/05/waterfront-international.jpg" alt="Waterfront International" class="center"></a></div>
+  <div class="col-6"><a href="http://www.scm-lp.com/"><img src="/files/2014/05/stevens-capital-management.jpg" alt="Stevens Capital Management" class="center"></a></div>
+  <div class="col-6"><a href="http://www.wil.com/"><img src="/files/2014/05/waterfront-international.jpg" alt="Waterfront International" class="center"></a></div>
 </div>

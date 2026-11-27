@@ -1,7 +1,7 @@
 ---
 title: "Instructor Training Checkout Procedure"
 date: 2015-12-18
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   After a lot of discussion,

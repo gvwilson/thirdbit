@@ -1,7 +1,7 @@
 ---
 title: "A Project Inception Deck for Research Coding"
 date: 2015-04-11
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   I've never seen the point of comparing programmers to ninjas or samurai,

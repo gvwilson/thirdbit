@@ -1,11 +1,11 @@
 ---
 title: "Be Grateful for the Present You Got"
 date: 2018-12-24
-category: personal
+categories: [personal]
 ---
 
 Not long before the end,
-I asked my brother [Jeff](@root/2018/03/20/goodbye-jeff/)
+I asked my brother [Jeff](/2018/03/20/goodbye-jeff/)
 if he was angry about his life being cut so short.
 He said,
 "I try not to be.

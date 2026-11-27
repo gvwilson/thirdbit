@@ -1,7 +1,7 @@
 ---
 title: "Public Subsidy, Private Profit"
 date: 2026-05-06
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 When Steve Jobs unveiled the iPhone in January 2007,
@@ -124,7 +124,7 @@ It creates a different problem, though:
 accountability runs upward to the Communist Party rather than outward to citizens,
 and the line between a national champion and an instrument of state policy disappears entirely.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Acemoglu2023">Acemoglu2023</span>
 :   Daron Acemoglu and Simon Johnson:
@@ -147,4 +147,4 @@ and the line between a national champion and an instrument of state policy disap
     2015,
     978-1610396134.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

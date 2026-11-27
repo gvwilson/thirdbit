@@ -1,7 +1,7 @@
 ---
 title: "Prepping for the Python Lesson"
 date: 2015-08-16
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Inspired in part by Byron Smith's post

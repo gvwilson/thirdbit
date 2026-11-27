@@ -1,6 +1,5 @@
 ---
 title: "DBDB: Dog Bed Database"
-template: "page"
 ---
 
 *by Taavi Burns*

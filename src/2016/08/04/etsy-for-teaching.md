@@ -1,7 +1,7 @@
 ---
 title: "Etsy for Teaching"
 date: 2016-08-04
-category: education noticed
+categories: [education, noticed]
 ---
 <p>
   I've been wondering for years why people don't collaborate on lessons

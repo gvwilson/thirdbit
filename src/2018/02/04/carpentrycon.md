@@ -1,7 +1,7 @@
 ---
 title: "CarpentryCon 2018"
 date: 2018-02-04
-category: noticed software-carpentry
+categories: [noticed, software-carpentry]
 ---
 
 Harriet Alexander just announced
@@ -13,4 +13,4 @@ for [CarpentryCon 2018](http://www.carpentrycon.org/);
 it'll be much easier to get to than McMurdo Sound,
 so I hope to see you there.
 
-<img src="@root/files/2018/02/antarctica.jpg" alt="Antarctica" class="centered">
+<img src="/files/2018/02/antarctica.jpg" alt="Antarctica" class="centered">

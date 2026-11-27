@@ -1,7 +1,7 @@
 ---
 title: "Changing the Channel"
 date: 2014-04-18
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   A lot of open source projects use an antiquated-but-reliable chat system

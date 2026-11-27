@@ -1,6 +1,6 @@
 ---
 title: "Daaaahling"
 date: 2007-08-01
-category: personal
+categories: [personal]
 ---
-<img alt="maddie_coy_flower.jpg" src="@root/files/2007/08/maddie_coy_flower.jpg" class="centered">
+<img alt="maddie_coy_flower.jpg" src="/files/2007/08/maddie_coy_flower.jpg" class="centered">

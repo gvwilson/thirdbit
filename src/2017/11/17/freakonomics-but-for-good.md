@@ -1,7 +1,7 @@
 ---
 title: "Freakonomics, But For Good"
 date: 2017-11-17
-category: book-reviews humanities-writing
+categories: [book-reviews, humanities-writing]
 ---
 
 *[Freakonomics][freakonomics]* was a fun read,
@@ -60,7 +60,7 @@ isn't going to make a difference.
 What we need is something like *[Freakonomics][freakonomics]*, but for good:
 something that says,
 "Hey, come here, let me show you how the world really works."
-[These books](@root/2022/12/28/reading/) are great examples;
+[These books](/2022/12/28/reading/) are great examples;
 if you know of others,
 I'd be grateful for pointers.
 
@@ -69,5 +69,5 @@ I'd be grateful for pointers.
 [guardian]: https://www.theguardian.com/environment/climate-consensus-97-per-cent/2013/jul/08/climate-change-superfreakonomics-superfreakingwrong
 [moro]: https://jeffreymoro.com/2017/11/14/the-price-of-admission/
 [oneil-nytimes]: https://www.nytimes.com/2017/11/14/opinion/academia-tech-algorithms.html
-[stam]: @root/2016/11/13/stuff-that-actually-matters/
+[stam]: /2016/11/13/stuff-that-actually-matters/
 [twitter-tear-gas]: https://www.amazon.com/Twitter-Tear-Gas-Fragility-Networked/dp/0300215126/

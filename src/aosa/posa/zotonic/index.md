@@ -1,6 +1,5 @@
 ---
 title: "Zotonic"
-template: "page"
 ---
 
 *by Arjan Scherpenisse and Marc Worrell*

@@ -1,7 +1,7 @@
 ---
 title: Research Threat Models
 date: 2025-04-12
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
 [Richard Littauer][littauer] and others are writing some guidance

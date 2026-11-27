@@ -1,7 +1,7 @@
 ---
 title: "Interim Steering Committee Meeting: Dec 2, 2014"
 date: 2014-12-19
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>Software Carpentry Foundation Interim Board Meeting: Dec 2, 2014</p>
 <p><strong>Attending</strong></p>

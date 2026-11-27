@@ -1,7 +1,7 @@
 ---
 title: A Busy Week (And Swag!)
 date: 2012-06-18
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>We have a busy week coming up:</p>
 <table class="centered">

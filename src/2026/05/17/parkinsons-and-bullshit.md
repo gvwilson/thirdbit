@@ -1,7 +1,7 @@
 ---
 title: "Bullshit Jobs and Parkinson's Law"
 date: 2026-05-17
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In 1930,
@@ -113,7 +113,7 @@ but because they needed someone to run interference with other teams,
 to help them think through career decisions,
 and to give them feedback that a technical peer couldn't.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Garvin2013">Garvin2013</span>
 :   David A. Garvin:
@@ -149,4 +149,4 @@ and to give them feedback that a technical peer couldn't.
     Macmillan,
     1899.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

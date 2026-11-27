@@ -1,6 +1,5 @@
 ---
 title: "Software Engineering: Compassion, Evidence, Process, and Tools"
-template: page
 ---
 
 Are some programming languages easier for novices to pick up than others?
@@ -84,5 +83,5 @@ Who else has tried to do this?
 [facts-fallacies]: https://www.amazon.com/Facts-Fallacies-Software-Engineering-Robert/dp/0321117425/
 [making-software]: https://www.amazon.com/Making-Software-Really-Works-Believe/dp/0596808321/
 [rapid-development]: https://www.amazon.com/Rapid-Development-Taming-Software-Schedules/dp/1556159005/
-[sdxjs]: @root/sdxjs/
+[sdxjs]: /sdxjs/
 [t3]: http://teachtogether.tech

@@ -1,7 +1,7 @@
 ---
 title: "Summer's End"
 date: 2008-08-26
-category: student-projects
+categories: [student-projects]
 ---
 The last of our summer students finishes at the end of this week; here's a few links to close off another great season:
 <ul>
@@ -16,6 +16,6 @@ The last of our summer students finishes at the end of this week; here's a few l
 
 Thanks again, everyone—I really enjoyed working with you all.
 
-<img src="@root/files/2008/08/panorama.jpg" alt="If You Ever Pass This Way…" class="centered">
+<img src="/files/2008/08/panorama.jpg" alt="If You Ever Pass This Way…" class="centered">
 
 (photo courtesy of Qiyu Zhu)

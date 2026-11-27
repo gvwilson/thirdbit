@@ -1,7 +1,7 @@
 ---
 title: Not Created Equal
 date: 2025-11-27
-category: programming
+categories: [programming]
 ---
 
 [Yesterday's post][malice] pointed out that
@@ -73,24 +73,24 @@ to pair the task with its priority:
 
 <div class="row">
   <div class="col-6 center">
-    <img src="@root/files/2025/11/27/queues-136.svg" alt="10/30/60" width="90%">
+    <img src="/files/2025/11/27/queues-136.svg" alt="10/30/60" width="90%">
     <br>
     Queue lengths: 10/30/60
   </div>
   <div class="col-6 center">
-    <img src="@root/files/2025/11/27/queues-334.svg" alt="30/30/40" width="90%">
+    <img src="/files/2025/11/27/queues-334.svg" alt="30/30/40" width="90%">
     <br>
     Queue lengths: 30/30/40
   </div>
 </div>
 <div class="row">
   <div class="col-6 center">
-    <img src="@root/files/2025/11/27/queues-433.svg" alt="40/30/30" width="90%">
+    <img src="/files/2025/11/27/queues-433.svg" alt="40/30/30" width="90%">
     <br>
     Queue lengths: 40/30/30
   </div>
   <div class="col-6 center">
-    <img src="@root/files/2025/11/27/queues-442.svg" alt="40/40/20" width="90%">
+    <img src="/files/2025/11/27/queues-442.svg" alt="40/40/20" width="90%">
     <br>
     Queue lengths: 40/40/20
   </div>
@@ -121,6 +121,6 @@ there will *always* be more work to do than people to do it.
 The only "solution" is to be ruthless about labeling
 so that you don't get demoralized.
 
-[malice]: @root/2025/11/26/malice-and-randomness/
+[malice]: /2025/11/26/malice-and-randomness/
 [plotly]: https://plot.ly/
 [simpy]: https://simpy.readthedocs.io/

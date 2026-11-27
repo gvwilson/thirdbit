@@ -1,7 +1,7 @@
 ---
 title: "How I Teach Today"
 date: 2019-11-25
-category: career community education
+categories: [career, community, education]
 ---
 
 I teach a training class for [RStudio instructors][rstudio-instructors] once a month or so,
@@ -110,4 +110,4 @@ it will be feasible to add new types of exercises to collaborative online classe
 and I'd like to start playing with that now.
 
 [rstudio-instructors]: http://education.rstudio.com/trainers
-[queueing]: @root/2019/09/27/learning-queue/
+[queueing]: /2019/09/27/learning-queue/

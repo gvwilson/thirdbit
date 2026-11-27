@@ -1,7 +1,7 @@
 ---
 title: "Four Books I'm Not Writing (Plus One)"
 date: 2022-04-30
-category: technical-writing
+categories: [technical-writing]
 ---
 
 I have bits and pieces of several overlapping technical books right now,
@@ -115,6 +115,6 @@ Be well.
 [brain]: https://www.manning.com/books/the-programmers-brain
 [interpreters]: https://craftinginterpreters.com/
 [nwit]: https://neverworkintheory.org/
-[py-rse]: @root/py-rse/
-[sdgc]: @root/ideas/#what-i-would-write-if-i-was-smarter-than-i-am
+[py-rse]: /py-rse/
+[sdgc]: /ideas/#what-i-would-write-if-i-was-smarter-than-i-am
 [sdxjs]: https://third-bit.com/sdxjs/index.html

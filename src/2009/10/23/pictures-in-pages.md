@@ -1,7 +1,7 @@
 ---
 title: "Pictures in Pages"
 date: 2009-10-23
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 It's still a lot harder than it should be to add pictures to web pages. I know, you think it's easy, but let's do a comparison:
 <table class="centered">
@@ -60,7 +60,7 @@ Bob --&gt; Alice: Authentication Response
 @enduml</pre>
 into a picture like:
 
-<img src="@root/files/2009/10/diagram.png" alt="diagram" width="210" height="153" class="centered">
+<img src="/files/2009/10/diagram.png" alt="diagram" width="210" height="153" class="centered">
 
 just as a wiki engine takes <code>//ohmigod!//</code> and turns it into <em>ohmigod!</em>. (Example taken from <a href="http://plantuml.sourceforge.net/">PlantUML</a>.)
 

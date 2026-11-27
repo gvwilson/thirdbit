@@ -1,7 +1,7 @@
 ---
 title: "Our IUSE Proposal Was Rejected"
 date: 2014-06-27
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We got word a few days ago that our proposal to the

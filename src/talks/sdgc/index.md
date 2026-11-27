@@ -1,7 +1,6 @@
 ---
 title: "Cocaine and Conway's Law"
 subtitle: "what young software engineers need to learn and how we should teach it"
-template: slides
 date: "2026-10-06"
 ---
 
@@ -177,7 +176,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/steinlubrano-politics.jpg" alt="Stein Lubrano: Don't Talk About Politics" width="200px">
+    <img src="/files/books/steinlubrano-politics.jpg" alt="Stein Lubrano: Don't Talk About Politics" width="200px">
   </div>
   <div class="col-8">
     Sarah Stein Lubrano: <em><a href="https://isbnsearch.org/isbn/9781399413923">Don't Talk About Politics: How to Change 21st Century Minds</a></em> (2002)
@@ -240,7 +239,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/douglas-purity.jpg" alt="Douglas: Purity and Danger" width="200px">
+    <img src="/files/books/douglas-purity.jpg" alt="Douglas: Purity and Danger" width="200px">
   </div>
   <div class="col-8">
     Mary Douglas: <em><a href="https://isbnsearch.org/isbn/9780415289955">Purity and Danger: An Analysis of Concepts of Pollution and Taboo</a></em> (2002)
@@ -264,7 +263,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/cole-sex.jpg" alt="Cole: How Sex Changed the Internet" width="200px">
+    <img src="/files/books/cole-sex.jpg" alt="Cole: How Sex Changed the Internet" width="200px">
   </div>
   <div class="col-8">
     Samantha Cole: <em><a href="https://isbnsearch.org/isbn/9781523520145">How Sex Changed the Internet (and the Internet Changed Sex)</a></em> (2022)
@@ -309,7 +308,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/levitt-freakonomics.jpg" alt="Levitt and Dubner: Freakonomics" width="200px">
+    <img src="/files/books/levitt-freakonomics.jpg" alt="Levitt and Dubner: Freakonomics" width="200px">
   </div>
   <div class="col-8">
     Steven Levitt & Stephen Dubner: <em><a href="https://isbnsearch.org/isbn/9780061234002">Freakonomics</a></em> (2006)
@@ -333,7 +332,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/wainwright-narconomics.jpg" alt="Wainwright: Narconomics" width="200px">
+    <img src="/files/books/wainwright-narconomics.jpg" alt="Wainwright: Narconomics" width="200px">
   </div>
   <div class="col-8">
     Tom Wainright: <em><a href="https://isbnsearch.org/isbn/9781610397704">Narconomics: How to Run a Drug Cartel</a></em> (2017)
@@ -366,7 +365,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/davies-lying.jpg" alt="Davies: Lying for Money" width="200px">
+    <img src="/files/books/davies-lying.jpg" alt="Davies: Lying for Money" width="200px">
   </div>
   <div class="col-8">
     Dan Davies: <em><a href="https://isbnsearch.org/isbn/9781982114947">Lying for Money: How Legendary Frauds Reveal the Workings of the World</a></em> (2022)
@@ -382,7 +381,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/baetjer-capital.jpg" alt="Baetjer: Software as Capital" width="200px">
+    <img src="/files/books/baetjer-capital.jpg" alt="Baetjer: Software as Capital" width="200px">
   </div>
   <div class="col-8">
     Howard Baetjer Jr.: <em><a href="https://isbnsearch.org/isbn/9780818677793">Software as Capital: An Economic Perspective on Software Engineering</a></em> (1997)
@@ -404,7 +403,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/bellotti-fire.jpg" alt="Bellotti: Kill It With Fire" width="200px">
+    <img src="/files/books/bellotti-fire.jpg" alt="Bellotti: Kill It With Fire" width="200px">
   </div>
   <div class="col-8">
     Marianne Bellotti: <em><a href="https://isbnsearch.org/isbn/9781718501188">Kill It With Fire: Manage Aging Computer Systems (and Future Proof Modern Ones)</a></em> (2021)
@@ -426,7 +425,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/scott-seeing.jpg" alt="Scott: Seeing Like a State" width="200px">
+    <img src="/files/books/scott-seeing.jpg" alt="Scott: Seeing Like a State" width="200px">
   </div>
   <div class="col-8">
     James C. Scott: <em><a href="https://isbnsearch.org/isbn/9780300078152">Seeing Like a State: How Certain Schemes to Improve the Human Condition Have Failed</a></em>
@@ -447,7 +446,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/phillips-walmart.jpg" alt="Phillips and Rozworski: The People's Republic of Walmart" width="200px">
+    <img src="/files/books/phillips-walmart.jpg" alt="Phillips and Rozworski: The People's Republic of Walmart" width="200px">
   </div>
   <div class="col-8">
     Leigh Phillips & Michal Rozworski: <em><a href="https://isbnsearch.org/isbn/9781786635167">The People's Republic of Walmart</a></em> (2019)
@@ -472,7 +471,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/raymond-bazaar.jpg" alt="Raymond: The Cathedral and the Bazaar" width="200px">
+    <img src="/files/books/raymond-bazaar.jpg" alt="Raymond: The Cathedral and the Bazaar" width="200px">
   </div>
   <div class="col-8">
     Eric Raymond: <em><a href="https://isbnsearch.org/isbn/9781565927247">The Cathedral and the Bazaar</a></em> (1999)
@@ -494,7 +493,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/wilkinson-level.jpg" alt="Wilkinson and Pickett: The Spirit Level" width="200px">
+    <img src="/files/books/wilkinson-level.jpg" alt="Wilkinson and Pickett: The Spirit Level" width="200px">
   </div>
   <div class="col-8">
     Richard Wilkinson & Kate Pickett: <em><a href="https://isbnsearch.org/isbn/9781608193417">The Spirit Level</a></em> (2011)
@@ -520,7 +519,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-2">
-    <img src="@root/files/books/linklater-owning.jpg" alt="Linklater: Owning the Earth" width="100px">
+    <img src="/files/books/linklater-owning.jpg" alt="Linklater: Owning the Earth" width="100px">
   </div>
   <div class="col-10">
     Andro Linklater: <em><a href="https://isbnsearch.org/isbn/9781620402917">Owning the Earth: The Transforming History of Land Ownership</a></em> (2015)
@@ -532,7 +531,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-2">
-    <img src="@root/files/books/bracha-ideas.jpg" alt="Bracha: Owning Ideas" width="100px">
+    <img src="/files/books/bracha-ideas.jpg" alt="Bracha: Owning Ideas" width="100px">
   </div>
   <div class="col-10">
     Oren Bracha: <em><a href="https://isbnsearch.org/isbn/9781108790697">Owning Ideas: The Intellectual Origins of American Intellectual Property, 1790–1909</a></em> (2019)
@@ -544,7 +543,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-2">
-    <img src="@root/files/books/igo-privacy.jpg" alt="Igo: The Known Citizen" width="100px">
+    <img src="/files/books/igo-privacy.jpg" alt="Igo: The Known Citizen" width="100px">
   </div>
   <div class="col-10">
     Sarah E. Igo: <em><a href="https://isbnsearch.org/isbn/9780674244795">The Known Citizen: A History of Privacy in Modern America</a></em> (2020)
@@ -559,7 +558,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/singer-accidents.jpg" alt="Singer: There Are No Accidents" width="200px">
+    <img src="/files/books/singer-accidents.jpg" alt="Singer: There Are No Accidents" width="200px">
   </div>
   <div class="col-8">
     Jessie Singer: <em><a href="https://isbnsearch.org/isbn/9781982129682">There Are No Accidents: The Deadly Rise of Injury and Disaster—Who Profits and Who Pays the Price</a></em> (2023)
@@ -579,7 +578,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/palazzo-pattern.jpg" alt="Palazzo and Hoffrage: The Dark Pattern" width="200px">
+    <img src="/files/books/palazzo-pattern.jpg" alt="Palazzo and Hoffrage: The Dark Pattern" width="200px">
   </div>
   <div class="col-8">
     Guido Palazzo and Ulrich Hoffrage: <em><a href="https://isbnsearch.org/isbn/9781541705302">The Dark Pattern: The Hidden Dynamics of Corporate Scandals</a></em> (2025)
@@ -623,7 +622,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/lang-cheating.jpg" alt="Lang: Cheating Lessons" width="200px">
+    <img src="/files/books/lang-cheating.jpg" alt="Lang: Cheating Lessons" width="200px">
   </div>
   <div class="col-8">
     James M. Lang: <em><a href="https://isbnsearch.org/isbn/9780674724631">Cheating Lessons: Learning from Academic Dishonesty</a></em> (2023)
@@ -640,7 +639,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/books/young-abolishing.jpg" alt="Young: Abolishing Fossil Fuels" width="200px">
+    <img src="/files/books/young-abolishing.jpg" alt="Young: Abolishing Fossil Fuels" width="200px">
   </div>
   <div class="col-8">
     Kevin Young: <em><a href="https://isbnsearch.org/isbn/9798887440330">Abolishing Fossil Fuels: Lessons From Movements That Won</a></em> (2024)
@@ -707,7 +706,7 @@ date: "2026-10-06"
 
 <div class="row">
   <div class="col-6">
-    <p><img src="@root/files/cv/gvwilson-2025.jpg" alt="Greg Wilson" width="300px"></p>
+    <p><img src="/files/cv/gvwilson-2025.jpg" alt="Greg Wilson" width="300px"></p>
   </div>
   <div class="col-6">
     <p><a href="http://third-bit.com">Greg Wilson</a></p>

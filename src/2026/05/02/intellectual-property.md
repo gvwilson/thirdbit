@@ -1,7 +1,7 @@
 ---
 title: "The Invention of Intellectual Property"
 date: 2026-05-02
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Copyright, patent, and trademark are not natural rights:
@@ -81,7 +81,7 @@ big tech companies have learned to extract enormous value from open source softw
 while contributing relatively little back,
 because their primary product is not the software but the service running on it.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Baldwin2014">Baldwin2014</span>
 :   Peter Baldwin:
@@ -111,4 +111,4 @@ because their primary product is not the software but the service running on it.
     2022,
     978-0807007068.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

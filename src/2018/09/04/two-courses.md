@@ -1,18 +1,18 @@
 ---
 title: "Two Courses"
 date: 2018-09-04
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
 Toby Hodges and I are pleased to announce
-the release of Version 0.2 (ish) of [JavaScript versus Data Science](@root/js4ds/).
+the release of Version 0.2 (ish) of [JavaScript versus Data Science](/js4ds/).
 It's still point-form notes,
 and there are still a lot of gaps and FIXMEs,
 but we hope it's enough to give an idea of what we think researchers who already know a bit of Python or R
 ought to know about JavaScript.
 We would be very grateful for your feedback.
 
-I'm also pleased to announce Version 0.1 of [Still Magic](@root/py-rse/),
+I'm also pleased to announce Version 0.1 of [Still Magic](/py-rse/),
 which is meant to cover next steps in software development
 for people who already know what's in [the Carpentries](https://carpentries.org/)' lessons.
 It covers:

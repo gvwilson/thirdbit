@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 24: Undo and Redo"
 date: 2024-04-24
-category: technical-writing
+categories: [technical-writing]
 ---
 
 [Chapter 24: Undo and Redo][sdxpy_undo]
@@ -34,12 +34,12 @@ one of the things that made me become a programmer.
 Forty-three years later,
 I hope I've managed to pass on how magical it once felt.
 
-<img class="centered" src="@root/sdxpy/undo/concept_map.svg" alt="Concept map for undo and redo"/>
+<img class="centered" src="/sdxpy/undo/concept_map.svg" alt="Concept map for undo and redo"/>
 
 > Terms defined: buffer (of text), delayed construction, enumeration, factory method, log file, synthetic data, viewport.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[sdxpy_undo]: @root/sdxpy/undo/
-[sdxpy_viewer]: @root/sdxpy/viewer/
+[sdxpy_undo]: /sdxpy/undo/
+[sdxpy_viewer]: /sdxpy/viewer/

@@ -1,7 +1,7 @@
 ---
 title: "Nouns and Verbs"
 date: 2015-02-02
-category: education opinion
+categories: [education, opinion]
 ---
 <p>
   I've spoken and written many times about how puzzled I am that

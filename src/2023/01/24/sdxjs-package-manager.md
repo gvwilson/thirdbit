@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example 18: Package Manager"
 date: 2023-01-24
-category: technical-writing
+categories: [technical-writing]
 ---
 
 Inspired by the [Comprehensive TeX Archive Network][ctan],
@@ -31,7 +31,7 @@ If you'd like to have a look and let me know if it works,
 please [reach out][email].
 
 <figure id="package-manager-allowable" class="center">
-  <img src="@root/sdxjs/packman/allowable.svg" alt="Allowable versions" class="centered">
+  <img src="/sdxjs/packman/allowable.svg" alt="Allowable versions" class="centered">
   <figcaption>Figure 18.1: Finding allowable combinations of package versions.</figcaption>
 </figure>
 
@@ -40,8 +40,8 @@ please [reach out][email].
 [academic_prototyping]: https://www.fuzzingbook.org/html/AcademicPrototyping.html
 [ctan]: https://www.ctan.org/
 [email]: mailto:gvwilson@third-bit.com
-[sdxjs]: @root/sdxjs/
-[sdxjs_packman]: @root/sdxjs/packman/
+[sdxjs]: /sdxjs/
+[sdxjs_packman]: /sdxjs/packman/
 [smt_solver]: https://en.wikipedia.org/wiki/Satisfiability_modulo_theories
 [z3]: https://z3prover.github.io/papers/programmingz3.html
 [z3_tutorial]: https://microsoft.github.io/z3guide/programming/Z3%20JavaScript%20Examples

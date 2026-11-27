@@ -1,7 +1,7 @@
 ---
 title: "Big Tech is Soviet"
 date: 2026-04-21
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Scott's *Seeing Like a State* describes
@@ -59,7 +59,7 @@ they tend to treat their workers no better than a Soviet-era factory manager.
 > See also Spufford's wonderful *Red Plenty*,
 > which I'm not even going to try to describe.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Cassidy2025">Cassidy2025</span>
 :   John Cassidy:
@@ -89,4 +89,4 @@ they tend to treat their workers no better than a Soviet-era factory manager.
 	2012,
     978-1555976040.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

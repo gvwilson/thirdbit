@@ -1,7 +1,7 @@
 ---
 title: "Building Tech Together"
 date: 2024-04-27
-category: education software-engineering
+categories: [education, software-engineering]
 ---
 
 I supervised almost 200 senior undergraduates' projects at the University of Toronto
@@ -98,27 +98,27 @@ if you do,
 [I'd like to hear from you](mailto:gvwilson@third-bit.com).
 
 [aita]: https://en.wikipedia.org/wiki/R/AmItheAsshole
-[and-now-to-lead]: @root/2024/04/19/and-now-to-lead/
-[balls-and-sticks]: @root/2024/04/07/in-search-of-balls-and-sticks/
+[and-now-to-lead]: /2024/04/19/and-now-to-lead/
+[balls-and-sticks]: /2024/04/07/in-search-of-balls-and-sticks/
 [carpentries]: https://carpentries.org/
-[datacamp]: @root/2019/04/15/an-exchange-with-datacamp/
+[datacamp]: /2019/04/15/an-exchange-with-datacamp/
 [dobbins-kalev]: https://hbr.org/2016/07/why-diversity-programs-fail
-[first-six-questions]: @root/2024/01/17/the-first-six-questions/
-[interruptions]: @root/2023/12/11/meetings-interruptions-and-power/
-[leadership-bs]: @root/2023/08/13/leadership-bs/
-[leadership-skills]: @root/ideas/leadership/
-[new-stack]: @root/2024/04/18/a-new-stack/
+[first-six-questions]: /2024/01/17/the-first-six-questions/
+[interruptions]: /2023/12/11/meetings-interruptions-and-power/
+[leadership-bs]: /2023/08/13/leadership-bs/
+[leadership-skills]: /ideas/leadership/
+[new-stack]: /2024/04/18/a-new-stack/
 [nwit]: https://neverworkintheory.org/
-[org-change]: @root/2023/03/22/workshop-proposal-organizational-change/
-[perf-reviews]: @root/2023/07/14/performance-review-counterexamples/
-[scratch-social-sciences]: @root/2024/01/13/whats-the-scratch-of-the-social-sciences/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
-[seeing-like-a-student]: @root/2023/11/22/seeing-like-a-student/
-[shopify]: @root/2018/05/06/cigarettes-and-shopify/
-[soup-then-prayers]: @root/2023/02/13/soup-then-prayers/
+[org-change]: /2023/03/22/workshop-proposal-organizational-change/
+[perf-reviews]: /2023/07/14/performance-review-counterexamples/
+[scratch-social-sciences]: /2024/01/13/whats-the-scratch-of-the-social-sciences/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
+[seeing-like-a-student]: /2023/11/22/seeing-like-a-student/
+[shopify]: /2018/05/06/cigarettes-and-shopify/
+[soup-then-prayers]: /2023/02/13/soup-then-prayers/
 [t3]: https://teachtogether.tech/
 [thriving]: https://www.drcathicks.com/post/an-open-access-developer-science-roundup
-[ultracrepidarian]: @root/2023/12/12/it-ultracrepidarian/
-[unconverted]: @root/2023/11/01/how-to-reach-the-unconverted/
-[why-i-teach]: @root/2019/01/30/why-i-teach/
+[ultracrepidarian]: /2023/12/12/it-ultracrepidarian/
+[unconverted]: /2023/11/01/how-to-reach-the-unconverted/
+[why-i-teach]: /2019/01/30/why-i-teach/

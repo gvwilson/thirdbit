@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 6: Running Tests"
 date: 2024-04-06
-category: technical-writing
+categories: [technical-writing]
 ---
 
 Having written a bunch of tests while building [the parser][sdxpy_parse] and [pattern matcher][sdxpy_glob]
@@ -20,7 +20,7 @@ but make their code more difficult for novices to understand.
 Helping novices become comfortable with those abstractions
 was the main goal of this book and [its predecessor][sdxjs].
 
-<img class="centered" src="@root/sdxpy/test/concept_map.svg" alt="Concept map for running tests"/>
+<img class="centered" src="/sdxpy/test/concept_map.svg" alt="Concept map for running tests"/>
 
 > Terms defined: actual result (of test), assertion, dynamic typing, error (result of test), exception, expected result (of test), failure (result of test), fixture, global, local, pass (result of test), pretty print, raise (an exception), register (in code), scope, unit test.
 
@@ -35,13 +35,13 @@ but I've never done this and need to focus on other work right now.
 If you can spare the time,
 thank you in advance.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
 [pytest]: https://docs.pytest.org/
 [repo]: https://github.com/gvwilson/sdxpy/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
-[sdxpy_glob]: @root/sdxpy/glob/
-[sdxpy_parse]: @root/sdxpy/parse/
-[sdxpy_test]: @root/sdxpy/test/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
+[sdxpy_glob]: /sdxpy/glob/
+[sdxpy_parse]: /sdxpy/parse/
+[sdxpy_test]: /sdxpy/test/

@@ -1,7 +1,7 @@
 ---
 title: "Instructor Training at UC Davis"
 date: 2015-01-12
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   On Tuesday and Wednesday of last week,
@@ -62,7 +62,7 @@ category: software-carpentry
   I think that what we've learned from the live courses will improve their experience considerably.
 </p>
 <p>
-  <img src="@root/files/2015/01/ttt-davis.jpg" alt="Instructor Training at UC Davis Jan 6-7, 2015" class="centered">
+  <img src="/files/2015/01/ttt-davis.jpg" alt="Instructor Training at UC Davis Jan 6-7, 2015" class="centered">
 </p>
 <p>
   <em>

@@ -1,7 +1,7 @@
 ---
 title: "Summarizing Our Instructors' Skills"
 date: 2014-04-15
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We've been asking bootcamp participants to tell us about themselves for a while now,
@@ -37,7 +37,7 @@ category: software-carpentry
   we have a ranked visualization of those responses:
 </p>
 <p>
-  <img src="@root/files/2014/04/instructor-survey-visualized-2014-04-04.png" alt="Instructor Skills" class="centered">
+  <img src="/files/2014/04/instructor-survey-visualized-2014-04-04.png" alt="Instructor Skills" class="centered">
 </p>
 <p>
   Second,

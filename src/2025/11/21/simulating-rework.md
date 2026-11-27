@@ -1,7 +1,7 @@
 ---
 title: Simulating Rework
 date: 2025-11-21
-category: programming
+categories: [programming]
 ---
 
 In [yesterday's post][making-sense] we started collecting data from our simulation,
@@ -145,4 +145,4 @@ We could add another parameter to our model and another few lines of code to cap
 but before we do that,
 we need to put some better analysis machinery in place.
 
-[making-sense]: @root/2025/11/20/making-sense-of-simulation/
+[making-sense]: /2025/11/20/making-sense-of-simulation/

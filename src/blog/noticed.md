@@ -1,6 +1,5 @@
 ---
 title: "Noticed"
-template: category_page
 category_key: noticed
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Rationalizing the Command Line
 date: 2026-11-13
-category: programming
+categories: [programming]
 ---
 
 The Unix command line is the most successful user interface ever built, and also

@@ -1,11 +1,11 @@
 ---
 title: "Fourteen Percent and a Change of Direction"
 date: 2018-12-19
-category: education opinion
+categories: [education, opinion]
 ---
 
-> Following on from [previous](@root/2018/12/12/twelve-percent/)
-> [posts](@root/2018/12/17/thirteen-percent/)
+> Following on from [previous](/2018/12/12/twelve-percent/)
+> [posts](/2018/12/17/thirteen-percent/)
 > about sharing lessons
 > (which were actually more about discoverability),
 > this post is yet another re-think,

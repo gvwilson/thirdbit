@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 4: Matching Patterns"
 date: 2024-04-04
-category: technical-writing
+categories: [technical-writing]
 ---
 
 As I wrote [last year][sdxjs_pattern_matching],
@@ -40,11 +40,11 @@ some refactoring steps,
 and the idea of test-driven development,
 which isn't bad for a one-hour lesson.
 
-<img class="centered" src="@root/sdxpy/glob/concept_map.svg" alt="Concept map for pattern matching"/>
+<img class="centered" src="/sdxpy/glob/concept_map.svg" alt="Concept map for pattern matching"/>
 
 > Terms defined: Chain of Responsibility pattern, child class, Extract Parent Class refactoring, globbing, greedy matching, helper method, inheritance, lazy matching, literal (in parsing), Null Object pattern, refactor, regular expression, signature, technical debt, test-driven development.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
 [bc]: https://www.oreilly.com/library/view/beautiful-code/9780596510046/
@@ -52,7 +52,7 @@ which isn't bad for a one-hour lesson.
 [kernighan]: https://www.cs.princeton.edu/~bwk/
 [null_object]: https://en.wikipedia.org/wiki/Null_object_pattern
 [open_closed]: https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle
-[sdxjs_regex]: @root/sdxjs/glob/
-[sdxjs_pattern_matching]: @root/2023/01/09/sdxjs-pattern-matching/
-[sdxpy]: @root/sdxpy/
-[sdxpy_glob]: @root/sdxpy/glob/
+[sdxjs_regex]: /sdxjs/glob/
+[sdxjs_pattern_matching]: /2023/01/09/sdxjs-pattern-matching/
+[sdxpy]: /sdxpy/
+[sdxpy_glob]: /sdxpy/glob/

@@ -1,6 +1,5 @@
 ---
 title: "OSCAR"
-template: "page"
 ---
 
 *by Jennifer Ruttan*

@@ -1,13 +1,13 @@
 ---
 title: If I Retired
 date: 2025-09-04
-category: personal
+categories: [personal]
 ---
 
 If I retired tomorrow,
 here's how I would would to spend each week:
 
--   Writing <a href="@root/fiction/">fiction</a>.
+-   Writing <a href="/fiction/">fiction</a>.
     I'm making slow but steady progress on a couple of middle-grade books
     and need another 30,000 words to finish off a YA novel I've been working on for several years.
     I started writing them for my daughter when she was young;
@@ -17,13 +17,13 @@ here's how I would would to spend each week:
 
 -   Helping to assemble a new kind of undergraduate software engineering course
     in which learners explore what it means for programmers to be productive
-    and how we can make it [observable](@root/ideas/se-change/#observe).
+    and how we can make it [observable](/ideas/se-change/#observe).
     I think this would be a good way to introduce young programmers to
     the difference between reliable research and plausible punditry,
     but I wouldn't want to tackle it on my own:
     I don't (yet) know enough about productivity and observability in software development,
     and too many of the projects that seemed like good ideas to me at the time
-    have turned out to have [fatal flaws](@root/2021/07/22/whatever-happened-to-tidyblocks/).
+    have turned out to have [fatal flaws](/2021/07/22/whatever-happened-to-tidyblocks/).
 
 -   Teaching.
     I'm about to teach [a workshop on organizational change](https://gvwilson.github.io/change/),
@@ -47,7 +47,7 @@ I love my wife very much,
 but I'm never going to enjoy gardening or cooking as much as she does,
 and boardgames like [Hive](https://boardgamegeek.com/boardgame/2655/hive)
 and [Santorini](https://boardgamegeek.com/boardgame/194655/santorini) aren't ever going to be her thing.
-I always thought [my younger brother](@root/2018/03/20/goodbye-jeff/) and I
+I always thought [my younger brother](/2018/03/20/goodbye-jeff/) and I
 would wind up playing chess in the park in our twilight years;
 as the nights grow longer and the leaves begin to turn,
 I'd like to have other people to do that with.

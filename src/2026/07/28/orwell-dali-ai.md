@@ -1,7 +1,7 @@
 ---
 title: "Orwell, Dali, and AI"
 date: 2026-07-28
-category: ethics
+categories: [ethics]
 ---
 In his essay on Salvador Dali,
 Orwell argued that because Dali was a repulsive human being,

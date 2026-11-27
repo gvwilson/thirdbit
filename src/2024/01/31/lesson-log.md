@@ -1,7 +1,7 @@
 ---
 title: "Lesson Log"
 date: 2024-01-31
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
 Some folks knit,

@@ -1,7 +1,7 @@
 ---
 title: "Arrays in Frml"
 date: 2026-10-13
-category: education software-engineering
+categories: [education, software-engineering]
 ---
 Previous posts in this series [introduced Frml][frml-intro],
 then explained [how it checks simplar scalar code][frml-scalar],
@@ -328,7 +328,7 @@ and Z3 reasons about the whole `ForAll`/`Exists` formula directly.
 
 [email]: mailto:gvwilson@third-bit.com
 [frml]: https://gvwilson.github.io/frml
-[frml-contracts]: @root/2026/10/10/frml-contracts/
-[frml-intro]: @root/2026/10/05/frml-intro/
-[frml-loops]: @root/2026/10/12/frml-loops/
-[frml-scalar]: @root/2026/10/08/frml-scalar/
+[frml-contracts]: /2026/10/10/frml-contracts/
+[frml-intro]: /2026/10/05/frml-intro/
+[frml-loops]: /2026/10/12/frml-loops/
+[frml-scalar]: /2026/10/08/frml-scalar/

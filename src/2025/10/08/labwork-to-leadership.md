@@ -1,7 +1,7 @@
 ---
 title: Labwork to Leadership
 date: 2025-10-08
-category: academia book-reviews
+categories: [academia, book-reviews]
 ---
 
 Jen Heemstra's
@@ -10,12 +10,12 @@ is the book I've been hoping to find for years.
 It includes sections on managing yourself, managing others, and coaching future leaders,
 all grounded in first-hand experience and empirical research.
 I wish it included more on [organizational change](https://gvwilson.github.io/change/)
-and [winding projects down](@root/2025/09/12/searching-for-closure/),
+and [winding projects down](/2025/09/12/searching-for-closure/),
 but those are *my* preoccupations:
 as is,
 it would be a great foundation for a Carpentries-style workshop,
 and I hope someone creates that.
 
 <div class="center">
-  <img src="@root/files/books/heemstra-leadership.jpg" alt="cover of Heemstra's 'Labwork to Leadership'">
+  <img src="/files/books/heemstra-leadership.jpg" alt="cover of Heemstra's 'Labwork to Leadership'">
 </div>

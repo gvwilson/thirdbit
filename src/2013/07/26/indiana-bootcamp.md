@@ -1,7 +1,7 @@
 ---
 title: "Report on the Indiana Bootcamp"
 date: 2013-07-26
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   <a href="http://synesthesiam.com/">Mike Hansen</a>,

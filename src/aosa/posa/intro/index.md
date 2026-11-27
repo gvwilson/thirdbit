@@ -1,6 +1,5 @@
 ---
 title: "Introduction"
-template: "page"
 ---
 
 *by Tavish Armstrong*

@@ -1,7 +1,7 @@
 ---
 title: "Manufacturing Preferences"
 date: 2026-05-14
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 On Easter Sunday 1929,
@@ -73,7 +73,7 @@ is tell you whether your preferences satisfying are worth having,
 who created them,
 or why.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Bernays2024">Bernays2024</span>
 :   Edward L. Bernays:
@@ -109,4 +109,4 @@ or why.
     2016,
     [9780385352017](https://isbnsearch.org/isbn/9780385352017).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

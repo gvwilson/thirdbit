@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 27: Conclusion"
 date: 2024-04-27
-category: technical-writing
+categories: [technical-writing]
 ---
 
 [Consider the bicycle][sdxpy_finale]:
@@ -13,7 +13,7 @@ because being beautiful isn't its primary purpose.
 It was created to be useful;
 the fact that it can also be appreciated aesthetically is an intentional bonus.
 
-<img class="centered" src="@root/sdxpy/finale/derosa.jpg" alt="De Rosa SK Pininfarina bicycle" width="25%"/>
+<img class="centered" src="/sdxpy/finale/derosa.jpg" alt="De Rosa SK Pininfarina bicycle" width="25%"/>
 
 Now think about your favorite pieces of software.
 We routinely critique their interfaces by asking:
@@ -53,7 +53,7 @@ Help who you can.
 </p>
 </div>
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
 > Postscript:
@@ -66,4 +66,4 @@ Help who you can.
 > if you'd like to help,
 > please [get in touch](mailto:gvwilson@third-bit.com).
 
-[sdxpy_finale]: @root/sdxpy/finale/
+[sdxpy_finale]: /sdxpy/finale/

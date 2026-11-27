@@ -1,7 +1,7 @@
 ---
 title: "What I Didn't Learn in a CS Degree"
 date: 2016-08-26
-category: book-reviews diversity retro
+categories: [book-reviews, diversity, retro]
 ---
 
 I recently stumbled across
@@ -44,7 +44,7 @@ because it's quite happy with wealth and power being distributed as they are
 To aid that,
 Silicon Valley perpetuates a mythos of rags-to-riches startups
 that enables it to extract as much unpaid or low-paid labor from people as it can,
-regardless of <a href="@root/2015/11/09/daddy-why-dont-you-ever-laugh/">the personal cost</a>.
+regardless of <a href="/2015/11/09/daddy-why-dont-you-ever-laugh/">the personal cost</a>.
 </li>
 <li>
 Like most technologists,
@@ -71,10 +71,10 @@ Right now,
 those boundaries are drawn by the privileged in ways that implicitly enshrine their privilege,
 but they could include this:
 
-<img src="@root/files/2016/08/women-in-cs.jpg" alt="Declining Female Participation in Computing" width="400px" class="centered">
+<img src="/files/2016/08/women-in-cs.jpg" alt="Declining Female Participation in Computing" width="400px" class="centered">
 
 or the fact that "Massive Open Online Course" has effectively come to mean
-<a href="@root/2014/03/14/learning-at-scale/">ubiquitous surveillance in the classroom</a>,
+<a href="/2014/03/14/learning-at-scale/">ubiquitous surveillance in the classroom</a>,
 or anything else if we so choose.
 
 The first step toward choosing is to be aware that there are choices.

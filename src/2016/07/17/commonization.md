@@ -1,7 +1,7 @@
 ---
 title: "Commonization"
 date: 2016-07-17
-category: book-reviews
+categories: [book-reviews]
 ---
 <p>
   I just finished a pair of books that were each very good in their own right,
@@ -11,7 +11,7 @@ category: book-reviews
   <tr>
     <td align="center" width="20%" valign="top">
       <a href="https://www.amazon.com/Think-Like-Commoner-Introduction-Commons/dp/0865717680/">
-	<img src="@root/files/2016/07/think-like-a-commoner.jpg" alt="Think Like a Commoner" class="centered">
+	<img src="/files/2016/07/think-like-a-commoner.jpg" alt="Think Like a Commoner" class="centered">
       </a>
     </td>
     <td valign="top">
@@ -30,7 +30,7 @@ category: book-reviews
   <tr>
     <td align="center" width="20%" valign="top">
       <a href="https://www.amazon.com/Building-Powerful-Community-Organizations-Personal/dp/0977151808/">
-	<img src="@root/files/2016/07/building-powerful-community-organizations.jpg" alt="Building Powerful Community Organizations" class="centered">
+	<img src="/files/2016/07/building-powerful-community-organizations.jpg" alt="Building Powerful Community Organizations" class="centered">
       </a>
     </td>
     <td valign="top">

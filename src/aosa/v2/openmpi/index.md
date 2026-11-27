@@ -1,6 +1,5 @@
 ---
 title: "Open MPI"
-template: "page"
 ---
 
 *by Jeffrey M.\ Squyres*

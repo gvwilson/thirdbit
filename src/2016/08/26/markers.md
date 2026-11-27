@@ -1,10 +1,10 @@
 ---
 title: "Markers"
 date: 2016-08-26
-category: personal
+categories: [personal]
 ---
 <p>
-  <img src="@root/files/2016/08/markers.jpg" class="centered">
+  <img src="/files/2016/08/markers.jpg" class="centered">
 </p>
 <p>
   Contents include:
@@ -18,5 +18,5 @@ category: personal
   <li>my father's ashes</li>
 </ul>
 <p>
-  <a href="@root/2015/09/22/dad/">Goodbye, Dad.</a>
+  <a href="/2015/09/22/dad/">Goodbye, Dad.</a>
 </p>

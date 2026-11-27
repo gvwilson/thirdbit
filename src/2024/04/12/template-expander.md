@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 12: A Template Expander"
 date: 2024-04-12
-category: technical-writing
+categories: [technical-writing]
 ---
 
 When I was [outlining the content][outline] for [*Software Design by Example*][sdxpy]
@@ -46,15 +46,15 @@ I did make a start at that,
 but realized that concurrency and process management are hard enough
 that they need an entire book of their own.
 
-<img class="centered" src="@root/sdxpy/template/concept_map.svg" alt="Concept map for a template expander"/>
+<img class="centered" src="/sdxpy/template/concept_map.svg" alt="Concept map for a template expander"/>
 
 > Terms defined: abstract class, abstract method, Application Programming Interface, Boolean expression, static site generator, truthy.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[outline]: @root/sdxpy/intro/#intro-syllabus
-[sdxpy]: @root/sdxpy/
-[sdxpy_check]: @root/sdxpy/check/
-[sdxpy_interp]: @root/sdxpy/interp/
-[sdxpy_template]: @root/sdxpy/template/
+[outline]: /sdxpy/intro/#intro-syllabus
+[sdxpy]: /sdxpy/
+[sdxpy_check]: /sdxpy/check/
+[sdxpy_interp]: /sdxpy/interp/
+[sdxpy_template]: /sdxpy/template/

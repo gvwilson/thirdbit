@@ -1,17 +1,17 @@
 ---
 title: "I Want a Memory Diagram Generator"
 date: 2022-12-04
-category: education programming proposal
+categories: [education, programming, proposal]
 ---
 
 Following up on last week's grumble about
-[what I want for writing code examples in books](@root/2022/11/30/what-i-want-for-code-in-textbooks/),
+[what I want for writing code examples in books](/2022/11/30/what-i-want-for-code-in-textbooks/),
 I'd like to make another request.
 I'm a big fan of Guo et al's [online program visualizer](https://pythontutor.com/),
 which animates memory diagrams like the one below
 as users single-step through code:
 
-<img src="@root/files/2022/pythontutor.png" alt="PythonTutor screenshot" width="80%" class="centered">
+<img src="/files/2022/pythontutor.png" alt="PythonTutor screenshot" width="80%" class="centered">
 
 I want a tool that will let me specify a program,
 its inputs,

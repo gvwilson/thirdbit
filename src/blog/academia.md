@@ -1,6 +1,5 @@
 ---
 title: "Academia"
-template: category_page
 category_key: academia
 ---
 

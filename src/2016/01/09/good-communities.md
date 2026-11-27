@@ -1,7 +1,7 @@
 ---
 title: "Good Communities (Kinds Of)"
 date: 2016-01-09
-category: software-carpentry
+categories: [software-carpentry]
 ---
 
 Back in October,

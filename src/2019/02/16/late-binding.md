@@ -1,7 +1,7 @@
 ---
 title: "Late Binding"
 date: 2019-02-16
-category: programming retro
+categories: [programming, retro]
 ---
 
 I've been working on a new Jekyll template for lessons
@@ -30,7 +30,7 @@ but my early-80s instincts kept telling me, "Nope, that's too clever, something 
 Paradoxically,
 I trend the other way when teaching.
 Toby Hodges and I have put together
-[a tutorial on JavaScript for data scientists](@root/js4ds/),
+[a tutorial on JavaScript for data scientists](/js4ds/),
 but I don't think I'll ever teach it exactly as written.
 I always improvise based on who's in my audience and whatever bright ideas I had in the shower that morning.
 It makes co-instruction harder,

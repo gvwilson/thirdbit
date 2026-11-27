@@ -1,6 +1,5 @@
 ---
 title: "A Continuous Integration System"
-template: "page"
 ---
 
 *by Malini Das*

@@ -1,7 +1,7 @@
 ---
 title: "Big Tech is Like Multi-Level Marketing"
 date: 2026-05-10
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Jay Van Andel and Rich DeVos founded Amway in 1959
@@ -98,7 +98,7 @@ by being larger, more diffuse, and more politically connected.
 The most honest description of both sell is hope:
 the hope that this time, for this person, the math will work out.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="FitzPatrick2020">FitzPatrick2020</span>
 :   Robert L. FitzPatrick:
@@ -114,4 +114,4 @@ the hope that this time, for this person, the math will work out.
     2016,
     [9781509504862](https://isbnsearch.org/isbn/9781509504862).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

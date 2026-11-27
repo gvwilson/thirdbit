@@ -1,7 +1,7 @@
 ---
 title: "Nine Weeks Off"
 date: 2021-04-17
-category: retro
+categories: [retro]
 ---
 
 I'm starting a new job on Monday;
@@ -12,10 +12,10 @@ what have I done with the nine weeks since RStudio laid me off without warning?
     that I co-authored with Danielle Smalls.
     (All the work for both was done before I was canned, but seeing them in print was still a nice boost.)
 
--   Wrapped up *[Research Software Engineering with Python](@root/py-rse/)*:
+-   Wrapped up *[Research Software Engineering with Python](/py-rse/)*:
     it should be on the shelves this quarter.
 
--   Finished the first usable draft of [*Software Design by Example Using JavaScript*](@root/sdxjs/),
+-   Finished the first usable draft of [*Software Design by Example Using JavaScript*](/sdxjs/),
     which teaches software design by building small versions of the tools programmers use themselves.
     Comments and feedback would be very welcome.
 
@@ -25,7 +25,7 @@ what have I done with the nine weeks since RStudio laid me off without warning?
     but I hope it's useful,
     and feedback would be even more welcome.
 
--   Built [yet another Jekyll template](@root/2021/03/10/building-a-book-2/) for writing books like these.
+-   Built [yet another Jekyll template](/2021/03/10/building-a-book-2/) for writing books like these.
     It relies on a bunch of Python scripts to make up for Jekyll's inadequacies,
     and I use another Python script to convert the generated HTML to LaTeX so that I can produce a PDF
     (because that's easier to maintain than customized Pandoc),

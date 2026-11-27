@@ -1,7 +1,7 @@
 ---
 title: "Flake and Collins, Mark and Jack and Tobi"
 date: 2018-10-06
-category: community politics
+categories: [community, politics]
 ---
 
 It's been a difficult couple of weeks,
@@ -36,7 +36,7 @@ What saddens me is how many other people at Twitter and Facebook and Shopify
 are making excuses or changing the subject or saying,
 "Oh, but look at our diversity scholarships!"
 Maybe they've had better luck
-[arguing with the dead](@root/2018/05/06/cigarettes-and-shopify/)
+[arguing with the dead](/2018/05/06/cigarettes-and-shopify/)
 that I have,
 or maybe they think that if they don't say anything today they'll be spared tomorrow,
 or maybe they genuinely don't care.

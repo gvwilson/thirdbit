@@ -1,10 +1,10 @@
 ---
 title: "Remembrance"
 date: 2017-12-06
-category: personal
+categories: [personal]
 ---
 <p>
-  <img src="@root/files/dec-6.png" alt="The 14" class="centered">
+  <img src="/files/dec-6.png" alt="The 14" class="centered">
 </p>
 <p>
   Jamais plus.

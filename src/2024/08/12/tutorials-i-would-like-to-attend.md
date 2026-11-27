@@ -1,7 +1,7 @@
 ---
 title: "Tutorials I Would Like to Attend"
 date: 2024-08-12
-category: education proposal
+categories: [education, proposal]
 ---
 
 I have maintained [a list of unwritten books][nots] for over 25 years
@@ -68,8 +68,8 @@ please [get in touch](mailto:gvwilson@third-bit.com).
 [bitarray]: https://pypi.org/project/bitarray/
 [browser-tut]: https://browser.engineering/
 [dash]: https://dash.plotly.com/
-[nots]: @root/ideas/not-on-the-shelves/
-[nots-2024]: @root/ideas/not-on-the-shelves/2024/
+[nots]: /ideas/not-on-the-shelves/
+[nots-2024]: /ideas/not-on-the-shelves/2024/
 [numpy]: https://numpy.org/
 [shiny]: https://shiny.posit.co/
 [sys-tutorial]: https://gvwilson.github.io/sys-tutorial/

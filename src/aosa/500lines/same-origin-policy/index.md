@@ -1,6 +1,5 @@
 ---
 title: "The Same-Origin Policy"
-template: "page"
 ---
 
 *by Eunsuk Kang, Santiago Perez De Rosso, and Daniel Jackson*

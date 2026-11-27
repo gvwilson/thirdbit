@@ -1,6 +1,5 @@
 ---
 title: "The Dynamic Language Runtime and the Iron Languages"
-template: "page"
 ---
 
 *by Jeff Hardy*

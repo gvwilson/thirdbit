@@ -1,7 +1,7 @@
 ---
 title: "WiSE Bootcamp Roundup"
 date: 2013-07-05
-category: diversity software-carpentry
+categories: [diversity, software-carpentry]
 ---
 <p>It's been over a week since our first bootcamp for women in science and engineering wrapped up in Boston, and feedback has been coming in pretty steadily.  In no particular order:</p>
 <ul>
@@ -12,4 +12,4 @@ category: diversity software-carpentry
   <li>Terri Yu wrote about follow-on activities right after the bootcamp, then posted some <a href="http://terriyu.info/blog/posts/2013/06/swc-wise/">personal reflections</a> a few days later.</li>
 </ul>
 <p>Many thanks once again to everyone who worked so hard to pull it together, and to our sponsors for their support.  We look forward to doing it again soon.</p>
-<img src="@root/files/2013/07/wise.jpg" alt="WiSE Bootcamp" class="centered">
+<img src="/files/2013/07/wise.jpg" alt="WiSE Bootcamp" class="centered">

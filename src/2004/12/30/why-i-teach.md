@@ -1,7 +1,7 @@
 ---
 title: "Why I Teach"
 date: 2004-12-30
-category: education personal
+categories: [education, personal]
 ---
 <p>
   Every term, a few students ask me why I teach when the university

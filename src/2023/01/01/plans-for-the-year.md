@@ -1,7 +1,7 @@
 ---
 title: "Plans for the Year"
 date: 2023-01-01
-category: personal
+categories: [personal]
 ---
 
 I've written about [what I did in 2022][post_2022]
@@ -55,19 +55,19 @@ and hit more of my targets.
 I'll let you know in twelve months how that went.
 
 <figure class="center">
-  <img src="@root/files/2023/greg-sax-first-performance.jpg" alt="Greg playing sax" class="centered">
+  <img src="/files/2023/greg-sax-first-performance.jpg" alt="Greg playing sax" class="centered">
   <figcaption>1997</figcaption>
 </figure>
 
 [11_techbook]: https://github.com/gvwilson/11-techbook
-[acm_essay]: @root/2020/07/09/acm-sigsoft-award/
-[code_in_textbooks]: @root/2022/11/30/what-i-want-for-code-in-textbooks/
+[acm_essay]: /2020/07/09/acm-sigsoft-award/
+[code_in_textbooks]: /2022/11/30/what-i-want-for-code-in-textbooks/
 [handpan_video]: https://www.youtube.com/watch?v=Bgnpv2zCaLM
-[memory_diagram]: @root/2022/12/04/i-want-a-memory-diagram-generator/
+[memory_diagram]: /2022/12/04/i-want-a-memory-diagram-generator/
 [nwit]: https://neverworkintheory.org/
-[post_2022]: @root/2022/12/24/comes-round-again/
-[post_2023]: @root/2022/12/28/six-for-the-to-dont-list/
-[post_stories]: @root/2022/12/27/stories/
-[sdxjs]: @root/sdxjs/
-[teaching_3d]: @root/2022/12/14/teaching-in-the-third-dimension/
+[post_2022]: /2022/12/24/comes-round-again/
+[post_2023]: /2022/12/28/six-for-the-to-dont-list/
+[post_stories]: /2022/12/27/stories/
+[sdxjs]: /sdxjs/
+[teaching_3d]: /2022/12/14/teaching-in-the-third-dimension/
 [tenosynovitis]: https://en.wikipedia.org/wiki/Tenosynovitis

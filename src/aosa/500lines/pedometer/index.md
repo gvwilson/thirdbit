@@ -1,6 +1,5 @@
 ---
 title: "A Pedometer in the Real World"
-template: "page"
 ---
 
 *by Dessy Daskalov*

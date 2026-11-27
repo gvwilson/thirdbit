@@ -1,7 +1,7 @@
 ---
 title: "But Can She Type?"
 date: 2021-01-23
-category: opinion
+categories: [opinion]
 ---
 
 One of my favorite *Twilight Zone* episodes is
@@ -38,6 +38,6 @@ communicating and inspiring is considered just as valuable as
 filling in another square millimeter in the great coloring book we live in.
 Somewhere out there—but not here.
 
-<img src="@root/files/2021/twilight-zone.jpg" alt="Twilight Zone logo" class="centered">
+<img src="/files/2021/twilight-zone.jpg" alt="Twilight Zone logo" class="centered">
 
-[harper]: @root/ideas/harper/
+[harper]: /ideas/harper/

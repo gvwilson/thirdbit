@@ -1,7 +1,7 @@
 ---
 title: "File Under 'Still Not Getting It'"
 date: 2007-11-08
-category: opinion politics
+categories: [opinion, politics]
 ---
 <p>
   String theorist and self-described

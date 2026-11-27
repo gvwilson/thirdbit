@@ -1,7 +1,7 @@
 ---
 title: "Learning in Both Directions"
 date: 2015-06-12
-category: community education
+categories: [community, education]
 ---
 <p>
   Last weekend,

@@ -1,7 +1,7 @@
 ---
 title: "In My Better World"
 date: 2016-03-13
-category: opinion programming research
+categories: [opinion, programming, research]
 ---
 <p>
   In my better world,
@@ -39,7 +39,7 @@ category: opinion programming research
 <p>
   In my better world,
   the standard undergraduate course on software engineering teaches students
-  <a href="@root/2014/10/02/a-better-software-engineering-course/">how to gather and analyze data from real projects</a>.
+  <a href="/2014/10/02/a-better-software-engineering-course/">how to gather and analyze data from real projects</a>.
   They then expect arguments about design patterns, agile development, and the like
   to be backed up by evidence instead of shouting.
 </p>

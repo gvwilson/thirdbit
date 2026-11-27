@@ -1,7 +1,7 @@
 ---
 title: "Improving Instruction"
 date: 2015-02-27
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   It's been quite a year for Software Carpentry instructor training:

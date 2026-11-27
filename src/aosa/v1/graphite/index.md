@@ -1,6 +1,5 @@
 ---
 title: "Graphite"
-template: "page"
 ---
 
 *by Chris Davis*

@@ -1,14 +1,14 @@
 ---
 title: "Teaching Workshops for Rainbow Railroad"
 date: 2023-08-20
-category: community diversity education
+categories: [community, diversity, education]
 ---
 
 <div class="row">
   <div class="col-2">
     <p>
       <a href="https://donate.rainbowrailroad.org/team/515984">
-        <img src="@root/files/rainbow-railroad.jpg" alt="Rainbow Railroad logo" class="image centered" >
+        <img src="/files/rainbow-railroad.jpg" alt="Rainbow Railroad logo" class="image centered" >
       </a>
     </p>
   </div>

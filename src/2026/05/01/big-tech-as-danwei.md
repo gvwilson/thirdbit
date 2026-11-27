@@ -1,7 +1,7 @@
 ---
 title: "Big Tech is Like a Danwei"
 date: 2026-05-01
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 George Pullman built Pullman, Illinois in the 1880s alongside his railroad car factory:
@@ -86,7 +86,7 @@ but the infrastructure through which they conduct their civic and commercial lif
 The Pullman Company controlled the economic conditions of workers' lives.
 The super-app, at its most developed, aims to be a danwei.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Lindsey1942">Lindsey1942</span>
 :   Almont Lindsey:
@@ -108,4 +108,4 @@ The super-app, at its most developed, aims to be a danwei.
 	2017,
     9780674975491.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

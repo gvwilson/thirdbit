@@ -1,14 +1,14 @@
 ---
 title: "My To-Don't List"
 date: 2018-11-28
-category: personal
+categories: [personal]
 ---
 
 Most of us have a to-do list.
 For years I kept mine in a hardcover lab notebook,
 copying items forward at the start of each day until they were done or I had given up on them.
 
-After [my last crash](@root/2015/11/09/daddy-why-dont-you-ever-laugh/),
+After [my last crash](/2015/11/09/daddy-why-dont-you-ever-laugh/),
 I started keeping a to-don't list as well—a list of things
 that I'm not going to work on because there isn't time to do everything.
 The first few lines look like this:
@@ -19,19 +19,19 @@ The first few lines look like this:
     <th>until I finish:</th>
   </tr>
   <tr>
-    <td><em><a href="@root/py-rse/">Merely Useful</a></em></td>
+    <td><em><a href="/py-rse/">Merely Useful</a></em></td>
     <td><em>The Tidynomicon</em></td>
   </tr>
   <tr>
-    <td><em><a href="@root/sdxjs/">Software Tools in JavaScript</a></em></td>
-    <td><em><a href="@root/js4ds/">JavaScript versus Data Science</a></em></td>
+    <td><em><a href="/sdxjs/">Software Tools in JavaScript</a></em></td>
+    <td><em><a href="/js4ds/">JavaScript versus Data Science</a></em></td>
   </tr>
   <tr>
-    <td><em><a href="@root/ideas/">Software Engineering: An Evidence-Based Approach</a></em></td>
+    <td><em><a href="/ideas/">Software Engineering: An Evidence-Based Approach</a></em></td>
     <td><em>Analyze That!</em></td>
   </tr>
   <tr>
-    <td><em><a href="@root/ideas/">Sex and Drugs and Guns and Code</a></em></td>
+    <td><em><a href="/ideas/">Sex and Drugs and Guns and Code</a></em></td>
     <td><em>The Cloudherd and the Tiger's Boy</em></td>
   </tr>
 </table>

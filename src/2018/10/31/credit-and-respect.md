@@ -1,7 +1,7 @@
 ---
 title: "Credit and Respect"
 date: 2018-10-31
-category: academia opinion
+categories: [academia, opinion]
 ---
 
 You can tell what people respect by what they're willing to give others credit for doing.

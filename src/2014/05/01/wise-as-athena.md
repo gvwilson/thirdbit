@@ -1,7 +1,7 @@
 ---
 title: "Wise as Athena…"
 date: 2014-05-01
-category: diversity software-carpentry
+categories: [diversity, software-carpentry]
 ---
 <p>
   Katy Huff has written <a href="http://sciencereview.berkeley.edu/wise-athena-swifter-hermes/">an article</a>

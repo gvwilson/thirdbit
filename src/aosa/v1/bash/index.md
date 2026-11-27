@@ -1,6 +1,5 @@
 ---
 title: "The Bourne-Again Shell"
-template: "page"
 ---
 
 *by Chet Ramey*

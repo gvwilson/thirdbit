@@ -1,7 +1,7 @@
 ---
 title: "Book Extensions"
 date: 2023-06-12
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
 I use a static site generator called [Ark][ark] (formerly Ivy) to build my books
@@ -52,7 +52,7 @@ but for now,
 maintaining 1700 lines of code is simpler than anything else I know of.
 
 [ark]: http://www.dmulholl.com/docs/ark/master/
-[building-a-book]: @root/2023/03/12/building-a-book/
+[building-a-book]: /2023/03/12/building-a-book/
 [glosario]: https://glosario.carpentries.org/
 [jupyter]: https://jupyter.org/
 [paged]: https://pagedjs.org/

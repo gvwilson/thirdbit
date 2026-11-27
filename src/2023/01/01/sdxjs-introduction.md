@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example 1: Introduction"
 date: 2023-01-01
-category: technical-writing
+categories: [technical-writing]
 ---
 
 In the early 2000s,
@@ -79,7 +79,7 @@ you can file issues in [in the book's GitHub repository][book_repo].
 I hope you find the material useful,
 and I'm happy to answer questions [by email][contact].
 
-<img src="@root/sdxjs/_static/sdxjs-600.jpg" alt="Cover of 'Software Design by Example'" width="40%" class="centered">
+<img src="/sdxjs/_static/sdxjs-600.jpg" alt="Cover of 'Software Design by Example'" width="40%" class="centered">
 
 > I am grateful to the creators of [diagrams.net][diagrams_net],
 > [Emacs][emacs],
@@ -124,10 +124,10 @@ Notes:
 [npm]: https://www.npmjs.com/
 [pereira_juanan]: https://ikasten.io/
 [red_door]: https://www.reddoorshelter.ca/
-[sdxjs]: @root/sdxjs/
-[sdxjs_glossary]: @root/sdxjs/glossary/
+[sdxjs]: /sdxjs/
+[sdxjs_glossary]: /sdxjs/glossary/
 [standard_js]: https://standardjs.com/
 [svg_screenshot]: https://chrome.google.com/webstore/detail/svg-screenshot/nfakpcpmhhilkdpphcjgnokknpbpdllg
 [t3_personas]: https://teachtogether.tech/en/index.html#s:process-personas
-[third_bit]: @root/
+[third_bit]: /
 [webaim_wave]: https://wave.webaim.org/

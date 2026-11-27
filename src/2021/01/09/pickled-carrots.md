@@ -1,7 +1,7 @@
 ---
 title: "Pickled Carrots"
 date: 2021-01-09
-category: personal
+categories: [personal]
 ---
 
 By popular request,
@@ -12,7 +12,7 @@ Note that this is a canning recipe, not a cold pickle.
 Note also that the original recipe calls for only ¼ tsp of hot pepper flakes per jar,
 to which we say, "Bah."
 
-<img src="@root/files/2021/pickled-carrots.jpg" alt="pickled carrots" width="50%" class="centered">
+<img src="/files/2021/pickled-carrots.jpg" alt="pickled carrots" width="50%" class="centered">
 
 | Medieval | ingredient | metric |
 | -------- | ---------- | ------ |

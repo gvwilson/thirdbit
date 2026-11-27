@@ -1,7 +1,7 @@
 ---
 title: "DrProject Internals: Testing"
 date: 2006-11-19
-category: student-projects
+categories: [student-projects]
 ---
 In two of the earlier postings in this series, I said that you can't add security to a system after it has been built: instead, you have to design it in, right from the start.  The same is true of testing: if you don't think about how you're going to test your application while you're designing it, the odds are very good that you'll build something that can't (or cannot easily) be tested.
 
@@ -9,7 +9,7 @@ Trac was one of those.  Its developers had written some unit tests, but they onl
 
 But testing web applications is harder than testing classical command-line applications because web apps consist of several collaborating processes: a browser, a web server, the CGI program (or servlet container and servlets), the database server, and filesystem-dependent components like Subversion (Figure 1).
 
-<img alt="Figure 3" src="@root/files/2006/11/test04.png" class="centered">
+<img alt="Figure 3" src="/files/2006/11/test04.png" class="centered">
 
 This causes three problems; in increasing order, they are:
 <ol>
@@ -19,7 +19,7 @@ This causes three problems; in increasing order, they are:
 </ol>
 The first step in fixing this is to get rid of the browser and web server.  One way to do this (shown in Figure 2) is to replace the browser with a Python script that generates HTTP requests as multi-line strings and passes them to a "fake CGI" library via a normal method call.  After invoking our actual program, the fake CGI library passes the text of an HTTP response back to our script, which then checks that the right values are present (about which more in a moment).  The "fake CGI" library's job is to emulate the environment the web app under test would see if it was being invoked as a CGI by Apache: environment variables are set, standard input and output are replaced by string I/O objects, and so on, so that the web app has no (easy) way of knowing that it's being invoked via function call, rather than being forked.
 
-<img alt="Figure 2" src="@root/files/2006/11/test03.png" class="centered">
+<img alt="Figure 2" src="/files/2006/11/test03.png" class="centered">
 
 Why go through this rigmarole?  Why not just have a top-level function in the web app that takes a URL, a dictionary full of header keys and values, and a string containing the POST data, and check the HTML page it generates?  The answer is that structuring our tests in this way allows us to run them both in this test harness, and against a real system.  By replacing the fake CGI adapter with code that sends the HTTP request through a socket connected to an actual web server, and reads that server's response, we can check that our application still does what it's supposed to when it's actually deployed.  The tests will run much more slowly, but that's OK: if we've done our job properly, we'll have caught most of the problems in our faked environment, where debugging is much easier to do.
 
@@ -35,7 +35,7 @@ We can find that pretty easily with an <a href="http://en.wikipedia.org/wiki/XPa
 
 We've still only addressed half of our overall problem, though: our web application is still talking to a database, and to Subversion, and reinitializing those each time we run a text is still sloooooooow.  We solve this by moving the database into memory, and replacing Subversion with a mock object (Figure 3).
 
-<img alt="Figure 4" src="@root/files/2006/11/test04.png" class="centered">
+<img alt="Figure 4" src="/files/2006/11/test04.png" class="centered">
 
 Let's start with the database.  Most applications rely on an external database server, which is just a long-lived process that manages data on disk.  An increasingly-popular alternative is the <em>embedded</em> database, in which the database manipulation code runs inside the user's application as a normal library.  <a href="http://www.oracle.com/database/berkeley-db/index.html">Berkeley DB</a> (now owned by <a href="http://www.oracle.com">Oracle</a>) and <a href="http://www.sqlite.org">SQLite</a> (still open source) are probably the best known of these; their advocates claim they are simpler to build and faster to run, although there are lots of advantages to the server model as well.
 

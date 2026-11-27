@@ -1,7 +1,7 @@
 ---
 title: "Resurrecting the Tidynomicon"
 date: 2023-07-21
-category: technical-writing
+categories: [technical-writing]
 ---
 
 I didn't know any R when I joined RStudio back in 2018,
@@ -14,5 +14,5 @@ in the hope that it might be useful
 As with all the technical writing on this site
 it is free to read and re-use under the CC-BY-NC license.
 
-[sdxpy]: @root/sdxpy/
-[tidynomicon]: @root/tidynomicon/
+[sdxpy]: /sdxpy/
+[tidynomicon]: /tidynomicon/

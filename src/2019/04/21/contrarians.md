@@ -1,7 +1,7 @@
 ---
 title: "Contrarians"
 date: 2019-04-21
-category: community opinion politics
+categories: [community, opinion, politics]
 ---
 
 > Q: How many TED speakers does it take to screw in a lightbulb? <br>
@@ -59,5 +59,5 @@ my advice to such contrarians is,
 "Get over yourself."
 
 [computerworld]: https://www.computerworld.com/article/3389684/r-community-blasts-datacamp-response-to-execs-inappropriate-behavior.html
-[testing]: @root/2012/05/24/everything-you-need-to-know-about-standardized-testing/
+[testing]: /2012/05/24/everything-you-need-to-know-about-standardized-testing/
 [true-believer]: https://en.wikipedia.org/wiki/The_True_Believer

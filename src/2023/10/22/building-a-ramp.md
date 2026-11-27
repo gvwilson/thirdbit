@@ -1,7 +1,7 @@
 ---
 title: "Building a Ramp"
 date: 2023-10-22
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
 I've written, co-written, or edited [15 books][bib] over 32 years,
@@ -106,8 +106,8 @@ and authors could freely mix the kind of exploratory code notebooks are best at
 with longer-form application code.
 
 [ark]: https://www.dmulholl.com/docs/ark/main/
-[bib]: @root/bib/
+[bib]: /bib/
 [jupyter]: https://jupyter.org/
 [quarto]: https://quarto.org/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/

@@ -1,6 +1,6 @@
 ---
 title: "12 Days Ago"
 date: 2011-03-18
-category: personal
+categories: [personal]
 ---
-<img src="@root/files/2011/03/jamaica.jpg" width="375" height="604" class="centered">
+<img src="/files/2011/03/jamaica.jpg" width="375" height="604" class="centered">

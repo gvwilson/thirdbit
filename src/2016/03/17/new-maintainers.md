@@ -1,7 +1,7 @@
 ---
 title: "New Maintainers"
 date: 2016-03-17
-category: software-carpentry
+categories: [software-carpentry]
 ---
 We are pleased to announce that Harriet Dashnow
 and Daniel Chen

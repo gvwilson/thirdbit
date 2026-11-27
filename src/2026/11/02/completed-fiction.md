@@ -1,7 +1,7 @@
 ---
 title: "Completed Fiction"
 date: 2026-11-02
-category: fiction
+categories: [fiction]
 ---
 I've written an average of about 450 words of fiction a day since I was laid off,
 but that number is misleading:

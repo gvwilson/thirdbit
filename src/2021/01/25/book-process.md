@@ -1,12 +1,12 @@
 ---
 title: "How I Write a Technical Book"
 date: 2021-01-25
-category: technical-writing
+categories: [technical-writing]
 ---
 
 I have written four technical books (with three more in progress) and have edited seven others.
 They have all been different, but I do now have something approximating a process.
-For [*Software Design by Example Using JavaScript*](@root/sdxjs/) it went like this:
+For [*Software Design by Example Using JavaScript*](/sdxjs/) it went like this:
 
 1.  Draw a concept map for major topics (about 20 nodes and 40 links).
 

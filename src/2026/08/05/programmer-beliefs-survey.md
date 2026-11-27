@@ -1,7 +1,7 @@
 ---
 title: "A Survey of Programmers' Beliefs"
 date: 2026-08-05
-category: research software-engineering
+categories: [research, software-engineering]
 ---
 Please help if you can:
 I am working with some students who are studying programmers' beliefs about software engineering folklore.

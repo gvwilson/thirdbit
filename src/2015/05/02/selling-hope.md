@@ -1,7 +1,7 @@
 ---
 title: "Selling Hope"
 date: 2015-05-02
-category: noticed opinion
+categories: [noticed, opinion]
 ---
 <p>
   Last summer,

@@ -1,7 +1,7 @@
 ---
 title: You'll Need a Large Screen
 date: 2011-03-22
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>I've been working on a graph showing</p>
 <ul>
@@ -11,4 +11,4 @@ category: software-carpentry
 <li>the big concepts behind that knowledge and those skills.</li>
 </ul>
 <p>The latest version is linked from the thumbnail below.  I know it's tangled, but I hope it's the first step toward a roadmap for redesigning this course to serve your needs better.  Feedback and assistance would both be very welcome.</p>
-<p><img src="@root/files/2011/03/course1-275x300.png" class="centered"></p>
+<p><img src="/files/2011/03/course1-275x300.png" class="centered"></p>

@@ -1,6 +1,5 @@
 ---
 title: "Jitsi"
-template: "page"
 ---
 
 *by Emil Ivov*

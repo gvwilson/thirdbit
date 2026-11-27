@@ -1,6 +1,5 @@
 ---
 title: "Introduction"
-template: "page"
 ---
 
 *by Amy Brown and Greg Wilson*

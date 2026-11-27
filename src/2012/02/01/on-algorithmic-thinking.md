@@ -1,7 +1,7 @@
 ---
 title: "On Algorithmic Thinking"
 date: 2012-02-01
-category: education
+categories: [education]
 ---
 <em>"You keep using that word. I do not think it means what you think it means."
 &ndash; Inigo Montoya</em>
@@ -12,7 +12,7 @@ I'm all in favor of that. But I'm not sure that Davidson and I mean the same thi
 <table class="centered">
 <tbody>
 <tr>
-<td valign="top"><img alt="algorithmic-thinking-cathy-davidson-004" src="@root/files/2012/02/algorithmic-thinking-cathy-davidson-004-300x225.jpg" width="300" height="225" class="centered"></td>
+<td valign="top"><img alt="algorithmic-thinking-cathy-davidson-004" src="/files/2012/02/algorithmic-thinking-cathy-davidson-004-300x225.jpg" width="300" height="225" class="centered"></td>
 <td valign="top">
 <ol>
   <li>procedural thinking</li>

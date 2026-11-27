@@ -1,7 +1,7 @@
 ---
 title: Trying to Understand asimpy
 date: 2026-01-11
-category: programming
+categories: [programming]
 ---
 
 As a follow-on to [yesterday's post][introducing-asimpy],
@@ -89,5 +89,5 @@ ChatGPT's explanations aren't helping;
 if I find something or someone that does,
 I'll update this blog post.
 
-[introducing-asimpy]: @root/2026/01/10/introducing-asimpy/
+[introducing-asimpy]: /2026/01/10/introducing-asimpy/
 [simpy]: https://simpy.readthedocs.io/

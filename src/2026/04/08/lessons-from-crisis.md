@@ -1,7 +1,7 @@
 ---
 title: "Lessons from Crisis"
 date: 2026-04-08
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 The preceding posts assume that project members have time to prepare for closure,
@@ -267,7 +267,7 @@ The two streams of work need to run in parallel.
     2013,
     viewed 2026-04-08.
 
-[business]: @root/2026/04/08/lessons-from-business/
-[crisis]: @root/2026/04/08/lessons-from-crisis/
-[disasters]: @root/2026/04/08/lessons-from-disasters/
-[maid]: @root/2026/04/08/lessons-from-maid/
+[business]: /2026/04/08/lessons-from-business/
+[crisis]: /2026/04/08/lessons-from-crisis/
+[disasters]: /2026/04/08/lessons-from-disasters/
+[maid]: /2026/04/08/lessons-from-maid/

@@ -1,7 +1,7 @@
 ---
 title: "Women's Work"
 date: 2026-05-20
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 On October 24, 1975,
@@ -156,7 +156,7 @@ though,
 the gap between men's and women's wages in Iceland has not closed,
 and women still perform more unpaid domestic labor.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Federici2004">Federici2004</span>
 :   Silvia Federici:
@@ -186,4 +186,4 @@ and women still perform more unpaid domestic labor.
     1988,
     [9780062509338](https://isbnsearch.org/isbn/9780062509338).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

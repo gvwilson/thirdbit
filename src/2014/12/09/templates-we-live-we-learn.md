@@ -1,7 +1,7 @@
 ---
 title: "Templates: We Live, We Learn"
 date: 2014-12-09
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We have partially converted four of our core lessons to

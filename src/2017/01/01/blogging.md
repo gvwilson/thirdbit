@@ -1,7 +1,7 @@
 ---
 title: "Blogging"
 date: 2017-01-01
-category: personal
+categories: [personal]
 ---
 
 <p>
@@ -10,5 +10,5 @@ category: personal
   I'd like to change that in 2017.
 </p>
 <p>
-  <img src="@root/files/2017/01/blogging.png" alt="Blog Posts per Month" class="centered">
+  <img src="/files/2017/01/blogging.png" alt="Blog Posts per Month" class="centered">
 </p>

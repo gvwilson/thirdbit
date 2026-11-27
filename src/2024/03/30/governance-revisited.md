@@ -1,7 +1,7 @@
 ---
 title: "Governance Revisited"
 date: 2024-03-30
-category: politics student-projects
+categories: [politics, student-projects]
 ---
 
 *Following up on [this post][governing-a-book],
@@ -83,5 +83,5 @@ Each entry contains:
 
 (list of agreed proposals redacted)
 
-[governing-a-book]: @root/2024/03/17/governing-a-book/
+[governing-a-book]: /2024/03/17/governing-a-book/
 [marthas-rules]: https://journals.sagepub.com/doi/10.1177/088610998600100206

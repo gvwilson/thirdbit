@@ -1,7 +1,7 @@
 ---
 title: "Afraid of Change"
 date: 2018-11-24
-category: career opinion
+categories: [career, opinion]
 ---
 
 A few months ago,
@@ -42,7 +42,7 @@ When she said yes,
 he replied,
 "But it can't be—the author is a woman."
 
-<img src="@root/files/2018/11/radical-candor.png" alt="Radical Candor" class="centered">
+<img src="/files/2018/11/radical-candor.png" alt="Radical Candor" class="centered">
 
 What ties this all together, I think, is a deep-seated fear of change:
 not the superficial kind,
@@ -75,14 +75,14 @@ but springs from the same desire to avoid growing up—the same deep fear of rea
 
 <em>
 For those wondering why Shopify is on this list,
-see [this quote](@root/2019/03/15/christchurch-and-shopify/) from Johnathan Nightingale
+see [this quote](/2019/03/15/christchurch-and-shopify/) from Johnathan Nightingale
 in the wake of the Christchurch massacre.
 </em>
 
 <em>
 Later:
 the workshop was held at
-a <a href="@root/2019/04/15/an-exchange-with-datacamp/">DataCamp</a> all-hands meeting,
+a <a href="/2019/04/15/an-exchange-with-datacamp/">DataCamp</a> all-hands meeting,
 several months after the company's CEO sexually assaulted one of the staff
 but before that had become public knowledge.
 I think the fact that a CEO would reach for this book as a solution to the crisis caused by his actions

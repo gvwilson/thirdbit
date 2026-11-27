@@ -1,7 +1,7 @@
 ---
 title: "JavaScript for Data Science"
 date: 2020-02-06
-category: technical-writing
+categories: [technical-writing]
 ---
 
 We're very pleased to announce that our book
@@ -14,6 +14,6 @@ and all royalties go directly to [R-Ladies](https://rladies.org/).
 We'd be very grateful if you could help spread the word by posting online reviews or tweeting,
 and we always appreciate issues or pull requests in [the book's GitHub repo](https://github.com/software-tools-books/js4ds/).
 
-<img src="@root/files/2020/02/js4ds-flyer.jpg" alt="JS4DS flyer" width="800" class="centered">
+<img src="/files/2020/02/js4ds-flyer.jpg" alt="JS4DS flyer" width="800" class="centered">
 
-[js4ds]: @root/js4ds/
+[js4ds]: /js4ds/

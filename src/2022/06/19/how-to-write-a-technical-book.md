@@ -1,7 +1,7 @@
 ---
 title: "How to Write a Technical Book"
 date: 2022-06-19
-category: technical-writing
+categories: [technical-writing]
 ---
 
 I have written three technical books
@@ -128,5 +128,5 @@ and Chapter 9 will *never* be as good as you wanted it to be.
 To hell with all of that:
 be proud of what you built and of who you helped by building it.
 
-[sdxjs]: @root/sdxjs/
+[sdxjs]: /sdxjs/
 [t3]: https://teachtogether.tech/

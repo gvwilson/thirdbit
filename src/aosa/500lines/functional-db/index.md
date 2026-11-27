@@ -1,6 +1,5 @@
 ---
 title: "An Archaeology-Inspired Database"
-template: "page"
 ---
 
 *by Yoav Rubin*

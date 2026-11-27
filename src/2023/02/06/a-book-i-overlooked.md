@@ -1,14 +1,14 @@
 ---
 title: "A Book I Overlooked"
 date: 2023-02-06
-category: technical-writing
+categories: [technical-writing]
 ---
 
 I realized this morning that I left
 *Programming Languages: An Interpreter-Based Approach*
 out of the acknowledgments for [*Software Design by Example*][sdxjs]:
 
-<img class="centered" alt="cover of 'Programming Languages' by Kamin" src="@root/files/2023/kamin-book.jpg" width="25%">
+<img class="centered" alt="cover of 'Programming Languages' by Kamin" src="/files/2023/kamin-book.jpg" width="25%">
 
 I learned almost everything I know about how programs actually work from reading it.
 The first chapter builds a tiny little language—basically, a calculator for simple arithmetic expressions.
@@ -25,4 +25,4 @@ but if you can find one,
 it still has a lot to teach.
 
 [500lines]: https://aosabook.org/en/#500lines
-[sdxjs]: @root/sdxjs/
+[sdxjs]: /sdxjs/

@@ -1,7 +1,7 @@
 ---
 title: "Classifying Research Software"
 date: 2026-03-26
-category: software-engineering personal
+categories: [software-engineering, personal]
 ---
 
 With apologies to [Borges](https://en.wikipedia.org/wiki/Celestial_Emporium_of_Benevolent_Knowledge),
@@ -24,4 +24,4 @@ I believe that all research software can be classified as follows:
 
 See also [this post][classifying-data].
 
-[classifying-data]: @root/2019/02/04/classifying-data/
+[classifying-data]: /2019/02/04/classifying-data/

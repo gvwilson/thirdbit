@@ -1,7 +1,7 @@
 ---
 title: "A Modest Proposal"
 date: 2026-06-29
-category: proposal software-engineering
+categories: [proposal, software-engineering]
 ---
 Would you like to have some real impact on the tech industry?
 Do you have $100,000 to spend?

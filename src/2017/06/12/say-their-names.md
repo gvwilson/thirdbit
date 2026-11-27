@@ -1,7 +1,7 @@
 ---
 title: "Say Their Names"
 date: 2017-06-12
-category: diversity politics
+categories: [diversity, politics]
 ---
 
 <table class="centered">
@@ -24,4 +24,4 @@ category: diversity politics
   <tr><td>Geraldo A. Ortiz-Jimenez</td><td></td><td></td><td></td><td></td></tr>
 </table>
 
-<p><img src="@root/files/2017/06/pride.jpg" alt="Pride Flag" class="centered"></p>
+<p><img src="/files/2017/06/pride.jpg" alt="Pride Flag" class="centered"></p>

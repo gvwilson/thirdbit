@@ -1,7 +1,7 @@
 ---
 title: "Rethinking Design Examples"
 date: 2023-03-12
-category: technical-writing
+categories: [technical-writing]
 ---
 
 We're five weeks into the class I'm running on
@@ -34,7 +34,7 @@ when you're planning a project,
 
 <div class="center">
   <img
-  src="@root/files/2023/design-examples.svg"
+  src="/files/2023/design-examples.svg"
   alt="Pedagogical dependencies for 'Software Design by Example in Python'">
 </div>
 
@@ -58,5 +58,5 @@ simplify my code,
 and dream of a better, braver world.
 
 [ieee-what]: https://doi.org/10.1109/99.503313
-[personas]: @root/2023/01/29/would-you-take-this-class/
-[sdxjs]: @root/sdxjs/
+[personas]: /2023/01/29/would-you-take-this-class/
+[sdxjs]: /sdxjs/

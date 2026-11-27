@@ -1,6 +1,5 @@
 ---
 title: "Berkeley DB"
-template: "page"
 ---
 
 *by Margo Seltzer and Keith Bostic*

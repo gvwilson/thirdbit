@@ -1,7 +1,7 @@
 ---
 title: "I Don't Know What to Think About AI"
 date: 2023-08-13
-category: education ethics opinion
+categories: [education, ethics, opinion]
 ---
 
 I had a conversation last week with someone who has been working hard for years
@@ -74,4 +74,4 @@ before we start placing our bets.
 But I fear the train has already left the station…
 
 [guardian-ai]: https://www.theguardian.com/technology/2023/aug/02/ai-chatbot-training-human-toll-content-moderator-meta-openai
-[jeff]: @root/2018/03/20/goodbye-jeff/
+[jeff]: /2018/03/20/goodbye-jeff/

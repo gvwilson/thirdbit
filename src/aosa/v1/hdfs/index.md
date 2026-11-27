@@ -1,6 +1,5 @@
 ---
 title: "The Hadoop Distributed File System"
-template: "page"
 ---
 
 *by Robert Chansler, Hairong Kuang, Sanjay Radia, \\ Konstantin Shvachko, and Suresh Srinivas*

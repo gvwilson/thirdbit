@@ -1,7 +1,7 @@
 ---
 title: "Software Engineering's Greatest Hits"
 date: 2021-07-17
-category: education software-engineering
+categories: [education, software-engineering]
 ---
 
 I have just posted a [30-minute video of my talk "Software Engineering's Greatest Hits"][video].
@@ -24,8 +24,8 @@ I hope you'll enjoy the talk - comments and feedback are very welcome.
 
 Related:
 
-- [slides](@root/talks/greatest-hits/)
-- [Thoughts from a Not-So-Influential Educator](@root/2020/07/09/acm-sigsoft-award/)
-- [Exaptation and the Future of Software Engineering](@root/2015/11/29/exaptation/)
+- [slides](/talks/greatest-hits/)
+- [Thoughts from a Not-So-Influential Educator](/2020/07/09/acm-sigsoft-award/)
+- [Exaptation and the Future of Software Engineering](/2015/11/29/exaptation/)
 
 [video]: https://www.youtube.com/watch?v=HrVtA-ue-x0

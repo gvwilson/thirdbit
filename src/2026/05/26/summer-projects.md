@@ -1,22 +1,22 @@
 ---
 title: "Summer Projects"
 date: 2026-05-26
-category: personal workshops
+categories: [personal, workshops]
 ---
 
-1.  Teach my [Organizational Change](@root/change/) workshop in Manchester in July.
+1.  Teach my [Organizational Change](/change/) workshop in Manchester in July.
     This is booked, and I'm looking forward to it.
 
-1.  I'd like to run my workshop on [shutting projects down](@root/closure/) for the first time.
+1.  I'd like to run my workshop on [shutting projects down](/closure/) for the first time.
     If you'd like to host or take part, please [give me a shout][email].
 
 1.  I'd also like to run "How to Not Be Wrong About AI"the first time.
     Again, if you'd like to host or participate, please [let me know][email].
 
-1.  Revise and deliver [Managing Research Software Projects](@root/mrsp/),
+1.  Revise and deliver [Managing Research Software Projects](/mrsp/),
     although this will probably take a back seat to the three workshops above.
 
-1.  Finish writing [*Sex and Drugs and Guns and Code*](@root/sdgc/),
+1.  Finish writing [*Sex and Drugs and Guns and Code*](/sdgc/),
     which in practice means doing the drudge work of editing 70,000 words of blog posts
     into something coherent.
 

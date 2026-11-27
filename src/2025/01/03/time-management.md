@@ -1,7 +1,7 @@
 ---
 title: Time Management
 date: 2025-01-03
-category: education student-projects
+categories: [education, student-projects]
 ---
 
 My [previous post][crunch-mode] explained why people are most productive
@@ -23,7 +23,7 @@ The X axis is effort: label its divisions "minutes", "hours", and "days".
 The Y axis is time: label it "low", "medium", and "high".
 You should wind up with something like this:
 
-<img src="@root/files/2025/effort-importance.svg" alt="effort-importance grid">
+<img src="/files/2025/effort-importance.svg" alt="effort-importance grid">
 
 Next,
 put everything you need to do somewhere on the grid,
@@ -108,5 +108,5 @@ by taking a short walk.
 [Edwards2009]: https://dl.acm.org/doi/10.1145/1584322.1584325
 [Eley1995]: https://isbnsearch.org/isbn/9780140169126
 [Parnin2010]: https://link.springer.com/article/10.1007/s11219-010-9104-9
-[crunch-mode]: @root/2025/01/02/crunch-mode/
+[crunch-mode]: /2025/01/02/crunch-mode/
 [yabellini]: https://yabellini.netlify.app/

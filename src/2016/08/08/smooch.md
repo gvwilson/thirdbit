@@ -1,8 +1,8 @@
 ---
 title: "Smooch"
 date: 2016-08-08
-category: personal
+categories: [personal]
 ---
 <p>
-  <img src="@root/files/2016/08/sadie-greg-smooch.gif" class="centered">
+  <img src="/files/2016/08/sadie-greg-smooch.gif" class="centered">
 </p>

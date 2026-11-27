@@ -1,6 +1,5 @@
 ---
 title: "How To Be Interviewed"
-template: slides
 date: "2026-09-30"
 ---
 
@@ -167,7 +166,7 @@ date: "2026-09-30"
 
 <div class="row">
   <div class="col-6">
-    <p><img src="@root/files/cv/gvwilson-2025.jpg" alt="Greg Wilson" width="300px"></p>
+    <p><img src="/files/cv/gvwilson-2025.jpg" alt="Greg Wilson" width="300px"></p>
   </div>
   <div class="col-6">
     <p><a href="http://third-bit.com">Greg Wilson</a></p>

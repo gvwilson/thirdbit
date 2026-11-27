@@ -1,7 +1,7 @@
 ---
 title: "SciPy'06: First Morning"
 date: 2006-08-17
-category: conferences software-carpentry
+categories: [conferences, software-carpentry]
 ---
 <strong>Guido van Rossum's Keynote</strong>
 <ul>

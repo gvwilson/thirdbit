@@ -1,7 +1,7 @@
 ---
 title: "Software Isn't Sustainable"
 date: 2019-06-14
-category: community proposal software-carpentry
+categories: [community, proposal, software-carpentry]
 ---
 
 Software Carpentry didn't start life as a training program:
@@ -39,11 +39,11 @@ But I'm not holding my breath.
 Trying to get funding for training is like trying to get funding for more nursing staff at hospitals:
 data tells us that it's the most cost-effective investment possible,
 but it's not as glamorous as a new robotic operating theater for the cardiac surgeons to play in.
-This is why I believe [this workshop](@root/ideas/leadership/)
+This is why I believe [this workshop](/ideas/leadership/)
 would have more impact than anything else we could do for open source, open science, or open education:
 if I've learned anything from the last twenty years,
 it's that we have to stop waiting for those in power to see the light
 and instead become powerful enough to make the changes we so desperately need.
 
-*This post is an update to [an article originally written in 2014](@root/2014/08/04/sustainability/);
+*This post is an update to [an article originally written in 2014](/2014/08/04/sustainability/);
 my thinking about these issues has been shaped by the work of Herbsleb, Cataldo, Howison, and others on sociotechnical congruence.*

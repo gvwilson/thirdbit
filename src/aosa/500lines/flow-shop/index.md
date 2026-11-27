@@ -1,6 +1,5 @@
 ---
 title: "A Flow Shop Scheduler"
-template: "page"
 ---
 
 *by Dr. Christian Muise*

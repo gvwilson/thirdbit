@@ -1,10 +1,10 @@
 ---
 title: "Third Walls and Eighth Bolts"
 date: 2019-07-22
-category: personal
+categories: [personal]
 ---
 
-My brother [Jeff](@root/2018/03/20/goodbye-jeff/) used to talk about the third wall.
+My brother [Jeff](/2018/03/20/goodbye-jeff/) used to talk about the third wall.
 When you're painting a room,
 the first wall is easy because you're excited about getting a chore done.
 The second wall is OK too because you've found your rhythm,
@@ -20,7 +20,7 @@ At one point we were holding the partially-assembled frame upside down and shaki
 to try to get the damn thing out so we could start over.
 
 I think a lot about third walls and eighth bolts when I'm writing.
-[*JavaScript for Data Science*](@root/js4ds/) has passed that stage—while there is
+[*JavaScript for Data Science*](/js4ds/) has passed that stage—while there is
 still a lot to do,
 we can see the finish line—but *The Tidynomicon*
 still feels like a pile of parts scattered across the floor.

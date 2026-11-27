@@ -1,6 +1,5 @@
 ---
 title: "Contingent: A Fully Dynamic Build System"
-template: "page"
 ---
 
 *by Brandon Rhodes and Daniel Rocco*

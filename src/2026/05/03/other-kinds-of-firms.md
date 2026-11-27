@@ -1,7 +1,7 @@
 ---
 title: "Other Kinds of Firms"
 date: 2026-05-03
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 When you start a company in Canada,
@@ -213,7 +213,7 @@ and profit-sharing arrangements work—Mondragón has been running for nearly se
 they distribute power rather than concentrating it,
 which is precisely why you will not find them recommended at Y Combinator.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Bakan2005">Bakan200t</span>
 :   Joel Bakan:
@@ -271,4 +271,4 @@ which is precisely why you will not find them recommended at Y Combinator.
     1991,
     978-0875461823.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

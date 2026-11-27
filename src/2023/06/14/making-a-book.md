@@ -1,7 +1,7 @@
 ---
 title: "Making a Book"
 date: 2023-06-13
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
 Mike Hoye recently [tooted][toot]:

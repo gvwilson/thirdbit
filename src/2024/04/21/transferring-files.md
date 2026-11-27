@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 21: Transferring Files"
 date: 2024-04-21
-category: technical-writing
+categories: [technical-writing]
 ---
 
 [A week ago][layout_post] I wrote that
@@ -24,12 +24,12 @@ My approach in this chapter is to stub out the client when testing the server an
 it reduces the fidelity of the tests,
 but it's one of the few times I haven't felt uncomfortable using multiple inheritance.
 
-<img class="centered" src="@root/sdxpy/ftp/concept_map.svg" alt="Concept map for transferring files"/>
+<img class="centered" src="/sdxpy/ftp/concept_map.svg" alt="Concept map for transferring files"/>
 
 > Terms defined: client, deadlock, Domain Name System, Internet Protocol, IP address, port, server, socket, test fidelity, Transmission Control Protocol.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[layout_post]: @root/2024/04/14/page-layout/
-[sdxpy_ftp]: @root/sdxpy/ftp/
+[layout_post]: /2024/04/14/page-layout/
+[sdxpy_ftp]: /sdxpy/ftp/

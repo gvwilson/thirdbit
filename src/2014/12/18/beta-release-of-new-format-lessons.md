@@ -1,7 +1,7 @@
 ---
 title: "All I Want for Christmas is a Pull Request…"
 date: 2014-12-18
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   As we said back in October,

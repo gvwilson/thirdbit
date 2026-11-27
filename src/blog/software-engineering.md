@@ -1,6 +1,5 @@
 ---
 title: "Software Engineering"
-template: category_page
 category_key: software-engineering
 ---
 

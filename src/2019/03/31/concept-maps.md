@@ -1,7 +1,7 @@
 ---
 title: "Concept Maps"
 date: 2019-03-31
-category: education
+categories: [education]
 ---
 
 Inspired by [Daniela Soto](http://www.dennislab.org/daniela-soto)'s awesome
@@ -16,38 +16,38 @@ but I think they're starting to come together.
 Feedback is always welcome…
 
 <figure class="center">
-  <img src="@root/files/2019/03/00-introduction.svg" width="90%" class="centered">
+  <img src="/files/2019/03/00-introduction.svg" width="90%" class="centered">
   <figcaption>Introduction</figcaption>
 </figure>
 <figure class="center">
-  <img src="@root/files/2019/03/01-personas.svg" width="90%" class="centered">
+  <img src="/files/2019/03/01-personas.svg" width="90%" class="centered">
   <figcaption>Learner Personas</figcaption>
 </figure>
 <figure class="center">
-  <img src="@root/files/2019/03/02-mental-models.svg" width="90%" class="centered">
+  <img src="/files/2019/03/02-mental-models.svg" width="90%" class="centered">
   <figcaption>Mental Models</figcaption>
 </figure>
 <figure class="center">
-  <img src="@root/files/2019/03/03-assessment.svg" width="90%" class="centered">
+  <img src="/files/2019/03/03-assessment.svg" width="90%" class="centered">
   <figcaption>Formative Assessment</figcaption>
 </figure>
 <figure class="center">
-  <img src="@root/files/2019/03/04-cognitive-load.svg" width="90%" class="centered">
+  <img src="/files/2019/03/04-cognitive-load.svg" width="90%" class="centered">
   <figcaption>Cognitive Load</figcaption>
 </figure>
 <figure class="center">
-  <img src="@root/files/2019/03/05-capacity.svg" width="90%" class="centered">
+  <img src="/files/2019/03/05-capacity.svg" width="90%" class="centered">
   <figcaption>Seven Plus or Minus Two</figcaption>
 </figure>
 <figure class="center">
-  <img src="@root/files/2019/03/06-learning.svg" width="90%" class="centered">
+  <img src="/files/2019/03/06-learning.svg" width="90%" class="centered">
   <figcaption>Learning Strategies</figcaption>
 </figure>
 <figure class="center">
-  <img src="@root/files/2019/03/07-motivation.svg" width="90%" class="centered">
+  <img src="/files/2019/03/07-motivation.svg" width="90%" class="centered">
   <figcaption>Motivation and Demotivation</figcaption>
 </figure>
 <figure class="center">
-  <img src="@root/files/2019/03/08-performance.svg" width="90%" class="centered">
+  <img src="/files/2019/03/08-performance.svg" width="90%" class="centered">
   <figcaption>Teaching as a Performance Art</figcaption>
 </figure>

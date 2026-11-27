@@ -1,7 +1,7 @@
 ---
 title: "You and Jimi Hendrix"
 date: 2014-03-14
-category: education programming opinion
+categories: [education, programming, opinion]
 ---
 <p>
   I had a discussion a couple of weeks ago

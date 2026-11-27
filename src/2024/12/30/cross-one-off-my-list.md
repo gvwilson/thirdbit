@@ -1,7 +1,7 @@
 ---
 title: "Cross One Off My List"
 date: 2024-12-30
-category: book-reviews programming
+categories: [book-reviews, programming]
 ---
 
 Thanks to a recommendation from [Jeff Ramnani][ramnani],
@@ -16,10 +16,10 @@ but even if that doesn't happen,
 I'm glad to be able to cross one book off my [unwritten list][not-on-the-shelves].
 
 <div class="center">
-  <img src="@root/files/2024/troubleshooting-java.jpg" alt="cover of 'Troubleshooting Java'" width="25%">
+  <img src="/files/2024/troubleshooting-java.jpg" alt="cover of 'Troubleshooting Java'" width="25%">
 </div>
 
-[not-on-the-shelves]: @root/ideas/not-on-the-shelves/2024/
+[not-on-the-shelves]: /ideas/not-on-the-shelves/2024/
 [ramnani]: https://jefframnani.com/
 [spilca]: https://laurspilca.com/
 [troubleshooting-java]: https://www.manning.com/books/troubleshooting-java

@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 16: Object Persistence"
 date: 2024-04-16
-category: technical-writing
+categories: [technical-writing]
 ---
 
 I don't know how many times I've written code to save and load data structures,
@@ -26,12 +26,12 @@ I hope that showing the "almost" before showing the "correct"
 is more enlightening than confusing;
 as always [feedback is welcome](mailto:gvwilson@third-bit.com).
 
-<img class="centered" src="@root/sdxpy/persist/concept_map.svg" alt="Concept map for object persistence"/>
+<img class="centered" src="/sdxpy/persist/concept_map.svg" alt="Concept map for object persistence"/>
 
 > Terms defined: atomic value, list comprehension, Open-Closed Principle, persistence.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[sdxpy]: @root/sdxpy/
-[sdxpy_persist]: @root/sdxpy/persist/
+[sdxpy]: /sdxpy/
+[sdxpy_persist]: /sdxpy/persist/

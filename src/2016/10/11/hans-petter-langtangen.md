@@ -1,7 +1,7 @@
 ---
 title: "In Memoriam: Hans Petter Langtangen"
 date: 2016-10-11
-category: noticed
+categories: [noticed]
 ---
 
 Hans Petter Langtangen's books
@@ -15,4 +15,4 @@ we corresponded frequently during Software Carpentry's early years,
 and he was always helpful, insightful, and enthusiastic.
 He will be missed.
 
-<img alt="Hans Petter Langtangen, 1962-2016" src="@root/files/2016/10/hans-petter-langtangen.jpg" class="centered">
+<img alt="Hans Petter Langtangen, 1962-2016" src="/files/2016/10/hans-petter-langtangen.jpg" class="centered">

@@ -1,6 +1,5 @@
 ---
 title: "Yocto"
-template: "page"
 ---
 
 *by Elizabeth Flanagan*

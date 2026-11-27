@@ -1,7 +1,7 @@
 ---
 title: "Big Tech as the Medieval Church"
 date: 2026-04-22
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 The medieval Church wasn't just (or primarily) a religious institution:
@@ -70,7 +70,7 @@ Major technology platforms' power comes from the same sources.
 To leave Facebook does not just mean losing a service:
 it means losing connection to the social world that the platform provides.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Southern1990">Southern1990</span>
 :   R.W. Southern:
@@ -80,4 +80,4 @@ it means losing connection to the social world that the platform provides.
     1990,
     978-0140137552.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

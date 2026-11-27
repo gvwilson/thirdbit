@@ -1,7 +1,7 @@
 ---
 title: Testing Image Processing
 date: 2013-03-17
-category: software-engineering
+categories: [software-engineering]
 ---
 <p>
   Testing has always been part of Software Carpentry,

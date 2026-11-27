@@ -1,6 +1,5 @@
 ---
 title: "nginx"
-template: "page"
 ---
 
 *by Andrew Alexeev*

@@ -1,11 +1,10 @@
 ---
 title: "And Should I Fall Behind"
-template: page
 fiction: true
 ---
 
 <div align="center">
-<p><img src="@root/files/fiction/on-spec-winter-2021.jpg" alt="On Spec Summer 2010" /></p>
+<p><img src="/files/fiction/on-spec-winter-2021.jpg" alt="On Spec Summer 2010" /></p>
 <p>First published in <em>On Spec</em>, Winter 2021.</p>
 <p><em>For Jeff, who told me that I still have good times in front of me.</em></p>
 </div>

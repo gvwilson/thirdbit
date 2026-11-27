@@ -1,7 +1,7 @@
 ---
 title: Oslo and Columbia
 date: 2012-09-30
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>Here's some feedback from participants in our Oslo workshop:</p>
 <table class="centered">

@@ -1,7 +1,7 @@
 ---
 title: "The Paradox of Learning Objects"
 date: 2015-04-22
-category: education
+categories: [education]
 ---
 <p>
   <a href="http://sclt.science.ubc.ca/warcode">Warren Code</a>

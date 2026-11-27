@@ -1,7 +1,7 @@
 ---
 title: "Negotiation Tactics"
 date: 2022-12-19
-category: management
+categories: [management]
 ---
 I think I'm pretty good at [talking people into things][talking],
 but that's not the same as negotiating.
@@ -9,7 +9,7 @@ In light of a couple of conversations over the last few days
 I'd like to assemble a collection of strategies for that
 classified as shown below:
 
-<img src="@root/files/2022/negotiation-tactics.svg" alt="Negotiation Tactics classified as effective vs. ineffective and moral vs. scummy" class="centered">
+<img src="/files/2022/negotiation-tactics.svg" alt="Negotiation Tactics classified as effective vs. ineffective and moral vs. scummy" class="centered">
 
 If you have any to contribute, please [get in touch](mailto:gvwilson@third-bit.com).
 
@@ -59,4 +59,4 @@ If you have any to contribute, please [get in touch](mailto:gvwilson@third-bit.c
   <li>RHB: Rebecca Hartman-Baker</li>
 </ul>
 
-[talking]: @root/ideas/advice/#talking-people-into-things
+[talking]: /ideas/advice/#talking-people-into-things

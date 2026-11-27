@@ -1,7 +1,7 @@
 ---
 title: "Land to the Landless"
 date: 2026-05-09
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In 1947,
@@ -172,7 +172,7 @@ Big tech makes the same arguments today
 about proposals to democratize social media and break up virtual monopolies.
 There is no reason to believe the outcomes would be different.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Conquest1986">Conquest1986</span>
 :   Robert Conquest:
@@ -202,4 +202,4 @@ There is no reason to believe the outcomes would be different.
     2017,
     [9780674975491](https://isbnsearch.org/isbn/9780674975491).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

@@ -1,13 +1,13 @@
 ---
 title: "DrProject Internals: Setting the Stage"
 date: 2006-10-23
-category: student-projects
+categories: [student-projects]
 ---
 Over the past 18 months, students here at the <a href="http://www.cs.toronto.edu">University of Toronto</a> have modified and enhanced an open source system called <a href="http://trac.edgewall.com">Trac</a> to create DrProject, a classroom-friendly software project management portal that addresses the unique needs of undergraduate programming teams.  With Version 1.2 of DrProject just a few days away, I thought it would be a good time to describe its current architecture, and how it got to be the way it is.
 
 Let's start with a simple wiki that consists of nothing more than a bunch of pages that can be edited over the web.  Each page is stored as a file on disk, and is written using a simplified syntax in which (for example) <code>''this''</code> becomes an emphasized  <em>this</em> and <code>``that``</code> becomes a code-style <code>that</code> (Figure 1).  When the user wants to view a page, the web server runs a CGI program that translates the simplified wiki markup into HTML; when the user wants to edit a page, the CGI program puts the file's contents into an editable text box, writing it back to the file when the user presses the submit button.
 
-<img alt="Figure 1" src="@root/files/2006/10/fig0101.png" class="centered">
+<img alt="Figure 1" src="/files/2006/10/fig0101.png" class="centered">
 
 Now suppose we want to keep track of who edited each page, when, and why—in short, we want to keep some <em>meta-data</em> about each page.  One option would be to store a header in each file of the form:
 <blockquote>
@@ -23,13 +23,13 @@ But what if we also want to record old versions of pages, so that users can undo
 
 Most wikis don't actually do this, though.  Instead, they store pages in a database instead (Figure 2).  At its simplest, the database contains one table with five columns: the page's name, a version number, a timestamp, the author's name, and the text of the page.  When the user asks for a page, the CGI program finds the record with the page's name and the maximum (integer) version number.  To create a new version of a page, it simply adds a new record with the appropriate information.
 
-<img alt="Figure 2" src="@root/files/2006/10/fig0102.png" class="centered">
+<img alt="Figure 2" src="/files/2006/10/fig0102.png" class="centered">
 
 Storing pages in a database turns out to be simpler and faster than storing them as files.  If you want to find all the pages authored by Grace Hopper, for example, a database can do it with a single query; if your pages are stored as files, your CGI program will have to open them one by one to read their headers.  Similarly, if you want to get the names of all the pages the wiki currently contains, so that you can tell which CamelCaseWords to format as links, the database can give them to you in one operation; if you use the filesystem, you'll have to open the directory, read its contents, throw away everything that contains a version number, and so on.
 
 What kind of database should the wiki use?  Our choices are a database that is managed by its own long-lived server, or an <em>embedded</em> database, which is really just a library of functions that manipulate a chunk of disk reserved to store data (Figure 3).  <a href="http://www.mysql.org">MySQL</a>  and <a href="http://www.postgresql.org">PostgreSQL</a> are well-known examples of the former; <a href="http://www.sqlite.org">SQLite</a> is perhaps the most widely instance of the latter.
 
-<img alt="Figure 3" src="@root/files/2006/10/fig0103.png" class="centered">
+<img alt="Figure 3" src="/files/2006/10/fig0103.png" class="centered">
 
 The right answer is not to choose.  Instead, we should design our CGI program so that it can use either, since the best solution for a particular deployment will depend on a lot of other factors, and may in fact change over time.  Luckily, every modern language comes with tools that help insulate programs from the idiosyncracies of different databases.  If we use Java's JDBC, for example, the only bits of our code that are specific to a particular database are the bits that load that database's <em>driver</em>, and establish a connection to the database.  Everything after that is written in abstract terms: fetch this value, create that record, and so on.
 

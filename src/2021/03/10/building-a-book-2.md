@@ -1,11 +1,11 @@
 ---
 title: "Building a Book (Part 2)"
 date: 2021-03-10
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
-As a follow-up to [last month's post about building a book](@root/2021/02/10/building-a-book/),
-here's a rundown of what the template for [*Software Design by Example Using JavaScript*](@root/sdxjs/)
+As a follow-up to [last month's post about building a book](/2021/02/10/building-a-book/),
+here's a rundown of what the template for [*Software Design by Example Using JavaScript*](/sdxjs/)
 and my other book projects does right now.
 
 1.  **Jekyll with GitHub Pages' settings.**

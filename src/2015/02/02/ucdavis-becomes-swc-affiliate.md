@@ -1,7 +1,7 @@
 ---
 title: "Lab for Data Intensive Biology at UC Davis Joins Software Carpentry as an Affiliate"
 date: 2015-02-02
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We are pleased to announce that the Laboratory for Data Intensive Biology at UC Davis
@@ -13,7 +13,7 @@ category: software-carpentry
   "This status also gives us the opportunity to include Software Carpentry as part of a larger biological data science training program at UC Davis."
 </p>
 <p>
-  <img src="@root/files/swc/uc-davis.png" alt="UC Davis logo" class="centered">
+  <img src="/files/swc/uc-davis.png" alt="UC Davis logo" class="centered">
 </p>
 <p>
   Software Carpentry is a volunteer organisation whose goal is to make scientists more productive,

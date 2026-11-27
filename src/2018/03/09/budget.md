@@ -1,7 +1,7 @@
 ---
 title: "Budgets"
 date: 2018-03-09
-category: community opinion
+categories: [community, opinion]
 ---
 
 Parkinson's First Law is that work expands to fill the time available,

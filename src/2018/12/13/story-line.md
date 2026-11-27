@@ -1,11 +1,11 @@
 ---
 title: "A Story Line Game for Teaching"
 date: 2018-12-13
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
-In the wake of [yesterday's launch](@root/2018/12/12/js-vs-ds/)
-of *[JavaScript versus Data Science](@root/js4ds/)*,
+In the wake of [yesterday's launch](/2018/12/12/js-vs-ds/)
+of *[JavaScript versus Data Science](/js4ds/)*,
 I've been thinking about what I could do in 2019,
 and about a party game that I'm fond of called "story lines".
 The first person writes an opening sentence on a piece of paper.

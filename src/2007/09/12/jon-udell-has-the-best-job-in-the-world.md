@@ -1,7 +1,7 @@
 ---
 title: "Jon Udell has the Best Job in the World"
 date: 2007-09-12
-category: noticed programming
+categories: [noticed, programming]
 ---
 Just look at the evidence:
 <ul>

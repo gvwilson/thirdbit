@@ -1,7 +1,7 @@
 ---
 title: "Assuming the Problem"
 date: 2013-10-08
-category: noticed opinion
+categories: [noticed, opinion]
 ---
 <p>
   Gizmodo ran a piece recently titled

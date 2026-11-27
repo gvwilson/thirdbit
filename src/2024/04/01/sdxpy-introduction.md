@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 1: Introduction"
 date: 2024-04-01
-category: technical-writing
+categories: [technical-writing]
 ---
 
 In the early 2000s,
@@ -66,7 +66,7 @@ you can file issues in [in the book's GitHub repository][book_repo].
 I hope you find the material useful,
 and I'm happy to answer questions [by email](mailto:gvwilson@third-bit.com).
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
 I am grateful to the creators of [diagrams.net][diagrams_net],
@@ -105,8 +105,8 @@ Any errors, omissions, or misunderstandings that remain are entirely my fault.
 [python]: https://www.python.org/
 [red_door]: https://www.reddoorshelter.ca/
 [remark]: https://remarkjs.com/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
 [t3_personas]: https://teachtogether.tech/en/index.html#s:process-personas
-[third_bit]: @root/
+[third_bit]: /
 [webaim_wave]: https://wave.webaim.org/

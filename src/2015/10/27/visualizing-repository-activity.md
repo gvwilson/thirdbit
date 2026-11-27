@@ -1,7 +1,7 @@
 ---
 title: "Visualizing Repository Activity"
 date: 2015-10-27
-category: software-engineering
+categories: [software-engineering]
 ---
 <p>
   I am updating the

@@ -1,7 +1,7 @@
 ---
 title: "More on Instructor Training"
 date: 2016-07-26
-category: software-carpentry
+categories: [software-carpentry]
 ---
 
 Since we announced yesterday that we are

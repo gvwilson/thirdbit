@@ -1,6 +1,5 @@
 ---
 title: "Bibliography"
-template: page
 ---
 
 <p id="Altadmri2015">[Altadmri2015]

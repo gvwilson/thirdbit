@@ -1,7 +1,7 @@
 ---
 title: "Instructor Training at TGAC"
 date: 2014-11-06
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Hayley London has written
@@ -11,5 +11,5 @@ category: software-carpentry
   and I look forward to returning soon.
 </p>
 <p>
-  <a href="http://www.tgac.ac.uk/uploads/images/news/IMG_9528.JPG"><img src="@root/files/2014/11/tgac-class.jpg" alt="TGAC Class" class="center"></a>
+  <a href="http://www.tgac.ac.uk/uploads/images/news/IMG_9528.JPG"><img src="/files/2014/11/tgac-class.jpg" alt="TGAC Class" class="center"></a>
 </p>

@@ -1,7 +1,7 @@
 ---
 title: "Strategies for Change"
 date: 2021-02-22
-category: community management
+categories: [community, management]
 ---
 
 I've written before
@@ -11,7 +11,7 @@ for adoption of new software development practices.
 This diagram from [Borrego & Henderson 2014](https://onlinelibrary.wiley.com/doi/abs/10.1002/jee.20040)
 sums up the kind of model I'm looking for:
 
-<img src="@root/files/2021/borrego-henderson-change-strategies.svg" alt="Borrego & Henderson change strategies" class="centered">
+<img src="/files/2021/borrego-henderson-change-strategies.svg" alt="Borrego & Henderson change strategies" class="centered">
 
 I think the categories translate pretty directly to tech:
 in the upper left we can teach people new coding practices directly,

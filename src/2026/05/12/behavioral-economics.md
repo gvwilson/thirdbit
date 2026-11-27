@@ -1,7 +1,7 @@
 ---
 title: "Behavioral Economics"
 date: 2026-05-12
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In 1971, the psychologists Daniel Kahneman and Amos Tversky ran a simple experiment.
@@ -129,7 +129,7 @@ is a behavioral economics intervention.
 The field that began by documenting human irrationality
 has become the primary toolkit for industrializing it.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Kahneman2011">Kahneman2011</span>
 :   Daniel Kahneman:
@@ -145,4 +145,4 @@ has become the primary toolkit for industrializing it.
     2009,
     [9780143115267](https://isbnsearch.org/isbn/9780143115267).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

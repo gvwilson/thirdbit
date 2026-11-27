@@ -1,7 +1,7 @@
 ---
 title: "Summary of June 2014 Lab Meeting"
 date: 2014-06-27
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   At our monthly lab meeting yesterday (June 26),

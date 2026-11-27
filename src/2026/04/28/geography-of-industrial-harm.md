@@ -1,7 +1,7 @@
 ---
 title: "The Geography of Industrial Harm"
 date: 2026-04-28
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Industries that produce toxic byproducts face a choice:
@@ -77,7 +77,7 @@ The gap between the industry's self-presentation and its actual material footpri
 It is sustained by the geographic distance between production and consumption,
 and by the way that distance makes the connection invisible to those who benefit from it.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Lapierre2002">Lapierre2002</span>
 :   Dominique Lapierre and Javier Moro:
@@ -100,4 +100,4 @@ and by the way that distance makes the connection invisible to those who benefit
     2017,
     978-0520299931.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

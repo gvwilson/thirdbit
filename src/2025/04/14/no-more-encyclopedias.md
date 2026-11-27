@@ -1,7 +1,7 @@
 ---
 title: No More Encyclopedias
 date: 2025-04-14
-category: technical-writing
+categories: [technical-writing]
 ---
 
 There were three encyclopedias in our house when I was growing up:
@@ -58,10 +58,10 @@ I'd [like to hear it][email].
 [book]: https://www.oreilly.com/library/view/python-polars-the/9781098156077/
 [browser]: https://browser.engineering/
 [claude]: https://claude.ai/
-[dad]: @root/2015/09/22/dad/
+[dad]: /2015/09/22/dad/
 [email]: mailto:gvwilson@third-bit.com
 [rsdx]: https://gvwilson.github.io/rsdx/
-[sdxpy]: @root/sdxpy/
+[sdxpy]: /sdxpy/
 [snailz]: https://gvwilson.github.io/snailz/
 [so]: https://stackoverflow.com/
 [webonomicon]: https://gvwilson.github.io/webonomicon/

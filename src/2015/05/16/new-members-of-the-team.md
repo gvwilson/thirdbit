@@ -1,7 +1,7 @@
 ---
 title: "New Members of the Team"
 date: 2015-05-16
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   It's been several months

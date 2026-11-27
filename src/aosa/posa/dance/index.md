@@ -1,6 +1,5 @@
 ---
 title: "Applying Optimization Principle Patterns to Component Deployment and Configuration Tools"
-template: "page"
 ---
 
 *by Doug C. Schmidt, William R. Otte, and Aniruddha Gokhale*

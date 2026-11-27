@@ -1,7 +1,7 @@
 ---
 title: "Research-Based Course Design"
 date: 2015-06-21
-category: education
+categories: [education]
 ---
 <p>
   I've written before about the breadth and depth of

@@ -1,7 +1,7 @@
 ---
 title: "Learning in Both Directions"
 date: 2015-04-21
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We have spent a lot of time thinking about how to assess the impact that Software Carpentry is having.

@@ -1,7 +1,7 @@
 ---
 title: "Code Complexity"
 date: 2023-03-24
-category: software-engineering technical-writing
+categories: [software-engineering, technical-writing]
 ---
 
 I wrote a small program this afternoon to parse a set of Python files
@@ -29,7 +29,7 @@ and I think that the more of Python's features I use,
 the less transferable the concepts will be.
 
 <div align="center">
-<img src="@root/files/2023/code-complexity.png" alt="Histogram of language feature usage"/>
+<img src="/files/2023/code-complexity.png" alt="Histogram of language feature usage"/>
 </div>
 
 > Follow-up: I didn't mean to suggest that using fewer language features means the code is simpler.

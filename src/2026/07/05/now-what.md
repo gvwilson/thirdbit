@@ -1,7 +1,7 @@
 ---
 title: "Now What? A Workshop on Error Handling"
 date: 2026-07-05
-category: education proposal software-engineering
+categories: [education, proposal, software-engineering]
 ---
 I finally have time to flesh out ideas for lessons that I've wanted for years.
 However,

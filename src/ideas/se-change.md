@@ -1,6 +1,5 @@
 ---
 title: "A Roadmap for Changing Software Engineering"
-template: page
 ---
 
 -   Want to change (people in) tech
@@ -124,5 +123,5 @@ template: page
 -   Note: see [this talk][sdgc] for a more detailed outline
 
 [observe]: https://gvwilson.github.io/observe/
-[sdgc]: @root/talks/sdgc/
+[sdgc]: /talks/sdgc/
 [setper]: https://gvwilson.github.io/setper/

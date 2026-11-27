@@ -1,7 +1,7 @@
 ---
 title: "MSR Books"
 date: 2017-08-01
-category: book-reviews
+categories: [book-reviews]
 ---
 
 Back in 2010,

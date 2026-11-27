@@ -1,6 +1,5 @@
 ---
 title: "Clustering by Consensus"
-template: "page"
 ---
 
 *by Dustin J. Mitchell*

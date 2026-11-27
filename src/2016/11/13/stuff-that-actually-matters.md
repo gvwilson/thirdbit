@@ -1,7 +1,7 @@
 ---
 title: "Stuff That Actually Matters"
 date: 2016-11-13
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 <p>
@@ -45,7 +45,7 @@ category: humanities-writing
     and a way of seeing the world that most programmers have never been exposed to.
     Similarly,
     if understand how
-    <a href="@root/2012/05/24/everything-you-need-to-know-about-standardized-testing/">standardized testing perpetuates the status quo</a>
+    <a href="/2012/05/24/everything-you-need-to-know-about-standardized-testing/">standardized testing perpetuates the status quo</a>
     and know
     <a href="https://en.wikipedia.org/wiki/Literacy_test#Voting">how literacy tests were used to disenfranchise racial minorities</a>,
     you're less likely to be seduced by the idea that

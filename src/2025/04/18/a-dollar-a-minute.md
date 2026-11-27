@@ -1,7 +1,7 @@
 ---
 title: A Dollar a Minute
 date: 2025-04-18
-category: open-source politics workshops
+categories: [open-source, politics, workshops]
 ---
 
 Yesterday I wrote about [making contingency plans for research projects][fire]
@@ -54,4 +54,4 @@ but I still have insurance because that's what sensible grownups do.
 We can all now see the river rising;
 it will be our own fault if we drown when the flood comes.
 
-[fire]: @root/2025/04/17/when-the-fire-comes/
+[fire]: /2025/04/17/when-the-fire-comes/

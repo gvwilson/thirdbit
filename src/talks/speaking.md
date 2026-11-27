@@ -1,9 +1,8 @@
 ---
 title: "Speaker's Rider"
-template: page
 ---
 
-I am always happy to [give talks](@root/talks/) at conferences and elsewhere,
+I am always happy to [give talks](/talks/) at conferences and elsewhere,
 but after seeing things go wrong and speakers taken advantage of,
 I now ask hosts to agree to a few things in advance.
 (Please note that these apply to talks,

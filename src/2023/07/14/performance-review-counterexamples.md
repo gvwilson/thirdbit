@@ -1,7 +1,7 @@
 ---
 title: "Performance Review Counterexamples"
 date: 2023-07-14
-category: favorite management
+categories: [favorite, management]
 ---
 
 Performance reviews are essential to a company's operations.

@@ -1,7 +1,7 @@
 ---
 title: "Not Very Scalable"
 date: 2024-12-27
-category: programming
+categories: [programming]
 ---
 
 I have been teaching some informal lessons to colleagues based on
@@ -102,7 +102,7 @@ As Cameron explains:
 > and things look wonky.
 
 <div class="center">
-<img src="@root/files/2024/decoster-css.png" alt="DeCoster CSS example" width="90%">
+<img src="/files/2024/decoster-css.png" alt="DeCoster CSS example" width="90%">
 </div>
 
 SVG is now 25 years old.
@@ -114,6 +114,6 @@ please check out [this repository][repo].
 
 [decoster]: https://www.linkedin.com/in/camerondecoster/
 [repo]: https://github.com/gvwilson/resize-demo
-[sdxpy]: @root/sdxpy/
-[sdxpy-glob]: @root/sdxpy/glob/
+[sdxpy]: /sdxpy/
+[sdxpy-glob]: /sdxpy/glob/
 [w3c-quote]: https://www.w3.org/TR/css-sizing-3/#cyclic-percentage-contribution

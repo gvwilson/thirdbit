@@ -1,7 +1,7 @@
 ---
 title: "Plans for 2016"
 date: 2015-12-28
-category: retro
+categories: [retro]
 ---
 <p>
   Twelve months is a long time.

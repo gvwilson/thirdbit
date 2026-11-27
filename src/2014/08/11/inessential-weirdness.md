@@ -1,7 +1,7 @@
 ---
 title: "Inessential Weirdness in Software Carpentry"
 date: 2014-08-11
-category: software-carpentry noticed
+categories: [software-carpentry, noticed]
 ---
 <p>
   Sumana Harihareswara, of the Wikimedia Foundation,

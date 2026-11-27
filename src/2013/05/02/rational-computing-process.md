@@ -1,7 +1,7 @@
 ---
 title: "A Rational Computing Process: How and Why to Fake It"
 date: 2013-05-02
-category: opinion software-carpentry
+categories: [opinion, software-carpentry]
 ---
 <p>
   Parnas and Clement's 1986 paper
@@ -19,7 +19,7 @@ category: opinion software-carpentry
   [<a href="#footnote-2">2</a>]:
 </p>
 <p>
-  <img src="@root/files/2013/05/how-experiments-work.png" alt="How Experiments Work" class="centered">
+  <img src="/files/2013/05/how-experiments-work.png" alt="How Experiments Work" class="centered">
 </p>
 <p>
   A conversation with <a href="http://cameronneylon.net/">Cameron Neylon</a>

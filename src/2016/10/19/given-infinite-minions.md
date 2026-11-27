@@ -1,7 +1,7 @@
 ---
 title: "Given Infinite Minions"
 date: 2016-10-19
-category: proposal
+categories: [proposal]
 ---
 <p>
   My browser home page has a "to do" list and a "to don't" list.
@@ -109,7 +109,7 @@ category: proposal
     I've been mistaken in trying to treat lesson construction as software development.
     A "lesson" platform that uses Stack Overflow as its model rather than GitHub or Wikipedia
     would be fascinating to explore,
-    as would <a href="@root/2016/09/10/collaborative-choral-software-exegesis/">collaborative choral software exegesis</a>.
+    as would <a href="/2016/09/10/collaborative-choral-software-exegesis/">collaborative choral software exegesis</a>.
   </p>
 </dd>
 

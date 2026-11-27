@@ -1,12 +1,12 @@
 ---
 title: Practical Computing for Everyone (not just biologists)
 date: 2011-06-07
-category: book-reviews
+categories: [book-reviews]
 ---
 <table class="centered">
 <tbody>
 <tr>
-<td><a href="http://practicalcomputing.org/"><img src="@root/files/2011/06/pcb.png" class="centered"></a></td>
+<td><a href="http://practicalcomputing.org/"><img src="/files/2011/06/pcb.png" class="centered"></a></td>
 <td valign="top">Steven Haddock and Casey Dunn:<br />
 <a href="http://www.amazon.com/gp/product/0878933913"><em>Practical Computing for Biologists</em></a>.<br />
 Sinauer Associates, 2010, 0878933913.</td>

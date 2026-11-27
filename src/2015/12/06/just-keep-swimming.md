@@ -1,7 +1,7 @@
 ---
 title: "Just Keep Swimming"
 date: 2015-12-06
-category: personal
+categories: [personal]
 ---
 <p>
   I had a conversation a few days ago with a young colleague who said (basically),
@@ -84,7 +84,7 @@ category: personal
   </li>
   <li>
     I'm really proud that
-    the <a href="@root/2015/06/12/teaching-tech-together/">teaching summit in Boulder</a> happened,
+    the <a href="/2015/06/12/teaching-tech-together/">teaching summit in Boulder</a> happened,
     but I have no idea whether there will be a second one or not.
   </li>
 </ul>
@@ -116,5 +116,5 @@ category: personal
   and what your next step should be.
 </p>
 <p>
-  <img src="@root/files/2015/12/just-keep-swimming.jpg" alt="Just Keep Swimming" class="centered">
+  <img src="/files/2015/12/just-keep-swimming.jpg" alt="Just Keep Swimming" class="centered">
 </p>

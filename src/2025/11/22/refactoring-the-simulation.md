@@ -1,7 +1,7 @@
 ---
 title: Refactoring the Simulation
 date: 2025-11-22
-category: programming
+categories: [programming]
 ---
 
 After [yesterday's experiments with rework][rework]
@@ -297,6 +297,6 @@ The real test is whether *you*, the reader, find it easier or harder to follow.
 If you have an opinion,
 please [reach out](mailto:gvwilson@third-bit.com).
 
-[rework]: @root/2025/11/21/simulating-rework/
+[rework]: /2025/11/21/simulating-rework/
 [sim-source]: https://github.com/gvwilson/thirdbit/blob/main/src/2025/11/22/sim.py
-[starting]: @root/2025/11/18/starting-to-simulate/
+[starting]: /2025/11/18/starting-to-simulate/

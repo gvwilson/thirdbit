@@ -1,6 +1,5 @@
 ---
 title: "A 3D Modeller"
-template: "page"
 ---
 
 *by Erick Dransch*

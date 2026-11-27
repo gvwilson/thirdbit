@@ -1,7 +1,7 @@
 ---
 title: "Orwell, Dickens, and How We'll Know We're Done"
 date: 2015-01-17
-category: open-source research
+categories: [open-source, research]
 ---
 <p>
   I started working on a short capstone example last month

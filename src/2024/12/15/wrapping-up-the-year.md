@@ -1,7 +1,7 @@
 ---
 title: "Wrapping Up the Year"
 date: 2024-12-15
-category: retro
+categories: [retro]
 ---
 
 Another year, another look back.
@@ -67,19 +67,19 @@ Another year, another look back.
 
 <div class="row">
   <div class="col-2 col center">
-    <img src="@root/files/2024/bike-lock-2024-08-25.jpg" alt="broken bike lock" width="80%">
+    <img src="/files/2024/bike-lock-2024-08-25.jpg" alt="broken bike lock" width="80%">
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/2024/ossai-sdxpy-2024-04.jpg" alt="Software Design by Example in Python" width="80%">
+    <img src="/files/2024/ossai-sdxpy-2024-04.jpg" alt="Software Design by Example in Python" width="80%">
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/2024/capilano-suspension-bridge-2024-07-14-c.jpg" alt="Capilano Suspension Bridge" width="80%">
+    <img src="/files/2024/capilano-suspension-bridge-2024-07-14-c.jpg" alt="Capilano Suspension Bridge" width="80%">
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/2024/trailbikes-2024-10-26-a.jpg" alt="family on trail bikes" width="80%">
+    <img src="/files/2024/trailbikes-2024-10-26-a.jpg" alt="family on trail bikes" width="80%">
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/2024/cottage-trail-2024-10-c.jpg" alt="cottage trail" width="80%">
+    <img src="/files/2024/cottage-trail-2024-10-c.jpg" alt="cottage trail" width="80%">
   </div>
   <div class="col-2 col center">
   </div>
@@ -93,128 +93,128 @@ the last time I read something so beautifully written.
 
 <div class="row">
   <div class="col-2 col center">
-    <img src="@root/files/books/bohannon-eve.jpg" alt="Bohannon: Eve" width="80%">
+    <img src="/files/books/bohannon-eve.jpg" alt="Bohannon: Eve" width="80%">
     <br>
     Cat Bohannon: <a href="https://isbnsearch.org/isbn/9780385350549"><em>Eve</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/brooks-cautious.jpg" alt="Brooks: The Cautious Traveller's Guide to the Wastelands" width="80%">
+    <img src="/files/books/brooks-cautious.jpg" alt="Brooks: The Cautious Traveller's Guide to the Wastelands" width="80%">
     <br>
     Sarah Brooks: <a href="https://isbnsearch.org/isbn/9781250878618"><em>The Cautious Traveller's Guide to the Wastelands</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/czerski-blue.jpg" alt="Czerski: The Blue Machine" width="80%">
+    <img src="/files/books/czerski-blue.jpg" alt="Czerski: The Blue Machine" width="80%">
     <br>
     Helen Czerski: <a href="https://isbnsearch.org/isbn/9781324086345"><em>The Blue Machine</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/davies-lying.jpg" alt="Davies: Lying for Money" width="80%">
+    <img src="/files/books/davies-lying.jpg" alt="Davies: Lying for Money" width="80%">
     <br>
     Dan Davies: <a href="https://isbnsearch.org/isbn/9781982114947"><em>Lying for Money</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/davis-girls.jpg" alt="Davis: The Good Luck Girls" width="80%">
+    <img src="/files/books/davis-girls.jpg" alt="Davis: The Good Luck Girls" width="80%">
     <br>
     Charlotte Nicole Davis: <a href="https://isbnsearch.org/isbn/9781250299727"><em>The Good Luck Girls</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/diehl-walls.jpg" alt="Diehl: Glass Walls" width="80%">
+    <img src="/files/books/diehl-walls.jpg" alt="Diehl: Glass Walls" width="80%">
     <br>
     Amy Diehl: <a href="https://isbnsearch.org/isbn/9781538170960"><em>Glass Walls</em></a>
   </div>
 </div>
 <div class="row">
   <div class="col-2 col center">
-    <img src="@root/files/books/farmer-elderflora.jpg" alt="Farmer: Elderflora" width="80%">
+    <img src="/files/books/farmer-elderflora.jpg" alt="Farmer: Elderflora" width="80%">
     <br>
     Jared Farmer: <a href="https://isbnsearch.org/isbn/9780465097845"><em>Elderflora</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/glenny-balkans.jpg" alt="Glenny: The Balkans" width="80%">
+    <img src="/files/books/glenny-balkans.jpg" alt="Glenny: The Balkans" width="80%">
     <br>
     Misha Glenny: <a href="https://isbnsearch.org/isbn/9781783784523"><em>The Balkans</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/googins-transition.jpg" alt="Googins: The Great Transition" width="80%">
+    <img src="/files/books/googins-transition.jpg" alt="Googins: The Great Transition" width="80%">
     <br>
     Nick Fuller Googins: <a href="https://isbnsearch.org/isbn/9781668010754"><em>The Great Transition</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/harrow-starling.jpg" alt="Harrow: Starling House" width="80%">
+    <img src="/files/books/harrow-starling.jpg" alt="Harrow: Starling House" width="80%">
     <br>
     Alix Harrow: <a href="https://isbnsearch.org/isbn/9783442206766"><em>Starling House</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/harvey-orbital.jpg" alt="Harvey: Orbital" width="80%">
+    <img src="/files/books/harvey-orbital.jpg" alt="Harvey: Orbital" width="80%">
     <br>
     Samantha Harvey: <a href="https://isbnsearch.org/isbn/9780802163622"><em>Orbital</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/henderson-noises.jpg" alt="Henderson: A Book of Noises" width="80%">
+    <img src="/files/books/henderson-noises.jpg" alt="Henderson: A Book of Noises" width="80%">
     <br>
     Caspar Henderson: <a href="https://isbnsearch.org/isbn/9780226823232"><em>A Book of Noises</em></a>
   </div>
 </div>
 <div class="row">
   <div class="col-2 col center">
-    <img src="@root/files/books/hershovitz-philosophy.jpg" alt="Hershovitz: Nasty, Brutish, and Short" width="80%">
+    <img src="/files/books/hershovitz-philosophy.jpg" alt="Hershovitz: Nasty, Brutish, and Short" width="80%">
     <br>
     Scott Hershovitz: <a href="https://isbnsearch.org/isbn/9781984881830"><em>Nasty, Brutish, and Short</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/house-consciousness.jpg" alt="House: Nineteen Ways of Looking at Consciousness" width="80%">
+    <img src="/files/books/house-consciousness.jpg" alt="House: Nineteen Ways of Looking at Consciousness" width="80%">
     <br>
     Patrick House: <a href="https://isbnsearch.org/isbn/9781250151179"><em>Nineteen Ways of Looking at Consciousness</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/jimenez-spear.jpg" alt="Jimenez: The Spear Cuts Through Water" width="80%">
+    <img src="/files/books/jimenez-spear.jpg" alt="Jimenez: The Spear Cuts Through Water" width="80%">
     <br>
     Simon Jimenez: <a href="https://isbnsearch.org/isbn/9780593156612"><em>The Spear Cuts Through Water</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/king-bookseller.jpg" alt="King: The Bookseller of Florence" width="80%">
+    <img src="/files/books/king-bookseller.jpg" alt="King: The Bookseller of Florence" width="80%">
     <br>
     Ross King: <a href="https://isbnsearch.org/isbn/9780802159830"><em>The Bookseller of Florence</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/koenig-sorrows.jpg" alt="Koenig: The Dictionary of Obscure Sorrows" width="80%">
+    <img src="/files/books/koenig-sorrows.jpg" alt="Koenig: The Dictionary of Obscure Sorrows" width="80%">
     <br>
     John Koenig: <a href="https://isbnsearch.org/isbn/9781501153648"><em>The Dictionary of Obscure Sorrows</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/liss-peculiarities.jpg" alt="Liss: The Peculiarities" width="80%">
+    <img src="/files/books/liss-peculiarities.jpg" alt="Liss: The Peculiarities" width="80%">
     <br>
     David Liss: <a href="https://isbnsearch.org/isbn/9781616963583"><em>The Peculiarities</em></a>
   </div>
 </div>
 <div class="row">
   <div class="col-2 col center">
-    <img src="@root/files/books/merchant-machine.jpg" alt="Merchant: Blood in the Machine" width="80%">
+    <img src="/files/books/merchant-machine.jpg" alt="Merchant: Blood in the Machine" width="80%">
     <br>
     Brian Merchant: <a href="https://isbnsearch.org/isbn/9780316487740"><em>Blood in the Machine</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/miro-monsters.jpg" alt="Miro: Ordinary Monsters" width="80%">
+    <img src="/files/books/miro-monsters.jpg" alt="Miro: Ordinary Monsters" width="80%">
     <br>
     J.M. Miro: <a href="https://isbnsearch.org/isbn/9781250833679"><em>Ordinary Monsters</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/prasad-silk.jpg" alt="Prasad: Silk" width="80%">
+    <img src="/files/books/prasad-silk.jpg" alt="Prasad: Silk" width="80%">
     <br>
     Aarathi Prasad: <a href="https://isbnsearch.org/isbn/9780063160255"><em>Silk</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/robeyns-limitarianism.jpg" alt="Robeyns: Limitarianism" width="80%">
+    <img src="/files/books/robeyns-limitarianism.jpg" alt="Robeyns: Limitarianism" width="80%">
     <br>
     Ingrid Robeyns: <a href="https://isbnsearch.org/isbn/9781662601842"><em>Limitarianism</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/young-abolishing.jpg" alt="Young: Abolishing Fossil Fuels" width="80%">
+    <img src="/files/books/young-abolishing.jpg" alt="Young: Abolishing Fossil Fuels" width="80%">
     <br>
     Kevin Young: <a href="https://isbnsearch.org/isbn/9798887440330"><em>Abolishing Fossil Fuels</em></a>
   </div>
   <div class="col-2 col center">
-    <img src="@root/files/books/zevin-tomorrow.jpg" alt="Zevin: Tomorrow, and Tomorrow, and Tomorrow" width="80%">
+    <img src="/files/books/zevin-tomorrow.jpg" alt="Zevin: Tomorrow, and Tomorrow, and Tomorrow" width="80%">
     <br>
     Gabrielle Zevin: <a href="https://isbnsearch.org/isbn/9780593466490"><em>Tomorrow, and Tomorrow, and Tomorrow</em></a>
   </div>
@@ -261,29 +261,29 @@ but life is full of surprises.
     if I don't find a teacher or a group to play with, I probably won't stick with it.
 
 [aosa]: https://aosabook.org/
-[aosa-ideas]: @root/2024/10/28/what-would-be-in-a-new-aosa/
+[aosa-ideas]: /2024/10/28/what-would-be-in-a-new-aosa/
 [browsercast]: https://github.com/gvwilson/browercast/
 [capilano]: https://www.capbridge.com/
 [code-thought]: https://codeforthought.buzzsprout.com/1326658/episodes/15010367-en-carpentries-for-all-greg-wilson
 [corecursive]: https://open.spotify.com/episode/5wS3jB1d3Hq3hhWo4pFunA
-[cusec-2010]: @root/2024/12/01/never-look-back/
+[cusec-2010]: /2024/12/01/never-look-back/
 [cusec-2025]: https://2025.cusec.net/
-[dg-leave]: @root/2024/04/05/moving-on/
+[dg-leave]: /2024/04/05/moving-on/
 [email]: mailto:gvwilson@third-bit.com
 [mossball]: https://github.com/gvwilson/mossball/
 [nwit]: https://neverworkintheory.org/
 [nwit-retro]: https://www.computer.org/csdl/magazine/so/5555/01/10424425/1Ulj1Qa8tJ6
-[nwit-summaries]: @root/ideas/nwit/
-[plotly-join]: @root/2024/04/29/new-job-at-plotly/
-[psf-results]: @root/2024/07/01/psf-board-nomination/
+[nwit-summaries]: /ideas/nwit/
+[plotly-join]: /2024/04/29/new-job-at-plotly/
+[psf-results]: /2024/07/01/psf-board-nomination/
 [rr]: https://www.rainbowrailroad.org/
 [rsdx]: https://gvwilson.github.io/rsdx/
 [scipy2024]: https://www.scipy2024.scipy.org/
-[sdxpy]: @root/sdxpy/
-[snailz]: @root/2024/12/14/snailz/
+[sdxpy]: /sdxpy/
+[snailz]: /2024/12/14/snailz/
 [sql-tutorial]: https://third-bit.com/sql/
 [t3]: https://teachtogether.tech/
 [unscripted]: https://pod.link/1602572955/episode/7de37354dfa00eb3308e523467f410aa
-[unwritten]: @root/ideas/not-on-the-shelves/2024/
+[unwritten]: /ideas/not-on-the-shelves/2024/
 [webonomicon]: https://third-bit.com/web/
-[wish-list]: @root/2024/10/20/wish-list/
+[wish-list]: /2024/10/20/wish-list/

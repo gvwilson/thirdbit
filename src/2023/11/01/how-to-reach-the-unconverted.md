@@ -1,7 +1,7 @@
 ---
 title: "How to Reach the Unconverted?"
 date: 2023-11-01
-category: diversity education humanities-writing
+categories: [diversity, education, humanities-writing]
 ---
 
 Someone recently re-tooted a link to [Donald Norman's article][norman] from 2019

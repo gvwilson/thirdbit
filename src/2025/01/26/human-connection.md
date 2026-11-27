@@ -1,7 +1,7 @@
 ---
 title: Human Connection
 date: 2025-01-26
-category: education programming
+categories: [education, programming]
 ---
 
 I was an enthusiastic proponent of MOOCs (self-paced online video courses) when they first appeared.
@@ -72,6 +72,6 @@ the same kind of category error I made all those years ago.
 [exercism]: https://exercism.org/
 [gleam]: https://gleam.run/
 [peer-instruction]: https://youtu.be/2LbuoxAy56o
-[projects]: @root/projects/
+[projects]: /projects/
 [scribophile]: https://www.scribophile.com/
 [unblocked]: https://getunblocked.com/

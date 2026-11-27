@@ -1,10 +1,10 @@
 ---
 title: "Not What I Set Out to Do"
 date: 2021-11-23
-category: retro technical-writing
+categories: [retro, technical-writing]
 ---
 
-[*Software Design by Example Using JavaScript*](@root/sdxjs/)
+[*Software Design by Example Using JavaScript*](/sdxjs/)
 is now available on Leanpub,
 and printed copies will soon be available as well.
 I'm glad it's finally out,
@@ -23,7 +23,7 @@ only a handful of teachers used them in class.
 The chapters were written at very different levels and used many different programming languages,
 which meant they required far more background knowledge than most undergraduates had.
 
-[*SDXJS*](@root/sdxjs/) fixes that by tackling problems at more or less the same level,
+[*SDXJS*](/sdxjs/) fixes that by tackling problems at more or less the same level,
 in a domain that software engineering students will be familiar with (programming tools),
 and by using a single language that most potential readers will already have encountered.
 Despite all that, and being free,
@@ -42,20 +42,20 @@ while a quarter of the people we reached out to were women,
 35 of the final 36 contributors were men
 (and almost all of them were white).
 *AOSA* wasn't quite as bad,
-but I wanted [*SDXJS*](@root/sdxjs/) to be better
+but I wanted [*SDXJS*](/sdxjs/) to be better
 because I want computer science and the tech industry to be better.
 
 Because here's the thing:
 you're not reading this because I program—you're reading this because I write.
 Thanks to a few lucky accidents
-(like [my father](@root/2015/09/22/dad/) being a high school English teacher)
+(like [my father](/2015/09/22/dad/) being a high school English teacher)
 I can put words together better and faster than most people.
 Whatever clout I have is a result of that,
 not my middling-good ability to code in C or Python,
 and I figured that if it worked for me by accident
 then maybe it could be made to work for other people by design.
 
-When I started work on [*SDXJS*](@root/sdxjs/) three years ago,
+When I started work on [*SDXJS*](/sdxjs/) three years ago,
 my plan was to invite people from groups our industry has marginalized or excluded
 to write chapters,
 and to turn those chapters into conference talks,
@@ -79,7 +79,7 @@ but it's not bad for a first release.
 If I could wind the clock back to 2018, though,
 I wouldn't have started it.
 Designing things well matters to me—thinking and talking about it
-reminds me of [my brother](@root/2018/03/20/goodbye-jeff/)—but
+reminds me of [my brother](/2018/03/20/goodbye-jeff/)—but
 fixing our broken industry matters more.
 I still hope to see it adopted in courses,
 and I still think a second volume with contributions from people

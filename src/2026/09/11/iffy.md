@@ -1,7 +1,7 @@
 ---
 title: "Iffy"
 date: 2026-09-11
-category: fiction
+categories: [fiction]
 ---
 I have started posting chapters from my YA novel [*Iffy*][wattpad-iffy] to Wattpad.
 The first three are now available,

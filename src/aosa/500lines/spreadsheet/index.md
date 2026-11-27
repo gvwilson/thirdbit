@@ -1,6 +1,5 @@
 ---
 title: "Web Spreadsheet"
-template: "page"
 ---
 
 *by Audrey Tang*

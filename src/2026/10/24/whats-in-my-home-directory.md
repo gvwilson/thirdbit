@@ -1,7 +1,7 @@
 ---
 title: "What's in My Home Directory"
 date: 2026-10-24
-category: personal
+categories: [personal]
 ---
 
 -   `aosa`: source for the website of [*The Architecture of Open Source Applications*][aosa].
@@ -12,9 +12,9 @@ category: personal
 -   `books`: PDFs of books I've bought.
 -   `bram`: source for [Jon Udell's agent management tool][bram].
 -   `catmaid`: source for the [Collaborative Annotation Toolkit for Massive Amounts of Image Data][catmaid].
--   `change`: source for [my workshop on organizational change](@root/change/).
+-   `change`: source for [my workshop on organizational change](/change/).
 -   `chart.xkcd`: source for [an XKCD-style charting package][chart] I'm building.
--   `closure`: source for [my workshop on project closure](@root/closure/).
+-   `closure`: source for [my workshop on project closure](/closure/).
 -   `devsim`: a student project simulating software development teams (to start in January 2027).
 -   `epub`: epub versions of books I've bought.
 -   `fiction`: stories I've written or am writing.
@@ -25,24 +25,24 @@ category: personal
 -   `jazz`: sheets for songs I'm learning to play.
 -   `mccole`: source for a little static site generator I built.
 -   `mcq`: source for a Quarto-based template for Carpentries-style lessons.
--   `mrsp`: source for [my workshop on managing research software projects](@root/mrsp/).
+-   `mrsp`: source for [my workshop on managing research software projects](/mrsp/).
 -   `notwrong`: source for my workshop on how to not be wrong when assessing the impact of AI.
 -   `nwit`: source of the website for [It Will Never Work in Theory][nwit].
 -   `overflow`: source for [a tool that checks remark.js and reveal.js slides for overflow][overflow].
 -   `rsdx`: source for a book on research software design that I'll probably never finish writing.
--   `sdgc`: source for the [*Sex and Drugs and Guns and Code* series of blog posts](@root/sdgc/).
+-   `sdgc`: source for the [*Sex and Drugs and Guns and Code* series of blog posts](/sdgc/).
 -   `sdm`: a student project building a game (to start in January 2027).
--   `sdxjs`: source for [*Software Design by Example in JavaScript*](@root/sdxjs/).
--   `sdxpy`: source for [*Software Design by Example in Python*](@root/sdxpy/).
+-   `sdxjs`: source for [*Software Design by Example in JavaScript*](/sdxjs/).
+-   `sdxpy`: source for [*Software Design by Example in Python*](/sdxpy/).
 -   `search`: materials related to my ongoing job search.
 -   `selfdb`: source for [Mike Hoye's tool that turns SQLite `.db` files into executables][selfdb].
 -   `shunnify`: source for a tool that turns Markdown files into Shunn-formatted manuscripts.
 -   `snailz`: source for a synthetic data generator I built for a workshop I never taught.
--   `sql`: source for [my short workshop on SQL for data scientists](@root/sql/).
+-   `sql`: source for [my short workshop on SQL for data scientists](/sql/).
 -   `synths`: source for a couple of synthetic data generators actually *did* wind up using.
--   `third`: source of [this website](@root/).
+-   `third`: source of [this website](/).
 -   `travelers`: source for a tower support game I started but never finished.
--   `unbreak`: source for [my lessons on debugging and fixing software](@root/unbreak/).
+-   `unbreak`: source for [my lessons on debugging and fixing software](/unbreak/).
 -   `wallpaper`: various screen wallpapers I've collected over the years.
 
 And then of course there are various dot-files created by various tools,

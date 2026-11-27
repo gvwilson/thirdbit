@@ -1,7 +1,7 @@
 ---
 title: "Reading List"
 date: 2023-12-29
-category: book-reviews humanities-writing
+categories: [book-reviews, humanities-writing]
 ---
 
 I've explained [elsewhere][ultracrepidarian]
@@ -13,7 +13,7 @@ If you were going to add one or two,
 what would they be?
 I'm particularly interested in books from authors and perspectives outside Europe and North America.
 
-[ultracrepidarian]: @root/2023/12/12/it-ultracrepidarian/
+[ultracrepidarian]: /2023/12/12/it-ultracrepidarian/
 
 <dl>
 

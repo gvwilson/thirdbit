@@ -1,7 +1,7 @@
 ---
 title: "Loops in Frml"
 date: 2026-10-12
-category: education software-engineering
+categories: [education, software-engineering]
 ---
 The first three posts in this series [introduced Frml][frml-intro],
 then explained [how it checks simplar scalar code][frml-scalar]
@@ -272,6 +272,6 @@ where that one step breaks the invariant.
 The correct upper bound is `i <= 3`, because `i` reaches `3` before the loop exits.
 
 [frml]: https://gvwilson.github.io/frml
-[frml-contracts]: @root/2026/10/10/frml-contracts/
-[frml-intro]: @root/2026/10/05/frml-intro/
-[frml-scalar]: @root/2026/10/08/frml-scalar/
+[frml-contracts]: /2026/10/10/frml-contracts/
+[frml-intro]: /2026/10/05/frml-intro/
+[frml-scalar]: /2026/10/08/frml-scalar/

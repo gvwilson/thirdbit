@@ -1,7 +1,7 @@
 ---
 title: "Taming Tobacco"
 date: 2026-05-08
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In 1950, Hill and Doll published a landmark paper in the *British Medical Journal*.
@@ -160,7 +160,7 @@ that is wealthy enough and politically connected enough to resist?
 The tobacco case suggests the answer is measured in decades,
 and that even then you get a settlement rather than a solution.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Brandt2007">Brandt2007</span>
 :   Allan M. Brandt:
@@ -176,4 +176,4 @@ and that even then you get a settlement rather than a solution.
     2010,
     [9781608193943](https://isbnsearch.org/isbn/9781608193943).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

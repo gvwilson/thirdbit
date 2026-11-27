@@ -1,6 +1,5 @@
 ---
 title: "Software Engineering Research Ideas"
-template: page
 ---
 
 I was honored to be given ACM SIGSOFT's "Influential Educator" award in 2020,
@@ -397,7 +396,7 @@ Does calibrated peer review improve the quality of novices' programmers code?
 [nwit]: https://neverworkintheory.org/
 [nwit-metrics]: https://neverworkintheory.org/category/#metrics
 [pep]: https://peps.python.org/
-[post-sigsoft]: @root/2020/07/09/acm-sigsoft-award/
+[post-sigsoft]: /2020/07/09/acm-sigsoft-award/
 [retro-paper]: https://ieeexplore.ieee.org/document/6619486
 [roxygen]: https://roxygen2.r-lib.org/
 [sphinx]: https://www.sphinx-doc.org/

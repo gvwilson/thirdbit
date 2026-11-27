@@ -1,7 +1,7 @@
 ---
 title: "Windchimes"
 date: 2023-05-10
-category: anecdote
+categories: [anecdote]
 ---
 
 Years ago,

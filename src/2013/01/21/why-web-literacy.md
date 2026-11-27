@@ -1,7 +1,7 @@
 ---
 title: "Why Web Literacy?"
 date: 2013-01-21
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>Last week, Mark Surman (director of the Mozilla Foundation) posted an article titled, "<a href="http://commonspace.wordpress.com/2013/01/16/explaining-why/">I need help explaining 'why?'</a>" In it, he roughed out a five liner to explain why Mozilla cares so much about web literacy:</p>
 <blockquote>
@@ -20,5 +20,5 @@ category: software-carpentry
 <p>That, for me, is what we're really fighting for. Making "hands-on" part of everyday life once again will, I hope, help children (and grownups) learn <a href="http://www.amazon.com/How-Children-Succeed-Curiosity-Character/dp/0547564651/">perseverance, curiosity, conscientiousness, optimism, and self-control</a>. It's also my answer to the big question Mark asks at the end of his post:</p>
 <blockquote><strong>[H]ow do we deal with the YouTube/Facebook factor?</strong> I.e. people are already 'making stuff' on social media. What are we talking about that is different? What does ‘the full power of the web' really offer?</blockquote>
 <p>If you give a five-year-old a <a href="http://www.amazon.com/LEGO-Quinjet-Aerial-Battle-6869/dp/B007GE5X78/">LEGO Avengers set</a> that can only be put together in one "right" way, you're teaching her that someone else gets to decide what she should do with her imagination. If you give her a box full of parts, you're doing this:</p>
-<p><img alt="lego_ad_1981" src="@root/files/2013/01/lego_ad_1981.jpg" width="660" height="893" class="centered"></p>
+<p><img alt="lego_ad_1981" src="/files/2013/01/lego_ad_1981.jpg" width="660" height="893" class="centered"></p>
 <p>You see that smile? My daughter's never going to that proud of "personalizing" her home page using one of a dozen canned themes that someone else put together. And you see the title over the box, on the right? It says "Universal Building Sets". That's <em>our</em> web, and that's what we're fighting for.</p>

@@ -1,7 +1,7 @@
 ---
 title: Observability
 date: 2025-11-30
-category: programming
+categories: [programming]
 ---
 
 So far we've been collecting whatever data we want
@@ -355,12 +355,12 @@ while the one on the right shows how many tasks are in each of the possible stat
 
 <div class="row">
   <div class="col-6 center">
-    <img src="@root/files/2025/11/30/sample_queues.svg" alt="queue lengths" width="90%">
+    <img src="/files/2025/11/30/sample_queues.svg" alt="queue lengths" width="90%">
     <br>
     Queue Lengths
   </div>
   <div class="col-6 center">
-    <img src="@root/files/2025/11/30/sample_tasks.svg" alt="task states" width="90%">
+    <img src="/files/2025/11/30/sample_tasks.svg" alt="task states" width="90%">
     <br>
     Task States
   </div>

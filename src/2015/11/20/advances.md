@@ -1,7 +1,7 @@
 ---
 title: "Advances"
 date: 2015-11-20
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Alfred North Whitehead once said that

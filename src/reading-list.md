@@ -1,6 +1,5 @@
 ---
 title: "Reading List"
-template: page
 ---
 
 | Title | Author | ISBN | Year |

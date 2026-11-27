@@ -1,6 +1,5 @@
 ---
 title: "A Simple Web Server"
-template: "page"
 ---
 
 *by Greg Wilson*

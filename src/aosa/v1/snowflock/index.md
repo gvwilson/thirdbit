@@ -1,6 +1,5 @@
 ---
 title: "SnowFlock"
-template: "page"
 ---
 
 *by Roy Bryant and Andr\'e{s} Lagar-Cavilla*

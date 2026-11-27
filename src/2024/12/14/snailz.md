@@ -1,7 +1,7 @@
 ---
 title: "Snailz"
 date: 2024-12-14
-category: open-source programming
+categories: [open-source, programming]
 ---
 
 Earlier this year I put together notes for
@@ -33,19 +33,19 @@ The whole process is documented on [the package site][snailz-site],
 and all the code is open source.
 
 <figure>
-  <img src="@root/files/2024/snailz-schema.svg" alt="Database schema of snailz data">
+  <img src="/files/2024/snailz-schema.svg" alt="Database schema of snailz data">
   <figcaption>Snailz database schema</figcaption>
 </figure>
 
 <figure>
-  <img src="@root/files/2024/snailz-workflow.svg" alt="Workflow for generating snailz data">
+  <img src="/files/2024/snailz-workflow.svg" alt="Workflow for generating snailz data">
   <figcaption>Snailz data generation workflow</figcaption>
 </figure>
 
 [rsdx]: https://gvwilson.github.io/rsdx/
 [rse]: https://en.wikipedia.org/wiki/Research_software_engineering
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
 [snailz-package]: https://pypi.org/project/snailz/
 [snailz-site]: https://gvwilson.github.io/snailz/
 [synthetic]: https://en.wikipedia.org/wiki/Synthetic_data

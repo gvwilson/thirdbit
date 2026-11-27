@@ -1,7 +1,7 @@
 ---
 title: "Meetings, Interruptions, and Power"
 date: 2023-12-11
-category: education management humanities-writing
+categories: [education, management, humanities-writing]
 ---
 
 A couple of weeks ago I [wrote][seeing] about Frank,
@@ -115,5 +115,5 @@ That question needs to be answered on three levels:
 
 [marthas_rules]: https://journals.sagepub.com/doi/10.1177/088610998600100206
 [noaa_disruptive]: https://coast.noaa.gov/ddb/
-[seeing]: @root/2023/11/22/seeing-like-a-student/
+[seeing]: /2023/11/22/seeing-like-a-student/
 [womens_work]: https://en.wikipedia.org/wiki/Women%27s_work

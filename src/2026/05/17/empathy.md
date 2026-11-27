@@ -1,7 +1,7 @@
 ---
 title: "The Expanding Circle"
 date: 2026-05-17
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In 1965, a married woman in France could not open a bank account,
@@ -203,4 +203,4 @@ and be prepared to keep going when the counter-movement wins the next election.
     Farrar, Straus and Giroux,
     1981.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

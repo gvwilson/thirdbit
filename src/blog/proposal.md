@@ -1,6 +1,5 @@
 ---
 title: "Proposal"
-template: category_page
 category_key: proposal
 ---
 

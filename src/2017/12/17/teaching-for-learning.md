@@ -1,10 +1,10 @@
 ---
 title: "Teaching for Learning"
 date: 2017-12-17
-category: book-reviews education
+categories: [book-reviews, education]
 ---
 
-<img src="@root/files/2017/12/teaching-for-learning.jpg" alt="Teaching for Learning" width="200px" class="centered">
+<img src="/files/2017/12/teaching-for-learning.jpg" alt="Teaching for Learning" width="200px" class="centered">
 
 *Teaching for Learning: 101 Intentionally Designed Educational Activities to Put Students on the Path to Success*
 is the book I've been looking for ever since I first read

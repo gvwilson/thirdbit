@@ -1,7 +1,7 @@
 ---
 title: "Experiences with Geoscientists"
 date: 2015-05-21
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Christian Jacobs,

@@ -1,7 +1,7 @@
 ---
 title: "What I Want for Code in Textbooks"
 date: 2022-11-30
-category: programming proposal technical-writing
+categories: [programming, proposal, technical-writing]
 ---
 
 Regular readers will know that
@@ -26,7 +26,7 @@ before we dive into specifics.
 Again,
 the tools that let me run code in situ don't allow this.
 
-<img src="@root/files/2022/code-inclusions.svg" alt="code inclusions" class="centered">
+<img src="/files/2022/code-inclusions.svg" alt="code inclusions" class="centered">
 
 Authors therefore wind up hacking together code scrapers
 that (for example) look for markers and directives in source code files
@@ -101,7 +101,7 @@ because that's what I'd do if I was coding in a classroom
 with some explanations on slides on another screen
 or some diagrams on a whiteboard beside me:
 
-<img src="@root/files/2022/code-references.svg" alt="code references" class="centered">
+<img src="/files/2022/code-references.svg" alt="code references" class="centered">
 
 It's all technically feasible,
 particularly if someone wants to leverage an existing platform like VSCode.

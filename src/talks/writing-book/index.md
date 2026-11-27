@@ -1,6 +1,5 @@
 ---
 title: "Writing a Technical Book"
-template: slides
 date: "2024-10-18"
 ---
 
@@ -125,7 +124,7 @@ date: "2024-10-18"
 ## Three Kinds of Learners
 
 <div class="center">
-  <img src="@root/files/2024/thinking-about-lessons.svg" alt="three kinds of learners" width="70%">
+  <img src="/files/2024/thinking-about-lessons.svg" alt="three kinds of learners" width="70%">
 </div>
 
 ---
@@ -330,7 +329,7 @@ date: "2024-10-18"
 
 <div align="center">
   <h2>Thank You</h2>
-  <p><img src="@root/files/talks/gvwilson.png" width="40%"></p>
+  <p><img src="/files/talks/gvwilson.png" width="40%"></p>
   <p><a href="http://third-bit.com">Greg Wilson</a></p>
   <p><a href="mailto:gvwilson@third-bit.com">gvwilson@third-bit.com</a></p>
   <p><a href="http://third-bit.com/talks/writing-book/">http://third-bit.com/talks/writing-book/</a></p>

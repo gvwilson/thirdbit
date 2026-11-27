@@ -1,7 +1,7 @@
 ---
 title: "The Differential Legalization of Pleasure"
 date: 2026-04-28
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Alcohol kills hundreds of thousands of people a year in wealthy countries
@@ -71,7 +71,7 @@ This was not the policy response extended to crack cocaine in the 1980s,
 which devastated predominantly Black urban communities
 and was met with mandatory minimums and mass incarceration.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Hari2015">Hari2015</span>
 :   Johann Hari:
@@ -94,4 +94,4 @@ and was met with mandatory minimums and mass incarceration.
     2012,
     978-1906860165.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

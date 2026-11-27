@@ -1,7 +1,7 @@
 ---
 title: "The Year in Review"
 date: 2017-12-30
-category: retro
+categories: [retro]
 ---
 
 - January
@@ -95,4 +95,4 @@ category: retro
     I hope I'm strong enough for what comes next.
 
 [bpco]: https://www.amazon.com/Building-Powerful-Community-Organizations-Personal/dp/0977151808/
-[jsrc]: @root/js4ds/
+[jsrc]: /js4ds/

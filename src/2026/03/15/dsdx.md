@@ -1,7 +1,7 @@
 ---
 title: "Distributed Systems Design by Example"
 date: 2026-03-15
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
 I started work on adding distributed systems examples to
@@ -16,6 +16,6 @@ and there several pieces of fiction that I want to get over the finish line.
 Still,
 I hope what's there is useful.
 
-[dsdx]: @root/dsdx/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
+[dsdx]: /dsdx/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/

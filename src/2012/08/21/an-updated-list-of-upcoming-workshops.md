@@ -1,7 +1,7 @@
 ---
 title: An Updated List of Upcoming Workshops
 date: 2012-08-21
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>Here's an update to our upcoming workshop list:</p>
 <table class="centered">

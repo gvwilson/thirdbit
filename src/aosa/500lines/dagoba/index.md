@@ -1,6 +1,5 @@
 ---
 title: "Dagoba: an in-memory graph database"
-template: "page"
 ---
 
 *by Dann Toliver*

@@ -1,6 +1,5 @@
 ---
 title: "GNU Mailman"
-template: "page"
 ---
 
 *by Barry Warsaw*

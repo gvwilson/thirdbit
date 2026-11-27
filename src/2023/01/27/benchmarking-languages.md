@@ -1,7 +1,7 @@
 ---
 title: "Benchmarking Languages"
 date: 2023-01-27
-category: software-engineering
+categories: [software-engineering]
 ---
 
 Back in the 1980s, R.W. Hockney introduced two measures for quantifying the performance of pipelined machines.
@@ -51,7 +51,7 @@ and want to give these to your students as assignments,
 please let me know how it goes.
 
 [aosa_server]: https://aosabook.org/en/500L/a-simple-web-server.html
-[cowichan]: @root/2010/06/12/the-cowichan-problems/
+[cowichan]: /2010/06/12/the-cowichan-problems/
 [elixir]: https://elixir-lang.org/
 [fsharp]: https://fsharp.org/
 [haskell]: https://www.haskell.org/
@@ -60,10 +60,10 @@ please let me know how it goes.
 [python]: https://www.python.org/
 [rust]: https://www.rust-lang.org/
 [scala]: https://scala-lang.org/
-[sdxjs]: @root/sdxjs/
-[sdxjs_backup]: @root/sdxjs/backup/
-[sdxjs_build]: @root/sdxjs/build/
-[sdxjs_style]: @root/sdxjs/style/
-[sdxjs_test]: @root/sdxjs/unit-test/
+[sdxjs]: /sdxjs/
+[sdxjs_backup]: /sdxjs/backup/
+[sdxjs_build]: /sdxjs/build/
+[sdxjs_style]: /sdxjs/style/
+[sdxjs_test]: /sdxjs/unit-test/
 [ted]: https://github.com/cesquivias/ted
 [zig]: https://ziglang.org/

@@ -1,7 +1,7 @@
 ---
 title: "Language Wars and Others"
 date: 2015-01-14
-category: programming
+categories: [programming]
 ---
 <p>
   We often get asked, "Why do you teach [X]?  Why don't you teach [Y]?"

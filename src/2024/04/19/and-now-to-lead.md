@@ -1,7 +1,7 @@
 ---
 title: "And Now to Lead"
 date: 2024-04-19
-category: diversity education
+categories: [diversity, education]
 ---
 
 As a companion to [yesterday's post about a new stack][new-stack],
@@ -98,6 +98,6 @@ I haven't found those books particularly useful…*
 
 [dobbins-kalev]: https://hbr.org/2016/07/why-diversity-programs-fail
 [meeting-talk]: https://docs.google.com/presentation/d/1HSdgVQjq0d3UYh-aA4uWHXxYYpySn_xXwfn_M4Ms8Ts/
-[new-stack]: @root/2024/04/18/a-new-stack/
+[new-stack]: /2024/04/18/a-new-stack/
 [sql-tutorial]: https://gvwilson.github.io/sql-tutorial/
 [t3]: https://teachtogether.tech/

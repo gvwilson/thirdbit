@@ -1,7 +1,7 @@
 ---
 title: "Introducing Frml"
 date: 2026-10-05
-category: education software-engineering
+categories: [education, software-engineering]
 ---
 A few months ago I set out to learn how program verification works.
 I tried [Lean][lean] and [Dafny][dafny],

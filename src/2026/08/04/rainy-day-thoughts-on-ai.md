@@ -1,7 +1,7 @@
 ---
 title: "Rainy Day Thoughts on AI"
 date: 2026-08-04
-category: ethics personal
+categories: [ethics, personal]
 ---
 [A week ago][dali] I posted this here, on Mastodon, and on LinkedIn:
 
@@ -129,10 +129,10 @@ If you came in peace,
 be welcome.
 
 [actually]: https://en.wikipedia.org/wiki/Real_socialism
-[change]: @root/change/
-[closure]: @root/closure/
-[dali]: @root/2026/07/28/orwell-dali-ai/
+[change]: /change/
+[closure]: /closure/
+[dali]: /2026/07/28/orwell-dali-ai/
 [ethics]: https://isbnsearch.org/isbn/9780593471999
-[pollution]: @root/2026/03/08/cognitive-pollution/
-[sdgc]: @root/sdgc/
+[pollution]: /2026/03/08/cognitive-pollution/
+[sdgc]: /sdgc/
 [sovereign]: https://leanpub.com/thesovereignengineer

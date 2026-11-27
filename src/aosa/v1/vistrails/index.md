@@ -1,6 +1,5 @@
 ---
 title: "VisTrails"
-template: "page"
 ---
 
 *by Juliana Freire, David Koop, Emanuele Santos, \\ Carlos Scheidegger, Claudio Silva, and Huy T.\ Vo*

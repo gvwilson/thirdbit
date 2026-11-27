@@ -1,7 +1,7 @@
 ---
 title: "Exercises for Teaching Programming"
 date: 2017-10-16
-category: education
+categories: [education]
 ---
 
 Every mechanic has her favorite screwdrivers, and every good teacher has
@@ -259,7 +259,7 @@ term to an example of that program element"), or many other things.
 > z = [x, y]
 > ```
 >
-> <img src="@root/files/2017/10/label.svg" class="centered">
+> <img src="/files/2017/10/label.svg" class="centered">
 
 ***Drawing diagrams*** of things like data structures is also
 straightforward to do on paper but very difficult to grade

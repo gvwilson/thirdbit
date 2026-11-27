@@ -1,7 +1,7 @@
 ---
 title: Meetings
 date: 2025-01-04
-category: education student-projects
+categories: [education, student-projects]
 ---
 
 The [previous post][time-management] explained how to be productive individually,
@@ -167,5 +167,5 @@ for handling people who may send meetings off course.
 
 [Brookfield2016]: https://isbnsearch.org/isbn/9781119049715
 [noaa-disruptive]: https://coast.noaa.gov/ddb/
-[time-management]: @root/2025/01/03/time-management/
+[time-management]: /2025/01/03/time-management/
 [video]: https://www.youtube.com/watch?v=PtewOjRy-1U

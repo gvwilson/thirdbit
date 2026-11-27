@@ -1,7 +1,7 @@
 ---
 title: Handling Interruptions
 date: 2025-12-07
-category: programming
+categories: [programming]
 ---
 
 The [previous post in this series][rework] looked at the effects of re-work on throughput.
@@ -273,6 +273,6 @@ the first two tasks are interrupted and discarded while they're being worked on,
 while the developer manages to finish the third task before she's interrupted.
 The next step will be to resume tasks rather than just throwing them away.
 
-[cancel]: @root/2025/12/03/you-have-to-cancel/
-[rework]: @root/2025/12/04/the-effects-of-rework/
+[cancel]: /2025/12/03/you-have-to-cancel/
+[rework]: /2025/12/04/the-effects-of-rework/
 [simpy]: https://simpy.readthedocs.io/

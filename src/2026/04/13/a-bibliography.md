@@ -1,7 +1,7 @@
 ---
 title: "A Bibliography"
 date: 2026-04-13
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 ## A

@@ -1,6 +1,5 @@
 ---
 title: "Selenium WebDriver"
-template: "page"
 ---
 
 *by Simon Stewart*

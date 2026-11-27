@@ -1,7 +1,7 @@
 ---
 title: "Not on the Shelves (2024 Edition)"
 date: 2024-01-20
-category: technical-writing
+categories: [technical-writing]
 ---
 
 It has been five years since I updated [my list of unwritten books][shelves].
@@ -32,14 +32,14 @@ please [reach out](mailto:gvwilson@third-bit.com).
 
 [^2]: I turn 62 next week, at which point I will have outlived more than half of the men in my family going back to the 1840s.
 
-[angry]: @root/2024/01/14/angry-for-myself/
-[directions]: @root/2023/10/15/directions/
-[influential]: @root/2020/07/09/acm-sigsoft-award/
-[js4ds]: @root/js4ds/
-[mum]: @root/2020/01/07/goodbye-mum/
-[rsepy]: @root/py-rse/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
-[shelves]: @root/ideas/not-on-the-shelves/2024/
+[angry]: /2024/01/14/angry-for-myself/
+[directions]: /2023/10/15/directions/
+[influential]: /2020/07/09/acm-sigsoft-award/
+[js4ds]: /js4ds/
+[mum]: /2020/01/07/goodbye-mum/
+[rsepy]: /py-rse/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
+[shelves]: /ideas/not-on-the-shelves/2024/
 [t3]: https://teachtogether.tech/
-[unwritten]: @root/ideas/not-on-the-shelves/
+[unwritten]: /ideas/not-on-the-shelves/

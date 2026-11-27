@@ -1,7 +1,7 @@
 ---
 title: "Depressing Reading"
 date: 2023-12-08
-category: opinion software-carpentry
+categories: [opinion, software-carpentry]
 ---
 
 The "National Research Software Strategy 2023" whitepaper ([en][rs-en], [fr][rs-fr])
@@ -11,7 +11,7 @@ pg 21: "Currently there are no national level community RS [research software] e
 And here's a graph of funding by year (Fig 2):
 
 <div class="center">
-  <img src="@root/files/2023/rs-funding.png" alt="Graph of funding for research software activities in Canada 2007-2023" width="90%">
+  <img src="/files/2023/rs-funding.png" alt="Graph of funding for research software activities in Canada 2007-2023" width="90%">
 </div>
 
 [alliance]: https://alliancecan.ca/

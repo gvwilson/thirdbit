@@ -1,6 +1,5 @@
 ---
 title: "Optical Character Recognition (OCR)"
-template: "page"
 ---
 
 *by Marina Samuel*

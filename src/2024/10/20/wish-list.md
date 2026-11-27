@@ -1,7 +1,7 @@
 ---
 title: "A Wish List"
 date: 2024-10-20
-category: personal
+categories: [personal]
 ---
 
 Earlier this year I wrote [my last to-don't list][to-dont].
@@ -51,4 +51,4 @@ here's a list of things I hope I *will* get to do.
 [blue-hole]: https://en.wikipedia.org/wiki/Great_Blue_Hole
 [cape-scott]: https://bcparks.ca/cape-scott-park/
 [closing-time]: https://www.youtube.com/watch?v=xGytDsqkQY8
-[to-dont]: @root/2024/02/25/my-last-to-dont-list/
+[to-dont]: /2024/02/25/my-last-to-dont-list/

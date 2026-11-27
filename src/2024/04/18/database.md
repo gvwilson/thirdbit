@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 18: A Database"
 date: 2024-04-18
-category: technical-writing
+categories: [technical-writing]
 ---
 
 <blockquote>
@@ -26,13 +26,13 @@ but time, interest, and space all ran out;
 if there's ever a sequel to [this book][sdxpy],
 I hope that will be its first chapter.
 
-<img class="centered" src="@root/sdxpy/db/concept_map.svg" alt="Concept map for a database"/>
+<img class="centered" src="/sdxpy/db/concept_map.svg" alt="Concept map for a database"/>
 
 > Terms defined: block (of memory), compact (data or files), garbage collection, key-value store, log-structured database, null byte, page.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[sdxpy]: @root/sdxpy/
-[sdxpy_archive]: @root/sdxpy/archive/
-[sdxpy_db]: @root/sdxpy/db/
+[sdxpy]: /sdxpy/
+[sdxpy_archive]: /sdxpy/archive/
+[sdxpy_db]: /sdxpy/db/

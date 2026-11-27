@@ -1,7 +1,7 @@
 ---
 title: The Real Challenge
 date: 2018-08-12
-category: academia open-source opinion
+categories: [academia, open-source, opinion]
 ---
 
 A recent conversation with Toby Hodges reminded me of

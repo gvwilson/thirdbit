@@ -1,13 +1,12 @@
 ---
 title: Cherne
-template: page
 fiction: true
 ---
 
 <ol id="toc"></ol>
 
 <div class="centered">
-  <a href="@root/files/fiction/terrain.png"><img src="./terrain.png" width="80%" /></a>
+  <a href="/files/fiction/terrain.png"><img src="./terrain.png" width="80%" /></a>
 </div>
 
 <section markdown="1">

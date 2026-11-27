@@ -1,7 +1,7 @@
 ---
 title: What Changed?
 date: 2025-11-28
-category: programming
+categories: [programming]
 ---
 
 Your company brought in a new CEO,
@@ -12,13 +12,13 @@ When she plots the data quarter by quarter,
 she gets the following:
 
 <div class="center">
-  <img src="@root/files/2025/11/28/times-linear.svg" alt="linear-scale time plot" width="90%">
+  <img src="/files/2025/11/28/times-linear.svg" alt="linear-scale time plot" width="90%">
 </div>
 
 The change over time is easier to see when we scale the Y axis logarithmically:
 
 <div class="center">
-  <img src="@root/files/2025/11/28/times-log.svg" alt="log-scale time plot" width="90%">
+  <img src="/files/2025/11/28/times-log.svg" alt="log-scale time plot" width="90%">
 </div>
 
 The number of bugs taking more than 100 hours to close is clearly going up over time,

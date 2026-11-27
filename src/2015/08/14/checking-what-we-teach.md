@@ -1,7 +1,7 @@
 ---
 title: "Checking What We Teach"
 date: 2015-08-14
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Back in May,

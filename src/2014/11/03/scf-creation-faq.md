@@ -1,7 +1,7 @@
 ---
 title: "Software Carpentry Foundation: FAQ"
 date: 2014-11-03
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   As we announced two weeks ago,

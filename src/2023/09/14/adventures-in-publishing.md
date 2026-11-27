@@ -1,7 +1,7 @@
 ---
 title: "Adventures in Publishing"
 date: 2023-09-13
-category: aosa software-engineering technical-writing
+categories: [aosa, software-engineering, technical-writing]
 ---
 
 Years ago,
@@ -21,7 +21,7 @@ combined,
 which I guess goes to show that William Goldman was right:
 nobody knows anything.
 
-<img src="@root/files/2023/site-visitors.svg" alt="Site Visitors">
+<img src="/files/2023/site-visitors.svg" alt="Site Visitors">
 
 [aosa]: https://aosabook.org/
 [nwit]: https://neverworkintheory.org/

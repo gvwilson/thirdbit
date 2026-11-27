@@ -1,6 +1,5 @@
 ---
 title: "LLVM"
-template: "page"
 ---
 
 *by Chris Lattner*

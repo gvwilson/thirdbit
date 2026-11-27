@@ -1,7 +1,7 @@
 ---
 title: "Do These Tools Exist?"
 date: 2023-01-14
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
 I wrote several posts last year about why teaching or learning programming
@@ -17,7 +17,7 @@ I'd like to know if there's already a tool
 that will take two text files as input
 and produce the sort of side-by-side diff that many version control GUIs display:
 
-<img src="@root/files/2023/diff-lineup.svg" alt="side-by-side diff of text files" class="centered">
+<img src="/files/2023/diff-lineup.svg" alt="side-by-side diff of text files" class="centered">
 
 The catch is that the result must still be text that can be copied and pasted
 (and that can be accessed by screen readers and other accessibility aids),
@@ -36,7 +36,7 @@ Similarly,
 along with [memory diagram snapshots][memory-diagram],
 I'd like a tool that illustrates the execution order of a small snippet of code:
 
-<img src="@root/files/2023/sequence-of-steps.svg" alt="sequence of steps in code execution" class="centered">
+<img src="/files/2023/sequence-of-steps.svg" alt="sequence of steps in code execution" class="centered">
 
 I can create all these diagrams by hand,
 but (a) it takes a lot of time
@@ -46,10 +46,10 @@ and if I decide to change fonts or line styles I have to re-do *all* of them.
 If you have solutions,
 I'd be grateful if you would [reach out][email].
 
-[debuggable-explanations]: @root/2022/11/18/debuggable-explanations/
-[code-in-textbooks]: @root/2022/11/30/what-i-want-for-code-in-textbooks/
-[memory-diagram]: @root/2022/12/04/i-want-a-memory-diagram-generator/
-[third-dimension]: @root/2022/12/14/teaching-in-the-third-dimension/
-[explain-code]: @root/2022/12/28/ways-to-explain-code/
-[sdxjs]: @root/sdxjs/
+[debuggable-explanations]: /2022/11/18/debuggable-explanations/
+[code-in-textbooks]: /2022/11/30/what-i-want-for-code-in-textbooks/
+[memory-diagram]: /2022/12/04/i-want-a-memory-diagram-generator/
+[third-dimension]: /2022/12/14/teaching-in-the-third-dimension/
+[explain-code]: /2022/12/28/ways-to-explain-code/
+[sdxjs]: /sdxjs/
 [email]: mailto:gvwilson@third-bit.com

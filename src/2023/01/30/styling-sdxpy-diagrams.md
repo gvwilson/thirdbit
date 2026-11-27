@@ -1,7 +1,7 @@
 ---
 title: "Styling Diagrams for Software Design by Example"
 date: 2023-01-29
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
 I use [draw.io][draw_io] to create diagrams for my books.
@@ -10,7 +10,7 @@ and the sketch style pioneered by [rough.js][rough_js]
 because [people give more honest feedback on work that looks rough][t3_rough]:
 
 <div class="center">
-  <img src="@root/files/2023/backup_concept_map.svg" alt="Comic Sans and sketch style">
+  <img src="/files/2023/backup_concept_map.svg" alt="Comic Sans and sketch style">
 </div>
 
 I recently switched to the [Atkinson Hyperlegible][atkinson_font] font for this site
@@ -20,13 +20,13 @@ if I did the same.
 My options are to use Atkinson Hyperlegible with the sketch style:
 
 <div class="center">
-  <img src="@root/files/2023/rough_atkinson_export.svg" alt="Comic Sans and sketch style">
+  <img src="/files/2023/rough_atkinson_export.svg" alt="Comic Sans and sketch style">
 </div>
 
 or to use it with a smooth drawing style:
 
 <div class="center">
-  <img src="@root/files/2023/smooth_atkinson_export.svg" alt="Comic Sans and sketch style">
+  <img src="/files/2023/smooth_atkinson_export.svg" alt="Comic Sans and sketch style">
 </div>
 
 If you have a preference, please [let me know](mailto:gvwilson@third-bit.com).

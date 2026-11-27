@@ -1,7 +1,7 @@
 ---
 title: "Current Project List"
 date: 2021-09-27
-category: career
+categories: [career]
 ---
 
 I'm starting a new job as a software engineer with [Deep Genomics](https://www.deepgenomics.com/) next week.
@@ -11,10 +11,10 @@ but hope I'll be able to wrap up these side projects soon as well:
 - running workshops on Managing Research Software Projects
 
 - acting as client and product owner for some projects based on
-  [*Software Design by Example Using JavaScript*](@root/sdxjs/)
+  [*Software Design by Example Using JavaScript*](/sdxjs/)
   for Mike Hoye's software engineering course at the University of Toronto
 
-- finishing [*SDXJS*](@root/sdxjs/)
+- finishing [*SDXJS*](/sdxjs/)
   and its companion *Building Software Together*
 
 - finishing the paper "[Twelve Quick Tips for Software Design](https://github.com/gvwilson/12-design/)"
@@ -23,7 +23,7 @@ but hope I'll be able to wrap up these side projects soon as well:
 
 - co-authoring an update to "[Software Carpentry: Lessons Learned](https://f1000research.com/articles/3-62)"
 
-- publicizing [*Research Software Engineering with Python*](@root/py-rse/)
+- publicizing [*Research Software Engineering with Python*](/py-rse/)
 
 - writing at least two new posts a week on empirical software engineering research
   for [It Will Never Work in Theory](https://neverworkintheory.org/)

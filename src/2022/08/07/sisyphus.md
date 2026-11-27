@@ -1,7 +1,7 @@
 ---
 title: "The Sisyphus Test"
 date: 2022-08-07
-category: favorite opinion
+categories: [favorite, opinion]
 ---
 
 I believe that if you're serious about diversity, equity, and inclusivity
@@ -13,7 +13,7 @@ Similarly,
 I evaluate books and training on how to be a technical manager the same way:
 if you don't explicitly cover what to do when your boss or your boss's boss behaves badly,
 or pretend it can always be resolved by
-"[radical candor](@root/2018/11/24/afraid-of-change/)"
+"[radical candor](/2018/11/24/afraid-of-change/)"
 or some similar bullshit,
 you have failed your audience.
 

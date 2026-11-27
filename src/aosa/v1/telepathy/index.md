@@ -1,6 +1,5 @@
 ---
 title: "Telepathy"
-template: "page"
 ---
 
 *by Danielle Madeley*

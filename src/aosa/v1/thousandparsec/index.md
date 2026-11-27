@@ -1,6 +1,5 @@
 ---
 title: "Thousand Parsec"
-template: "page"
 ---
 
 *by Alan Laudicina and Aaron Mavrinac*

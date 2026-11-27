@@ -1,11 +1,10 @@
 ---
 title: "Controlled Release"
-template: page
 fiction: true
 ---
 
 <div align="center">
-<p><img src="@root/files/fiction/on-spec-winter-2007.jpg" alt="On Spec Winter 2007" /></p>
+<p><img src="/files/fiction/on-spec-winter-2007.jpg" alt="On Spec Winter 2007" /></p>
 <p>First published in <em>On Spec</em>, Winter 2007.</p>
 </div>
 

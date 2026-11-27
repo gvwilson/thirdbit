@@ -1,6 +1,5 @@
 ---
 title: "Not on the Shelves"
-template: page
 ---
 
 <div class="center" markdown="1">
@@ -161,5 +160,5 @@ please get in touch as well---I'd be happy to help if I can.
 [magic]: http://en.wikipedia.org/wiki/Sympathetic_magic
 [ms]: https://www.oreilly.com/library/view/making-software/9780596808310/
 [rsepy]: https://merely-useful.tech/py-rse/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/

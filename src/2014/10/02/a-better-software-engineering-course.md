@@ -1,7 +1,7 @@
 ---
 title: "A Better Software Engineering Course"
 date: 2014-10-02
-category: education software-engineering proposal
+categories: [education, software-engineering, proposal]
 ---
 <p>
   I've taught several university courses on software engineering over the years,

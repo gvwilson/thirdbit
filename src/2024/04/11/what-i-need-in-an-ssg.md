@@ -1,7 +1,7 @@
 ---
 title: "What I Need in a Static Site Generator"
 date: 2024-04-11
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
 I want to create lessons and books rather than blogs,
@@ -101,4 +101,4 @@ here are some of the things I need:
 [mccole]: https://github.com/gvwilson/mccole
 [pybtex]: https://pypi.org/project/pybtex/
 [roc-book]: https://github.com/roc-lang/book-of-examples/
-[sdxpy]: @root/sdxpy/
+[sdxpy]: /sdxpy/

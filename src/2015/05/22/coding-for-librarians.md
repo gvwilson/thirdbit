@@ -1,7 +1,7 @@
 ---
 title: "Coding for Librarians"
 date: 2015-05-22
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   <a href="http://andromedayelton.com">Andromeda Yelton</a>

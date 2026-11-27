@@ -1,7 +1,7 @@
 ---
 title: "What Every Community Needs"
 date: 2020-09-01
-category: technical-writing
+categories: [technical-writing]
 ---
 
 Yesterday I wrote that every project should make its governance discoverable.
@@ -20,4 +20,4 @@ Here are a few other things that would help programming communities:
 Please [let me know](mailto:gvwilson@third-bit.com) what else is on your list:
 I'm always grateful for pointers.
 
-[concept-maps]: @root/ideas/concept-maps/
+[concept-maps]: /ideas/concept-maps/

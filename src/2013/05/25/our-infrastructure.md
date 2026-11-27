@@ -1,7 +1,7 @@
 ---
 title: Our Infrastructure
 date: 2013-05-25
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   As described in these posts from

@@ -1,7 +1,7 @@
 ---
 title: "Ada Initiative's Ally Skills Workshop"
 date: 2015-04-25
-category: diversity
+categories: [diversity]
 ---
 <p>
   The <a href="https://adainitiative.org/">Ada Initiative</a>

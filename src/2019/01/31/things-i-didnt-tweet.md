@@ -1,7 +1,7 @@
 ---
 title: "Things I Didn't Tweet This Month"
 date: 2019-01-31
-category: noticed
+categories: [noticed]
 ---
 
 -   "I did then what I knew how to do. Now that I know better, I do better." - Maya Angelou
@@ -63,4 +63,4 @@ category: noticed
 
 -   Coincidence? Perhaps:
 
-<p><a href="@root/files/2019/01/correlation.png"><img src="@root/files/2019/01/correlation.png" width="80%" alt="Correlation"></a></p>
+<p><a href="/files/2019/01/correlation.png"><img src="/files/2019/01/correlation.png" width="80%" alt="Correlation"></a></p>

@@ -1,6 +1,5 @@
 ---
 title: "It Will Never Work in Theory"
-template: page
 ---
 
 From 2011 to 2023,

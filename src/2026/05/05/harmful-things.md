@@ -1,7 +1,7 @@
 ---
 title: "The Psychology of Building Harmful Things"
 date: 2026-05-05
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In September and October 2021,
@@ -138,7 +138,7 @@ When the metrics that determine whether a career succeeds
 are the same metrics that produce harm,
 most people will find ways to make peace with the harm.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Arendt2006">Arendt2006</span>
 :   Hannah Arendt:
@@ -176,4 +176,4 @@ most people will find ways to make peace with the harm.
     1996,
     978-0226851754.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

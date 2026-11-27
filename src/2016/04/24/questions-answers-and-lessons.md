@@ -1,7 +1,7 @@
 ---
 title: "Questions, Answers, and Lessons"
 date: 2016-04-24
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   While working on an outline of
@@ -148,11 +148,11 @@ category: software-carpentry
   I haven't produced anything better than this:
 </p>
 <p>
-  <a href="@root/files/2016/04/design-01.svg"><img src="@root/files/2016/04/design-01.svg" width="80%" alt="Questions, Answers, and Lessons" class="centered"></a>
+  <a href="/files/2016/04/design-01.svg"><img src="/files/2016/04/design-01.svg" width="80%" alt="Questions, Answers, and Lessons" class="centered"></a>
 </p>
 <p>
   (You can click on the image to see the full thing,
-  or <a href="@root/files/2016/04/design-01.gv">look here</a> for the GraphViz source:
+  or <a href="/files/2016/04/design-01.gv">look here</a> for the GraphViz source:
   run <code>dot -Tsvg design-01.gv &gt; design-01.svg</code> to regenerate the SVG.
   Note that I've added a fourth column to the graph to show the half-day modules within each lesson,
   primarily to give a sense of how much time would be devoted to what.)

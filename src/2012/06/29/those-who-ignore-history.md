@@ -1,7 +1,7 @@
 ---
 title: "That Seems Simple to Me"
 date: 2012-06-29
-category: career humor
+categories: [career, humor]
 ---
 <strong>1997</strong>
 

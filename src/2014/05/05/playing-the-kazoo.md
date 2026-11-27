@@ -1,7 +1,7 @@
 ---
 title: "Playing the Kazoo"
 date: 2014-05-05
-category: software-carpentry opinion
+categories: [software-carpentry, opinion]
 ---
 <p>
   Yesterday,
@@ -17,7 +17,7 @@ category: software-carpentry opinion
     Suppose you have a processing pipeline with three stages:
   </p>
   <p>
-    <img src="@root/files/2012/03/pipeline.png" class="centered">
+    <img src="/files/2012/03/pipeline.png" class="centered">
   </p>
   <p>
     Each stage takes one second to run; what's its overall performance?
@@ -27,7 +27,7 @@ category: software-carpentry opinion
     Inverting those numbers, its rate is 1/3 result per second for one piece of data, 1/2 result/sec for two, etc.:
   </p>
   <p>
-    <img src="@root/files/2012/03/curve.png" class="centered">
+    <img src="/files/2012/03/curve.png" class="centered">
   </p>
   <p>
     Any pipeline's curve can be characterized by <em>r<sub>&infin;</sub></em>,
@@ -48,7 +48,7 @@ category: software-carpentry opinion
     In fact, our real challenge is that learners' performance over time actually looks like this:
   </p>
   <p>
-    <img src="@root/files/2012/03/final.png" class="centered">
+    <img src="/files/2012/03/final.png" class="centered">
   </p>
   <p id="glass-law">
     That dip is due to Glass's Law: every innovation initially slows you down.

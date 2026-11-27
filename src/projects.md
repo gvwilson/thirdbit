@@ -1,6 +1,5 @@
 ---
 title: "Student Projects"
-template: "page"
 ---
 I have always enjoyed supervising undergraduate capstone projects.
 If you're interested in doing any of these,
@@ -100,17 +99,17 @@ Research Software Engineering Retrospective
 [chart.xkcd]: https://github.com/gvwilson/chart.xkcd/
 [curious-duck]: https://sim.curiousduck.io/
 [dafny]: https://dafny.org/
-[dafny-io]: @root/2026/09/20/io-for-sd/
+[dafny-io]: /2026/09/20/io-for-sd/
 [email]: mailto:gvwilson@third-bit.com
 [frml]: https://github.com/gvwilson/frml/
 [gleam]: https://gleam.run/
 [good-enough]: https://doi.org/10.1371/journal.pcbi.1005510
 [jorma]: https://github.com/gvwilson/jorma
-[legible]: @root/2026/11/13/rationalizing-the-command-line/
-[sdxpy]: @root/sdxpy/
+[legible]: /2026/11/13/rationalizing-the-command-line/
+[sdxpy]: /sdxpy/
 [stardew]: https://www.stardewvalley.net/
 [tower-defense]: https://en.wikipedia.org/wiki/Tower_defense
-[unbreak]: @root/unbreak/
-[unbreak-complex]: @root/2026/11/10/intermediate-debugging-examples/
+[unbreak]: /unbreak/
+[unbreak-complex]: /2026/11/10/intermediate-debugging-examples/
 [wbe]: https://browser.engineering/
 [xkcd]: https://xkcd.com/

@@ -1,7 +1,7 @@
 ---
 title: "Labels for Technical Writing Projects"
 date: 2024-09-12
-category: technical-writing
+categories: [technical-writing]
 ---
 
 *(Originally posted in the [rOpenSci blog][ropensci]—my thanks to [Yanina Bellini Saibene][yanina] for editing.)*
@@ -120,7 +120,7 @@ if you'd like to start a conversation.
 
 [cc]: https://creativecommons.org/
 [conventional]: https://www.conventionalcommits.org/
-[labels-1]: @root/2024/03/07/labels/
+[labels-1]: /2024/03/07/labels/
 [ropensci]: https://ropensci.org/blog/2024/09/12/labels-writing-projects/
 [sdxpy]: https://third-bit.com/sdxpy/
 [sql-tutorial-license]: https://github.com/gvwilson/sql-tutorial/blob/main/LICENSE.md

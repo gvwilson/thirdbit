@@ -1,7 +1,7 @@
 ---
 title: "Online Instructor Training Revisited"
 date: 2015-05-19
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We have now run instructor training in three formats:

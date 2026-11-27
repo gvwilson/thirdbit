@@ -1,10 +1,10 @@
 ---
 title: "Online Teaching Setup"
 date: 2019-03-30
-category: education
+categories: [education]
 ---
 
-As [I mentioned last week](@root/2019/03/20/educational-paramedics/),
+As [I mentioned last week](/2019/03/20/educational-paramedics/),
 a colleague and I have been teaching
 [RStudio's instructor training and certification](https://blog.rstudio.com/2019/02/28/rstudio-instructor-training/) online,
 and I'm pretty pleased with our setup:
@@ -103,4 +103,4 @@ if you want to learn further,
 learn together.
 I'm pretty excited to have the chance to explore ways of helping people do that.
 
-<img src="@root/files/2019/03/minecraft.png" alt="Minecraft" width="80%" class="centered">
+<img src="/files/2019/03/minecraft.png" alt="Minecraft" width="80%" class="centered">

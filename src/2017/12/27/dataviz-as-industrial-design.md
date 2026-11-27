@@ -1,11 +1,11 @@
 ---
 title: "Data Visualization as Industrial Design"
 date: 2017-12-27
-category: data-science opinion
+categories: [data-science, opinion]
 ---
 
 I've had some interesting discussions by email since posting my article about
-[software engineering and industrial design](@root/2017/12/17/consider-the-bicycle/).
+[software engineering and industrial design](/2017/12/17/consider-the-bicycle/).
 A couple of them have asked where they could learn more,
 but unfortunately,
 I don't have much to offer.

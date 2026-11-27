@@ -1,6 +1,5 @@
 ---
 title: "Moodle"
-template: "page"
 ---
 
 *by Tim Hunt*

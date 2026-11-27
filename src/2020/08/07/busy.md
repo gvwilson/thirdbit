@@ -1,7 +1,7 @@
 ---
 title: "Hi Greg, It's Your Conscience Speaking"
 date: 2020-08-07
-category: retro
+categories: [retro]
 ---
 
 *Hey Greg.*
@@ -24,7 +24,7 @@ Did I mention that [*Teaching Tech Together*](https://teachtogether.tech) is bei
 
 I'm not able to contribute, but it's great to see, and I've been helping with LaTeX and other stuff.
 Oh, and we're about to deliver
-[the book on research software engineering](@root/py-rse/)—it
+[the book on research software engineering](/py-rse/)—it
 should go to the publisher some time in the next few weeks.
 
 *Congratulations!*

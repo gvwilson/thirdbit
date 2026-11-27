@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example"
 date: 2022-10-24
-category: technical-writing
+categories: [technical-writing]
 ---
 
 The (hopefully) final version of

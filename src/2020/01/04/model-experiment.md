@@ -1,7 +1,7 @@
 ---
 title: "A Model Experiment"
 date: 2020-01-04
-category: software-engineering proposal
+categories: [software-engineering, proposal]
 ---
 
 A couple of years ago,
@@ -10,7 +10,7 @@ is actually a better way to manage software projects than throwing files in a sh
 or emailing them around.
 I *think* it is,
 but [dentists were wrong about flossing](https://www.bbc.com/news/health-36962667),
-and as I said in [that earlier post](@root/2018/03/13/base-case-for-empirical-software-engineering/),
+and as I said in [that earlier post](/2018/03/13/base-case-for-empirical-software-engineering/),
 designing an experiment to assess the value of version control
 would force us to be explicit about how we're measuring the productivity benefits of software tools and practices.
 

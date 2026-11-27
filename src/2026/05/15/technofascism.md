@@ -1,7 +1,7 @@
 ---
 title: "Technofascism"
 date: 2026-05-15
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In July 2016, Peter Thiel walked onto the stage at the Republican National Convention 
@@ -146,7 +146,7 @@ Every authoritarian movement tells this story;
 what makes their version distinctive the fact that
 much of the world's communication takes place through platforms they control.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Andreessen2023">Andreessen2023</span>
 :   Marc Andreessen:
@@ -176,4 +176,4 @@ much of the world's communication takes place through platforms they control.
     2024,
     [10.5210/fm.v29i4.13636](https://doi.org/10.5210/fm.v29i4.13636 ).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

@@ -1,6 +1,5 @@
 ---
 title: "Diversity"
-template: category_page
 category_key: diversity
 ---
 

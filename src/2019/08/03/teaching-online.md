@@ -1,7 +1,7 @@
 ---
 title: "Teaching Online"
 date: 2019-08-03
-category: education
+categories: [education]
 ---
 
 > I think that our grandchildren will probably regard the distinction we make
@@ -10,11 +10,11 @@ category: education
 >
 > —William Gibson
 
-My last post promised one about [teaching online](@root/2019/07/27/doing-good-and-getting-paid/),
+My last post promised one about [teaching online](/2019/07/27/doing-good-and-getting-paid/),
 so here goes:
 
 1.  **It's not about in-person vs. online: it's about active teaching vs. passive teaching.**
-    [Active teaching](@root/2019/05/26/active-teaching/)
+    [Active teaching](/2019/05/26/active-teaching/)
     occurs when the instructor modifies lesson content, pace, and delivery
     based on real-time feedback from learners.
     Videos and scripted slides recited word for word are passive;

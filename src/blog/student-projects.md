@@ -1,6 +1,5 @@
 ---
 title: "Student Projects"
-template: category_page
 category_key: student-projects
 ---
 

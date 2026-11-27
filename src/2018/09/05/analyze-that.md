@@ -1,7 +1,7 @@
 ---
 title: "Analyze That!"
 date: 2018-09-05
-category: education research
+categories: [education, research]
 ---
 
 We are conducting a study to find out what questions people who teach computing

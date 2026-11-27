@@ -1,7 +1,7 @@
 ---
 title: "Building a Book"
 date: 2023-03-12
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
 In response to a question about [today's first post][rethinking],
@@ -76,8 +76,8 @@ and so far it's hurting less than any of the others.
 [nikola]: https://www.getnikola.com/
 [paged]: https://pagedjs.org/
 [pelican]: https://getpelican.com/
-[py-rse]: @root/py-rse/
+[py-rse]: /py-rse/
 [quarto]: https://quarto.org/docs/books/
-[rethinking]: @root/2023/03/12/rethinking-design-examples/
-[sdxjs]: @root/sdxjs/
+[rethinking]: /2023/03/12/rethinking-design-examples/
+[sdxjs]: /sdxjs/
 [sphinx]: https://www.sphinx-doc.org/

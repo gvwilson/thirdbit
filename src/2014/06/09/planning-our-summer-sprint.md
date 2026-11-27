@@ -1,7 +1,7 @@
 ---
 title: "Planning Our Summer Sprint"
 date: 2014-06-09
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   As a warm-up for our lab meeting on June 26,

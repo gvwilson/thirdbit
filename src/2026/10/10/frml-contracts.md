@@ -1,7 +1,7 @@
 ---
 title: "Contracts in Frml"
 date: 2026-10-10
-category: education software-engineering
+categories: [education, software-engineering]
 ---
 The [first post][frml-intro] in this series introduced [Frml][frml],
 a little procedural language I created
@@ -276,5 +276,5 @@ fn g() -> Bool
 ```
 
 [frml]: https://gvwilson.github.io/frml
-[frml-intro]: @root/2026/10/05/frml-intro/
-[frml-scalar]: @root/2026/10/08/frml-scalar/
+[frml-intro]: /2026/10/05/frml-intro/
+[frml-scalar]: /2026/10/08/frml-scalar/

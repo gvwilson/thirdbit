@@ -1,7 +1,7 @@
 ---
 title: "Announcing 2015 Steering Committee"
 date: 2015-01-31
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   The election for the Software Carpentry Foundation's Steering Committee
@@ -11,39 +11,39 @@ category: software-carpentry
 </p>
 <div class="row">
   <div class="col-3 center">
-    <img src="@root/files/swc/davis_m.jpg" alt="Matt Davis" class="centered">
+    <img src="/files/swc/davis_m.jpg" alt="Matt Davis" class="centered">
     <br>
     Matt Davis
   </div>
   <div class="col-3 center">
-    <img src="@root/files/swc/chuang-howe_a.jpg" alt="Adina Howe" class="centered">
+    <img src="/files/swc/chuang-howe_a.jpg" alt="Adina Howe" class="centered">
     <br>
     Adina Howe
   </div>
   <div class="col-3 center">
-    <img src="@root/files/swc/huff_k.png" alt="Katy Huff" class="centered">
+    <img src="/files/swc/huff_k.png" alt="Katy Huff" class="centered">
     <br>
     Katy Huff
   </div>
   <div class="col-3 center">
-    <img src="@root/files/swc/lagesen_k.jpg" alt="Karin Lagesen" class="centered">
+    <img src="/files/swc/lagesen_k.jpg" alt="Karin Lagesen" class="centered">
     <br>
     Karin Lagesen
   </div>
 </div>
 <div class="row">
   <div class="col-3 center">
-    <img src="@root/files/swc/pawlik_a.jpg" alt="Aleksandra Pawlik" class="centered">
+    <img src="/files/swc/pawlik_a.jpg" alt="Aleksandra Pawlik" class="centered">
     <br>
     Aleksandra Pawlik
   </div>
   <div class="col-3 center">
-    <img src="@root/files/swc/silva_raniere.jpg" alt="Raniere Silva" class="centered">
+    <img src="/files/swc/silva_raniere.jpg" alt="Raniere Silva" class="centered">
     <br>
     Raniere Silva
   </div>
   <div class="col-3 center">
-    <img src="@root/files/swc/williams_jason.jpg" alt="Jason Williams" class="centered">
+    <img src="/files/swc/williams_jason.jpg" alt="Jason Williams" class="centered">
     <br>
     Jason Williams
   </div>
@@ -94,7 +94,7 @@ category: software-carpentry
   we taught our 10,000<sup>th</sup> learner:
 </p>
 <p>
-  <img src="@root/files/2015/01/enrolment-2015-01.png" alt="Enrolment 2011-2015" class="centered">
+  <img src="/files/2015/01/enrolment-2015-01.png" alt="Enrolment 2011-2015" class="centered">
 </p>
 <p>
   so our biggest thanks to out to the instructors,

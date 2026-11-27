@@ -1,7 +1,7 @@
 ---
 title: "Carpentry For Everyone"
 date: 2017-11-05
-category: opinion software-carpentry
+categories: [opinion, software-carpentry]
 ---
 
 *Update: [this post from Terry McGlynn][mcglynn]

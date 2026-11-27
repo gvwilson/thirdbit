@@ -1,7 +1,7 @@
 ---
 title: "Whatever Happened to TidyBlocks?"
 date: 2021-07-22
-category: data-science open-source retro student-projects
+categories: [data-science, open-source, retro, student-projects]
 ---
 
 TidyBlocks is a Scratch-like tool for doing basic data science.
@@ -29,7 +29,7 @@ and after watching my daughter plod through their school's "data literacy" modul
 I think we need something better.
 I hope someone, some day, will find a way to make it happen.
 
-<img src="@root/files/2021/tidyblocks-screenshot.png" alt="TidyBlocks" class="centered" width="80%">
+<img src="/files/2021/tidyblocks-screenshot.png" alt="TidyBlocks" class="centered" width="80%">
 
 [blockly]: https://developers.google.com/blockly/
 [gans-maya]: https://maya.rbind.io/

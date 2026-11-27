@@ -1,7 +1,7 @@
 ---
 title: "University of Washington Becomes Software Carpentry Partner"
 date: 2015-02-03
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We are very pleased to announce that the
@@ -10,7 +10,7 @@ category: software-carpentry
   has become a partner of the Software Carpentry Foundation.
 </p>
 <p>
-  <img src="@root/files/swc/uw-escience.png" alt="eScience Institute, University of Washington" class="centered">
+  <img src="/files/swc/uw-escience.png" alt="eScience Institute, University of Washington" class="centered">
 </p>
 <p>
   Since its creation in 2008,

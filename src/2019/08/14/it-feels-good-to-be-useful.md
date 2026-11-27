@@ -1,7 +1,7 @@
 ---
 title: "It Feels Good to be Useful"
 date: 2019-08-14
-category: community open-source
+categories: [community, open-source]
 ---
 
 <em>

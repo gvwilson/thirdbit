@@ -1,6 +1,5 @@
 ---
 title: "Career"
-template: category_page
 category_key: career
 ---
 

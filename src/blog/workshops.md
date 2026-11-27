@@ -1,6 +1,5 @@
 ---
 title: "Workshops"
-template: category_page
 category_key: workshops
 ---
 

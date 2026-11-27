@@ -1,7 +1,7 @@
 ---
 title: "Promo Code"
 date: 2024-03-14
-category: technical-writing
+categories: [technical-writing]
 ---
 
 The Python version of [*Software Design by Example*][sdxpy] will be out Real Soon:
@@ -13,12 +13,12 @@ All royalties will go to support the [Red Door Family Shelter][red-door] in Toro
 
 <div class="row">
   <div class="col-6 center">
-    <img src="@root/files/2023/sdxpy-cover-2023-11-29.png" alt="SDXPY cover" width="80%">
+    <img src="/files/2023/sdxpy-cover-2023-11-29.png" alt="SDXPY cover" width="80%">
   </div>
   <div class="col-6 center">
-    <img src="@root/files/2024/sdxpy-promo.jpg" alt="SDXPY promo" width="80%">
+    <img src="/files/2024/sdxpy-promo.jpg" alt="SDXPY promo" width="80%">
   </div>
 </div>
 
 [red-door]: https://www.reddoorshelter.ca/
-[sdxpy]: @root/sdxpy/
+[sdxpy]: /sdxpy/

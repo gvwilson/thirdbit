@@ -1,6 +1,5 @@
 ---
 title: "MediaWiki"
-template: "page"
 ---
 
 *by Sumana Harihareswara and Guillaume Paumier*

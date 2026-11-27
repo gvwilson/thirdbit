@@ -1,6 +1,5 @@
 ---
 title: "Conferences"
-template: category_page
 category_key: conferences
 ---
 

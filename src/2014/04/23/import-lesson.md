@@ -1,7 +1,7 @@
 ---
 title: "Import Lesson"
 date: 2014-04-23
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   <a href="http://lorenabarba.com">Lorena Barba</a> has done it again.

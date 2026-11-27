@@ -1,7 +1,7 @@
 ---
 title: "Teaching Workshop in September 2024"
 date: 2024-08-21
-category: community education
+categories: [community, education]
 ---
 
 I am planning to run a [Teaching Tech Together][t3] workshop online in September 2024.

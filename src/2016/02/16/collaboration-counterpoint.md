@@ -1,7 +1,7 @@
 ---
 title: "A Counterpoint to Collaborative Lesson Design"
 date: 2016-02-16
-category: education open-source
+categories: [education, open-source]
 ---
 Discussion of our proposed lesson on
 on modern scientific authoring

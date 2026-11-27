@@ -1,11 +1,10 @@
 ---
 title: "Still"
-template: page
 fiction: true
 ---
 
 <div align="center">
-<p><img src="@root/files/fiction/on-spec-summer-2010.png" alt="On Spec Summer 2010" /></p>
+<p><img src="/files/fiction/on-spec-summer-2010.png" alt="On Spec Summer 2010" /></p>
 <p>First published in <em>On Spec</em>, Summer 2010.</p>
 </div>
 

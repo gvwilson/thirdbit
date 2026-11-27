@@ -1,7 +1,7 @@
 ---
 title: "Plus Ça Change"
 date: 2015-09-26
-category: retro software-carpentry
+categories: [retro, software-carpentry]
 ---
 I gave this talk at SciPy'06.
 A few things have changed since then,
@@ -20,14 +20,14 @@ and another two years after that before I started taking it seriously.
 
 ## Selling Python to Scientists<br>or<br>What I've Learned from Software Carpentry
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb00.png">
+<img class="center" src="/files/2015/09/scipy06/thumb00.png">
 
 -   Copyright &copy; 2006 Gregory V. Wilson.
 -   This presentation may be freely used and distributed with attribution.
 
 ## Plus Ça Change…
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb01.png">
+<img class="center" src="/files/2015/09/scipy06/thumb01.png">
 
 <p>
   Software engineering for science has to address three fundamental issues: (i) dealing with datasets that are large in size, number, and variations; (ii) construction of new algorithms to perform novel analyses and syntheses; and (iii) sharing of assets across wide and diverse communities.
@@ -39,7 +39,7 @@ and another two years after that before I started taking it seriously.
 
 ## The State of Play
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb02.png">
+<img class="center" src="/files/2015/09/scipy06/thumb02.png">
 
 -   Most computational "science" isn't
     -   Not reproducible
@@ -50,7 +50,7 @@ and another two years after that before I started taking it seriously.
 
 ## Productivity? Tell Me More…
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb03.png">
+<img class="center" src="/files/2015/09/scipy06/thumb03.png">
 
 -   Luckily, computational scientists *do* care about getting more done
 -   The best way to improve productivity is to improve quality
@@ -60,7 +60,7 @@ and another two years after that before I started taking it seriously.
 
 ## You Can't Sell a Language
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb04.png">
+<img class="center" src="/files/2015/09/scipy06/thumb04.png">
 
 -   "Python makes programming easy!"
     -   s/Python/OOP/
@@ -72,7 +72,7 @@ and another two years after that before I started taking it seriously.
 
 ## What Are Their Problems?
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb05.png">
+<img class="center" src="/files/2015/09/scipy06/thumb05.png">
 
 -   They don't know how to program
     -   But many of them think they do
@@ -85,7 +85,7 @@ and another two years after that before I started taking it seriously.
 
 ## Timing, Timing, Timing
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb06.png">
+<img class="center" src="/files/2015/09/scipy06/thumb06.png">
 
 -   Best (only?) time to teach scientists something new is in grad school
     -   They're in for the long haul, so investment makes sense
@@ -95,7 +95,7 @@ and another two years after that before I started taking it seriously.
 
 ## … Version Control
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb07.png">
+<img class="center" src="/files/2015/09/scipy06/thumb07.png">
 
 -   Grad students don't use it
     -   Because their supervisors don't
@@ -106,7 +106,7 @@ and another two years after that before I started taking it seriously.
 
 ## … Build
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb08.png">
+<img class="center" src="/files/2015/09/scipy06/thumb08.png">
 
 -   Repeatable builds are the second most important part of any project
 -   But Make, Ant, and IDE-specific builders are too well established
@@ -116,7 +116,7 @@ and another two years after that before I started taking it seriously.
 
 ## … Data Crunching
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb09.png">
+<img class="center" src="/files/2015/09/scipy06/thumb09.png">
 
 -   Python shines here
     -   RE, XML, and DB are all solid
@@ -128,7 +128,7 @@ and another two years after that before I started taking it seriously.
 
 ## … Prototyping and GUIs
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb10.png">
+<img class="center" src="/files/2015/09/scipy06/thumb10.png">
 
 -   Rapid prototyping?
     -   Hard to compete with MATLAB, etc.
@@ -140,7 +140,7 @@ and another two years after that before I started taking it seriously.
 
 ## ? Testing
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb11.png">
+<img class="center" src="/files/2015/09/scipy06/thumb11.png">
 
 -   Python *ought* to shine here
     -   unittest, doctest, Nose, …
@@ -152,7 +152,7 @@ and another two years after that before I started taking it seriously.
 
 ## … Design
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb12.png">
+<img class="center" src="/files/2015/09/scipy06/thumb12.png">
 
 -   Teach 'em how to build stuff
     -   Class design
@@ -163,7 +163,7 @@ and another two years after that before I started taking it seriously.
 
 ## Testing Revisited
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb13.png">
+<img class="center" src="/files/2015/09/scipy06/thumb13.png">
 
 -   We *can* teach them how to test, even if they can't test the things that matter to them most
     -   String I/O instead of temporary files
@@ -174,7 +174,7 @@ and another two years after that before I started taking it seriously.
 
 ## … Process
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb14.png">
+<img class="center" src="/files/2015/09/scipy06/thumb14.png">
 
 -   Stick to process-with-a-small-p
     -   "Inception iterations" and "continuous refactoring" will close people's ears
@@ -184,7 +184,7 @@ and another two years after that before I started taking it seriously.
 
 ## Portal (n): a gateway…
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb15.png">
+<img class="center" src="/files/2015/09/scipy06/thumb15.png">
 
 -   I used to think that scientists wouldn't care what their project portal was written in
     -   They see the web, not the CGI
@@ -195,7 +195,7 @@ and another two years after that before I started taking it seriously.
 
 ## CS 101: The Final Frontier
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb16.png">
+<img class="center" src="/files/2015/09/scipy06/thumb16.png">
 
 -   Java 101 isn't appropriate for scientists
     -   C++ as a first language? Brr…
@@ -207,7 +207,7 @@ and another two years after that before I started taking it seriously.
 
 ## Thank You
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb17.png">
+<img class="center" src="/files/2015/09/scipy06/thumb17.png">
 
 -   Python Software Foundation
 -   Enthought
@@ -216,7 +216,7 @@ and another two years after that before I started taking it seriously.
 
 ## Favorites
 
-<img class="center" src="@root/files/2015/09/scipy06/thumb18.png">
+<img class="center" src="/files/2015/09/scipy06/thumb18.png">
 
 -   Clark: *Pragmatic Project Automation*
 -   Doar: *Practical Development Environments*

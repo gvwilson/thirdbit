@@ -1,7 +1,7 @@
 ---
 title: "Three Outlines"
 date: 2026-06-29
-category: fiction
+categories: [fiction]
 ---
 
 I'm currently making a few last changes to the third book in this series and trying to find an agent who will handle them. If you have middle-graders who would be interested in reading them and giving me feedback, please [give me a shout](mailto:gvwilson@third-bit.com).

@@ -1,5 +1,4 @@
 ---
-template: page
 title: "Dr. Greg Wilson"
 ---
 

@@ -1,31 +1,31 @@
 ---
 title: "What We Owe the Future"
 date: 2026-06-15
-category: humanities-writing
+categories: [humanities-writing]
 ---
 <div class="callout" markdown="1">
 
 *These posts are Version 2 of this material.
 Please [email me](mailto:gvwilson@third-bit.com?subject=SDGC) with feedback.*
 
-1.  [Sex and Drugs and Guns and Code Restart](@root/2026/06/08/sex-and-drugs-and-guns-and-code-restart/)
-1.  [A Little Psychology](@root/2026/06/09/a-little-psychology/)
-1.  [How We Got Here](@root/2026/06/09/how-we-got-here/)
-1.  [More Psychology](@root/2026/06/10/more-psychology/)
-1.  [When the Model is the Harm](@root/2026/06/11/harmful-models/)
-1.  [Privacy, Power, and the Self](@root/2026/06/12/privacy/)
-1.  [Who Gets What and Why](@root/2026/06/13/who-gets-what-and-why/)
-1.  [More Analogies](@root/2026/06/14/more-analogies/)
-1.  [What We Owe the Future](@root/2026/06/15/what-we-owe-the-future/)
-1.  [Regulation Works](@root/2026/06/16/regulation-works/)
-1.  [How Change Happens](@root/2026/06/17/how-change/)
-1.  [AI Happens](@root/2026/06/18/ai-happens/)
+1.  [Sex and Drugs and Guns and Code Restart](/2026/06/08/sex-and-drugs-and-guns-and-code-restart/)
+1.  [A Little Psychology](/2026/06/09/a-little-psychology/)
+1.  [How We Got Here](/2026/06/09/how-we-got-here/)
+1.  [More Psychology](/2026/06/10/more-psychology/)
+1.  [When the Model is the Harm](/2026/06/11/harmful-models/)
+1.  [Privacy, Power, and the Self](/2026/06/12/privacy/)
+1.  [Who Gets What and Why](/2026/06/13/who-gets-what-and-why/)
+1.  [More Analogies](/2026/06/14/more-analogies/)
+1.  [What We Owe the Future](/2026/06/15/what-we-owe-the-future/)
+1.  [Regulation Works](/2026/06/16/regulation-works/)
+1.  [How Change Happens](/2026/06/17/how-change/)
+1.  [AI Happens](/2026/06/18/ai-happens/)
 
-[Bibliography](@root/2026/04/13/a-bibliography/)
+[Bibliography](/2026/04/13/a-bibliography/)
 &middot;
-[Glossary](@root/2026/05/20/glossary/)
+[Glossary](/2026/05/20/glossary/)
 &middot;
-[A Note on LLMS](@root/2026/05/11/a-note-on-llms/)
+[A Note on LLMS](/2026/05/11/a-note-on-llms/)
 
 </div>
 

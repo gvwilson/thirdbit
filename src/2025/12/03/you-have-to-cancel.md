@@ -1,7 +1,7 @@
 ---
 title: You Have to Cancel
 date: 2025-12-03
-category: programming
+categories: [programming]
 ---
 
 It has taken me almost three hours to answer [my earlier question][sturdiness] about [SimPy][simpy],
@@ -360,4 +360,4 @@ Meanwhile,
 I can now get back to playing with the impact of rework fractions on throughput.
 
 [simpy]: https://simpy.readthedocs.io/
-[sturdiness]: @root/2025/12/03/in-search-of-sturdiness/
+[sturdiness]: /2025/12/03/in-search-of-sturdiness/

@@ -1,6 +1,5 @@
 ---
 title: "Education"
-template: category_page
 category_key: education
 ---
 

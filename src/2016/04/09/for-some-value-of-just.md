@@ -1,7 +1,7 @@
 ---
 title: "For Some Value of 'Just'"
 date: 2016-04-09
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   One of the cardinal rules of Software Carpentry is

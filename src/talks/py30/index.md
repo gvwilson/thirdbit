@@ -1,6 +1,5 @@
 ---
 title: "Thirty Years of Python"
-template: slides
 date: "2026-02-19"
 ---
 
@@ -161,7 +160,7 @@ while True:
 
 <div align="center">
   <h2>Thank You</h2>
-  <p><img src="@root/files/cv/gvwilson-gage-2019.png" width="40%"></p>
+  <p><img src="/files/cv/gvwilson-gage-2019.png" width="40%"></p>
   <p><a href="http://third-bit.com">Greg Wilson</a></p>
   <p><a href="mailto:gvwilson@third-bit.com">gvwilson@third-bit.com</a></p>
   <p><a href="http://third-bit.com/talks/py30/">http://third-bit.com/talks/py30/</a></p>

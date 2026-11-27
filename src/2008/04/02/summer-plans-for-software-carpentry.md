@@ -1,11 +1,11 @@
 ---
 title: "Summer Plans for Software Carpentry"
 date: 2008-04-02
-category: software-carpentry
+categories: [software-carpentry]
 ---
 The Software Carpentry site is still getting a lot of traffic, despite my neglect:
 
-<img src="@root/files/2008/04/usage.png" alt="Site Usage" class="centered">
+<img src="/files/2008/04/usage.png" alt="Site Usage" class="centered">
 
 This summer, I'd like to:
 <ol>

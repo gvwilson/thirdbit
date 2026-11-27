@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example (Python edition) Now in Beta"
 date: 2023-07-12
-category: technical-writing
+categories: [technical-writing]
 ---
 
 The first beta version of

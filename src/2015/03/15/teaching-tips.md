@@ -1,7 +1,7 @@
 ---
 title: "Teaching Tips"
 date: 2015-03-15
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Last week's post on what's in your bag

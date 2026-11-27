@@ -1,7 +1,7 @@
 ---
 title: "Accessibility Improvements"
 date: 2026-03-24
-category: open-source programming
+categories: [open-source, programming]
 ---
 
 I've made some improvements to the accessibility of
@@ -166,5 +166,5 @@ Dropdown buttons missing `aria-controls`
 | `<meta description>` | (SEO / best practice, not strictly WCAG) |
 
 
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/

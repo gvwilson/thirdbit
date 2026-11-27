@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 14: Page Layout"
 date: 2024-04-14
-category: technical-writing
+categories: [technical-writing]
 ---
 
 As I said [a week ago][post_interp],
@@ -27,13 +27,13 @@ but I hope that by the end readers will understand
 that the problem is much harder than it first appears
 and that CSS is every bit as much a programming language as Lisp or C++.
 
-<img class="centered" src="@root/sdxpy/layout/concept_map.svg" alt="Concept map for page layout"/>
+<img class="centered" src="/sdxpy/layout/concept_map.svg" alt="Concept map for page layout"/>
 
 > Terms defined: accidental complexity, block (on page), confirmation bias, easy mode, intrinsic complexity, layout engine, Liskov Substitution Principle, mixin class, z-buffering.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
 [browser]: http://browser.engineering/
-[post_interp]: @root/2024/04/07/an-interpreter/
-[sdxpy_layout]: @root/sdxpy/layout/
+[post_interp]: /2024/04/07/an-interpreter/
+[sdxpy_layout]: /sdxpy/layout/

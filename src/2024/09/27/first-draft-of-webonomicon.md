@@ -1,7 +1,7 @@
 ---
 title: "First Draft of the Webonomicon"
 date: 2024-09-27
-category: technical-writing
+categories: [technical-writing]
 ---
 
 A few months ago I mused about what might go into a lesson on [human-scale software][human].
@@ -89,7 +89,7 @@ issues in [the repo][repo] are the best way to reach us.
 [html5validator]: https://pypi.org/project/html5validator/
 [htmx]: https://htmx.org/
 [httpx]: https://www.python-httpx.org/
-[human]: @root/2024/06/14/human-scale-software/
+[human]: /2024/06/14/human-scale-software/
 [jinja]: https://jinja.palletsprojects.com/
 [jwt]: https://en.wikipedia.org/wiki/JSON_Web_Token
 [pereira]: https://ikasten.io/

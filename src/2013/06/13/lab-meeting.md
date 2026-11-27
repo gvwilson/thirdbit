@@ -1,7 +1,7 @@
 ---
 title: June 2013 Lab Meeting
 date: 2013-06-13
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Earlier this week,

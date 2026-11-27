@@ -1,6 +1,5 @@
 ---
 title: "Git"
-template: "page"
 ---
 
 *by Susan Potter*

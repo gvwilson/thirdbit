@@ -1,7 +1,7 @@
 ---
 title: "Labor and Passion"
 date: 2026-05-01
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Collective action by workers is not a recent invention,
@@ -194,7 +194,7 @@ the workers most exposed to poor conditions and wage theft,
 who have the most to gain from collective bargaining,
 are least able to fight back.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Cech2021">Cech2021</span>
 :   Erin Cech:
@@ -246,4 +246,4 @@ are least able to fight back.
     1991,
     978-0801425868.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

@@ -1,7 +1,7 @@
 ---
 title: "Testing the Schelling Segregation Model"
 date: 2026-11-02
-category: software-carpentry software-engineering
+categories: [software-carpentry, software-engineering]
 katex: true
 ---
 
@@ -52,7 +52,7 @@ rises as the grid segregates,
 and reaches 1.0 when every agent is happy with its neighborhood.
 This happens pretty quickly:
 
-<img src="@root/files/2026/schelling-grid.svg">
+<img src="/files/2026/schelling-grid.svg">
 
 ## Testing
 
@@ -100,4 +100,4 @@ As more and more scientists generate code with LLMs,
 and use those same LLMs to generate tests,
 I'd be very grateful for answers to these questions.
 
-[some-testing-answers]: @root/2025/05/19/some-testing-answers/
+[some-testing-answers]: /2025/05/19/some-testing-answers/

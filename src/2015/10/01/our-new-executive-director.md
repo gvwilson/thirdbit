@@ -1,7 +1,7 @@
 ---
 title: "Please Welcome Our New Executive Director"
 date: 2015-10-01
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We are very pleased to announce that Jonah Duckles

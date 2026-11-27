@@ -1,6 +1,5 @@
 ---
 title: "Static Analysis"
-template: page
 ---
 
 

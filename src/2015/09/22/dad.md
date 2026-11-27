@@ -1,7 +1,7 @@
 ---
 title: "Goodbye, Dad"
 date: 2015-09-22
-category: favorite personal
+categories: [favorite, personal]
 ---
 <p>
   At the end, you think about the beginning.
@@ -27,7 +27,7 @@ category: favorite personal
   I'm going to miss you so much.
 </p>
 <figure class="center">
-  <img src="@root/files/2015/09/dad.jpg" alt="Robert McCole Wilson" class="centered">
+  <img src="/files/2015/09/dad.jpg" alt="Robert McCole Wilson" class="centered">
   <figcaption>
     Robert McCole Wilson
     <br>

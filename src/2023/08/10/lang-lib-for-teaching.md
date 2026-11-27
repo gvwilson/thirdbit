@@ -1,7 +1,7 @@
 ---
 title: "Language and Library Features for Teaching"
 date: 2023-08-10
-category: education programming technical-writing
+categories: [education, programming, technical-writing]
 ---
 
 I've written [several posts][features] in the past couple of years about
@@ -35,6 +35,6 @@ In order of priority, books like these need:
 -   pretty-printing data structures
 -   a plotting library (I realize this is probably too big for the standard library)
 
-[features]: @root/2023/03/04/the-only-features-i-need/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
+[features]: /2023/03/04/the-only-features-i-need/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/

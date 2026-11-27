@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example 13: Module Loader"
 date: 2023-01-17
-category: technical-writing
+categories: [technical-writing]
 ---
 
 The [previous chapter][sdxjs_interpolator] showed how to use `eval` to load code dynamically.
@@ -24,13 +24,13 @@ which contains a lot of other useful information as well.
 <div class="row">
   <div class="col-6">
     <figure id="module-loader-iife-a" class="center">
-      <img src="@root/sdxjs/loader/iife-a.svg" alt="Implementing modules with IIFEs (part 1)" class="centered">
+      <img src="/sdxjs/loader/iife-a.svg" alt="Implementing modules with IIFEs (part 1)" class="centered">
       <figcaption>Figure 13.2: Using IIFEs to encapsulate modules and get their exports (part 1).</figcaption>
     </figure>
   </div>
   <div class="col-6">
     <figure id="module-loader-iife-b" class="center">
-      <img src="@root/sdxjs/loader/iife-b.svg" alt="Implementing modules with IIFEs (part 2)" class="centered">
+      <img src="/sdxjs/loader/iife-b.svg" alt="Implementing modules with IIFEs (part 2)" class="centered">
       <figcaption>Figure 13.3: Using IIFEs to encapsulate modules and get their exports (part 2).</figcaption>
     </figure>
   </div>
@@ -39,6 +39,6 @@ which contains a lot of other useful information as well.
 > Terms defined: absolute path, alias, circular dependency, closure, directed graph, encapsulate, immediately-invoked function expression (IIFE), inner function, Least Recently Used cache, namespace, plugin architecture.
 
 [node_patterns]: https://www.packtpub.com/product/nodejs-design-patterns-third-edition/9781839214110
-[sdxjs]: @root/sdxjs/
-[sdxjs_interpolator]: @root/sdxjs/interp/
-[sdxjs_loader]: @root/sdxjs/loader/
+[sdxjs]: /sdxjs/
+[sdxjs_interpolator]: /sdxjs/interp/
+[sdxjs_loader]: /sdxjs/loader/

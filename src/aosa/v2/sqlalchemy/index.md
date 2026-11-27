@@ -1,6 +1,5 @@
 ---
 title: "SQLAlchemy"
-template: "page"
 ---
 
 *by Michael Bayer*

@@ -1,7 +1,7 @@
 ---
 title: Running Bootcamps
 date: 2013-06-07
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   It's been eighteen months since we started running two-day bootcamps.
@@ -13,8 +13,8 @@ category: software-carpentry
     <th>Cumulative Enrolment</th>
   </tr>
   <tr>
-    <td><img src="@root/files/2013/06/bootcamps.png" alt="Cumulative Number of Bootcamps" class="centered"></td>
-    <td><img src="@root/files/2013/06/enrolment.png" alt="Cumulative Enrolment" class="centered"></td>
+    <td><img src="/files/2013/06/bootcamps.png" alt="Cumulative Number of Bootcamps" class="centered"></td>
+    <td><img src="/files/2013/06/enrolment.png" alt="Cumulative Enrolment" class="centered"></td>
   </tr>
 </table>
 <p>

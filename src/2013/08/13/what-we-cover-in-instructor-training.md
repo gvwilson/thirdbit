@@ -1,7 +1,7 @@
 ---
 title: "What We Cover in Instructor Training"
 date: 2013-08-13
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   The sixth round of our

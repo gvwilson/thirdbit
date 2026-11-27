@@ -1,6 +1,5 @@
 ---
 title: "matplotlib"
-template: "page"
 ---
 
 *by John Hunter and Michael Droettboom*

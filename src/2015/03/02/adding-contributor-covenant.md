@@ -1,7 +1,7 @@
 ---
 title: "Adding a Contributor Covenant"
 date: 2015-03-02
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   The Software Carpentry Foundation's Steering Committee has voted to add

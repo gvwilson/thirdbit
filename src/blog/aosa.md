@@ -1,6 +1,5 @@
 ---
 title: "AOSA"
-template: category_page
 category_key: aosa
 ---
 

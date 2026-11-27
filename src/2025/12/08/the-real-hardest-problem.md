@@ -1,7 +1,7 @@
 ---
 title: The Real Hardest Problem
 date: 2025-12-08
-category: programming
+categories: [programming]
 ---
 
 > There are only two hard things in computer science:
@@ -174,6 +174,6 @@ but without it,
 I don't think I'd have confidence in the code shown above
 (or be able to review its AI-generated equivalent).
 
-[handling]: @root/2025/12/07/handling-interruptions/
+[handling]: /2025/12/07/handling-interruptions/
 [simpy]: https://simpy.readthedocs.io/
 [yak]: https://en.wiktionary.org/wiki/yak_shaving

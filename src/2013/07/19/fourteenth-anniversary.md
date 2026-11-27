@@ -1,7 +1,7 @@
 ---
 title: "The Fourteenth Anniversary"
 date: 2013-07-19
-category: conferences open-source software-carpentry
+categories: [conferences, open-source, software-carpentry]
 ---
 <p>
   Fourteen years ago this October,
@@ -13,5 +13,5 @@ category: conferences open-source software-carpentry
   the opposite of "open" isn't "closed" – it's "broken".
 </p>
 <p>
-  <img src="@root/files/2013/07/brookhaven-open-source-open-science-1999.jpg" alt="Open Source/Open Science poster" class="centered">
+  <img src="/files/2013/07/brookhaven-open-source-open-science-1999.jpg" alt="Open Source/Open Science poster" class="centered">
 </p>

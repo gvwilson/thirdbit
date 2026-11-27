@@ -1,7 +1,7 @@
 ---
 title: "Four Traditions Revisited"
 date: 2026-01-28
-category: education favorite
+categories: [education, favorite]
 ---
 
 Tedre and Sutinen's paper "[Three Traditions of Computing: What Educators Should Know][doi]"
@@ -97,7 +97,7 @@ I wonder where we'd be if [that long-ago NATO conference][nato]
 had adopted industrial design as a metaphor instead of engineering.
 
 [doi]: https://doi.org/10.1080/08993400802332332
-[bicycle]: @root/2017/12/17/consider-the-bicycle/
+[bicycle]: /2017/12/17/consider-the-bicycle/
 [nato]: https://en.wikipedia.org/wiki/NATO_Software_Engineering_Conferences
-[previous]: @root/2022/12/29/the-fourth-tradition/
+[previous]: /2022/12/29/the-fourth-tradition/
 [seeing]: https://isbnsearch.org/isbn/9780300078152

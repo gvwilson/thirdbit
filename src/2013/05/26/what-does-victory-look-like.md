@@ -1,7 +1,7 @@
 ---
 title: What Does Victory Look Like?
 date: 2013-05-26
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   A lot of changes are happening to science as I write this.

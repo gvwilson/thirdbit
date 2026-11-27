@@ -1,12 +1,12 @@
 ---
 title: "Debuggable Explanations"
 date: 2022-11-18
-category: education programming
+categories: [education, programming]
 ---
 
 Jon Udell has written [a short post](https://blog.jonudell.net/2022/11/17/debuggable-explanations/)
-about his experience working through [the Python version](@root/sdxpy/)
-of [Software Design by Example](@root/sdxjs/).
+about his experience working through [the Python version](/sdxpy/)
+of [Software Design by Example](/sdxjs/).
 He doesn't jus want to *read* prose and code:
 he wants to be able to *run* the code in a debugger
 so he can step through and build a mental model of how it works.

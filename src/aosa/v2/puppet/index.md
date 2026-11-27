@@ -1,6 +1,5 @@
 ---
 title: "Puppet"
-template: "page"
 ---
 
 *by Luke Kanies*

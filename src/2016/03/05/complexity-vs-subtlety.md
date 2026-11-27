@@ -1,7 +1,7 @@
 ---
 title: "Complexity vs. Subtlety"
 date: 2016-03-05
-category: programming
+categories: [programming]
 ---
 I gave a lightning talk on Software Carpentry for the [OICR](http://oicr.on.ca/) yesterday,
 and in discussion afterward,
@@ -28,7 +28,7 @@ there are a lot of fiendishly tricky algorithms in science,
 but they're often hidden in libraries built and maintained by specialists
 who work and think like software engineers.
 
-All of this brings me back to the issue of [testing](@root/2014/10/30/why-we-dont-teach-testing/).
+All of this brings me back to the issue of [testing](/2014/10/30/why-we-dont-teach-testing/).
 (I'll pause a moment to let long-time readers groan, "Oh no, not this again.")
 A lot of tools and techniques for testing mainstream software
 are really about managing its complexity:

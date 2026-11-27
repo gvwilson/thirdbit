@@ -1,6 +1,5 @@
 ---
 title: "GPSD"
-template: "page"
 ---
 
 *by Eric Raymond*

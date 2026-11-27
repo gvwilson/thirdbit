@@ -1,7 +1,7 @@
 ---
 title: "Keeping Up With Everybody"
 date: 2026-05-12
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In 2001, the Norwegian government made its tax records publicly searchable online,
@@ -153,7 +153,7 @@ charge advertisers to place products in the resulting stream of anxiety,
 and call the resulting business a social network.
 It's a game that only they can win.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Boyce2010">Boyce2010</span>
 :   Christopher J. Boyce, Gordon D. A. Brown, and Simon C. Moore:
@@ -198,4 +198,4 @@ It's a game that only they can win.
     2011,
     [9781608193417](https://isbnsearch.org/isbn/9781608193417).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

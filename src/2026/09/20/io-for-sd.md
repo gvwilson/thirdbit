@@ -1,7 +1,7 @@
 ---
 title: "IO for Software Design"
 date: 2026-09-20
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 Last winter I wrote [a discrete event simulation framework][asimpy] in Python
 to keep myself busy,
@@ -95,6 +95,6 @@ It also has no networking, hashing, SQLite, CSV/YAML, temporary-file, or path-ma
 [dafny]: https://dafny.org/
 [gleam]: https://gleam.run/
 [lean]: https://lean-lang.org/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
-[unemployed]: @root/2026/09/08/looking-for-work/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
+[unemployed]: /2026/09/08/looking-for-work/

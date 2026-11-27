@@ -1,7 +1,7 @@
 ---
 title: "Research Software Design by Example"
 date: 2023-12-10
-category: proposal technical-writing
+categories: [proposal, technical-writing]
 ---
 
 I'm thinking about running a 12-week course online next year,
@@ -93,6 +93,6 @@ and that those five virtues all arrive together or not at all.
     and [`pytest`](https://docs.pytest.org/).
 
 [rr]: https://donate.rainbowrailroad.org/team/515984
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
 [taschuk]: https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005412

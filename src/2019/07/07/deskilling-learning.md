@@ -1,7 +1,7 @@
 ---
 title: "Deskilling Learning"
 date: 2019-07-07
-category: education ethics politics
+categories: [education, ethics, politics]
 ---
 
 According to Wikipedia,
@@ -68,5 +68,5 @@ What she cares about is whether she is interacting in complex ways with other hu
 or being treated as if she was just so much "learning capital",
 and it doesn't matter to her whether the latter occurs online or in a 600-person lecture theater.
 So while we're waiting for the benevolent pedagogical singularity,
-I'm going to focus more of my energy on exploring [active teaching](@root/2019/05/26/active-teaching/),
+I'm going to focus more of my energy on exploring [active teaching](/2019/05/26/active-teaching/),
 because I believe it will raise up more skillful learners than anything else I could do.

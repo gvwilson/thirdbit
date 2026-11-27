@@ -1,7 +1,7 @@
 ---
 title: Malice and Randomness
 date: 2025-11-26
-category: programming
+categories: [programming]
 ---
 
 The main point of [yesterday's post][you-cant-tell] was that
@@ -16,7 +16,7 @@ Suppose you're keeping track of the development and testing backlog over time,
 and you get a graph like this:
 
 <div class="center">
-  <img src="@root/files/2025/11/26/queue-1k.svg" alt="queue lengths over time">
+  <img src="/files/2025/11/26/queue-1k.svg" alt="queue lengths over time">
 </div>
 
 Your first question is going to be,
@@ -37,7 +37,7 @@ They are just random variations in a random system.
 We can see more of this if we run the simulation for 10,000 timesteps instead of 1000:
 
 <div class="center">
-  <img src="@root/files/2025/11/26/queue-10k.svg" alt="queue lengths over time">
+  <img src="/files/2025/11/26/queue-10k.svg" alt="queue lengths over time">
 </div>
 
 It *looks* like the development backlog is slowly increasing,
@@ -57,4 +57,4 @@ can help you distinguish normal variation from things you might need to worry ab
 [hanlon]: https://en.wikipedia.org/wiki/Hanlon%27s_razor
 [shewhart]: https://en.wikipedia.org/wiki/Shewhart_individuals_control_chart
 [signals-levers]: https://signalsandlevers.com/book/
-[you-cant-tell]: @root/2025/11/25/you-cant-tell/
+[you-cant-tell]: /2025/11/25/you-cant-tell/

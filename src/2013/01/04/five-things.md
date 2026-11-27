@@ -1,7 +1,7 @@
 ---
 title: "Five Things"
 date: 2013-01-04
-category: personal
+categories: [personal]
 ---
 <p>Inspired (as always) by <a href="http://www.geekymomblog.com/2013/01/04/friday-five/">Geeky Mom</a>, here are:</p>
 <p><em>Five things I'm thankful for this week:</em></p>
@@ -28,4 +28,4 @@ category: personal
   <li>"<a href="http://www.youtube.com/watch?v=N2zK3sAtr-4">Data Sharing and Management Snafu in Three Short Acts</a>"</li>
   <li>"<a href="http://www.motherjones.com/environment/2013/01/lead-crime-link-gasoline">America's Real Criminal Element: Lead</a>"</li>
 </ol>
-<p><img alt="tobogganing" src="@root/files/2013/01/tobogganing-300x225.jpg" width="300" height="225" class="centered"></p>
+<p><img alt="tobogganing" src="/files/2013/01/tobogganing-300x225.jpg" width="300" height="225" class="centered"></p>

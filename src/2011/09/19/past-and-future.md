@@ -1,7 +1,7 @@
 ---
 title: "Past and Future"
 date: 2011-09-19
-category: programming research
+categories: [programming, research]
 ---
 Two articles I read over the weekend neatly encapsulate the past and future of software engineering research (at least, the kind of SE research that I'm interested in). The first is Jason McC. Smith's "The Pattern Instance Notation: A simple hierarchical visual notation for the dynamic visualization and comprehension of software patterns" (<em>Journal of Visual Languages and Computing</em>, 22 (2011), pp. 355-374, DOI:10.1016/j.jvic.2011.03.003), which describes a nested-box notation for representing design patterns graphically. The second is "A decade of research and development on program animation: the Jeliot experience" by seven scientists from the Weizmann Institute and the University of Eastern Finland (same journal and volume, pp. 375-384, DOI:10.1016/j.jvic.2011.04.004), which sums up ten years of empirical studies of three successive program animation tools.
 

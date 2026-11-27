@@ -1,10 +1,10 @@
 ---
 title: "Steps in Order"
 date: 2021-01-07
-category: technical-writing
+categories: [technical-writing]
 ---
 
-Our book <a href="@root/py-rse/"><em>Research Software Engineering with Python</em></a>
+Our book <a href="/py-rse/"><em>Research Software Engineering with Python</em></a>
 has finally gone to the publisher.
 We will undoubtedly still have to make revisions,
 but the ideas and examples are complete.

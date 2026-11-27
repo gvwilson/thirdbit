@@ -1,7 +1,7 @@
 ---
 title: "Software Engineering Management Books"
 date: 2024-12-03
-category: book-reviews
+categories: [book-reviews]
 ---
 
 I have read the following recent-ish books about software engineering management
@@ -31,4 +31,4 @@ I'd be grateful for pointers.
 -   Merih Taze: [*Engineers Survival Guide*](https://isbnsearch.org/isbn/9798985349900) (2021)
 -   Peter Wendorff: [*Politics in Software Development*](https://isbnsearch.org/isbn/9781484273791) (2022)
 
-[afraid-of-change]: @root/2018/11/24/afraid-of-change/
+[afraid-of-change]: /2018/11/24/afraid-of-change/

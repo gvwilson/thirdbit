@@ -1,7 +1,7 @@
 ---
 title: "Daddy, Why Don't You Ever Laugh?"
 date: 2015-11-09
-category: favorite personal
+categories: [favorite, personal]
 ---
 <p>
   We were eating dinner last Friday night when my daughter asked me,
@@ -25,20 +25,20 @@ category: favorite personal
   he showed the price of being "all in" by turning this classic XKCD cartoon:
 </p>
 <p>
-  <img src="@root/files/2015/11/xkcd-duty-calls.png" alt="XKCD: Duty Calls" class="centered">
+  <img src="/files/2015/11/xkcd-duty-calls.png" alt="XKCD: Duty Calls" class="centered">
 </p>
 <p>
   into this:
 </p>
 <p>
-  <img src="@root/files/2015/11/noller-wrong-answer.png" alt="Noller: Wrong Answer" class="centered">
+  <img src="/files/2015/11/noller-wrong-answer.png" alt="Noller: Wrong Answer" class="centered">
 </p>
 <p>
   It took a lot of courage to be as honest as Jesse was.
   What follows is my attempt to live up to his example.
 </p>
 <p>
-  I've <a href="@root/2011/02/09/lets-talk/">written before</a>
+  I've <a href="/2011/02/09/lets-talk/">written before</a>
   about the depression I struggled with in my twenties and thirties.
   At the time (early 2011) it had been eight years since I'd had a bad crash.
   That streak lasted until April of this year,

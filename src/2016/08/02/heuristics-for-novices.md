@@ -1,7 +1,7 @@
 ---
 title: "Heuristic Evaluation for Novice Programming Systems"
 date: 2016-08-02
-category: education research
+categories: [education, research]
 ---
 
 I have recently been reading and enjoying

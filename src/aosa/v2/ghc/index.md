@@ -1,6 +1,5 @@
 ---
 title: "The Glasgow Haskell Compiler"
-template: "page"
 ---
 
 *by Simon Marlow and Simon Peyton Jones*

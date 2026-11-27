@@ -1,7 +1,7 @@
 ---
 title: You Can't Tell
 date: 2025-11-25
-category: programming
+categories: [programming]
 ---
 
 [Yesterday's post][analyzing] checked our prediction
@@ -12,10 +12,10 @@ and how much time developers and testers spend working and waiting:
 
 <div class="row">
   <div class="col-6 center">
-    <img src="@root/files/2025/11/24/queues.svg" alt="time-series chart of queue lengths" width="90%">
+    <img src="/files/2025/11/24/queues.svg" alt="time-series chart of queue lengths" width="90%">
   </div>
   <div class="col-6 center">
-    <img src="@root/files/2025/11/24/times.svg" alt="time-series chart of developer and tester time" width="90%">
+    <img src="/files/2025/11/24/times.svg" alt="time-series chart of developer and tester time" width="90%">
   </div>
 </div>
 
@@ -26,10 +26,10 @@ that testers are spending most of their time working instead of waiting:
 
 <div class="row">
   <div class="col-6 center">
-    <img src="@root/files/2025/11/25/two-testers-queues.svg" alt="time-series chart of queue lengths" width="90%">
+    <img src="/files/2025/11/25/two-testers-queues.svg" alt="time-series chart of queue lengths" width="90%">
   </div>
   <div class="col-6 center">
-    <img src="@root/files/2025/11/25/two-testers-times.svg" alt="time-series chart of developer and tester time" width="90%">
+    <img src="/files/2025/11/25/two-testers-times.svg" alt="time-series chart of developer and tester time" width="90%">
   </div>
 </div>
 
@@ -57,10 +57,10 @@ but that backlog doesn't appear to grow over time:
 
 <div class="row">
   <div class="col-6 center">
-    <img src="@root/files/2025/11/25/queues.svg" alt="time-series chart of queue lengths" width="90%">
+    <img src="/files/2025/11/25/queues.svg" alt="time-series chart of queue lengths" width="90%">
   </div>
   <div class="col-6 center">
-    <img src="@root/files/2025/11/25/times.svg" alt="time-series chart of developer and tester time" width="90%">
+    <img src="/files/2025/11/25/times.svg" alt="time-series chart of developer and tester time" width="90%">
   </div>
 </div>
 
@@ -78,4 +78,4 @@ but if we didn't have access to the simulation and its parameters
 we would need to look collect different data and look at it more closely
 to figure out what the hell was going on.
 
-[analyzing]: @root/2025/11/24/analyzing-simulation/
+[analyzing]: /2025/11/24/analyzing-simulation/

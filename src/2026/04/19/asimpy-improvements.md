@@ -1,7 +1,7 @@
 ---
 title: "asimpy Improvements"
 date: 2026-04-19
-category: programming
+categories: [programming]
 ---
 
 Following up on [yesterday's post about benchmarking][benchmark],
@@ -191,4 +191,4 @@ People are using phrases like "cognitive debt" and "comprehension debt" to descr
 my only consolation is that software systems have *always* struggled with this.
 
 [asimpy]: https://asimpy.readthedocs.io/
-[benchmark]: @root/2026/04/18/asimpy-performance-benchmarking/
+[benchmark]: /2026/04/18/asimpy-performance-benchmarking/

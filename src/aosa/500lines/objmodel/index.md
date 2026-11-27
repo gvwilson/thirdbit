@@ -1,6 +1,5 @@
 ---
 title: "A Simple Object Model"
-template: "page"
 ---
 
 *by Carl Friedrich Bolz*

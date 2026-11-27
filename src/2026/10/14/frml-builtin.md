@@ -1,7 +1,7 @@
 ---
 title: "Built-in Functions in Frml"
 date: 2026-10-14
-category: education software-engineering
+categories: [education, software-engineering]
 ---
 Previous posts in this series [introduced Frml][frml-intro],
 then explained [how it checks simplar scalar code][frml-scalar],
@@ -120,8 +120,8 @@ please [reach out][email].
 
 [email]: mailto:gvwilson@third-bit.com
 [frml]: https://gvwilson.github.io/frml
-[frml-arrays]: @root/2026/10/13/frml-arrays/
-[frml-contracts]: @root/2026/10/10/frml-contracts/
-[frml-intro]: @root/2026/10/05/frml-intro/
-[frml-loops]: @root/2026/10/12/frml-loops/
-[frml-scalar]: @root/2026/10/08/frml-scalar/
+[frml-arrays]: /2026/10/13/frml-arrays/
+[frml-contracts]: /2026/10/10/frml-contracts/
+[frml-intro]: /2026/10/05/frml-intro/
+[frml-loops]: /2026/10/12/frml-loops/
+[frml-scalar]: /2026/10/08/frml-scalar/

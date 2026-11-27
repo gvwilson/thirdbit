@@ -1,7 +1,7 @@
 ---
 title: "The Third Wall"
 date: 2018-12-08
-category: personal
+categories: [personal]
 ---
 
 My brother Jeff used to say that the third wall's the hardest.
@@ -23,7 +23,7 @@ and 33,000 words into yet another revision of another
 and I really have to push myself to do 500 words on either.
 Similarly,
 Toby Hodges and I have written about 32,000 words of
-[our tutorial on JavaScript for data scientists](@root/js4ds/),
+[our tutorial on JavaScript for data scientists](/js4ds/),
 and I've written about 19,000 words explaining R for Python programmers;
 what both projects need now is a bunch of holes filled in and diagrams drawn
 and citations tracked down and examples cleaned up to be consistent and honestly,

@@ -1,12 +1,12 @@
 ---
 title: "Side by Side"
 date: 2022-07-23
-category: personal
+categories: [personal]
 ---
 
-We finally said [goodbye to my mum](@root/2020/01/07/goodbye-mum/) yesterday.
-She's buried beside [my dad](@root/2015/09/22/dad/)
-and [my sister](@root/2012/01/21/the-life-i-did-live-the-breath-i-breathed/)
+We finally said [goodbye to my mum](/2020/01/07/goodbye-mum/) yesterday.
+She's buried beside [my dad](/2015/09/22/dad/)
+and [my sister](/2012/01/21/the-life-i-did-live-the-breath-i-breathed/)
 in a grassy little field near where I still,
 forty years on,
 think of as "home".

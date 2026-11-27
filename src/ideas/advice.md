@@ -1,6 +1,5 @@
 ---
 title: "Advice"
-template: page
 ---
 
 This page is miscellaneous advice on:
@@ -15,7 +14,7 @@ This page is miscellaneous advice on:
 
 ## Being Fired {: #being-fired}
 
-These ten rules are based on [my experience with DataCamp](@root/2019/04/22/datacamp-clarifications/)
+These ten rules are based on [my experience with DataCamp](/2019/04/22/datacamp-clarifications/)
 and on the experiences of friends and colleagues there and at other companies.
 
 1)  Insist on a record of all conversations,
@@ -148,11 +147,11 @@ and on the experiences of friends and colleagues there and at other companies.
 
 9)  Learn how to run meetings and make decisions.
 :   You can get the change you want without being a great public speaker,
-    but you *must* know how to [run a meeting](@root/2018/05/11/meetings/)
-    and [make decisions](@root/2019/06/13/marthas-rules/).
+    but you *must* know how to [run a meeting](/2018/05/11/meetings/)
+    and [make decisions](/2019/06/13/marthas-rules/).
 
 10) Celebrate when you can, grieve when you need to.
-:   [Burnout](@root/2015/11/09/daddy-why-dont-you-ever-laugh/)
+:   [Burnout](/2015/11/09/daddy-why-dont-you-ever-laugh/)
     is an occupational hazard for everyone trying to make meaningful change,
     in part because we get so used to doing things on our own at the start
     that we don't share the load even when there are people to share it with.
@@ -437,17 +436,17 @@ between 2000 and 2010.
 1.  Insist that they adopt a code of conduct for team members.
     Tell them how to report violations and how reports will be handled.
 
-2.  Teach them [how to run a meeting](@root/2018/05/11/meetings/)
-    and [how to make decisions as a group](@root/2019/06/13/marthas-rules/).
+2.  Teach them [how to run a meeting](/2018/05/11/meetings/)
+    and [how to make decisions as a group](/2019/06/13/marthas-rules/).
 
 3.  Teach them how to
-    [manage conflict within the team](@root/2019/11/19/team-conflict/).
+    [manage conflict within the team](/2019/11/19/team-conflict/).
 
 4.  Make sure everyone understands and agrees to the evaluation scheme,
     particularly parts related to group work.
 
 5.  Teach them how to
-    [allocate responsibilities](@root/2019/11/19/responsibilities/).
+    [allocate responsibilities](/2019/11/19/responsibilities/).
 
 6.  Spend an hour showing them how to use tools properly
     (e.g., linter, debugger, profiler)
@@ -463,7 +462,7 @@ between 2000 and 2010.
     and they have a record of it when the time comes to write their final report.
 
 9.  Tell them that they're allowed to
-    [cut corners](@root/2019/11/19/cutting-corners/)
+    [cut corners](/2019/11/19/cutting-corners/)
     when they have to.
 
 10. Celebrate their victories,

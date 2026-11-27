@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 23: A File Viewer"
 date: 2024-04-23
-category: technical-writing
+categories: [technical-writing]
 ---
 
 I was running out of steam by the time I reached the end of
@@ -22,14 +22,14 @@ adding some commentary on models versus views
 and tracing the order of operations during startup in more detail
 in order to set up the next chapter on implementing undo and redo.
 
-<img class="centered" src="@root/sdxpy/viewer/concept_map.svg" alt="Concept map for a file viewer"/>
+<img class="centered" src="/sdxpy/viewer/concept_map.svg" alt="Concept map for a file viewer"/>
 
 > Terms defined: buffer (of text), delayed construction, enumeration, factory method, log file, synthetic data, viewport.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-600.jpg" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-600.jpg" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
 [lorgat]: https://wasimlorgat.com/
 [lorgat_tutorial]: https://wasimlorgat.com/posts/editor.html
-[sdxjs]: @root/sdxjs/
-[sdxpy_viewer]: @root/sdxpy/viewer/
+[sdxjs]: /sdxjs/
+[sdxpy_viewer]: /sdxpy/viewer/

@@ -1,7 +1,7 @@
 ---
 title: "Proficiency"
 date: 2019-10-11
-category: software-engineering proposal
+categories: [software-engineering, proposal]
 ---
 
 Edwin Thoen recently tweeted a short video

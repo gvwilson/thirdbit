@@ -1,7 +1,7 @@
 ---
 title: "Close Enough for Scientific Work"
 date: 2014-11-18
-category: software-carpentry
+categories: [software-carpentry]
 ---
 
 The discussion around last month's post
@@ -46,15 +46,15 @@ including:
 
 <table class="centered">
   <tr>
-    <td><a href="http://www.amazon.com/Beautiful-Code-Leading-Programmers-Practice/dp/0596510047/"><img src="@root/files/2014/11/beautiful-code.jpg"></a></td>
+    <td><a href="http://www.amazon.com/Beautiful-Code-Leading-Programmers-Practice/dp/0596510047/"><img src="/files/2014/11/beautiful-code.jpg"></a></td>
     <td> </td>
-    <td><a href="http://www.amazon.com/Making-Software-Really-Works-Believe/dp/0596808321/"><img src="@root/files/2014/11/making-software.jpg"></a></td>
+    <td><a href="http://www.amazon.com/Making-Software-Really-Works-Believe/dp/0596808321/"><img src="/files/2014/11/making-software.jpg"></a></td>
     <td> </td>
-    <td><a href="http://www.amazon.com/Architecture-Open-Source-Applications/dp/1257638017/"><img src="@root/files/2014/11/aosa-1.jpg"></a></td>
+    <td><a href="http://www.amazon.com/Architecture-Open-Source-Applications/dp/1257638017/"><img src="/files/2014/11/aosa-1.jpg"></a></td>
     <td> </td>
-    <td><a href="http://www.amazon.com/Architecture-Open-Source-Applications-Ii/dp/1105571815/"><img src="@root/files/2014/11/aosa-2.jpg"></a></td>
+    <td><a href="http://www.amazon.com/Architecture-Open-Source-Applications-Ii/dp/1105571815/"><img src="/files/2014/11/aosa-2.jpg"></a></td>
     <td> </td>
-    <td><a href="http://www.amazon.com/Performance-Open-Source-Applications/dp/1304488780/"><img src="@root/files/2014/11/posa.jpg"></a></td>
+    <td><a href="http://www.amazon.com/Performance-Open-Source-Applications/dp/1304488780/"><img src="/files/2014/11/posa.jpg"></a></td>
   </tr>
 </table>
 

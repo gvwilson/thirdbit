@@ -1,12 +1,12 @@
 ---
 title: "Wrapping Up the Year"
 date: 2023-12-24
-category: retro
+categories: [retro]
 ---
 
 With seven days left in the year,
 I think it's safe to do a retrospective on
-[my goals](@root/2023/01/01/plans-for-the-year/):
+[my goals](/2023/01/01/plans-for-the-year/):
 
 -   Finish one of the children's books I've been writing off and on for the last few years:
     nope.
@@ -104,16 +104,16 @@ So what about 2024?
     and if I don't make an effort,
     I worry that the trend will continue downward.
 
-[directions]: @root/2023/10/15/directions/
+[directions]: /2023/10/15/directions/
 [carpentries]: https://carpentries.org/
 [embedded]: https://embedded.fm/
 [episode-460]: https://embedded.fm/episodes/460
-[interruptions]: @root/2023/12/11/meetings-interruptions-and-power/
+[interruptions]: /2023/12/11/meetings-interruptions-and-power/
 [nwit]: https://neverworkintheory.org/
-[online-class]: @root/2023/01/29/would-you-take-this-class/
-[org-change]: @root/2023/06/19/tips-for-organizational-change/
+[online-class]: /2023/01/29/would-you-take-this-class/
+[org-change]: /2023/06/19/tips-for-organizational-change/
 [rr]: https://donate.rainbowrailroad.org/team/515984
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
 [t3]: https://teachtogether.tech/
-[ultracrepidarian]: @root/2023/12/12/it-ultracrepidarian/
+[ultracrepidarian]: /2023/12/12/it-ultracrepidarian/

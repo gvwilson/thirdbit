@@ -1,7 +1,7 @@
 ---
 title: Making Sense of Simulation
 date: 2025-11-20
-category: programming
+categories: [programming]
 ---
 
 I ended [yesterday's post][developer-pool] by saying that
@@ -222,6 +222,6 @@ what I'm measuring is measuring what I want to.
 > right now,
 > I'm just waving my hands and hoping you won't notice that I glossed over that.
 
-[developer-pool]: @root/2025/11/19/simulating-a-developer-pool/
+[developer-pool]: /2025/11/19/simulating-a-developer-pool/
 [simpy]: https://simpy.readthedocs.io/
 [simpy-monitoring]: https://simpy.readthedocs.io/en/latest/topical_guides/monitoring.html

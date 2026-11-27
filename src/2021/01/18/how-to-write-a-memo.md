@@ -1,11 +1,11 @@
 ---
 title: "How to Write a Memo"
 date: 2021-01-18
-category: management
+categories: [management]
 ---
 
 One of the most popular talks I give is on [how to run a meeting](https://www.youtube.com/watch?v=5f3-q9SzkeE).
-In it and in my description of [Martha's Rules](@root/2019/06/13/marthas-rules/)
+In it and in my description of [Martha's Rules](/2019/06/13/marthas-rules/)
 I talk about writing short memos to summarize proposals so that people know what they're being asked to support
 (or equivalently what they're actually opposing),
 but I don't show any examples.
@@ -17,7 +17,7 @@ on the end of a reliable low-latency connection,
 *and* fluent in the language being used in the meeting.
 
 This memo is an edited version of what I would write for something simple;
-[this proposal](@root/ideas/#what-i-would-organize-if-i-still-organized-things)
+[this proposal](/ideas/#what-i-would-organize-if-i-still-organized-things)
 shows the level of detail I would include if money was needed.
 Remember,
 the memo's point is not to persuade but to summarize,

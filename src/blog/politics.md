@@ -1,6 +1,5 @@
 ---
 title: "Politics"
-template: category_page
 category_key: politics
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "A Workshop for Librarians at PyCon"
 date: 2014-03-04
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We are very pleased to announce that we will be running a two-day workshop

@@ -1,7 +1,7 @@
 ---
 title: "Using a Package Manager for Lessons and Papers"
 date: 2014-07-21
-category: programming software-carpentry
+categories: [programming, software-carpentry]
 ---
 <p>
   I've been musing for a couple of years now about

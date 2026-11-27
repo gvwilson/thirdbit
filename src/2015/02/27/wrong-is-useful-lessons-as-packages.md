@@ -1,7 +1,7 @@
 ---
 title: "Wrong Is Useful: Lessons as Packages"
 date: 2015-02-27
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <blockquote>
   "What would Greg do? [pause] OK, now that we've ruled that out…"

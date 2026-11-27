@@ -1,7 +1,7 @@
 ---
 title: "Big Tech as Payola"
 date: 2026-04-23
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Supermarkets charge manufacturers slotting fees for shelf space,
@@ -82,7 +82,7 @@ Short of this,
 accurate disclosure would require prominence and clarity that platforms have no incentive to provide,
 since their business model depends on users not knowing that the game is rigged.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Doctorow2022">Doctorow2022</span>
 :   Cory Doctorow and Rebecca Giblin:
@@ -112,4 +112,4 @@ since their business model depends on users not knowing that the game is rigged.
     2019,
     978-1501183089.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

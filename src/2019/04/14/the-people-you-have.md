@@ -1,7 +1,7 @@
 ---
 title: "The People You Have"
 date: 2019-04-14
-category: career ethics personal politics
+categories: [career, ethics, personal, politics]
 ---
 
 > Too often, the defenders of free markets forget that what we really want is free men. <br>
@@ -53,7 +53,7 @@ we drew more on Lang's *[Small Teaching](https://www.wiley.com/en-ca/Small+Teach
 and Huston's *[Teaching What You Don't Know](http://www.hup.harvard.edu/catalog.php?isbn=9780674066175)*.
 
 The thing I want most in an ethical replacement for DataCamp is checks and balances.
-[Make it harder for those with power to cover up misbehavior](@root/2018/12/31/harassment-canary/).
+[Make it harder for those with power to cover up misbehavior](/2018/12/31/harassment-canary/).
 Ensure that information about users won't be sold to third parties,
 even if the platform is bought or the idealists in the C-suite are sidelined.
 But the thing I want second is to create [a commons](http://www.thinklikeacommoner.com/)

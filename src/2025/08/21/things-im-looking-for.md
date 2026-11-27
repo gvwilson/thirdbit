@@ -1,10 +1,10 @@
 ---
 title: Things I'm Looking For
 date: 2025-08-21
-category: education workshops
+categories: [education, workshops]
 ---
 
-Following up on [my recent plea](@root/2025/08/15/productivity-workshop-ideas/)
+Following up on [my recent plea](/2025/08/15/productivity-workshop-ideas/)
 for material to use in a workshop on productivity for software engineers,
 I'd also be grateful for material on:
 

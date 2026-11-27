@@ -1,7 +1,7 @@
 ---
 title: "First Closure Workshop"
 date: 2026-08-13
-category: education software-engineering
+categories: [education, software-engineering]
 ---
 Thanks to a lot of hard work by [Liz Neeley][neeley],
 I had a chance to run the [project closure workshop][closure] online yesterday.
@@ -57,6 +57,6 @@ please [give me a shout][email].
 -   How/what do you prepare when shut down is a possibility but not certain?
     What framework do you use to decide to prioritize prevention vs mitigation?
 
-[closure]: @root/closure
+[closure]: /closure
 [email]: mailto:gvwilson@third-bit.com
 [neeley]: https://www.linkedin.com/in/lizneeley/

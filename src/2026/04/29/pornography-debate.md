@@ -1,7 +1,7 @@
 ---
 title: "Pornography, Obscenity, and the Limits of Regulation"
 date: 2026-04-29
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Every argument about internet regulation eventually turns into an argument about free speech and pornography.
@@ -94,7 +94,7 @@ such age verification requirements, platform liability rules, and filtering mand
 would make it harder for geographically isolated youth
 to learn more about who they might be.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Gray2009">Gray2009</span>
 :   Mary L. Gray:
@@ -124,4 +124,4 @@ to learn more about who they might be.
     2016,
     978-0190205140.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

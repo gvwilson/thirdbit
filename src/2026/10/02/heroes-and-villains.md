@@ -1,7 +1,7 @@
 ---
 title: "Heroes and Villains"
 date: 2026-10-02
-category: opinion
+categories: [opinion]
 ---
 Earlier this week I asked a question on Mastodon:
 "Who are the Jane Goodalls and David Attenboroughs of software?"

@@ -1,7 +1,7 @@
 ---
 title: "Another Static Site Generator for Lessons"
 date: 2024-11-30
-category: programming
+categories: [programming]
 ---
 
 I built a very simple static site generator (SSG) called [McCole][mccole]
@@ -25,14 +25,14 @@ In no particular order, [McCole][mccole]'s features are:
 1.  Replace `@root` at the start of URLs with the relative path to the site's root directory.
 1.  Replace links to Markdown files with links to the corresponding HTML files.
     I do this so that links would work properly when people view the Markdown files on GitHub.
-1.  Rewrite the URL in something like `[label](b:key)` to `[label](@root/bibliography.html#key)`
+1.  Rewrite the URL in something like `[label](b:key)` to `[label](/bibliography.html#key)`
     to make it easy for authors to link to bibliographic citations.
     These special links *don't* work when files are viewed on GitHub,
     but it's a lot less typing that the alternative.
     (I use the [shortcodes][shortcodes] package to do this with [Ark][ark] sites,
     but after a bit of experimentation I decided to special-case these links in [McCole][mccole].)
 1.  Similarly,
-    [McCole][mccole] rewrites `[term](g:key)` to `[term](@root/glossary.html#key)`
+    [McCole][mccole] rewrites `[term](g:key)` to `[term](/glossary.html#key)`
     so that authors can easily insert glossary references.
 1.  If a page contains any glossary references,
     [McCole][mccole] creates a list of defined terms at the top of the page.
@@ -85,7 +85,7 @@ not a fully-equipped machine shop.
 [jinja]: https://jinja.palletsprojects.com/
 [mccole]: https://github.com/gvwilson/mccole
 [ruff]: https://docs.astral.sh/ruff/
-[sdxpy]: @root/sdxpy/
+[sdxpy]: /sdxpy/
 [shortcodes]: https://github.com/dmulholl/shortcodes
-[unfinished]: @root/2024/11/24/unfinished-projects/
+[unfinished]: /2024/11/24/unfinished-projects/
 [workbench]: https://carpentries.github.io/workbench/

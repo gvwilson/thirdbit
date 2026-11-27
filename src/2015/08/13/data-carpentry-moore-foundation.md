@@ -1,7 +1,7 @@
 ---
 title: "Data Carpentry Receives Grant from the Moore Foundation"
 date: 2015-08-13
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   <em>Reposted from the Data Carpentry blog.</em>

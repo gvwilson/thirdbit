@@ -1,7 +1,7 @@
 ---
 title: "Big Tech is Like the Cocaine Cartels"
 date: 2026-04-19
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Wainwright's *Narconomics* is one of my favorite books.
@@ -118,7 +118,7 @@ or harmful to national security.
 As we belatedly start to think seriously about regulating social media and AI,
 I think it's worth keeping the cocaine cartels in mind.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Wainwright2017">Wainwright2017</span>
 :   Tom Wainwright:
@@ -127,4 +127,4 @@ I think it's worth keeping the cocaine cartels in mind.
     2017,
     978-1610397704.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

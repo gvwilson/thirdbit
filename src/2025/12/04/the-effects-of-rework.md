@@ -1,7 +1,7 @@
 ---
 title: The Effects of Rework
 date: 2025-12-04
-category: programming
+categories: [programming]
 ---
 
 Having [solved yesterday's bug][cancel],
@@ -53,7 +53,7 @@ at the end of the simulation
 as a function of `p_rework_needed` and `p_rework_chosen`:
 
 <div class="center">
-  <img src="@root/files/2025/12/04/states.svg" alt="final task states" width="90%">
+  <img src="/files/2025/12/04/states.svg" alt="final task states" width="90%">
 </div>
 
 As expected,
@@ -74,10 +74,10 @@ The sizes of the circles in the plots below reflect these counts:
 
 <div class="row">
   <div class="col-6 center">
-    <img src="@root/files/2025/12/04/n_dev.svg" alt="development count" width="90%">
+    <img src="/files/2025/12/04/n_dev.svg" alt="development count" width="90%">
   </div>
   <div class="col-6 center">
-    <img src="@root/files/2025/12/04/n_rework.svg" alt="re-work count" width="90%">
+    <img src="/files/2025/12/04/n_rework.svg" alt="re-work count" width="90%">
   </div>
 </div>
 
@@ -85,4 +85,4 @@ Again,
 the probability of needing re-work has an obvious impact,
 while the probability of choosing new work vs. re-work doesn't seem to.
 
-[cancel]: @root/2025/12/03/you-have-to-cancel/
+[cancel]: /2025/12/03/you-have-to-cancel/

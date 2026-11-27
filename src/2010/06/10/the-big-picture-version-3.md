@@ -1,7 +1,7 @@
 ---
 title: The Big Picture (version 3)
 date: 2010-06-10
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>Version 3 of the concept map describing what we mean by "computational thinking" incorporates feedback from several people–thanks for sending it. Please let us know what you think…</p>
-<p><img src="@root/files/2010/06/concept-map-21-150x150.png" class="centered"></p>
+<p><img src="/files/2010/06/concept-map-21-150x150.png" class="centered"></p>

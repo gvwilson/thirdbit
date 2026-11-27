@@ -1,7 +1,7 @@
 ---
 title: "Translating Software Carpentry into Korean"
 date: 2014-11-25
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   This is pretty amazing:
@@ -23,5 +23,5 @@ category: software-carpentry
   so that versions in various languages can stay in sync.
 </p>
 <p>
-  <img src="@root/files/2014/11/korean-translators-with-names.jpg" alt="Korean Translators" class="center">
+  <img src="/files/2014/11/korean-translators-with-names.jpg" alt="Korean Translators" class="center">
 </p>

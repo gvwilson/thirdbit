@@ -1,7 +1,7 @@
 ---
 title: "Learning to Program"
 date: 2019-03-07
-category: education research
+categories: [education, research]
 ---
 
 A colleague recently pointed me at

@@ -1,11 +1,11 @@
 ---
 title: "Two Columns"
 date: 2018-10-24
-category: data-science technical-writing
+categories: [data-science, technical-writing]
 ---
 
 I'm spending a few minutes every morning adding prose to the point-form notes in
-[JavaScript versus Data Science](@root/js4ds/).
+[JavaScript versus Data Science](/js4ds/).
 My goal is to have a single document that contains both
 the slides someone would use when teaching in a classroom
 and the text that someone would read on their own,

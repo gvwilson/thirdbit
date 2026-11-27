@@ -1,7 +1,7 @@
 ---
 title: "International Tax Avoidance"
 date: 2026-05-06
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In August 2016,
@@ -111,7 +111,7 @@ The companies that benefit from this system defend it as legal, which it is.
 They also describe it as responsible tax planning,
 which is a creative use of the word responsible.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Schneier2023">Schneier2023</span>
 :   Bruce Schneier:
@@ -134,4 +134,4 @@ which is a creative use of the word responsible.
     2015,
     978-0226422640.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

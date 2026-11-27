@@ -1,7 +1,7 @@
 ---
 title: "Data Wrangling with JavaScript"
 date: 2018-12-29
-category: book-reviews data-science programming
+categories: [book-reviews, data-science, programming]
 ---
 
 I recently read and enjoyed Ashley Davis's new book
@@ -30,12 +30,12 @@ There are lots of code samples and plenty of diagrams,
 and you can download both the data sets the author uses in examples
 and the Data-Forge library he has developed for data crunching in JavaScript.
 I suspect readers will need some prior familiarity with JavaScript to dive into this,
-and [as I said a few weeks ago](@root/2018/12/02/one-last-step/),
+and [as I said a few weeks ago](/2018/12/02/one-last-step/),
 I don't think Python and R have anything to worry about
 unless and until JavaScript acquires operator overloading,
 but Davis shows just how far you can go with what's available in modern JavaScript today,
 and that the journey is a lot smoother than people might think.
 
 Disclaimer: Toby Hodges and I recently released
-*[JavaScript versus Data Science](@root/js4ds/)*,
+*[JavaScript versus Data Science](/js4ds/)*,
 the more advanced bits of which overlap with some of the earlier material in this book.

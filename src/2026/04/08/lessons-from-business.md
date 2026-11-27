@@ -1,7 +1,7 @@
 ---
 title: "Lessons from Business"
 date: 2026-04-08
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 For-profit businesses weren't the focus of the workshop I [planned to create][disasters],
@@ -215,7 +215,7 @@ that constrain everything else.
     1990,
     10.1016/0304-405X(90)90063-6.
 
-[business]: @root/2026/04/08/lessons-from-business/
-[crisis]: @root/2026/04/08/lessons-from-crisis/
-[disasters]: @root/2026/04/08/lessons-from-disasters/
-[maid]: @root/2026/04/08/lessons-from-maid/
+[business]: /2026/04/08/lessons-from-business/
+[crisis]: /2026/04/08/lessons-from-crisis/
+[disasters]: /2026/04/08/lessons-from-disasters/
+[maid]: /2026/04/08/lessons-from-maid/

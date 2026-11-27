@@ -1,16 +1,16 @@
 ---
 title: "What (a subset of) Done Looks Like"
 date: 2021-11-07
-category: management software-carpentry workshops
+categories: [management, software-carpentry, workshops]
 ---
 
-I recently ran [a workshop on managing research software projects](@root/mrsp/),
+I recently ran [a workshop on managing research software projects](/mrsp/),
 and one of the questions that came up was,
 "What does 'done' look like?"
 There are lots of answers elsewhere for the technical side
 [[1](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1001745),
 [2](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005510),
-[3](@root/py-rse/)],
+[3](/py-rse/)],
 but what about project management and governance?
 Here's a first cut of the artifacts used to support those activities
 for a project with up to a couple of dozen contributors;
@@ -47,7 +47,7 @@ it took all of two days for the trolls to show up.)
     -   Every doc has date in title, e.g., "University Press Release 2022-05-13"
 1.  Budgets for grant proposals, job contracts, etc., are stored in university system
     -   Legal requirement
-1.  `GOVERNANCE.md` in root directory of project explains [Martha's Rules](@root/2019/06/13/marthas-rules/)
+1.  `GOVERNANCE.md` in root directory of project explains [Martha's Rules](/2019/06/13/marthas-rules/)
     -   And membership rule:
         anyone who has had a PR merged in the last year or made some other significant contribution (as determined by the PI)
     -   List of active members and alumni is in the foot of `GOVERNANCE.md`
@@ -84,6 +84,6 @@ In practice,
 since people's idea of what constitutes "good faith" varies widely,
 "consensus-based" means governance by the self-confident, stubborn, and well-connected,
 which marginalizes a lot of people.
-[Martha's Rules](@root/2019/06/13/marthas-rules/) and other procedures
+[Martha's Rules](/2019/06/13/marthas-rules/) and other procedures
 for putting proposals forward and voting on them aren't perfect—democracy never is—but
 they're better.

@@ -1,6 +1,5 @@
 ---
 title: "Ethics"
-template: category_page
 category_key: ethics
 ---
 

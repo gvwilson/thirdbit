@@ -1,7 +1,7 @@
 ---
 title: "Computing Skills Books for Researchers"
 date: 2019-01-28
-category: book-reviews software-carpentry
+categories: [book-reviews, software-carpentry]
 ---
 
 Thrice upon a time,

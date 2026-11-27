@@ -1,7 +1,7 @@
 ---
 title: "A Combinatoric Geometry Problem"
 date: 2022-11-13
-category: personal programming
+categories: [personal, programming]
 ---
 
 Suppose you have a grid that's W squares wide and H squares tall.
@@ -17,15 +17,15 @@ It's easy enough to work out the answer for specific cases:
 but I can't figure out the formula for the general case—a simple recursive formula
 double-counts configurations like the four size-one squares in the diagram below.
 
-<img src="@root/files/2022/combinatorics.svg" alt="Tilings" class="centered">
+<img src="/files/2022/combinatorics.svg" alt="Tilings" class="centered">
 
 *Later: several people have suggested divide-and-conquer strategies,
 but so far I haven't seen one that would generate this case,
 where there isn't a seam spanning either the entire height or width:*
 
-<img src="@root/files/2022/combinatorics-2.svg" alt="Another Tiling" class="centered">
+<img src="/files/2022/combinatorics-2.svg" alt="Another Tiling" class="centered">
 
-*Later still: [my brother](@root/2018/03/20/goodbye-jeff/)
+*Later still: [my brother](/2018/03/20/goodbye-jeff/)
 asked me the question 20 years ago when he was starting a furniture-making company.
 Yetserday,
 [Julian Berman](https://github.com/Julian) got an answer from Bhavik Mehta at Cambridge:

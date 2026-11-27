@@ -1,7 +1,7 @@
 ---
 title: "An Update on Our Sprint Plans"
 date: 2014-06-15
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Plans for our two-day sprint in July

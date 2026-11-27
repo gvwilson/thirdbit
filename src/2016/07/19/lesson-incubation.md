@@ -1,7 +1,7 @@
 ---
 title: "Lesson Incubation"
 date: 2016-07-19
-category: software-carpentry
+categories: [software-carpentry]
 ---
 
 The Data Carpentry and Software Carpentry Steering Committees

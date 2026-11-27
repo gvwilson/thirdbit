@@ -1,7 +1,7 @@
 ---
 title: Discrete Events
 date: 2025-12-30
-category: programming
+categories: [programming]
 ---
 
 My work log tells me I've spent 54 hours since mid-November
@@ -18,4 +18,4 @@ and revising some of the fiction [I finally "finished"][year].
 [polars]: https://pola.rs/
 [sim]: https://gvwilson.github.io/sim/
 [simpy]: https://simpy.readthedocs.io/
-[year]: @root/2025/12/19/the-year-that-was/
+[year]: /2025/12/19/the-year-that-was/

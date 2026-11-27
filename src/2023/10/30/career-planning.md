@@ -1,7 +1,7 @@
 ---
 title: "Career Planning"
 date: 2023-10-30
-category: career management
+categories: [career, management]
 ---
 
 Now that [performance reviews][reviews] are in,
@@ -178,5 +178,5 @@ and what things depended on the organization.
 Knowing that allowed me to generate a plan,
 which in turn allowed me to (try to) get the money, hours, and equipment we needed.*
 
-[reviews]: @root/2023/07/14/performance-review-counterexamples/
+[reviews]: /2023/07/14/performance-review-counterexamples/
 [yanina]: https://yabellini.netlify.app/

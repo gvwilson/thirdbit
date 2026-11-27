@@ -1,11 +1,10 @@
 ---
 title: "…But With a Whimper"
-template: page
 fiction: true
 ---
 
 <div align="center">
-<p><img src="@root/files/fiction/on-spec-fall-2007.jpg" alt="On Spec Fall 2007" /></p>
+<p><img src="/files/fiction/on-spec-fall-2007.jpg" alt="On Spec Fall 2007" /></p>
 <p>First published in <em>On Spec</em>, Fall 2007.</p>
 </div>
 

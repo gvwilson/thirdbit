@@ -1,7 +1,7 @@
 ---
 title: "Project Status"
 date: 2026-03-30
-category: education programming student-projects
+categories: [education, programming, student-projects]
 ---
 
 A couple of years ago I posted a list of student projects I'd be interested in supervising.

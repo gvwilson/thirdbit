@@ -1,6 +1,5 @@
 ---
 title: "Data Science"
-template: category_page
 category_key: data-science
 ---
 

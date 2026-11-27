@@ -1,7 +1,7 @@
 ---
 title: "Thinking About Lessons"
 date: 2024-03-15
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
 I'm helping a group of programmers put a book together,
@@ -21,7 +21,7 @@ The classification starts by categorizing stages in learning as:
     the person can do things well without having to think them through each time.
 
 <div class="center">
-<img src="@root/files/2024/thinking-about-lessons.svg" alt="diagram showing different kinds of learners and lessons">
+<img src="/files/2024/thinking-about-lessons.svg" alt="diagram showing different kinds of learners and lessons">
 </div>
 
 This scheme explains why different people need different learning materials:

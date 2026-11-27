@@ -1,7 +1,7 @@
 ---
 title: We Weren't Ready for the Flood
 date: 2025-05-01
-category: software-engineering opinion
+categories: [software-engineering, opinion]
 ---
 
 In the end I decided not to go to [ICSE 2025][icse2025] in Ottawa.
@@ -44,5 +44,5 @@ but if you call the course "Data Science for Software Engineers"
 you're bound to get a few takers.
 
 [icse2025]: https://conf.researchr.org/home/icse-2025
-[influential]: @root/2020/07/09/acm-sigsoft-award/
+[influential]: /2020/07/09/acm-sigsoft-award/
 [rethinking]: https://link.springer.com/book/10.1007/978-1-4842-4221-6

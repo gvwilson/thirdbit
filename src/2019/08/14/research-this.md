@@ -1,12 +1,12 @@
 ---
 title: "Research This!"
 date: 2019-08-14
-category: conferences education research
+categories: [conferences, education, research]
 ---
 
 I presented "Research This! Questions that Computing Educators Most Want Computing Education Researchers to Answer"
 at [ICER 2019](https://icer.acm.org/) this morning,
-and the full paper is available [on this site](@root/files/bib/Denny2019.pdf)
+and the full paper is available [on this site](/files/bib/Denny2019.pdf)
 and [through the ACM](https://dl.acm.org/citation.cfm?id=3339402).
 It was a pleasure to work with Paul, Brett, Michelle, and Piotr,
 and I hope people will find our results useful.

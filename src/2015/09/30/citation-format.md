@@ -1,7 +1,7 @@
 ---
 title: "Citation Format"
 date: 2015-09-30
-category: research
+categories: [research]
 ---
 <p>
   Earlier this month,

@@ -1,7 +1,7 @@
 ---
 title: "Volume Two"
 date: 2024-05-11
-category: technical-writing
+categories: [technical-writing]
 ---
 
 I don't think there will ever be a second volume of [*Software Design by Example in Python*][sdxpy],
@@ -67,7 +67,7 @@ would be a pretty cool achievement for an undergrad.
 
 [beam]: https://en.wikipedia.org/wiki/BEAM_(Erlang_virtual_machine)
 [celery]: https://docs.celeryq.dev/
-[concurrent]: @root/2024/02/17/concurrent-examples/
+[concurrent]: /2024/02/17/concurrent-examples/
 [dns]: https://en.wikipedia.org/wiki/Domain_Name_System
 [docker-compose]: https://docs.docker.com/compose/
 [evans-julia]: https://jvns.ca/
@@ -75,7 +75,7 @@ would be a pretty cool achievement for an undergrad.
 [kubernetes]: https://kubernetes.io/
 [mess-with-dns]: https://messwithdns.net/
 [oauth]: https://en.wikipedia.org/wiki/OAuth
-[sdxpy]: @root/sdxpy/
+[sdxpy]: /sdxpy/
 [simpy]: https://simpy.readthedocs.io/
 [tcp]: https://en.wikipedia.org/wiki/Transmission_Control_Protocol
 [tf-idf]: https://en.wikipedia.org/wiki/Tf%E2%80%93idf

@@ -1,7 +1,7 @@
 ---
 title: "Publishing, Metadata, and Being Ahead of the Curve"
 date: 2015-08-12
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   As described in earlier posts,

@@ -1,7 +1,7 @@
 ---
 title: "Teaching Online (Sort Of) in 2014"
 date: 2014-01-28
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We have tried several times to teach Software Carpentry online,

@@ -1,10 +1,10 @@
 ---
 title: "Punchcards Considered Harmful"
 date: 2021-01-17
-category: opinion programming
+categories: [opinion, programming]
 ---
 
-<img src="@root/files/2021/punchcard.jpg" alt="punchcard" class="centered">
+<img src="/files/2021/punchcard.jpg" alt="punchcard" class="centered">
 
 Most people programming today have never punched a card,
 but all programming editors still treat code as lines of text—in other words,
@@ -140,7 +140,7 @@ before abandoning Emacs.
 ```
 
 I don't think "the other 99%" of humanity will
-[use static site generators to write lessons](@root/2021/01/17/the-page-is-not-the-lesson/)
+[use static site generators to write lessons](/2021/01/17/the-page-is-not-the-lesson/)
 unless we make them much (much) more approachable.
 Making configuration easier is just one part of that,
 but:

@@ -1,7 +1,7 @@
 ---
 title: "Dressed in Hand-Me-Down Clothes"
 date: 2023-04-10
-category: technical-writing
+categories: [technical-writing]
 ---
 
 I've been updating the Python version of [*Software Design by Example*][sdxjs],
@@ -15,7 +15,7 @@ What it *wants* is a horizontal scroll on a single source file
 so that readers can move forward and backward in time without losing context
 (i.e., while having previous and subsequent versions of the file in view):
 
-<img src="@root/files/2023/editor-evolution.svg" alt="views of Lorgat's evolving editor">
+<img src="/files/2023/editor-evolution.svg" alt="views of Lorgat's evolving editor">
 
 I'd settle for something that would automatically generate an image like the one above—if nothing else,
 it would work better in a print edition.
@@ -36,4 +36,4 @@ than either does with "normal" software development,
 but the first two seem forever having to dress in the latter's hand-me-downs.
 
 [lorgat-editor]: https://wasimlorgat.com/posts/editor.html
-[sdxjs]: @root/sdxjs/
+[sdxjs]: /sdxjs/

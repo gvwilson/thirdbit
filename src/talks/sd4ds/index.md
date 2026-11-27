@@ -1,6 +1,5 @@
 ---
 title: "Software Design<br>in 50 Minutes"
-template: slides
 date: "2024-09-24"
 ---
 
@@ -10,9 +9,9 @@ date: "2024-09-24"
 -   …and have been lucky enough to hang out with some very smart people
 
 <div class="center">
-  <img src="@root/files/talks/beautiful-code.png" alt="Beautiful Code cover">
-  <img src="@root/files/talks/aosa1.png" alt="AOSA vol 1 cover">
-  <img src="@root/files/talks/aosa2.png" alt="AOSA vol 2 cover">
+  <img src="/files/talks/beautiful-code.png" alt="Beautiful Code cover">
+  <img src="/files/talks/aosa1.png" alt="AOSA vol 1 cover">
+  <img src="/files/talks/aosa2.png" alt="AOSA vol 2 cover">
 </div>
 
 ---
@@ -254,8 +253,8 @@ a = cos(abs(a) - lemaitre(b_norm, a.transpose()))
 -   Balance of abstraction and comprehension depends on how much people know
 
 <div class="row">
-  <div class="col-6 center"><img src="@root/files/2018/11/comprehension-01.svg" alt="Novice comprehension" width="80%"></div>
-  <div class="col-6 center"><img src="@root/files/2018/11/comprehension-02.svg" alt="Expert comprehension" width="80%"></div>
+  <div class="col-6 center"><img src="/files/2018/11/comprehension-01.svg" alt="Novice comprehension" width="80%"></div>
+  <div class="col-6 center"><img src="/files/2018/11/comprehension-02.svg" alt="Expert comprehension" width="80%"></div>
 </div>
 
 ---
@@ -264,7 +263,7 @@ a = cos(abs(a) - lemaitre(b_norm, a.transpose()))
 
 -   Patterns can be taught (but only by example)
 
-<img src="@root/files/talks/design-patterns-ruby.jpg" alt="cover of 'Design Patterns in Ruby'" width="40%" class="center">
+<img src="/files/talks/design-patterns-ruby.jpg" alt="cover of 'Design Patterns in Ruby'" width="40%" class="center">
 
 ---
 
@@ -483,7 +482,7 @@ count_interesting(array, is_positive)               ##
 
 <div class="center">
   <h2>Thank You</h2>
-  <p><img src="@root/files/talks/gvwilson.png" width="40%"></p>
+  <p><img src="/files/talks/gvwilson.png" width="40%"></p>
   <p><a href="http://third-bit.com">Greg Wilson</a></p>
   <p><a href="mailto:gvwilson@third-bit.com">gvwilson@third-bit.com</a></p>
   <p><a href="http://third-bit.com/talks/sd4ds/">http://third-bit.com/talks/sd4ds/</a></p>

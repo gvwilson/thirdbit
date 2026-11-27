@@ -1,7 +1,7 @@
 ---
 title: "Rebooting SDGC: Introduction"
 date: 2026-09-08
-category: humanities-writing
+categories: [humanities-writing]
 ---
 > While I'm [looking for work][work],
 > I'm going to try writing [this series of essays][sdgc].
@@ -135,5 +135,5 @@ If you do,
 or if you have suggestions for improving it,
 I'd enjoy hearing from you.
 
-[sdgc]: @root/sdgc/
-[work]: @root/2026/09/08/looking-for-work/
+[sdgc]: /sdgc/
+[work]: /2026/09/08/looking-for-work/

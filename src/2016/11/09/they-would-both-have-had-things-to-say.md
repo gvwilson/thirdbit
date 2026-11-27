@@ -1,7 +1,7 @@
 ---
 title: "They Would Both Have Had Things to Say"
 date: 2016-11-09
-category: personal
+categories: [personal]
 ---
 
 <p>
@@ -9,5 +9,5 @@ category: personal
   I wish they were here to say them.
 </p>
 <p>
-  <img src="@root/files/2016/11/gravesites.jpg" alt="Gravesites" class="centered">
+  <img src="/files/2016/11/gravesites.jpg" alt="Gravesites" class="centered">
 </p>

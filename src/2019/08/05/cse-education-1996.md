@@ -1,7 +1,7 @@
 ---
 title: "Computational Science Education (1996 edition)"
 date: 2019-08-05
-category: education retro software-carpentry
+categories: [education, retro, software-carpentry]
 ---
 
 Once upon a time,
@@ -29,7 +29,7 @@ about what computer science ought to teach physical scientists and engineers,
 which led directly to the first classes that [Brent Gorda](https://www.linkedin.com/in/bgorda/) and I
 taught at [Los Alamos National Laboratory](https://lanl.gov/) in the summer of 1998.
 I dug out a copy of those original articles today,
-and have [put them online](@root/files/2019/08/cse-education-1996.pdf)
+and have [put them online](/files/2019/08/cse-education-1996.pdf)
 in case anyone would like to see what has changed and what hasn't.
 The design started with some user stories;
 the week-long course included:
@@ -61,6 +61,6 @@ here are the participants in our first two workshops.
 I hope we helped;
 I know we had fun.
 
-<img src="@root/files/swc/lanl-1998-09.jpg" class="centered">
+<img src="/files/swc/lanl-1998-09.jpg" class="centered">
 
-<img src="@root/files/swc/lanl-1998-07.jpg" class="centered">
+<img src="/files/swc/lanl-1998-07.jpg" class="centered">

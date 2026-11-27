@@ -1,7 +1,7 @@
 ---
 title: "Exoplanets"
 date: 2019-08-10
-category: education opinion
+categories: [education, opinion]
 ---
 
 I think a lot about Scott Hanselman's phrase
@@ -17,4 +17,4 @@ the weirder ours looks;
 now that so many people are getting into programming in so many different ways,
 perhaps we'll discover that our ideas have been as skewed as astronomers's were.
 
-<img src="@root/files/2019/08/kepler-orrery.jpg" alt="Kepler Orrery" width="80%" class="centered">
+<img src="/files/2019/08/kepler-orrery.jpg" alt="Kepler Orrery" width="80%" class="centered">

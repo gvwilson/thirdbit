@@ -1,7 +1,7 @@
 ---
 title: "104 Days"
 date: 2026-02-08
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
 It has been 104 days since I was laid off.

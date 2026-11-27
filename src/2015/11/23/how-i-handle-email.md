@@ -1,16 +1,16 @@
 ---
 title: "How I Handle Email"
 date: 2015-11-23
-category: personal
+categories: [personal]
 ---
 <table class="centered">
   <tr>
     <td valign="top">These are a couple of folders in my personal mail account:</td>
-    <td valign="top"><img src="@root/files/2015/11/personal-inbox.png" class="centered"></td>
+    <td valign="top"><img src="/files/2015/11/personal-inbox.png" class="centered"></td>
   </tr>
   <tr>
     <td valign="top">and these are a couple of folders in my work account:</td>
-    <td valign="top"><img src="@root/files/2015/11/work-inbox.png" class="centered"></td>
+    <td valign="top"><img src="/files/2015/11/work-inbox.png" class="centered"></td>
   </tr>
 </table>
 <p>

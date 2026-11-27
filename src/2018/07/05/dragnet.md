@@ -1,12 +1,12 @@
 ---
 title: "Isaac Ezer's Dragnet"
 date: 2018-07-05
-category: programming
+categories: [programming]
 ---
 
 <p>
   I wrote a description last year of
-  <a href="@root/2017/10/16/exercise-types/">different kinds of exercises people use when teaching programming</a>.
+  <a href="/2017/10/16/exercise-types/">different kinds of exercises people use when teaching programming</a>.
   In it,
   I talked about the many kinds of things that could be implemented by dragging and dropping labels on diagrams,
   from matching problems to tracing execution and even Parsons Problems.

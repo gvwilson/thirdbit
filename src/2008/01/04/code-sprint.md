@@ -1,7 +1,7 @@
 ---
 title: "Code Sprint Day 1"
 date: 2008-01-04
-category: student-projects
+categories: [student-projects]
 ---
 It's now 10:29 EST, and the room is fuller:
 <ul>
@@ -27,18 +27,18 @@ Quote of the day: wireless is the new peanuts.
 
 Pictures thanks to <a href="http://hyfen.net/">Andrew Louis</a> and David Wolever—thanks, guys.
 
-<img src="@root/files/2008/01/2176590415_40b40c7840.jpg" class="centered">
+<img src="/files/2008/01/2176590415_40b40c7840.jpg" class="centered">
 
-<img src="@root/files/2008/01/2177380478_ab98a5c8c6.jpg" class="centered">
+<img src="/files/2008/01/2177380478_ab98a5c8c6.jpg" class="centered">
 
-<img src="@root/files/2008/01/2177380716_5963160658.jpg" class="centered">
+<img src="/files/2008/01/2177380716_5963160658.jpg" class="centered">
 
-<img src="@root/files/2008/01/2177381212_1abca21d9e.jpg" class="centered">
+<img src="/files/2008/01/2177381212_1abca21d9e.jpg" class="centered">
 
-<img src="@root/files/2008/01/2181745117_98f010c403.jpg" alt="Victory!" class="centered">
+<img src="/files/2008/01/2181745117_98f010c403.jpg" alt="Victory!" class="centered">
 
-<img src="@root/files/2008/01/2177382746_5f0cd756e0.jpg" class="centered">
+<img src="/files/2008/01/2177382746_5f0cd756e0.jpg" class="centered">
 
-<img src="@root/files/2008/01/2177383114_6a8aa35a02.jpg" class="centered">
+<img src="/files/2008/01/2177383114_6a8aa35a02.jpg" class="centered">
 
-<img src="@root/files/2008/01/2176592323_db61526b83.jpg" class="centered">
+<img src="/files/2008/01/2176592323_db61526b83.jpg" class="centered">

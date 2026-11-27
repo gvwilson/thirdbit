@@ -1,7 +1,7 @@
 ---
 title: "Congratulations to Our New Instructor Trainers"
 date: 2016-10-04
-category: software-carpentry
+categories: [software-carpentry]
 ---
 
 We are very pleased to welcome Karin Lagesen

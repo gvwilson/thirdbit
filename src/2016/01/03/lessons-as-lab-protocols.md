@@ -1,7 +1,7 @@
 ---
 title: "Lessons as Lab Protocols"
 date: 2016-01-03
-category: software-carpentry
+categories: [software-carpentry]
 ---
 
 A [roundabout chain of references](http://www.felienne.com/archives/4327)

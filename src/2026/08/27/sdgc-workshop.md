@@ -1,7 +1,7 @@
 ---
 title: "Outline for an SDGC Workshop"
 date: 2026-08-27
-category: education
+categories: [education]
 ---
 This [one-day workshop][workshop] introduces a few ideas that someone
 with a background in computer science (or tech more generally) needs

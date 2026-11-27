@@ -1,6 +1,5 @@
 ---
 title: "Continuous Integration"
-template: "page"
 ---
 
 *by C. Titus Brown and Rosangela Canino-Koning*

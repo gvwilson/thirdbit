@@ -1,7 +1,7 @@
 ---
 title: Wrapping Up in Boston
 date: 2012-07-10
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>We just wrapped up a two-day workshop in Boston with learners from several universities. It seems to have gone pretty well; we look forward to coming back soon.  Many thanks once again to Jessica McKellar, Geraldine van der Auwera, and Gus Muench for setting it up, and to Jessica for teaching yesterday afternoon.</p>
 <table class="centered">

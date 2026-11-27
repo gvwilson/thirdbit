@@ -1,7 +1,7 @@
 ---
 title: "What Worked Last Time?"
 date: 2024-11-10
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 *I'm going to ask a favor, but I need to tell a story first.*

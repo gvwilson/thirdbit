@@ -1,7 +1,7 @@
 ---
 title: The Twelve Bar Blues of Open Science
 date: 2013-06-19
-category: noticed research
+categories: [noticed, research]
 ---
 <p>
   Most musicians can play along with a twelve-bar blues

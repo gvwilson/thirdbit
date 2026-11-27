@@ -1,7 +1,7 @@
 ---
 title: "Summarizing Our Lesson Discussion Sessions"
 date: 2016-04-29
-category: software-carpentry
+categories: [software-carpentry]
 ---
 
 For the first four months of this year, we ran hour-long lesson

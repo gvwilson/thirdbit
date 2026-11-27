@@ -1,19 +1,19 @@
 ---
 title: "Why I Draw"
 date: 2024-03-01
-category: education
+categories: [education]
 ---
 
 People ask me why I draw diagrams by hand and then complain about not being able to diff and merge SVGs in version control.
 Well, I drew this diagram for [the SQL tutorial][sql-tutorial] I've been working on using [draw.io][drawio]:
 
-<img src="@root/files/2024/select_draw_io.svg" alt="draw.io diagram" class="center" width="800px">
+<img src="/files/2024/select_draw_io.svg" alt="draw.io diagram" class="center" width="800px">
 
 Here it is in [graphviz][graphviz]:
 
 <div class="row">
   <div class="col-8">
-    <img src="@root/files/2024/select_graphviz.svg" alt="graphviz diagram" class="center" width="600px">
+    <img src="/files/2024/select_graphviz.svg" alt="graphviz diagram" class="center" width="600px">
   </div>
   <div class="col-4">
 <pre style="font-size: small;">
@@ -60,7 +60,7 @@ and in [Mermaid][mermaid]:
 
 <div class="row">
   <div class="col-8">
-    <img src="@root/files/2024/select_mermaid.svg" alt="mermaid diagram" class="center" width="600px">
+    <img src="/files/2024/select_mermaid.svg" alt="mermaid diagram" class="center" width="600px">
   </div>
   <div class="col-4">
 <pre style="font-size: small;">

@@ -1,7 +1,7 @@
 ---
 title: "Interim Board Meeting: Nov 18, 2014"
 date: 2014-11-18
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>Software Carpentry Foundation Interim Board Meeting: Nov 18, 2014</p>
 <p>Attending</p>

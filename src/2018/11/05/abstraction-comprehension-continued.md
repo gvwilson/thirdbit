@@ -1,10 +1,10 @@
 ---
 title: "Abstraction and Comprehension Continued"
 date: 2018-11-05
-category: education research
+categories: [education, research]
 ---
 
-In response to [my previous post](@root/2018/11/03/abstraction-comprehension/),
+In response to [my previous post](/2018/11/03/abstraction-comprehension/),
 [Mark Guzdial](https://www.si.umich.edu/people/mark-guzdial)
 tweeted this:
 
@@ -50,7 +50,7 @@ end
 
 has at least twelve operations,
 and maybe as many as fourteen or fifteen,
-depending on what's in the reader's [notional machine](@root/2018/04/12/notional-machine-for-python/).
+depending on what's in the reader's [notional machine](/2018/04/12/notional-machine-for-python/).
 My mind automatically compresses those lower-level operations because they conform to patterns I've seen before:
 to me,
 for example,

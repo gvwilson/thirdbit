@@ -1,7 +1,7 @@
 ---
 title: "Pirates"
 date: 2024-05-18
-category: anecdote
+categories: [anecdote]
 ---
 
 My younger brother had Hodgkin's lymphoma when he was 19.

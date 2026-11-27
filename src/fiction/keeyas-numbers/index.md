@@ -1,5 +1,4 @@
 ---
-template: page
 title: "Keeya's Numbers"
 ---
 <div class="row">

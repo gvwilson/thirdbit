@@ -1,7 +1,7 @@
 ---
 title: "How to Write a Technical Book (Part 2)"
 date: 2022-06-20
-category: technical-writing
+categories: [technical-writing]
 ---
 
 Following up on
@@ -83,4 +83,4 @@ here are a few more tips for anyone thinking about writing a technical book.
 
 > <a id="footnote-1">1.</a> And remember: nobody reads footnotes.
 
-[first-post]: @root/2022/06/19/how-to-write-a-technical-book/
+[first-post]: /2022/06/19/how-to-write-a-technical-book/

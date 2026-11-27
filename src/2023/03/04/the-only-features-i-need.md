@@ -1,7 +1,7 @@
 ---
 title: "The Only Features I Need"
 date: 2023-03-04
-category: education programming
+categories: [education, programming]
 ---
 
 > This post is a sequel to earlier ones about [the Lox programming language][change-lox]
@@ -69,8 +69,8 @@ no matter what language they use next.
 If you have a student looking for a project,
 please [give me a shout](mailto:gvwilson@third-bit.com).
 
-[change-lox]: @root/2022/02/01/what-i-would-change-in-lox/
-[empirically-minimal]: @root/2022/10/02/empirically-minimal/
+[change-lox]: /2022/02/01/what-i-would-change-in-lox/
+[empirically-minimal]: /2022/10/02/empirically-minimal/
 [occam]: https://en.wikipedia.org/wiki/Occam_(programming_language)
-[sdxjs]: @root/sdxjs/
+[sdxjs]: /sdxjs/
 [wren]: https://wren.io/

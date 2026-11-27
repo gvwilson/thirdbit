@@ -1,7 +1,7 @@
 ---
 title: "Eleven Tips for Organizational Change"
 date: 2023-06-19
-category: technical-writing workshops
+categories: [technical-writing, workshops]
 ---
 
 2023 is the twenty-fifth anniversary of the first Software Carpentry workshop
@@ -306,4 +306,4 @@ URL: <a href="http://dx.doi.org/10.12688/f1000research.3-62.v2">http://dx.doi.or
 
 </dl>
 
-[proposal]: @root/2023/03/22/workshop-proposal-organizational-change/
+[proposal]: /2023/03/22/workshop-proposal-organizational-change/

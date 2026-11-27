@@ -1,6 +1,5 @@
 ---
 title: "ITK"
-template: "page"
 ---
 
 *by Luis Ib\'{a}\~{n}ez and Brad King*

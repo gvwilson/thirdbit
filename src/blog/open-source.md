@@ -1,6 +1,5 @@
 ---
 title: "Open Source"
-template: category_page
 category_key: open-source
 ---
 

@@ -1,12 +1,12 @@
 ---
 title: "Two Books"
 date: 2021-05-17
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-01.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-01.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
@@ -19,11 +19,11 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-02.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-02.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
-      The first, called <em><a href="@root/sdxjs/">Software
+      The first, called <em><a href="/sdxjs/">Software
       Design by Example Using JavaScript</a></em>, teaches software design by
       showing students how to build simple versions of twenty widely-used
       software development tools. The second, called <em>Building Tech Together</em>,
@@ -35,7 +35,7 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-03.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-03.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
@@ -53,7 +53,7 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-04.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-04.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
@@ -71,7 +71,7 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-05.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-05.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
@@ -87,7 +87,7 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-06.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-06.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
@@ -102,7 +102,7 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-07.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-07.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
@@ -118,7 +118,7 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-08.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-08.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
@@ -131,7 +131,7 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-09.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-09.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
@@ -145,7 +145,7 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-10.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-10.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
@@ -161,7 +161,7 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-11.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-11.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
@@ -177,7 +177,7 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-12.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-12.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
@@ -195,7 +195,7 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-13.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-13.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
@@ -212,7 +212,7 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-14.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-14.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
@@ -230,12 +230,12 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-15.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-15.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>
       You can find the books online
-      at <a href="@root/sdxjs/">https://stjs.tech/</a>
+      at <a href="/sdxjs/">https://stjs.tech/</a>
       and https://buildtogether.tech/…
     </p>
   </div>
@@ -243,7 +243,7 @@ category: education technical-writing
 
 <div class="row">
   <div class="col-6">
-    <img src="@root/files/2021/stjs-bst/slide-16.svg" style="border:1px solid #000000" class="centered" width="80%">
+    <img src="/files/2021/stjs-bst/slide-16.svg" style="border:1px solid #000000" class="centered" width="80%">
   </div>
   <div class="col-6">
     <p>

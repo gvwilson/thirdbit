@@ -1,7 +1,7 @@
 ---
 title: "How to Teach Programming (And Other Things)"
 date: 2017-05-31
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
 > A new edition of this book is now available at <http://teachtogether.tech>.
@@ -18,4 +18,4 @@ If you find it useful,
 please give me a shout:
 I'd welcome a chance to compare notes.
 
-<img src="@root/files/2017/05/how-to-teach-programming.jpg" alt="How to Teach Programmming (cover)" class="centered">
+<img src="/files/2017/05/how-to-teach-programming.jpg" alt="How to Teach Programmming (cover)" class="centered">

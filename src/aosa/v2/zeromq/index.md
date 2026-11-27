@@ -1,6 +1,5 @@
 ---
 title: "ZeroMQ"
-template: "page"
 ---
 
 *by Martin S\'{u}strik*

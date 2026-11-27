@@ -1,7 +1,7 @@
 ---
 title: Making Decisions
 date: 2025-01-06
-category: education student-projects
+categories: [education, student-projects]
 ---
 
 The first release of GitHub's [Minimum Viable Governance][github-mvg] guidelines

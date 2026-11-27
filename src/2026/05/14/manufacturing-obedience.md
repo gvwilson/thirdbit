@@ -1,7 +1,7 @@
 ---
 title: "Manufacturing Obedience"
 date: 2026-05-14
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In 2016,
@@ -104,7 +104,7 @@ but produced no significant change to Facebook's practices.
 
 </div>
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Arendt2006">Arendt2006</span>
 :   Hannah Arendt:
@@ -149,4 +149,4 @@ but produced no significant change to Facebook's practices.
     2025,
     [9781541705302](https://isbnsearch.org/isbn/9781541705302).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

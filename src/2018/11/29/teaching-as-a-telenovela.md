@@ -1,7 +1,7 @@
 ---
 title: "Teaching as a Telenovela"
 date: 2018-11-29
-category: education
+categories: [education]
 ---
 
 I have never been a fan of a daytime soap opera (that I'm willing to admit in public),
@@ -25,4 +25,4 @@ best case,
 we'll perform a lesson two or three times in one week for different sections of a course,
 then set it aside for months until we teach that course again.
 
-I'm still thinking about what this implies for [re-using lessons](@root/2016/04/29/why-teachers-dont-collaborate/)…
+I'm still thinking about what this implies for [re-using lessons](/2016/04/29/why-teachers-dont-collaborate/)…

@@ -1,7 +1,7 @@
 ---
 title: "You Keep Using That Word"
 date: 2013-10-17
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   The first Workshop on Sustainable Software for Science: Practice and Experiences (WSSSPE)
@@ -11,7 +11,7 @@ category: software-carpentry
   <a href="http://wssspe.researchcomputing.org.uk/contributions/">the papers on the workshop site</a>,
   my reaction was:
 </p>
-<p><img src="@root/files/2013/10/inigo.png" alt="I Do Not Think It Means What You Think It Means" class="centered"></p>
+<p><img src="/files/2013/10/inigo.png" alt="I Do Not Think It Means What You Think It Means" class="centered"></p>
 <p>
   My dictionary defines "sustainable" as
   "able to be maintained at a certain rate or level."
@@ -207,7 +207,7 @@ category: software-carpentry
   I opened with a picture,
   so let me close with one as well:
 </p>
-<p><img src="@root/files/2013/10/wssspe-cycle.png" alt="It's All About the Skills" class="centered"></p>
+<p><img src="/files/2013/10/wssspe-cycle.png" alt="It's All About the Skills" class="centered"></p>
 <p>
   Scientists needs coding skills to turn models and algorithms into working software.
   They need more of those skills to run that software,

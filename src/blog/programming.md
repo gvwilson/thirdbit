@@ -1,6 +1,5 @@
 ---
 title: "Programming"
-template: category_page
 category_key: programming
 ---
 

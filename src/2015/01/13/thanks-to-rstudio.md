@@ -1,7 +1,7 @@
 ---
 title: "Thanks to RStudio"
 date: 2015-01-13
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Our thanks to <a href="http://www.rstudio.com">RStudio</a>
@@ -17,5 +17,5 @@ category: software-carpentry
   to make it easier for teams to scale and share work.
 </p>
 <p>
-  <a href="http://www.rstudio.com"><img src="@root/files/2015/01/rstudio-medium.png" alt="RStudio Logo" class="centered"></a>
+  <a href="http://www.rstudio.com"><img src="/files/2015/01/rstudio-medium.png" alt="RStudio Logo" class="centered"></a>
 </p>

@@ -1,7 +1,7 @@
 ---
 title: "The Compassionate Programmer"
 date: 2022-12-17
-category: opinion technical-writing
+categories: [opinion, technical-writing]
 ---
 
 > I'd like the next best-seller to be
@@ -105,12 +105,12 @@ please let me know.
 
 [aosa]: https://aosabook.org/
 [beautiful-code]: https://www.oreilly.com/library/view/beautiful-code/9780596510046/
-[being-fired]: @root/ideas/advice/#being-fired
-[iq-personality-tests]: @root/2021/09/13/iq-and-personality-tests/
+[being-fired]: /ideas/advice/#being-fired
+[iq-personality-tests]: /2021/09/13/iq-and-personality-tests/
 [making-software]: https://www.amazon.com/Making-Software-Really-Works-Believe/dp/0596808321
 [meeting-video]: https://www.youtube.com/watch?v=K77Mi7pysGM
 [meeting-slides]: https://docs.google.com/presentation/d/1HSdgVQjq0d3UYh-aA4uWHXxYYpySn_xXwfn_M4Ms8Ts/
 [nwit]: https://neverworkintheory.org/
 [nwit-questions]: https://neverworkintheory.org/2022/08/30/software-engineering-research-questions.html
-[radical-candor]: @root/2018/11/24/afraid-of-change/
-[sdxjs]: @root/sdxjs/
+[radical-candor]: /2018/11/24/afraid-of-change/
+[sdxjs]: /sdxjs/

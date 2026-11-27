@@ -1,13 +1,13 @@
 ---
 title: "Books for Africa"
 date: 2021-03-09
-category: community personal
+categories: [community, personal]
 ---
 
 Randi Cohen at Taylor & Francis
 (who published *[Teaching Tech Together](https://teachtogether.tech)*
-and *[JavaScript for Data Scientists](@root/js4ds/)*,
-and who will be publishing *[Research Software Engineering with Python](@root/py-rse/)*
+and *[JavaScript for Data Scientists](/js4ds/)*,
+and who will be publishing *[Research Software Engineering with Python](/py-rse/)*
 in a few weeks)
 posted this:
 

@@ -1,7 +1,7 @@
 ---
 title: "Positive and Negative Openness"
 date: 2019-05-11
-category: community open-source
+categories: [community, open-source]
 ---
 
 Yesterday,
@@ -30,7 +30,7 @@ to saying, "somebody is going to help you,"
 and that has made all the difference in the world to thousands of tentative newcomers.
 
 People who like things the way they are tend to think negative liberty is all the world needs,
-or [work very hard to avoid talking about the subject at all](@root/2018/11/24/afraid-of-change/).
+or [work very hard to avoid talking about the subject at all](/2018/11/24/afraid-of-change/).
 I certainly did:
 I spent my first thirty-odd years
 [playing on easy mode](https://whatever.scalzi.com/2012/05/15/straight-white-male-the-lowest-difficulty-setting-there-is/)

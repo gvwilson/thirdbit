@@ -1,16 +1,16 @@
 ---
 title: "Analog is More Satisfying"
 date: 2018-03-24
-category: technical-writing
+categories: [technical-writing]
 ---
 
 I'm organizing my thoughts about other people's thoughts for
-[the next revision](@root/2018/03/20/plan-for-version-3/)
+[the next revision](/2018/03/20/plan-for-version-3/)
 of *[How to Teach Programming (and Other Things)](https://teachtogether.tech/)*,
 and have found yet again that moving lines of text around in Emacs
 isn't nearly as satisfying as shuffling scraps of paper on a table.
 
-<img src="@root/files/2018/03/sorted-notes.jpg" alt="Sorted Notes" width="100%" class="centered">
+<img src="/files/2018/03/sorted-notes.jpg" alt="Sorted Notes" width="100%" class="centered">
 
 Categories in this not-very-scientific card sort of 206 new citations include:
 

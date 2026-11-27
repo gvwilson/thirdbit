@@ -1,7 +1,7 @@
 ---
 title: "Being a Great Teacher"
 date: 2024-12-28
-category: education opinion politics
+categories: [education, opinion, politics]
 ---
 
 Three keys to being a great teacher:

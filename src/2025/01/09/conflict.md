@@ -1,7 +1,7 @@
 ---
 title: Managing Conflict
 date: 2025-01-09
-category: education student-projects
+categories: [education, student-projects]
 ---
 
 You just missed an important deadline, and people are unhappy.
@@ -243,6 +243,6 @@ Knowing this in advance helps everyone decide whether breaking up is worth it.
 [ask-a-manager]: https://www.askamanager.org/
 [captain-awkward]: https://captainawkward.com/
 [charles-rules]: https://geekfeminism.wikia.com/wiki/Charles%27_Rules_of_Argument
-[meetings]: @root/2025/01/04/meetings/
+[meetings]: /2025/01/04/meetings/
 [ultima-online-players]: https://twitter.com/ZenOfDesign/status/1371347166736834560
 [wapost-facebook-vaccine]: https://www.washingtonpost.com/technology/2021/03/14/facebook-vaccine-hesistancy-qanon/

@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 22: Serving Web Pages"
 date: 2024-04-22
-category: technical-writing
+categories: [technical-writing]
 ---
 
 Having shown learners how to [transfer files][sdxpy_ftp] over TCP,
@@ -19,15 +19,15 @@ but while a bunch of people wanted to *read* a book on [security by example][vot
 nobody wanted to help *write* it.
 I suppose there's always the next life…
 
-<img class="centered" src="@root/sdxpy/http/concept_map.svg" alt="Concept map for a web server"/>
+<img class="centered" src="/sdxpy/http/concept_map.svg" alt="Concept map for a web server"/>
 
 > Terms defined: body (of HTTP request or response), header (of HTTP request or response), HTTP, HTTP method, HTTP protocol version, HTTP request, HTTP response, HTTP status code, path resolution, query parameter, throw low, catch high, Universal Resource Locator.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[certificates]: @root/2024/02/26/my-adventures-with-certificates/
-[layout_post]: @root/2024/04/14/page-layout/
-[sdxpy_ftp]: @root/sdxpy/ftp/
-[sdxpy_http]: @root/sdxpy/http/
-[votes_are_in]: @root/2024/01/23/the-votes-are-in/
+[certificates]: /2024/02/26/my-adventures-with-certificates/
+[layout_post]: /2024/04/14/page-layout/
+[sdxpy_ftp]: /sdxpy/ftp/
+[sdxpy_http]: /sdxpy/http/
+[votes_are_in]: /2024/01/23/the-votes-are-in/

@@ -1,6 +1,5 @@
 ---
 title: "Fiction"
-template: category_page
 category_key: fiction
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Why Software Matters"
 date: 2014-10-28
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Why does software matter to scientists?

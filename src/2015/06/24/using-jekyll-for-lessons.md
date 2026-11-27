@@ -1,7 +1,7 @@
 ---
 title: "Using Jekyll for Lessons"
 date: 2015-06-24
-category: programming software-carpentry
+categories: [programming, software-carpentry]
 ---
 <p>
   A recurring complaint about our lesson template

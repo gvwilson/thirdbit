@@ -1,12 +1,12 @@
 ---
 title: "Git, Graphs, and Software Engineering"
 date: 2017-09-30
-category: programming proposal
+categories: [programming, proposal]
 ---
 
 A couple of years ago,
 I complained that distributed version control still hadn't had its
-<a href="@root/2015/07/19/git-as-goto/">structured revolution</a>.
+<a href="/2015/07/19/git-as-goto/">structured revolution</a>.
 After yet another discussion about how useful it is versus how hard it is to learn,
 I have a proposal:
 

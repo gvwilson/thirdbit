@@ -1,7 +1,7 @@
 ---
 title: "Ransom as a Business Model"
 date: 2026-05-11
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 The Canvas learning management system was hacked a couple of days ago,
@@ -66,7 +66,7 @@ This is the same ambivalence that surrounded K&R payments in the 1980s,
 when Western governments officially discouraged negotiating with kidnappers
 while intelligence services routinely assisted with exactly that.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Dudley2022">Dudley2022</span>
 :   Renée Dudley and Daniel Golden:
@@ -82,4 +82,4 @@ while intelligence services routinely assisted with exactly that.
     2019,
     [9780198815471](https://isbnsearch.org/isbn/9780198815471).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

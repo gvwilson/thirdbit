@@ -1,7 +1,7 @@
 ---
 title: "Welcome Maneesha and Katarzyna"
 date: 2015-07-20
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We are very pleased to announce that Maneesha Sane (pronounced

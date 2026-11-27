@@ -1,14 +1,14 @@
 ---
 title: Who Are You?
 date: 2012-08-17
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>We asked participants in this year's workshops to tell us a bit about themselves. So far, 121 have done so, and their responses are summarized below.</p>
 <table class="centered">
 <tbody>
 <tr>
 <td colspan="2" align="center"><strong>Age</strong></td>
-<td rowspan="9"><img src="@root/files/2012/08/thumb-age.png" class="centered"></td>
+<td rowspan="9"><img src="/files/2012/08/thumb-age.png" class="centered"></td>
 </tr>
 <tr>
 <td>&lt;20</td>
@@ -44,7 +44,7 @@ category: software-carpentry
 </tr>
 <tr>
 <td colspan="2" align="center"><strong>Gender</strong></td>
-<td rowspan="3"><img src="@root/files/2012/08/thumb-gender.png" class="centered"></td>
+<td rowspan="3"><img src="/files/2012/08/thumb-gender.png" class="centered"></td>
 </tr>
 <tr>
 <td>Female</td>
@@ -56,7 +56,7 @@ category: software-carpentry
 </tr>
 <tr>
 <td colspan="2" align="center"><strong>Occupation</strong></td>
-<td rowspan="7"><img src="@root/files/2012/08/thumb-role.png" class="centered"></td>
+<td rowspan="7"><img src="/files/2012/08/thumb-role.png" class="centered"></td>
 </tr>
 <tr>
 <td>Undergrad</td>
@@ -84,7 +84,7 @@ category: software-carpentry
 </tr>
 <tr>
 <td colspan="2" align="center"><strong>Preferred Platforms</strong></td>
-<td rowspan="4"><img src="@root/files/2012/08/thumb-platform.png" class="centered"></td>
+<td rowspan="4"><img src="/files/2012/08/thumb-platform.png" class="centered"></td>
 </tr>
 <tr>
 <td>Linux</td>

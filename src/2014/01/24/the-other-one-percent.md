@@ -1,7 +1,7 @@
 ---
 title: "The Other One Per Cent"
 date: 2014-01-24
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Over the past year,

@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 2: Objects and Classes"
 date: 2024-04-02
-category: technical-writing
+categories: [technical-writing]
 ---
 
 Python is an object-oriented language,
@@ -34,11 +34,11 @@ from passing functions as parameters
 to loading modules dynamically or walking abstract syntax trees,
 it comes up in program after program.
 
-<img class="centered" src="@root/sdxpy/oop/concept_map.svg" alt="Concept map for objects and classes"/>
+<img class="centered" src="/sdxpy/oop/concept_map.svg" alt="Concept map for objects and classes"/>
 
 > Terms defined: alias, argument, cache, class method, constructor, derived class, design by contract, monkey patching, multiple inheritance, object-oriented programming, parameter, polymorphism, recursion, spread, static method, upcall, varargs.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[sdxpy_oop]: @root/sdxpy/oop/
+[sdxpy_oop]: /sdxpy/oop/

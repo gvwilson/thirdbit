@@ -1,7 +1,7 @@
 ---
 title: "How I Explain Code"
 date: 2024-09-06
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
 I recently built a very small static site generator because…
@@ -92,7 +92,7 @@ I hope it's useful.
             so we need to convert
     -   `do_root_path_prefix()` looks for links whose names start with `@root`
         and turn them into relative links up to the root directory of the project
-        -   For example, `@root/static/page.css` becomes `./static/page.css`
+        -   For example, `/static/page.css` becomes `./static/page.css`
             if the Markdown file in in the root directory of the project
             but `../../static/page.css` if the file is two levels down
     -   `do_title()` finds the `H1` heading in the HTML page
@@ -171,8 +171,8 @@ def do_root_path_prefix(doc, source_path):
     )
     for selector, attr in targets:
         for node in doc.select(selector):
-            if "@root/" in node[attr]:
-                node[attr] = node[attr].replace("@root/", prefix)
+            if "/" in node[attr]:
+                node[attr] = node[attr].replace("/", prefix)
 
 
 def do_title(doc, source_path):

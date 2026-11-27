@@ -1,7 +1,7 @@
 ---
 title: My Latest Theory
 date: 2026-11-22
-category: fiction
+categories: [fiction]
 ---
 
 "Model collapse" describes the way machine learning models degrade

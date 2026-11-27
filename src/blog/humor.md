@@ -1,6 +1,5 @@
 ---
 title: "Humor"
-template: category_page
 category_key: humor
 ---
 

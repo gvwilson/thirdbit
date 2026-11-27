@@ -1,7 +1,7 @@
 ---
 title: "Not So Selfish After All"
 date: 2026-05-17
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Imagine you are given ten dollars to split with a stranger.
@@ -180,7 +180,7 @@ It was what happened when community governance was absent.
 Building that governance, it turns out, is something humans are rather good at,
 so long as institutions give them room to try.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Bowles2011">Bowles2011</span>
 :   Samuel Bowles and Herbert Gintis:
@@ -204,4 +204,4 @@ so long as institutions give them room to try.
     2015,
     [9781107569782](https://isbnsearch.org/isbn/9781107569782).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

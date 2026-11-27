@@ -1,6 +1,5 @@
 ---
 title: "CMake"
-template: "page"
 ---
 
 *by Bill Hoffman and Kenneth Martin*

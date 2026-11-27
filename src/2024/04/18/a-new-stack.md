@@ -1,7 +1,7 @@
 ---
 title: "A New Stack"
 date: 2024-04-18
-category: programming
+categories: [programming]
 ---
 
 I'm tired of teaching tools that are older than most of the people learning them,
@@ -108,4 +108,4 @@ What's missing:
 [typst]: https://typst.app
 [vscode]: https://code.visualstudio.com
 [wasm]: https://en.wikipedia.org/wiki/WebAssembly
-[why-i-draw]: @root/2024/03/01/why-i-draw/
+[why-i-draw]: /2024/03/01/why-i-draw/

@@ -1,11 +1,11 @@
 ---
 title: "Thirteen Percent and Counting"
 date: 2018-12-17
-category: education proposal
+categories: [education, proposal]
 ---
 
 Last week, I posted a description of a half-baked plan for
-[lesson aggregation](@root/2018/12/12/twelve-percent/).
+[lesson aggregation](/2018/12/12/twelve-percent/).
 I've had some useful discussions since then; what follows is hopefully
 the first in a series of summaries.
 
@@ -26,7 +26,7 @@ conformant metadata?
 
 **Second,** after conversation with Niall Beard, I've realized that while
 [TESS](https://tess.elixir-europe.org/) focuses on helping *learners* find and
-use lessons, [my proposal](@root/2018/12/12/twelve-percent/)
+use lessons, [my proposal](/2018/12/12/twelve-percent/)
 focuses more on helping *other instructors* find and *remix* lessons.  I still
 believe that YAML-in-GitHub is too high a barrier to entry for most people, but
 I think that we can (and should) generate XML or JSON-LD descriptions for

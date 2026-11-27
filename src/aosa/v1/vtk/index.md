@@ -1,6 +1,5 @@
 ---
 title: "VTK"
-template: "page"
 ---
 
 *by Berk Geveci and Will Schroeder*

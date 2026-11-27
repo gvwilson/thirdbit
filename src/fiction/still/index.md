@@ -1,6 +1,5 @@
 ---
 title: "Still"
-template: page
 fiction: true
 ---
 

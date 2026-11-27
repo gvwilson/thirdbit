@@ -1,7 +1,7 @@
 ---
 title: "Moving On"
 date: 2024-04-05
-category: career
+categories: [career]
 ---
 
 Today was my last day at Deep Genomics.
@@ -13,6 +13,6 @@ and am grateful to everyone who took the time to teach me.
 
 [plotly]: https://plotly.com/
 [rsdx]: https://gvwilson.github.io/rsdx/
-[sdxpy_parse]: @root/2024/04/05/parsing-text/
+[sdxpy_parse]: /2024/04/05/parsing-text/
 [sql_tutorial]: https://gvwilson.github.io/sql-tutorial
 [sys_tutorial]: https://gvwilson.github.io/sys-tutorial

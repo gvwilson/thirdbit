@@ -1,7 +1,7 @@
 ---
 title: "Get Better But Not Change"
 date: 2016-05-19
-category: opinion
+categories: [opinion]
 ---
 <blockquote>
   <em>

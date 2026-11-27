@@ -1,6 +1,5 @@
 ---
 title: "A Template Engine"
-template: "page"
 ---
 
 *by Ned Batchelder*

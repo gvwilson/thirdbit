@@ -1,13 +1,13 @@
 ---
 title: "I'm Tired of Killing Aliens"
 date: 2017-09-24
-category: noticed
+categories: [noticed]
 ---
 
 I've been waiting over a year for <em>Iron Marines</em> to come out.
 My whole family loved Ironhide Games' <em>Kingom Rush</em> trilogy,
 and I hoped that a cartoon RTS would combine the challenge of <em>Homeworld</em>
-with the quick fun of <a href="@root/2009/10/17/lunchbox-games/">the Microgames I played as a teenager</a>.
+with the quick fun of <a href="/2009/10/17/lunchbox-games/">the Microgames I played as a teenager</a>.
 
 I'm now halfway through the second planet,
 and while I'll probably play through to the end,

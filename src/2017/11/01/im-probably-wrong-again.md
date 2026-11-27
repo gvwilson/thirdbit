@@ -1,7 +1,7 @@
 ---
 title: "I'm Probably Wrong Again"
 date: 2017-11-01
-category: programming software-carpentry
+categories: [programming, software-carpentry]
 ---
 
 A couple of years ago,
@@ -77,8 +77,8 @@ inevitable.
 [gatsby]: https://www.gatsbyjs.org/
 [ghp]: https://pages.github.com/
 [jekyll]: https://jekyllrb.com/
-[mistakes]: @root/2015/12/06/just-keep-swimming/
-[numjs]: @root/2017/05/22/numerical-javascript/
+[mistakes]: /2015/12/06/just-keep-swimming/
+[numjs]: /2017/05/22/numerical-javascript/
 [react]: https://reactjs.org/
 [stefik]: http://neverworkintheory.org/2014/01/29/stefik-siebert-syntax.html
 [swc]: https://software-carpentry.org

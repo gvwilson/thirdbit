@@ -1,7 +1,6 @@
 ---
 title: "Assessing AI"
 subtitle: "how to tell if AI coding tools are working without fooling yourself"
-template: slides
 date: "2026-11-06"
 ---
 
@@ -435,7 +434,7 @@ date: "2026-11-06"
   </div>
   <div class="row">
   <div class="col-6">
-  <p><img src="@root/files/cv/gvwilson-gage-2019.png" width="80%"></p>
+  <p><img src="/files/cv/gvwilson-gage-2019.png" width="80%"></p>
   </div>
   <div class="col-6">
   <p><a href="http://third-bit.com">Greg Wilson</a></p>

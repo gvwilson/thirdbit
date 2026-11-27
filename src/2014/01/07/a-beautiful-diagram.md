@@ -1,7 +1,7 @@
 ---
 title: "We Need More of These"
 date: 2014-01-07
-category: book-reviews
+categories: [book-reviews]
 ---
 <p>
   Michael Nygard's <a href="http://www.amazon.com/Release-It-Production-Ready-Pragmatic-Programmers/dp/0978739213/"><cite>Release It!</cite></a>
@@ -11,7 +11,7 @@ category: book-reviews
   the diagram titled "Interaction of Patterns and Antipatterns" from page 43:
 </p>
 <p>
-  <img src="@root/files/2014/01/release-it-pg-43.png" alt="Interaction of Patterns and Antipatterns (from Nygard)" class="centered">
+  <img src="/files/2014/01/release-it-pg-43.png" alt="Interaction of Patterns and Antipatterns (from Nygard)" class="centered">
 </p>
 <p>
   This is the best <a href="http://en.wikipedia.org/wiki/Concept_map">concept map</a> I've ever seen.

@@ -1,7 +1,7 @@
 ---
 title: "Heaven and Dirty Dishes"
 date: 2023-10-21
-category: anecdote
+categories: [anecdote]
 ---
 
 After [my sister died][sylvia],
@@ -21,5 +21,5 @@ have just been my way of washing dishes.
 Time to make another cup of tea.
 If you came in peace, be welcome.
 
-[directions]: @root/2023/10/15/directions/
-[sylvia]: @root/2012/01/21/the-life-i-did-live-the-breath-i-breathed/
+[directions]: /2023/10/15/directions/
+[sylvia]: /2012/01/21/the-life-i-did-live-the-breath-i-breathed/

@@ -1,7 +1,7 @@
 ---
 title: "Three Flavors of Instructor Training"
 date: 2015-12-18
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   It's been a busy few months for instructor training:

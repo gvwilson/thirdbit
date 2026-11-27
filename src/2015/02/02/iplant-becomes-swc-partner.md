@@ -1,7 +1,7 @@
 ---
 title: "iPlant Becomes Software Carpentry Affiliate"
 date: 2015-02-02
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We are very pleased to announce that

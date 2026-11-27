@@ -1,7 +1,7 @@
 ---
 title: "Abstraction and Comprehension"
 date: 2018-11-03
-category: education research
+categories: [education, research]
 ---
 
 I've been thinking a lot about the notations we use for programming
@@ -18,11 +18,11 @@ More experienced programmers are more capable at both ends of the curve,
 but that's not the only thing that changes.
 If a novice's comfort curve looks like this:
 
-<img alt="Novice Comfort Curve" src="@root/files/2018/11/comprehension-01.svg" class="centered">
+<img alt="Novice Comfort Curve" src="/files/2018/11/comprehension-01.svg" class="centered">
 
 then an expert's comfort curve looks like this:
 
-<img alt="Expert Comfort Curve" src="@root/files/2018/11/comprehension-02.svg" class="centered">
+<img alt="Expert Comfort Curve" src="/files/2018/11/comprehension-02.svg" class="centered">
 
 Experts don't just understand more at all levels of abstraction;
 their *preferred* level has also shifted
@@ -36,7 +36,7 @@ the software that is quickest for a novice to comprehend
 will almost certainly be different from the software that
 an expert can understand most quickly:
 
-<img alt="Comprehension Time Curves" src="@root/files/2018/11/comprehension-03.svg" class="centered">
+<img alt="Comprehension Time Curves" src="/files/2018/11/comprehension-03.svg" class="centered">
 
 This brings us back,
 as so many things do,
@@ -83,4 +83,4 @@ so for now I'll focus on ways to clearly identify who lessons are for
 and to make sure that we're teaching everyone at their most comfortable level of abstraction
 rather than our own.
 
-**Later:** see also [the next post in this series](@root/2018/11/05/abstraction-comprehension-continued/).
+**Later:** see also [the next post in this series](/2018/11/05/abstraction-comprehension-continued/).

@@ -1,7 +1,7 @@
 ---
 title: "Intermediate Debugging Examples"
 date: 2026-11-10
-category: education software-engineering
+categories: [education, software-engineering]
 ---
 I'm thinking about extending [this set of debugging examples][unbreak]
 with the more complex examples described below.
@@ -270,4 +270,4 @@ logout.
   expiry/logout boundary, and the invalid state lives in a different table or
   code path from the check, so both sides look correct in isolation.
 
-[unbreak]: @root/unbreak/
+[unbreak]: /unbreak/

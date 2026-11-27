@@ -1,7 +1,7 @@
 ---
 title: "Scorecards"
 date: 2021-04-20
-category: community open-source politics software-carpentry
+categories: [community, open-source, politics, software-carpentry]
 ---
 
 Grassroots organizing isn't enough to achieve meaningful change.
@@ -13,7 +13,7 @@ you will always be working around or against the rules
 instead of having the rules work for you.
 
 In the past I've suggested that open science groups should start offering
-[leadership training](@root/ideas/#what-i-would-organize-if-i-still-organized-things)
+[leadership training](/ideas/#what-i-would-organize-if-i-still-organized-things)
 to prepare their members to run for elected positions in organizations like
 the [American Physical Society](https://www.aps.org/)
 and the [Ecological Society of America](https://www.esa.org/).

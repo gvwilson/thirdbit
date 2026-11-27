@@ -1,14 +1,14 @@
 ---
 title: "Software Design in Python Glossary"
 date: 2022-12-01
-category: technical-writing
+categories: [technical-writing]
 ---
 
 Your lesson plan will give me a vague idea of what you're planning to teach;
 your glossary will tell me more.
 In that spirit,
 here's the glossary for the upcoming Python version of *Software Design by Example*.
-(The glossary for the JavaScript version is [also online](@root/sdxjs/glossary/).)
+(The glossary for the JavaScript version is [also online](/sdxjs/glossary/).)
 
 <table class="centered">
   <tr>

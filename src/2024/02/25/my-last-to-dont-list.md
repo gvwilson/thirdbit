@@ -1,7 +1,7 @@
 ---
 title: "My Last To-Don't List"
 date: 2024-02-25
-category: personal
+categories: [personal]
 ---
 
 The best productivity tip I ever got
@@ -11,11 +11,11 @@ because life is too short
 and you already have too much on the go.
 The ones I would most have liked to do were:
 
-- [Sex and Drugs and Guns and Code](@root/sdgc/)
-- [Leadership Skills for Open Science](@root/ideas/leadership/)
-- [Software Engineering: Compassion, Evidence, Process, and Tools](@root/ideas/secept/)
-- [Harper-Lite: Simple Lesson Discovery and Aggregation](@root/ideas/harper/)
-- [Software Engineering Research Ideas](@root/ideas/research/)
+- [Sex and Drugs and Guns and Code](/sdgc/)
+- [Leadership Skills for Open Science](/ideas/leadership/)
+- [Software Engineering: Compassion, Evidence, Process, and Tools](/ideas/secept/)
+- [Harper-Lite: Simple Lesson Discovery and Aggregation](/ideas/harper/)
+- [Software Engineering Research Ideas](/ideas/research/)
 
 Others are described below and in [my list of unwritten books][unwritten];
 if you ever have a chance to tackle any of them,
@@ -108,30 +108,30 @@ A caravan defense game.
 
 [blockly]: https://developers.google.com/blockly/
 [browsercast]: https://gvwilson.github.io/browsercast/
-[concept-maps]: @root/ideas/concept-maps/
+[concept-maps]: /ideas/concept-maps/
 [draw-io]: https://app.diagrams.net/
 [elm]: https://elm-lang.org/
 [github-svg-diff]: https://github.blog/2014-10-06-svg-viewing-diffing/
-[harper-lite]: @root/ideas/harper/
+[harper-lite]: /ideas/harper/
 [haskell]: https://www.haskell.org/
-[jce-post]: @root/2022/11/20/journal-of-comprehensible-explanations/
+[jce-post]: /2022/11/20/journal-of-comprehensible-explanations/
 [jupyter-protocol]: https://jupyter-client.readthedocs.io/en/latest/
 [kingdom-rush-frontiers]: https://www.ironhidegames.com/Games/kingdom-rush-frontiers
-[learner-personas]: @root/ideas/learner-personas/
+[learner-personas]: /ideas/learner-personas/
 [libreoffice]: https://www.libreoffice.org/
 [node-js]: https://nodejs.org/
 [node-red]: https://nodered.org/
-[notebook-post]: @root/2022/11/13/the-notebook-not-taken/
+[notebook-post]: /2022/11/13/the-notebook-not-taken/
 [nwit]: https://neverworkintheory.org/
 [scratch]: https://scratch.mit.edu/
 [scrimba]: https://scrimba.com/
-[sdxjs]: @root/sdxjs/
+[sdxjs]: /sdxjs/
 [svg-replay]: https://wasimlorgat.com/tils/how-to-share-terminal-demos-as-razor-sharp-animated-svg.html
-[tidyblocks-post]: @root/2021/07/22/whatever-happened-to-tidyblocks/
+[tidyblocks-post]: /2021/07/22/whatever-happened-to-tidyblocks/
 [tidyblocks-repo]: https://github.com/tidyblocks/tidyblocks
 [tidynomicon]: https://tidynomicon.github.io/tidynomicon/
-[to-dont-post]: @root/2018/11/28/to-dont-list/
-[unwritten]: @root/ideas/not-on-the-shelves/
-[use-case-maps-post]: @root/2018/12/27/use-case-maps/
-[vignette-post]: @root/2022/08/14/ese-vignette/
+[to-dont-post]: /2018/11/28/to-dont-list/
+[unwritten]: /ideas/not-on-the-shelves/
+[use-case-maps-post]: /2018/12/27/use-case-maps/
+[vignette-post]: /2022/08/14/ese-vignette/
 [yahoo-pipes]: https://en.wikipedia.org/wiki/Yahoo!_Pipes

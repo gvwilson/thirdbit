@@ -1,7 +1,7 @@
 ---
 title: "Seven Ways to Think Like a Programmer"
 date: 2018-03-16
-category: education opinion
+categories: [education, opinion]
 ---
 
 Jon Udell's essay "[Seven Ways to Think Like the Web](http://blog.jonudell.net/2011/01/24/seven-ways-to-think-like-the-web/)"
@@ -57,7 +57,7 @@ four bytes are in is a CAD model.
 The reason for this is that machines don't understand; they obey.  If
 you look at this image, you can't help but see the word "data":
 
-![The Word "Data"](@root/files/2018/03/data.png)
+![The Word "Data"](/files/2018/03/data.png)
 
 A machine doesn't; it doesn't even see four blobs of blue pixels on a
 gray background, because it doesn't "see" anything.  The computer
@@ -103,7 +103,7 @@ part or all of that model that human beings can understand.  For
 example, an HTML document consists of elements with attributes that
 contain other elements or blocks of raw text:
 
-![Model-View Separation](@root/files/2018/03/modelview.png)
+![Model-View Separation](/files/2018/03/modelview.png)
 
 That model can be rendered in a browser, turned into speech for
 someone who is visually impaired, or displayed as text using angle

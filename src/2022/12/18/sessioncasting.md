@@ -1,7 +1,7 @@
 ---
 title: "Sessioncasting"
 date: 2022-12-18
-category: education programming proposal
+categories: [education, programming, proposal]
 ---
 
 > INTRODUCTION: [This trend], which everyone knows about,
@@ -181,16 +181,16 @@ please give me a shout.
 
 [asciinema]: https://asciinema.org/
 [camtasia]: https://www.techsmith.com/video-editor.html
-[code-in-textbooks]: @root/2022/11/30/what-i-want-for-code-in-textbooks/
+[code-in-textbooks]: /2022/11/30/what-i-want-for-code-in-textbooks/
 [cognitive-load]: https://teachtogether.tech/en/index.html#s:architecture-load
-[cryptonomicon-pdf]: @root/files/2022/cryptonomicon-business-plan.pdf
+[cryptonomicon-pdf]: /files/2022/cryptonomicon-business-plan.pdf
 [lorgat]: https://wasimlorgat.com/
-[memory-diagram]: @root/2022/12/04/i-want-a-memory-diagram-generator/
+[memory-diagram]: /2022/12/04/i-want-a-memory-diagram-generator/
 [obs]: https://obsproject.com/
 [scrimba]: https://scrimba.com/
-[sdxjs-regex]: @root/sdxjs/pattern-matching/
+[sdxjs-regex]: /sdxjs/pattern-matching/
 [selenium]: https://www.selenium.dev/
 [snowflock]: http://aosabook.org/en/snowflock.html
 [snowflock-pdf]: https://www.cs.toronto.edu/~brudno/snowflock_eurosys.pdf
 [svg-replay]: https://wasimlorgat.com/tils/how-to-share-terminal-demos-as-razor-sharp-animated-svg.html
-[teaching-3d]: @root/2022/12/14/teaching-in-the-third-dimension/
+[teaching-3d]: /2022/12/14/teaching-in-the-third-dimension/

@@ -1,7 +1,7 @@
 ---
 title: Good Enough Practices in Scientific Computing
 date: 2015-04-13
-category: research
+categories: [research]
 ---
 <p>
   April Wright recently wrote
@@ -30,7 +30,7 @@ category: research
   even most above-average practitioners think that they're under-performing,
   which is pretty demoralizing:
 </p>
-<p><img src="@root/files/2015/04/impostor-gap.png" alt="The Impostor Gap" class="centered"></p>
+<p><img src="/files/2015/04/impostor-gap.png" alt="The Impostor Gap" class="centered"></p>
 <p>
   I believe that
   the impostor gap between the actual distribution of people's knowledge

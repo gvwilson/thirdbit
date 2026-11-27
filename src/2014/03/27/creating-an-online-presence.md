@@ -1,7 +1,7 @@
 ---
 title: "Building a Minimal Online Presence"
 date: 2014-03-27
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Titus Brown and Ethan White led a half-hour discussion today of

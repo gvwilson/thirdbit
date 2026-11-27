@@ -1,7 +1,7 @@
 ---
 title: "Stand with Government Scientists"
 date: 2017-01-25
-category: politics
+categories: [politics]
 ---
 
 Canadians got to see the damage an anti-science government could do when Stephen Harper was Prime Minister.
@@ -34,4 +34,4 @@ but I stand with them,
 and with every other scientist who may now be at risk
 simply for trying to tell the truth.
 
-![Badlands NPS Tweets](@root/files/2017/01/badlands-tweets.jpg)
+![Badlands NPS Tweets](/files/2017/01/badlands-tweets.jpg)

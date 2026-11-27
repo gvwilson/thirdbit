@@ -1,6 +1,5 @@
 ---
 title: "Software Carpentry"
-template: category_page
 category_key: software-carpentry
 ---
 

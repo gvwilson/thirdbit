@@ -1,7 +1,7 @@
 ---
 title: "Maybe I Actually Am An Engineer"
 date: 2015-12-28
-category: education software-engineering opinion
+categories: [education, software-engineering, opinion]
 ---
 <p>
   The following exchange (lightly edited) took place on Twitter
@@ -42,7 +42,7 @@ category: education software-engineering opinion
 <ul>
   <li>
     I want to
-    <a href="@root/2014/10/02/a-better-software-engineering-course/">teach computer science students the scientific method</a>
+    <a href="/2014/10/02/a-better-software-engineering-course/">teach computer science students the scientific method</a>
     so that they will build tools and choose working practices based on evidence rather than anecdote.
   </li>
   <li>
@@ -68,8 +68,8 @@ category: education software-engineering opinion
   That–the use of the scientific method to improve the universe instead of merely understanding it–is
   as good a definition of engineering as I know.
   Among all the thoughts prompted by this
-  <a href="@root/2015/09/22/dad/">difficult</a>
-  <a href="@root/2015/11/09/daddy-why-dont-you-ever-laugh/">year</a>,
+  <a href="/2015/09/22/dad/">difficult</a>
+  <a href="/2015/11/09/daddy-why-dont-you-ever-laugh/">year</a>,
   the discovery that I might finally be thinking like an engineer
   three decades after earning a degree in the subject
   is oddly comforting.

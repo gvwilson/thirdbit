@@ -1,6 +1,5 @@
 ---
 title: "Audacity"
-template: "page"
 ---
 
 *by James Crook*

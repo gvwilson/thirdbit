@@ -1,7 +1,7 @@
 ---
 title: "Three Graphs I Would Like to See"
 date: 2015-08-31
-category: software-engineering
+categories: [software-engineering]
 ---
 <p>
   I spent part of the weekend chatting with a friend in Cambridge
@@ -18,7 +18,7 @@ category: software-engineering
       My prediction is:
     </p>
     <p>
-      <img src="@root/files/2015/08/hst.png" alt="Hardware, Software, and Training" class="centered">
+      <img src="/files/2015/08/hst.png" alt="Hardware, Software, and Training" class="centered">
     </p>
   </li>
   <li>
@@ -27,7 +27,7 @@ category: software-engineering
       My prediction is:
     </p>
     <p>
-      <img src="@root/files/2015/08/flops.png" alt="Computing Power per Year" class="centered">
+      <img src="/files/2015/08/flops.png" alt="Computing Power per Year" class="centered">
     </p>
   </li>
   <li>
@@ -37,7 +37,7 @@ category: software-engineering
       My prediction is:
     </p>
     <p>
-      <img src="@root/files/2015/08/support.png" alt="Support Requests" class="centered">
+      <img src="/files/2015/08/support.png" alt="Support Requests" class="centered">
     </p>
   </li>
 </ol>

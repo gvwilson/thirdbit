@@ -1,7 +1,7 @@
 ---
 title: "What I'm Reading These Days"
 date: 2008-05-14
-category: book-reviews
+categories: [book-reviews]
 ---
 A couple of students have asked, so here's my reading list:
 <ul>

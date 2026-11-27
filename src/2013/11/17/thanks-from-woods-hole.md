@@ -1,7 +1,7 @@
 ---
 title: "Thanks from Woods Hole"
 date: 2013-11-17
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We ran a bootcamp last week at Woods Hole Oceanographic Institute.

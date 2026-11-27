@@ -1,6 +1,5 @@
 ---
 title: "PyPy"
-template: "page"
 ---
 
 *by Benjamin Peterson*

@@ -1,7 +1,7 @@
 ---
 title: Wrapping Up in Halifax
 date: 2012-07-17
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>Things went pretty well here in Halifax–thanks to the local helpers, and to Justin Ely from STScI for coming up to teach. Next stop, Scarborough!</p>
 <table class="centered">

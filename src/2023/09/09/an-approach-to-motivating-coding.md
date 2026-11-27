@@ -1,7 +1,7 @@
 ---
 title: "An Approach to Motivating Coding"
 date: 2023-09-09
-category: education programming
+categories: [education, programming]
 ---
 
 One of the many challenges when teaching programming to adults is
@@ -43,7 +43,7 @@ A possible teaching sequence would be:
   </li>
 </ul>
 
-<img src="@root/files/2023/block-column-transform.svg" alt="example">
+<img src="/files/2023/block-column-transform.svg" alt="example">
 
 <ul>
   <li>
@@ -93,4 +93,4 @@ which opens up all sorts of interesting learning possibilities.
 If anyone has done this,
 I'd be very grateful for pointers.
 
-[tidyblocks]: @root/2021/07/22/whatever-happened-to-tidyblocks/
+[tidyblocks]: /2021/07/22/whatever-happened-to-tidyblocks/

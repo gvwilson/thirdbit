@@ -1,7 +1,7 @@
 ---
 title: "Exaptation and the Future of Software Engineering"
 date: 2015-11-29
-category: software-engineering
+categories: [software-engineering]
 ---
 <p>
   Back in the 1980s,
@@ -25,7 +25,7 @@ category: software-engineering
   to predict those projects' futures.
 </p>
 <figure class="center">
-  <img src="@root/files/2015/11/obi-wan.jpg" alt="Obi Wan" class="centered">
+  <img src="/files/2015/11/obi-wan.jpg" alt="Obi Wan" class="centered">
   <figcaption>This isn't the math you're looking for.</figcaption>
 </figure>
 <p>
@@ -68,7 +68,7 @@ category: software-engineering
   show that this community can answer questions that matter.
 </p>
 <p>
-  As <a href="@root/2014/10/02/a-better-software-engineering-course/">I argued last year</a>,
+  As <a href="/2014/10/02/a-better-software-engineering-course/">I argued last year</a>,
   the missing piece is an undergraduate textbook
   to organize this and make it digestible to 20-year-olds
   who aren't ready to read primary research literature.

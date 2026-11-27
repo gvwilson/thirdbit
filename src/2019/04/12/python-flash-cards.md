@@ -1,7 +1,7 @@
 ---
 title: "Python Flash Cards"
 date: 2019-04-12
-category: book-reviews education
+categories: [book-reviews, education]
 ---
 
 I've never met [Eric Matthes](https://ehmatthes.github.io/),
@@ -14,4 +14,4 @@ I wish there were diagrams to go with the explanations,
 but even without them,
 this is a solid teaching resource.
 
-<a href="https://nostarch.com/pythonflashcards"><img src="@root/files/2019/04/python-flash-cards.png" alt="Python Flash Cards" class="centered"></a>
+<a href="https://nostarch.com/pythonflashcards"><img src="/files/2019/04/python-flash-cards.png" alt="Python Flash Cards" class="centered"></a>

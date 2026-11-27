@@ -1,7 +1,7 @@
 ---
 title: "The Ghosts in the Debugging"
 date: 2021-03-27
-category: education programming
+categories: [education, programming]
 ---
 
 A couple of days ago I tweeted:

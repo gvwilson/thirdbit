@@ -1,7 +1,7 @@
 ---
 title: "Lessons from Disaster Management"
 date: 2026-04-08
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Last year I started building a workshop on how to shut projects down.
@@ -221,7 +221,7 @@ and to support one another.
     2007,
     978-0787996499.
 
-[business]: @root/2026/04/08/lessons-from-business/
-[crisis]: @root/2026/04/08/lessons-from-crisis/
-[disasters]: @root/2026/04/08/lessons-from-disasters/
-[maid]: @root/2026/04/08/lessons-from-maid/
+[business]: /2026/04/08/lessons-from-business/
+[crisis]: /2026/04/08/lessons-from-crisis/
+[disasters]: /2026/04/08/lessons-from-disasters/
+[maid]: /2026/04/08/lessons-from-maid/

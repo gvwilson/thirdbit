@@ -1,7 +1,7 @@
 ---
 title: "Queue Formation"
 date: 2026-05-29
-category: programming
+categories: [programming]
 katex: true
 ---
 
@@ -103,4 +103,4 @@ Both limits match physical intuition.  Note that the formula is exact (not an ap
 *This article was originally written for [marimo.io][original].*
 
 [original]: https://marimo.io/for-learners
-[previous]: @root/2026/05/28/basic-queueing-theory/
+[previous]: /2026/05/28/basic-queueing-theory/

@@ -1,7 +1,7 @@
 ---
 title: "The Myth of Meritocracy"
 date: 2026-04-29
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 The word "meritocracy" was coined by the British sociologist Michael Young
@@ -60,7 +60,7 @@ Neither criterion is without any signal about likely job performance,
 but neither is calibrated against actual job performance data,
 because most organizations never close that loop.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Cottom2017">Cottom2017</span>
 :   Tressie McMillan Cottom:
@@ -103,4 +103,4 @@ because most organizations never close that loop.
     Thames and Hudson,
     1958.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

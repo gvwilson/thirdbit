@@ -1,7 +1,7 @@
 ---
 title: "Cleaning up the Rivers"
 date: 2026-05-09
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In December 1952,
@@ -169,7 +169,7 @@ that turned out to be wrong.
 The same thing is happening now with attempts to regulate the harm caused by
 social media, AI, and large tech platforms' surveillance of everyday life.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Nixon2011">Nixon2011</span>
 :   Rob Nixon:
@@ -185,4 +185,4 @@ social media, AI, and large tech platforms' surveillance of everyday life.
     2023,
     [9781982129668](https://isbnsearch.org/isbn/9781982129668).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

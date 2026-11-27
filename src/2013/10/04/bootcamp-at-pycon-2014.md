@@ -1,7 +1,7 @@
 ---
 title: "Our Biggest Bootcamp Ever at PyCon 2014"
 date: 2013-10-04
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Thanks to the generous support of the Python Software Foundation,
@@ -12,7 +12,7 @@ category: software-carpentry
   so our plan is to run three regular bootcamps for people of varying skill levels,
   and one more "master class" for scientists who are ready to learn more advanced topics.
 </p>
-<p><a href="https://us.pycon.org/2014/"><img src="@root/files/2013/10/pycon2014-blog-image.png" alt="PyCon 2014 logo" class="centered"></a></p>
+<p><a href="https://us.pycon.org/2014/"><img src="/files/2013/10/pycon2014-blog-image.png" alt="PyCon 2014 logo" class="centered"></a></p>
 <p>
   The primary audience is scientists in Montreal, Ottawa, Kingston, Quebec City,
   and the northeastern United States.

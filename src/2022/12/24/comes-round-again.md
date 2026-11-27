@@ -1,7 +1,7 @@
 ---
 title: "Comes Round Again"
 date: 2022-12-24
-category: retro
+categories: [retro]
 ---
 Another year over; what have I learned?
 
@@ -55,41 +55,41 @@ Another year over; what have I learned?
 
 ## Selected Posts
 
-- [The Wes Montgomery of Software](@root/2022/05/14/the-wes-montgomery-of-software/)
-- [Mitigation](@root/2022/06/06/mitigation/) (or, how to think about roles in a company)
+- [The Wes Montgomery of Software](/2022/05/14/the-wes-montgomery-of-software/)
+- [Mitigation](/2022/06/06/mitigation/) (or, how to think about roles in a company)
 - How to Write a Technical Book
-  ([part 1](@root/2022/06/19/how-to-write-a-technical-book/),
-  [part 2](@root/2022/06/20/how-to-write-a-technical-book-2/))
-- [The Sisyphus Test](@root/2022/08/07/sisyphus/)
-- [Thoughts on the Hippocratic License](@root/2022/08/25/hippocratic/)
-- [Listening Means Changing Your Mind](@root/2022/11/01/listening-means-changing-your-mind/)
+  ([part 1](/2022/06/19/how-to-write-a-technical-book/),
+  [part 2](/2022/06/20/how-to-write-a-technical-book-2/))
+- [The Sisyphus Test](/2022/08/07/sisyphus/)
+- [Thoughts on the Hippocratic License](/2022/08/25/hippocratic/)
+- [Listening Means Changing Your Mind](/2022/11/01/listening-means-changing-your-mind/)
   (or, why I didn't launch a pledge for more accessible conferences)
-- [A Combinatoric Geometry Problem](@root/2022/11/13/combinatoric-geometry-problem/)
+- [A Combinatoric Geometry Problem](/2022/11/13/combinatoric-geometry-problem/)
   that has bothered me for over 20 years
-- [The Compassionate Programmer](@root/2022/12/17/compassionate-programmer/)
+- [The Compassionate Programmer](/2022/12/17/compassionate-programmer/)
 - Grumbles about teaching:
-  - [A Cacaphony of Explanations](@root/2022/01/16/cacaphony-of-explanations/)
-  - [The best way to evaluate a programming language for beginners](@root/2022/09/24/least-assholish-person/)
-  - [I Don't Know What to Teach](@root/2022/10/29/i-dont-know-what-to-teach/)
-  - [The Notebook Not Taken](@root/2022/11/13/the-notebook-not-taken/)
-  - [Debuggable Explanations](@root/2022/11/18/debuggable-explanations/)
-  - [What I Want for Code in Textbooks](@root/2022/11/30/what-i-want-for-code-in-textbooks/)
-  - [I Want a Memory Diagram Generator](@root/2022/12/04/i-want-a-memory-diagram-generator/)
-  - [Teaching in the Third Dimension](@root/2022/12/14/teaching-in-the-third-dimension/)
-  - [Sessioncasting](@root/2022/12/18/sessioncasting/)
+  - [A Cacaphony of Explanations](/2022/01/16/cacaphony-of-explanations/)
+  - [The best way to evaluate a programming language for beginners](/2022/09/24/least-assholish-person/)
+  - [I Don't Know What to Teach](/2022/10/29/i-dont-know-what-to-teach/)
+  - [The Notebook Not Taken](/2022/11/13/the-notebook-not-taken/)
+  - [Debuggable Explanations](/2022/11/18/debuggable-explanations/)
+  - [What I Want for Code in Textbooks](/2022/11/30/what-i-want-for-code-in-textbooks/)
+  - [I Want a Memory Diagram Generator](/2022/12/04/i-want-a-memory-diagram-generator/)
+  - [Teaching in the Third Dimension](/2022/12/14/teaching-in-the-third-dimension/)
+  - [Sessioncasting](/2022/12/18/sessioncasting/)
 
-<img src="@root/files/2022/jericho-club-view-2022-07.jpg" alt="Sunset in British Columbia" width="80%" class="centered">
+<img src="/files/2022/jericho-club-view-2022-07.jpg" alt="Sunset in British Columbia" width="80%" class="centered">
 
 [12-design]: https://doi.org/10.1371/journal.pcbi.1009809
 [dg]: https://www.deepgenomics.com/
-[dont-know-teach]: @root/2022/10/29/i-dont-know-what-to-teach/
+[dont-know-teach]: /2022/10/29/i-dont-know-what-to-teach/
 [everything]: https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once
 [final-girl]: https://www.goodreads.com/book/show/55829194-the-final-girl-support-group
 [honeycomb]: https://www.goodreads.com/book/show/54304280-honeycomb
 [hoye]: https://exple.tive.org/blarg/
 [johnson]: https://cs.gmu.edu/~johnsonb/
-[mum]: @root/2020/01/07/goodbye-mum/
+[mum]: /2020/01/07/goodbye-mum/
 [nwit]: https://neverworkintheory.org/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
 [teaching-workshop]: https://drive.google.com/drive/folders/1LVcmp48Ym0c6pA9GOT6TrCa47RU1ugaV

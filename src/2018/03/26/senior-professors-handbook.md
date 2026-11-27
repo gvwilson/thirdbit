@@ -1,7 +1,7 @@
 ---
 title: "The Senior Professor's Handbook"
 date: 2018-03-26
-category: academia proposal
+categories: [academia, proposal]
 ---
 
 Short version: I'd really like someone who understands sociology and political science

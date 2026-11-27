@@ -1,6 +1,5 @@
 ---
 title: "Battle for Wesnoth"
-template: "page"
 ---
 
 *by Richard Shimooka and David White*

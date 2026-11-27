@@ -1,7 +1,7 @@
 ---
 title: "Joining RStudio"
 date: 2018-09-04
-category: career
+categories: [career]
 ---
 
 Today is my daughter's first day at her new school—she's very excited.
@@ -10,4 +10,4 @@ today is also my first day as a full-time member of staff at [RStudio](http://rs
 where I will be a data scientist and professional educator,
 and I'm very excited too :-)
 
-<img src="@root/files/2018/09/RStudio-Logo-Blue-Gradient.png" alt="RStudio logo" width="300" class="centered">
+<img src="/files/2018/09/RStudio-Logo-Blue-Gradient.png" alt="RStudio logo" width="300" class="centered">

@@ -1,7 +1,7 @@
 ---
 title: "'Analyze This!' for CS Education"
 date: 2018-02-14
-category: education research
+categories: [education, research]
 ---
 
 Back in 2013,

@@ -1,7 +1,7 @@
 ---
 title: "First Draft of SQL Tutorial"
 date: 2024-02-03
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
 I still need to draw half a dozen diagrams,
@@ -76,5 +76,5 @@ Can something like LLMs be given the existing lesson and a PR and say,
 
 [aosa]: https://aosabook.org/
 [concept-map]: https://gvwilson.github.io/sql-tutorial/img/concept_map_datamod.svg
-[oer-landmines]: @root/2018/12/02/oer-landmines/
+[oer-landmines]: /2018/12/02/oer-landmines/
 [sql-tutorial]: https://gvwilson.github.io/sql-tutorial/

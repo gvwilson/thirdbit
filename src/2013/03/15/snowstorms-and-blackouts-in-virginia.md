@@ -1,7 +1,7 @@
 ---
 title: Snowstorms and Blackouts in Virginia
 date: 2013-03-15
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>Despite inclement weather, last week's bootcamp at the University of Virginia went well.
 According to Steve Crouch,

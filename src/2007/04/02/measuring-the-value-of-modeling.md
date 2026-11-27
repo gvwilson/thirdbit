@@ -1,7 +1,7 @@
 ---
 title: "Measuring the Value of Modeling"
 date: 2007-04-02
-category: software-engineering
+categories: [software-engineering]
 ---
 Here's a thought experiment (inspired in part by Michael Ernst's <a href="http://pag.csail.mit.edu/~mernst/pubs/groupthink-2006.pdf">groupthink exercise</a> at MIT):
 <ol>
@@ -34,7 +34,7 @@ That, I think, explains why the vast majority of developers don't use formal not
 
 Here's another way of looking at the same idea:
 
-<img alt="Models" src="@root/files/2007/04/models.png" class="centered">
+<img alt="Models" src="/files/2007/04/models.png" class="centered">
 
 The single-brain side shows what normally happens: the developer takes part in a conversation (which may in fact mean "reads a hastily-composed email message from her boss with attachments summarizing disjointed conversations with clients who have conflicting needs"), translates that into a mental model of what is to be built, and then translates that mental model into code.  The double-brain shows what happens when models are used: the first developer translates the conversation into a mental model, and that mental model into UML (or whatever).  A second developer then creates her own mental model from that UML, which she then translates into code.
 

@@ -1,4 +1,3 @@
 ---
 title: "Blog"
-template: blog
 ---

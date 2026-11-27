@@ -1,7 +1,7 @@
 ---
 title: "In That Dawn"
 date: 2016-06-21
-category: noticed opinion
+categories: [noticed, opinion]
 ---
 <p>
   <em>

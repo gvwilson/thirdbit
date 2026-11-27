@@ -1,7 +1,7 @@
 ---
 title: "The Corporation as Psychopath"
 date: 2026-05-13
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In October 2011,
@@ -179,7 +179,7 @@ the organization's incentives reproduced psychopathic behavior regardless of who
 Bad people come and go;
 structures that reward bad behavior reproduce themselves.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="BabiakHare2019">BabiakHare2019</span>
 :   Paul Babiak and Robert D. Hare:
@@ -218,4 +218,4 @@ structures that reward bad behavior reproduce themselves.
     1959,
     [9780385094023](https://isbnsearch.org/isbn/9780385094023).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

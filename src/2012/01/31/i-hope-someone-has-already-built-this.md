@@ -1,13 +1,13 @@
 ---
 title: "I Hope Someone Has Already Built This"
 date: 2012-01-31
-category: software-carpentry
+categories: [software-carpentry]
 ---
 Over the next few months, I want to experiment with at least four new learning formats for Software Carpentry. The baseline is what we have now: each topic is covered in 6-10 lessons, each of which has its own page. Most of those pages have a voice-over-slideshow video lasting 5 to 10 minutes and the slides themselves as PNG images in parallel with a transcript of the voiceover; the exceptions are the lessons on spreadsheets, databases, and debugging, which are actual screencasts of the appropriate tools in action. Only a handful of topics have exercises, and the only way to give feedback is to comment on the page.
 
 Here's what I want instead:
 
-<img alt="player" src="@root/files/2012/01/player.png" width="386" height="273" class="centered">
+<img alt="player" src="/files/2012/01/player.png" width="386" height="273" class="centered">
 
 Superficially, it isn't much different from what we have The "Slideshow" area shows the current diagram, code snippet, or whatever. The "Continuous Controls" (the usual forward, pause, and rewind) control the synchronized slideshow and audio track, while the "Stepping Controls" allow users to move forward and back a slide at a time, and the "Pointmarks" show where slide transitions take place. Finally, the "Transcript" is, as its name suggests, a transcript of the audio that accompanies the current slide.
 

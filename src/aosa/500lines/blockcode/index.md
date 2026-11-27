@@ -1,6 +1,5 @@
 ---
 title: "Blockcode: A visual programming toolkit"
-template: "page"
 ---
 
 *by Dethe Elza*

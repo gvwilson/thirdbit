@@ -1,7 +1,7 @@
 ---
 title: Teaching Tech Together
 date: 2018-07-15
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
 I am pleased to announce the publication of *[Teaching Tech
@@ -32,7 +32,7 @@ all of the book's material under the [Creative Commons - Attribution
 [downloaded for free](http://teachtogether.tech/), and printed versions can be
 purchased at cost.
 
-<a href="http://teachtogether.tech/"><img src="@root/files/2018/07/t3-cover.png" alt="Teaching Tech Together" class="centered"></a>
+<a href="http://teachtogether.tech/"><img src="/files/2018/07/t3-cover.png" alt="Teaching Tech Together" class="centered"></a>
 
 *[Teaching Tech Together](http://teachtogether.tech/)* is a community resource
 like [the Carpentries' lessons](https://carpentries.org/), Wikipedia,
@@ -74,7 +74,7 @@ conduct.
 </div>
 
 <figure class="center">
-  <img src="@root/files/2018/07/t3-sales.svg" width="80%" alt="First Day Sales (map from https://simplemaps.com/resources/svg-world)" class="centered">
+  <img src="/files/2018/07/t3-sales.svg" width="80%" alt="First Day Sales (map from https://simplemaps.com/resources/svg-world)" class="centered">
   <figcaption>
     Paperback Sales to Date.
     <br>

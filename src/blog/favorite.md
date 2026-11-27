@@ -1,6 +1,5 @@
 ---
 title: "Favorites"
-template: category_page
 category_key: favorite
 ---
 

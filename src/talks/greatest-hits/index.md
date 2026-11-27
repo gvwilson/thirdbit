@@ -1,6 +1,5 @@
 ---
 title: "Software Engineering's<br>Greatest Hits"
-template: slides
 date: "2024-11-01"
 ---
 
@@ -68,7 +67,7 @@ date: "2024-11-01"
 
 ## Chickens and Eggs
 
-<img src="@root/files/talks/blind-leading-blind.png" alt="The blind leading the blind" class="center">
+<img src="/files/talks/blind-leading-blind.png" alt="The blind leading the blind" class="center">
 
 -   We know a lot about software and how it's built
 -   But students aren't taught methods or results in school
@@ -115,7 +114,7 @@ date: "2024-11-01"
 -   <a href="./bibliography/#Prechelt2000">Prechelt2000</a> had programmers implement the same thing in the language of their choice
 -   How long did it take?
 
-<img src="@root/files/talks/productivity.svg" class="center">
+<img src="/files/talks/productivity.svg" class="center">
 
 ---
 
@@ -319,7 +318,7 @@ The three that take the most time to fix are:
 <div class="row">
   <div class="col-3"><img src="./rapid-development.jpg" width="70%"></div>
   <div class="col-3"><img src="./facts-fallacies.jpg" width="70%"></div>
-  <div class="col-3"><img src="@root/files/talks/making-software.jpg" width="70%"></div>
+  <div class="col-3"><img src="/files/talks/making-software.jpg" width="70%"></div>
 </div>
 
 <div class="center">
@@ -357,7 +356,7 @@ The three that take the most time to fix are:
 
 ## Conclusions
 
-<img src="@root/files/talks/wikipedian_protester.png" class="center">
+<img src="/files/talks/wikipedian_protester.png" class="center">
 
 -   The world needs more of this
 -   What are you waiting for?
@@ -369,7 +368,7 @@ The three that take the most time to fix are:
 
 <div class="row">
   <div class="col-4">
-    <p><img src="@root/files/cv/gvwilson-2025.jpg" alt="Greg Wilson" width="90%"></p>
+    <p><img src="/files/cv/gvwilson-2025.jpg" alt="Greg Wilson" width="90%"></p>
   </div>
   <div class="col-8">
     <p><a href="http://third-bit.com">Greg Wilson</a></p>

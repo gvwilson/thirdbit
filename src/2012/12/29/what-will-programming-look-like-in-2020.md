@@ -1,7 +1,7 @@
 ---
 title: "What Will Programming Look Like in 2020?"
 date: 2012-12-29
-category: programming opinion
+categories: [programming, opinion]
 ---
 Over on <a href="http://lambda-the-ultimate.org">Lambda the Ultimate</a>, Sean McDirmid has asked:
 

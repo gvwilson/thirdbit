@@ -1,29 +1,29 @@
 ---
 title: "Feedback on the Python Book"
 date: 2009-11-26
-category: technical-writing
+categories: [technical-writing]
 ---
 71 people have answered our questionnaire about <a href="http://www.pragprog.com/titles/gwpy/practical-programming"><em>Practical Programming</em></a>. Here's some of what they told us; I'll summarize the questions about use of online programming resources and what we could do differently next time in a subsequent post.
 
 <strong>Demographics</strong>
 
-<img src="@root/files/2009/11/1.png" width="414" height="358" class="centered">
+<img src="/files/2009/11/1.png" width="414" height="358" class="centered">
 
 <strong>Channels</strong>
 
-<img src="@root/files/2009/11/2.png" width="488" height="288" class="centered">
+<img src="/files/2009/11/2.png" width="488" height="288" class="centered">
 
 <strong>General Background</strong>
 
-<img src="@root/files/2009/11/3.png" width="488" height="288" class="centered">
+<img src="/files/2009/11/3.png" width="488" height="288" class="centered">
 
 <strong>Python Background</strong>
 
-<img src="@root/files/2009/11/4.png" width="488" height="288" class="centered">
+<img src="/files/2009/11/4.png" width="488" height="288" class="centered">
 
 <strong>Exercises</strong>
 
-<img src="@root/files/2009/11/6.png" width="488" height="288" class="centered">
+<img src="/files/2009/11/6.png" width="488" height="288" class="centered">
 
 <strong>Individual Chapters</strong>
 <table class="centered">

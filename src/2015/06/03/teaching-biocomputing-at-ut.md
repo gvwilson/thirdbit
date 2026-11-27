@@ -1,7 +1,7 @@
 ---
 title: "Teaching Biocomputing at UT"
 date: 2015-06-03
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Becca Tarvin

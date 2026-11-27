@@ -1,7 +1,7 @@
 ---
 title: "Why Don't You Just…"
 date: 2026-05-20
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In 2013, the United Kingdom launched Universal Credit,
@@ -158,4 +158,4 @@ They transfer the cost of a structural failure onto the person least able to bea
     2013,
     [9780805092646](https://isbnsearch.org/isbn/9780805092646).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

@@ -1,7 +1,7 @@
 ---
 title: "Setting the Standard"
 date: 2026-05-20
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In May 1886,
@@ -119,7 +119,7 @@ are attempting to do the same thing for social platforms.
 Whether they succeed depends on implementation details that are actively contested,
 and on enforcement that companies have historically resisted every way they can.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Russell2014">Russell2014</span>
 :   Andrew L. Russell:
@@ -142,4 +142,4 @@ and on enforcement that companies have historically resisted every way they can.
     2011,
     [9780307390998](https://isbnsearch.org/isbn/9780307390998).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

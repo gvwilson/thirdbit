@@ -1,10 +1,10 @@
 ---
 title: "A Note on LLMs"
 date: 2026-05-11
-category: humanities-writing technical-writing
+categories: [humanities-writing, technical-writing]
 ---
 
-Someone asked on Mastodon if I was using AI to write [this series of posts](@root/sdgc/).
+Someone asked on Mastodon if I was using AI to write [this series of posts](/sdgc/).
 My first response was, "Ouch."
 My second was to say that yes,
 I'm using Claude in a couple of ways:
@@ -43,4 +43,4 @@ I still don't think I'll ever try to turn these posts into a book,
 but I hope that they'll prompt people who actually know about this stuff
 to take the time to correct me.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

@@ -1,12 +1,12 @@
 ---
 title: "Blinkered Visions"
 date: 2021-02-19
-category: opinion
+categories: [opinion]
 ---
 
 I was looking for some books in storage yesterday and came across this:
 
-<img src="@root/files/2021/2020-vision.jpg" alt="2020 Vision" class="centered">
+<img src="/files/2021/2020-vision.jpg" alt="2020 Vision" class="centered">
 
 Published in 1974,
 it contains eight stories by some of the leading science fiction writers of its time:

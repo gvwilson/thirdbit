@@ -1,7 +1,7 @@
 ---
 title: "Massuni Kickstarter Has Launched"
 date: 2014-10-22
-category: personal
+categories: [personal]
 ---
 I'm very excited that Massuni's Kickstarter has launched.
 They're bringing custom furniture design to the web:

@@ -1,6 +1,5 @@
 ---
 title: "Warp"
-template: "page"
 ---
 
 *by Kazu Yamamoto, Michael Snoyman, and Andreas Voellmy*

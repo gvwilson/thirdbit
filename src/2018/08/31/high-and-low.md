@@ -1,10 +1,10 @@
 ---
 title: "High and Low, One by One or All Together"
 date: 2018-08-31
-category: personal
+categories: [personal]
 ---
 
-Thinking some more about [my last post](@root/2018/08/28/two-abstracts/),
+Thinking some more about [my last post](/2018/08/28/two-abstracts/),
 I've realized why I am so often frustrated with academia:
 it's [high church](https://en.wikipedia.org/wiki/High_church)
 and I'm [low church](https://en.wikipedia.org/wiki/Low_church).

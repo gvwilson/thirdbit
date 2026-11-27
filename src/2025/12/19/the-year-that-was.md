@@ -1,7 +1,7 @@
 ---
 title: The Year That Was
 date: 2025-12-19
-category: personal
+categories: [personal]
 ---
 
 Another year, another "where did the time go?" post…
@@ -49,13 +49,13 @@ Time for the day's last cup of tea.
 If you came in peace, be welcome.
 
 [change]: https://gvwilson.github.io/change/
-[cocaine]: @root/talks/sdgc/
+[cocaine]: /talks/sdgc/
 [cocaine-video]: https://www.youtube.com/watch?v=f86KBeJ7e2M
-[dishwasher]: @root/2025/10/05/loading-the-dishwasher/
+[dishwasher]: /2025/10/05/loading-the-dishwasher/
 [embl]: https://www.embl.org/
-[layoff]: @root/2025/11/21/looking-for-work/
+[layoff]: /2025/11/21/looking-for-work/
 [quick-tips]: https://arxiv.org/abs/2505.06484
 [rainbow]: https://www.rainbowrailroad.org/
 [sim]: https://gvwilson.github.io/sim/
-[student-projects]: @root/2025/04/09/congratulations-to-this-terms-students/
+[student-projects]: /2025/04/09/congratulations-to-this-terms-students/
 [zurich]: https://www.uzh.ch/en.html

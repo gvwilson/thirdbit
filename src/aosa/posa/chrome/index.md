@@ -1,6 +1,5 @@
 ---
 title: "High Performance Networking in Chrome"
-template: "page"
 ---
 
 *by Ilya Grigorik*

@@ -1,6 +1,5 @@
 ---
 title: "Working with Big Data in Bioinformatics"
-template: "page"
 ---
 
 *by Eric McDonald and C. Titus Brown*

@@ -1,10 +1,10 @@
 ---
 title: "Empirically Minimal"
 date: 2022-10-02
-category: education proposal technical-writing
+categories: [education, proposal, technical-writing]
 ---
 
-I'm wrapping up the JavaScript version of [*Software Design by Example*](@root/sdxjs/)
+I'm wrapping up the JavaScript version of [*Software Design by Example*](/sdxjs/)
 and hope to finish the Python version early next year.
 Writing these has convinced me that it's harder to teach with languages like Python or JavaScript
 than it used to be.
@@ -21,7 +21,7 @@ and materialized thought experiments like [Wren](https://wren.io/)
 are even closer to what I want.
 
 But what exactly *do* I want?
-Looking at [*SDXJS*](@root/sdxjs/) and its Python sibling,
+Looking at [*SDXJS*](/sdxjs/) and its Python sibling,
 and at my programming lessons for scientists,
 I rely on the following:
 

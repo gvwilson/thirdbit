@@ -1,7 +1,7 @@
 ---
 title: "Three Research Questions About AI"
 date: 2026-05-31
-category: software-engineering opinion
+categories: [software-engineering, opinion]
 ---
 
 [Sebastian Baltes][baltes] recently asked,

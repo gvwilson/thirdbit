@@ -1,7 +1,7 @@
 ---
 title: "The Representation Feedback Loop"
 date: 2026-05-18
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In 1967,
@@ -91,7 +91,7 @@ The response to evidence of the filter is to explain that the filter must be wor
 because look at the results.
 The loop closes there unless something breaks it open.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Gray2009">Gray2009</span>
 :   Mary L. Gray:
@@ -108,4 +108,4 @@ The loop closes there unless something breaks it open.
     2015,
     [9780415520317](https://isbnsearch.org/isbn/9780415520317).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

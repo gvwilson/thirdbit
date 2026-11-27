@@ -1,6 +1,5 @@
 ---
 title: "Twisted"
-template: "page"
 ---
 
 *by Jessica McKellar*

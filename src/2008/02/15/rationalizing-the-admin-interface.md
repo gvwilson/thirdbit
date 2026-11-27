@@ -1,7 +1,7 @@
 ---
 title: "Rationalizing the Admin Interface"
 date: 2008-02-15
-category: programming student-projects
+categories: [programming, student-projects]
 ---
 Anyone who has ever worked with me knows that I should <em>not</em> be allowed to design user interfaces. Nature, nurture—dunno why, but anything that I find intuitive and pleasing leaves most people queasy and confused.
 
@@ -19,20 +19,20 @@ Which is why I'm appealing for help.  DrProject's browser-based administration i
 </ol>
 Other tasks are similarly arduous. The screens in question are below the cut; if you have suggestions for redesign, I'd love to hear them.
 
-<img src="@root/files/2008/02/add-users.png" alt="Add Users" class="centered">
+<img src="/files/2008/02/add-users.png" alt="Add Users" class="centered">
 
 <hr />
 
-<img src="@root/files/2008/02/list-users.png" alt="List Users" class="centered">
+<img src="/files/2008/02/list-users.png" alt="List Users" class="centered">
 
 <hr />
 
-<img src="@root/files/2008/02/create-projects.png" alt="Create Projects" class="centered">
+<img src="/files/2008/02/create-projects.png" alt="Create Projects" class="centered">
 
 <hr />
 
-<img src="@root/files/2008/02/project-list.png" alt="List Projects" class="centered">
+<img src="/files/2008/02/project-list.png" alt="List Projects" class="centered">
 
 <hr />
 
-<img src="@root/files/2008/02/instance-settings.png" alt="Instance Settings" class="centered">
+<img src="/files/2008/02/instance-settings.png" alt="Instance Settings" class="centered">

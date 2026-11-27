@@ -1,7 +1,7 @@
 ---
 title: "Teaching in the Third Dimension"
 date: 2022-12-14
-category: education programming proposal
+categories: [education, programming, proposal]
 ---
 
 I've been blogging recently about teaching tools I want,
@@ -16,17 +16,17 @@ The boxes can represent files in a directory structure or a class inheritance hi
 what matters is that a programmer who wants to work with this code
 must build a mental model of what's where:
 
-<img src="@root/files/2022/physical_organization.svg" alt="physical structure of code in a lesson" class="centered">
+<img src="/files/2022/physical_organization.svg" alt="physical structure of code in a lesson" class="centered">
 
 They must also build a mental model of what runs in what order:
 
-<img src="@root/files/2022/execution_flow.svg" alt="flow of execution through code in a lesson" class="centered">
+<img src="/files/2022/execution_flow.svg" alt="flow of execution through code in a lesson" class="centered">
 
 If a programmer wants to add a feature or fix a bug,
 they need to have two models in their head at once
 along with the difference between them:
 
-<img src="@root/files/2022/single_change.svg" alt="mental model of a single change to a program" class="centered">
+<img src="/files/2022/single_change.svg" alt="mental model of a single change to a program" class="centered">
 
 Keeping that straight is more difficult than remembering either model on its own,
 but what happens when we're trying to teach or learn programming?
@@ -38,7 +38,7 @@ The problem is the need for a third kind of connection
 that links changes to physical elements and execution paths.
 It's just barely readable for a single small change:
 
-<img src="@root/files/2022/connecting_changes.svg" alt="connecting changes to program" class="centered">
+<img src="/files/2022/connecting_changes.svg" alt="connecting changes to program" class="centered">
 
 but some programs in [*Software Design by Example*][sdxjs] evolve ten or eleven times.
 If I draw those changes side by side with the change connectors on top of the diagrams,
@@ -110,12 +110,12 @@ If you're working on it,
 or know someone who is,
 I'd be grateful for a pointer.
 
-[code-annotator]: @root/2022/11/30/what-i-want-for-code-in-textbooks/
+[code-annotator]: /2022/11/30/what-i-want-for-code-in-textbooks/
 [cognitive-load]: https://teachtogether.tech/en/index.html#s:architecture-load
 [jupyter]: https://jupyter.org/
-[memory-diagram]: @root/2022/12/04/i-want-a-memory-diagram-generator/
-[sdxjs]: @root/sdxjs/
-[se-research-questions]: @root/ideas/research/
+[memory-diagram]: /2022/12/04/i-want-a-memory-diagram-generator/
+[sdxjs]: /sdxjs/
+[se-research-questions]: /ideas/research/
 [uml]: https://en.wikipedia.org/wiki/Unified_Modeling_Language
 [vscode]: https://code.visualstudio.com/
-[wysiwyg-notebooks]: @root/2022/11/13/the-notebook-not-taken/
+[wysiwyg-notebooks]: /2022/11/13/the-notebook-not-taken/

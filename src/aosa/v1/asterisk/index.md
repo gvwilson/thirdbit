@@ -1,6 +1,5 @@
 ---
 title: "Asterisk"
-template: "page"
 ---
 
 *by Russell Bryant*

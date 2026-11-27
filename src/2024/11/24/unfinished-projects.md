@@ -1,7 +1,7 @@
 ---
 title: "Unfinished Projects"
 date: 2024-11-24
-category: technical-writing workshops
+categories: [technical-writing, workshops]
 ---
 
 Things I haven't finished:
@@ -45,11 +45,11 @@ What I've learned about myself:
 [aosa]: https://aosabook.org/
 [dashboard-tutorial]: https://gvwilson.github.io/doris/
 [mccole]: https://gvwilson.github.io/mccole/
-[mrsp]: @root/mrsp/
+[mrsp]: /mrsp/
 [rsdx]: https://gvwilson.github.io/rsdx/
-[sdxpy]: @root/sdxpy/
+[sdxpy]: /sdxpy/
 [snailz]: https://gvwilson.github.io/snailz/
 [sql-tutorial]: https://third-bit.com/sql/
-[still-short]: @root/fiction/still-short/
+[still-short]: /fiction/still-short/
 [swc]: https://software-carpentry.org/
 [sys-tutorial]: https://gvwilson.github.io/sudonomicon/

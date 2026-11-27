@@ -1,7 +1,7 @@
 ---
 title: "Routinely Unique"
 date: 2015-06-14
-category: software-carpentry noticed
+categories: [software-carpentry, noticed]
 ---
 <p>
   Back in April,
@@ -28,7 +28,7 @@ category: software-carpentry noticed
   </p>
 </blockquote>
 <p>
-  <img src="@root/files/2015/06/Bio2.jpg" class="centered" width="100%">
+  <img src="/files/2015/06/Bio2.jpg" class="centered" width="100%">
 </p>
 <p>
   This is why we teach what we teach:

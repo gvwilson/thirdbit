@@ -1,7 +1,7 @@
 ---
 title: "Software Design in Python: Status Update"
 date: 2023-07-06
-category: technical-writing
+categories: [technical-writing]
 ---
 
 The Python version of [*Software Design by Example*][sdxjs] is getting closer.
@@ -52,7 +52,7 @@ The syllabus has also evolved a bit—I still need to figure out
 how to tie those three isolated chapters into the main narrative.
 
 <div align="center">
-<img src="@root/files/2023/sdxpy-syllabus-2023-07-06.svg" alt="Syllabus for 'Software Design by Example in Python' as of 2023-07-06">
+<img src="/files/2023/sdxpy-syllabus-2023-07-06.svg" alt="Syllabus for 'Software Design by Example in Python' as of 2023-07-06">
 </div>
 
 Finally,
@@ -64,4 +64,4 @@ that will take anything from a few minutes to half a day to close,
 and 7 suggestions for chapters in a second volume
 that I've promised myself I'm not going to write.
 
-[sdxjs]: @root/sdxjs/
+[sdxjs]: /sdxjs/

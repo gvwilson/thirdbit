@@ -1,7 +1,7 @@
 ---
 title: "Organize!"
 date: 2018-05-11
-category: opinion
+categories: [opinion]
 ---
 
 I want a cartoon like this,
@@ -11,4 +11,4 @@ and the building is labelled "school",
 because we're not going to get any meaningful change in education
 unless we tackle the political aspects head-on.
 
-<img alt="Organize!" src="@root/files/2018/05/organize.jpg" class="centered">
+<img alt="Organize!" src="/files/2018/05/organize.jpg" class="centered">

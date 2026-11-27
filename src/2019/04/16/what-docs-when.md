@@ -1,10 +1,10 @@
 ---
 title: "What Docs When"
 date: 2019-04-16
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
-**Note: this post updates [an earlier one](@root/2019/04/10/what-docs-and-when/)
+**Note: this post updates [an earlier one](/2019/04/10/what-docs-and-when/)
 based on feedback from several people.
 Please keep the comments coming.**
 
@@ -41,7 +41,7 @@ The difference is illustrated by these two cases:
     We sometimes say that their understanding is *brittle*:
     even small changes can shatter their ability to accomplish tasks because they don't have enough of a mental model to generalize or adapt.
 
-<img src="@root/files/2019/04/doctypes.svg" width="100%" alt="Documentation Types" class="centered">
+<img src="/files/2019/04/doctypes.svg" width="100%" alt="Documentation Types" class="centered">
 
 This diagram refers to the following kinds of material:
 

@@ -1,7 +1,7 @@
 ---
 title: "Software Design Webinar"
 date: 2021-08-18
-category: community education
+categories: [community, education]
 ---
 
 I'm repeating my webinar on [Software Design for Data Scientists][sd4ds] on Sept 1:
@@ -12,4 +12,4 @@ and all proceeds will go to [Books for Africa][b4a].
 I hope to see you there.
 
 [b4a]: https://www.booksforafrica.org/
-[sd4ds]: @root/talks/sd4ds/
+[sd4ds]: /talks/sd4ds/

@@ -1,7 +1,7 @@
 ---
 title: "Diff and Merge for ProseMirror"
 date: 2017-11-22
-category: programming
+categories: [programming]
 ---
 
 [ProseMirror][prosemirror] is one of the most interesting projects I've come across this year.
@@ -59,8 +59,8 @@ but it would be a big step in the right direction.
 
 [compare]: http://cmpp.coodesoft.com/
 [jupyter]: https://jupyter.org/
-[larch]: @root/2011/09/16/extensible-programming-a-new-hope/
-[merging]: @root/2013/05/01/merging-is-the-real-revolution/
+[larch]: /2011/09/16/extensible-programming-a-new-hope/
+[merging]: /2013/05/01/merging-is-the-real-revolution/
 [mps]: https://www.jetbrains.com/mps/
 [nbdiff]: http://tavisharmstrong.com/2014/04/06/nbdiff-a-diffing-and-merging-tool-for-the-ipython-notebook/
 [nbdime]: https://github.com/jupyter/nbdime

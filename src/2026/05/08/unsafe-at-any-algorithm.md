@@ -1,7 +1,7 @@
 ---
 title: "Unsafe at Any Algorithm"
 date: 2026-05-08
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In the autumn of 1965,
@@ -147,7 +147,7 @@ The burden of proof runs in the other direction now:
 those who claim the market will handle it
 should be required to explain why this time is different from every other time.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Hilts2003">Hilts2003</span>
 :   Philip J. Hilts:
@@ -169,4 +169,4 @@ should be required to explain why this time is different from every other time.
     Grossman Publishers,
     1965.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

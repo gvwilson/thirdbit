@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 26: A Debugger"
 date: 2024-04-26
-category: technical-writing
+categories: [technical-writing]
 ---
 
 As [I wrote two weeks ago][file_archiver],
@@ -23,18 +23,18 @@ but I'm glad I had a chance to do what I could.
 *My thanks to <a href="https://jenniferplusplus.com/">Jennifer Moore</a>,
 <a href="https://naomiceder.tech/">Naomi Ceder</a>,
 and <a href="https://www.benormal.info/">Sue Smith</a>
-for the reviews now posted on this site's [home page](@root/):
+for the reviews now posted on this site's [home page](/):
 I'm glad they enjoyed the book.*
 
-<img class="centered" src="@root/sdxpy/debugger/concept_map.svg" alt="Concept map for a debugger"/>
+<img class="centered" src="/sdxpy/debugger/concept_map.svg" alt="Concept map for a debugger"/>
 
 > Terms defined: breakpoint, clear (a breakpoint), conditional breakpoint, debugger, disassemble, reverse lookup, watchpoint.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[file_archiver]: @root/2024/04/10/file-archiver/
+[file_archiver]: /2024/04/10/file-archiver/
 [gitlet]: http://gitlet.maryrosecook.com/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
-[sdxpy_dbg]: @root/sdxpy/debugger/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
+[sdxpy_dbg]: /sdxpy/debugger/

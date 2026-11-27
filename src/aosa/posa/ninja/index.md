@@ -1,6 +1,5 @@
 ---
 title: "Ninja"
-template: "page"
 ---
 
 *by Evan Martin*

@@ -1,7 +1,7 @@
 ---
 title: We're Going to Be Busy
 date: 2012-02-03
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>Here are the bootcamps we have lined up for the next few months:</p>
 <ul>

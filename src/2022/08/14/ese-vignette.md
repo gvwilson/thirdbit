@@ -1,7 +1,7 @@
 ---
 title: "Empirical Software Engineering Vignettes"
 date: 2022-08-14
-category: education software-engineering
+categories: [education, software-engineering]
 ---
 
 I have been [arguing for years][essay]
@@ -88,7 +88,7 @@ and the mark in the middle shows the median:
 
 <div align="center">
 <figure>
-<img src="@root/files/talks/productivity.svg" alt="Box-and-whisker plot show that most developers spent between zero and 20 hours but a few took as long as 63 hours.">
+<img src="/files/talks/productivity.svg" alt="Box-and-whisker plot show that most developers spent between zero and 20 hours but a few took as long as 63 hours.">
 <figcaption><strong>Development Time</strong></figcaption>
 </figure>
 </div>
@@ -140,7 +140,7 @@ In Sadowski and Zimmermann (eds.)
 
 </dl>
 
-[essay]: @root/2020/07/09/acm-sigsoft-award/
+[essay]: /2020/07/09/acm-sigsoft-award/
 [fucci_tdd]: https://neverworkintheory.org/2016/10/05/test-driven-development.html
 [prechelt_data]: http://page.mi.fu-berlin.de/prechelt/packages/jccpprtTR.csv
 [so_code]: https://neverworkintheory.org/2021/08/19/toxic-code-snippets-on-stack-overflow.html

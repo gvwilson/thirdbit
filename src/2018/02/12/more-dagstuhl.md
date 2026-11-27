@@ -1,10 +1,10 @@
 ---
 title: "More Dagstuhl"
 date: 2018-02-12
-category: education proposal
+categories: [education, proposal]
 ---
 
-Following up on [my previous post](@root/2018/02/10/my-dagstuhl/)
+Following up on [my previous post](/2018/02/10/my-dagstuhl/)
 about the recent Dagstuhl meeting on programming language design,
 I had a look at [the slides](http://materials.dagstuhl.de/index.php?semnr=18061).
 There is some awesome stuff here:

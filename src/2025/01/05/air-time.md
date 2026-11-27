@@ -1,7 +1,7 @@
 ---
 title: Air Time
 date: 2025-01-05
-category: diversity education student-projects
+categories: [diversity, education, student-projects]
 ---
 
 One problem with [meetings][meetings] is that
@@ -88,6 +88,6 @@ so that the moderator can group related questions together.
 Again, [[Brookfield2016][Brookfield2016]] is a useful, well-organized catalog of techniques like these.
 
 [lekking]: https://en.wikipedia.org/wiki/Lek_mating
-[meetings]: @root/2025/01/04/meetings/
+[meetings]: /2025/01/04/meetings/
 [Brookfield2016]: https://isbnsearch.org/isbn/9781119049715
 [Troy2018]: https://chelseatroy.com/2018/03/29/why-do-remote-meetings-suck-so-much/

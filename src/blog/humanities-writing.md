@@ -1,6 +1,5 @@
 ---
 title: "Humanities Writing"
-template: category_page
 category_key: humanities-writing
 ---
 

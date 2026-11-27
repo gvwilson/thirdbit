@@ -1,6 +1,5 @@
 ---
 title: "Software Design by Example: Lessons Learned"
-template: slides
 date: "2024-10-03"
 ---
 
@@ -11,9 +10,9 @@ date: "2024-10-03"
 
 <div align="center">
   <p>
-    <img src="@root/files/talks/beautiful-code.png" alt="Beautiful Code cover" />
-    <img src="@root/files/talks/aosa1.png" alt="AOSA vol 1 cover" />
-    <img src="@root/files/talks/aosa2.png" alt="AOSA vol 2 cover" />
+    <img src="/files/talks/beautiful-code.png" alt="Beautiful Code cover" />
+    <img src="/files/talks/aosa1.png" alt="AOSA vol 1 cover" />
+    <img src="/files/talks/aosa2.png" alt="AOSA vol 2 cover" />
   </p>
 </div>
 
@@ -153,7 +152,7 @@ From [[Wi19a](#Wi19a)]
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/talks/design-patterns-ruby.jpg" alt="Cover of 'Design Patterns in Ruby'" width="100px">
+    <img src="/files/talks/design-patterns-ruby.jpg" alt="Cover of 'Design Patterns in Ruby'" width="100px">
   </div>
   <div class="col-8">
     Introduce design patterns by showing how they're used in the Ruby standard library.
@@ -162,7 +161,7 @@ From [[Wi19a](#Wi19a)]
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/talks/500-lines.png" alt="Cover of '500 Lines or Less'" width="100px">
+    <img src="/files/talks/500-lines.png" alt="Cover of '500 Lines or Less'" width="100px">
   </div>
   <div class="col-8">
     Build scale models of common applications to expose their core design decisions.
@@ -191,7 +190,7 @@ From [[Wi19a](#Wi19a)]
 
 ---
 
-## Version 1: <a href="@root/sdxjs/">JavaScript</a>
+## Version 1: <a href="/sdxjs/">JavaScript</a>
 
 <div class="row">
   <div class="col-6">

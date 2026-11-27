@@ -1,7 +1,7 @@
 ---
 title: "Software Design Homework"
 date: 2023-11-12
-category: education
+categories: [education]
 ---
 
 I'm giving a guest lecture this week in a course that's using the
@@ -138,4 +138,4 @@ be greatly appreciated.
     how well, your library handles badly-written selectors, so make
     sure you test both correct and incorrect input.
 
-[sdxpy]: @root/sdxpy/
+[sdxpy]: /sdxpy/

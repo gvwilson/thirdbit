@@ -1,7 +1,7 @@
 ---
 title: "Pushing Ahead in Puget Sound"
 date: 2015-12-20
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   As regular readers will know,

@@ -1,6 +1,5 @@
 ---
 title: "GDB"
-template: "page"
 ---
 
 *by Stan Shebs*

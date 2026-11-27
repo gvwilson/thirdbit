@@ -1,6 +1,5 @@
 ---
 title: "Giving a Tech Talk That Doesn't Suck"
-template: slides
 date: "2025-07-20"
 ---
 
@@ -19,7 +18,7 @@ date: "2025-07-20"
 -   And then there's <https://youtu.be/-ApVt04rB4U>
 
 <div class="center">
-  <img src="@root/files/talks/tech-talk/poor-teaching.png" alt="video of poor teaching">
+  <img src="/files/talks/tech-talk/poor-teaching.png" alt="video of poor teaching">
 </div>
 
 
@@ -120,7 +119,7 @@ date: "2025-07-20"
 --
 
 <div class="center">
-  <img src="@root/sdxpy/test/concept_map.svg" alt="concept map of unit testing">
+  <img src="/sdxpy/test/concept_map.svg" alt="concept map of unit testing">
 </div>
 
 
@@ -250,7 +249,7 @@ date: "2025-07-20"
 
 <div align="center">
   <h2>Thank You</h2>
-  <p><img src="@root/files/talks/gvwilson.png" width="40%"></p>
+  <p><img src="/files/talks/gvwilson.png" width="40%"></p>
   <p><a href="http://third-bit.com">Greg Wilson</a></p>
   <p><a href="mailto:gvwilson@third-bit.com">gvwilson@third-bit.com</a></p>
   <p><a href="http://third-bit.com/talks/tech-talk/">http://third-bit.com/talks/tech-talk/</a></p>

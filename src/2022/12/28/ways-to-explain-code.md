@@ -1,7 +1,7 @@
 ---
 title: "Ways to Explain Code"
 date: 2022-12-28
-category: education programming
+categories: [education, programming]
 ---
 In the mid-1980s, Benjamin Bloom reported that
 students tutored one-to-one performed two standard deviations better than
@@ -164,12 +164,12 @@ I'd be grateful for pointers.
 [pythontutor]: https://pythontutor.com/
 [regexr]: https://regexr.com/
 [scrimba]: https://scrimba.com/
-[sessioncasting]: @root/2022/12/18/sessioncasting/
+[sessioncasting]: /2022/12/18/sessioncasting/
 [stack-overflow]: https://stackoverflow.com/
 [svg-screencast]: https://wasimlorgat.com/tils/how-to-share-terminal-demos-as-razor-sharp-animated-svg.html
 [t3-exercises]: https://teachtogether.tech/en/index.html#s:exercises
-[teaching-3d]: @root/2022/12/14/teaching-in-the-third-dimension/
-[use-case-map]: @root/2018/12/27/use-case-maps/
+[teaching-3d]: /2022/12/14/teaching-in-the-third-dimension/
+[use-case-map]: /2018/12/27/use-case-maps/
 [victor-inventing]: https://www.youtube.com/watch?v=PUv66718DII
 [uml-downfall]: https://tratt.net/laurie/blog/2022/uml_my_part_in_its_downfall.html
 [wayne-metafiles]: https://buttondown.email/hillelwayne/archive/on-metafiles/

@@ -1,7 +1,7 @@
 ---
 title: "The Construction of Race"
 date: 2026-05-18
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In 1950,
@@ -108,7 +108,7 @@ and rural residents without internet access cannot use online verification porta
 A system described as category-neutral still produces unequal outcomes
 when the world it operates in is not.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Kendi2016">Kendi2016</span>
 :   Ibram X. Kendi:
@@ -139,4 +139,4 @@ when the world it operates in is not.
     2020,
     [9780593230251](https://isbnsearch.org/isbn/9780593230251).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

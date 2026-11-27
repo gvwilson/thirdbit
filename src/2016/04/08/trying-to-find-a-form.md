@@ -1,7 +1,7 @@
 ---
 title: "Trying to Find a Form"
 date: 2016-04-08
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   I have been thinking (again) about what to teach in a full-length course
@@ -20,7 +20,7 @@ category: software-carpentry
   <li>the topics within those lessons.</li>
 </ol>
 <p>
-  My current rough draft of the above lives in <a href="@root/files/2016/04/design.csv">this CSV file</a>
+  My current rough draft of the above lives in <a href="/files/2016/04/design.csv">this CSV file</a>
   (taken from <a href="https://github.com/gvwilson/long-form/">this GitHub repository</a>)
   and produces the graph shown below–which is basically incomprehensible, even to me.
   (I've pushed the connections through various graph layout tools to no avail.)
@@ -34,7 +34,7 @@ category: software-carpentry
   Questions, Answers, Lessons, and Topics
 </h2>
 <p>
-  <img src="@root/files/2016/04/design.svg" width="90%" class="centered">
+  <img src="/files/2016/04/design.svg" width="90%" class="centered">
 </p>
 <h2 align="center">
   Questions to Answers

@@ -1,7 +1,7 @@
 ---
 title: "Explaining Code"
 date: 2023-07-20
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
 I've been trying to avoid and ignore the current hype around AI,
@@ -115,6 +115,6 @@ Here's a step-by-step explanation:
 Thus, the description provided does give a correct and detailed account
 of the `firstMatch` function's behavior.
 
-[sdxjs]: @root/sdxjs/
-[sdxjs-7]: @root/sdxjs/glob/
+[sdxjs]: /sdxjs/
+[sdxjs-7]: /sdxjs/glob/
 [udell]: https://blog.jonudell.net/

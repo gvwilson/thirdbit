@@ -1,7 +1,7 @@
 ---
 title: "Recent Reading"
 date: 2009-03-25
-category: book-reviews
+categories: [book-reviews]
 ---
 Another bunch of papers and books:
 <ul>

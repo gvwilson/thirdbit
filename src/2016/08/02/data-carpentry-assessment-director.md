@@ -1,7 +1,7 @@
 ---
 title: "Data Carpentry's New Deputy Director of Assessment"
 date: 2016-08-02
-category: software-carpentry
+categories: [software-carpentry]
 ---
 
 Data Carpentry has just announced that

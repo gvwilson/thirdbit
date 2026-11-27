@@ -1,7 +1,7 @@
 ---
 title: "Theory and Practice"
 date: 2024-01-08
-category: academia humor
+categories: [academia, humor]
 ---
 
 <table>
@@ -10,7 +10,7 @@ category: academia humor
   </tr>
   <tr>
     <td align="center">
-      <img src="@root/files/2024/phd-theory.png" width="90%"/>
+      <img src="/files/2024/phd-theory.png" width="90%"/>
     </td>
     <td>
       <ul>
@@ -23,7 +23,7 @@ category: academia humor
   </tr>
   <tr>
     <td align="center">
-      <img src="@root/files/2024/phd-practice.png" width="90%"/>
+      <img src="/files/2024/phd-practice.png" width="90%"/>
     </td>
     <td>
       <ul>

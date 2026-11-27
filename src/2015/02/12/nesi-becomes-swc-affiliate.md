@@ -1,7 +1,7 @@
 ---
 title: "NeSI Becomes Software Carpentry Affiliate"
 date: 2015-02-12
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We are very pleased to announce that
@@ -9,7 +9,7 @@ category: software-carpentry
   has become an affiliate member of the Software Carpentry Foundation.
 </p>
 <p>
-  <img src="@root/files/2015/02/nesi.png" alt="NeSI logo" class="centered">
+  <img src="/files/2015/02/nesi.png" alt="NeSI logo" class="centered">
 </p>
 <p>
   Partnering with Software Carpentry continues NeSI's work

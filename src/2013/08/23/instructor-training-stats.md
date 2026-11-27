@@ -1,7 +1,7 @@
 ---
 title: "Instructor Training Statistics"
 date: 2013-08-23
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We started running an

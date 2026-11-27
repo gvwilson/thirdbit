@@ -1,6 +1,5 @@
 ---
 title: "Scalable Web Architecture and Distributed Systems"
-template: "page"
 ---
 
 *by Kate Matsudaira*

@@ -1,7 +1,7 @@
 ---
 title: "Big Tech is Like Scientology"
 date: 2026-05-10
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In the 1950s, L. Ron Hubbard developed a practice called auditing.
@@ -113,7 +113,7 @@ The question now is whether the mechanisms that have gradually constrained Scien
 will operate at the scale of companies whose products are used by billions of people
 who have no obvious alternative.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Wright2013">Wright2013</span>
 :   Lawrence Wright:
@@ -122,4 +122,4 @@ who have no obvious alternative.
     2013,
     [9780307700667](https://isbnsearch.org/isbn/9780307700667).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

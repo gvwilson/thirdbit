@@ -1,7 +1,7 @@
 ---
 title: "The Votes Are In"
 date: 2024-01-23
-category: technical-writing
+categories: [technical-writing]
 ---
 
 After updating [my list of unwritten books][unwritten-2024] a few days ago,
@@ -12,6 +12,6 @@ The results surprised me:
 while *Sex and Drugs and Guns and Code* (the one I most want to read)
 only placed fifth.
 
-<img width="100%" src="@root/files/2024/unwritten-2024-01.svg" />
+<img width="100%" src="/files/2024/unwritten-2024-01.svg" />
 
-[unwritten-2024]: @root/ideas/not-on-the-shelves/2024/
+[unwritten-2024]: /ideas/not-on-the-shelves/2024/

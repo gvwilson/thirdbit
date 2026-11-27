@@ -1,9 +1,9 @@
 ---
 title: "Correlations"
 date: 2019-12-31
-category: software-engineering data-science education
+categories: [software-engineering, data-science, education]
 ---
-A [previous post](@root/2019/12/23/gini-coefficients/)
+A [previous post](/2019/12/23/gini-coefficients/)
 presented the Gini coefficients for contributions to 10 Git repositories
 measuring number of commits and number of lines committed.
 The two were very different,
@@ -62,7 +62,7 @@ while the Spearman rank correlation is moderately negative (about -0.26).
 | scipy | 0.6565 | 0.4850 |
 
 <figure class="center">
-  <img src="@root/files/2019/12/correlation.svg" width="500" alt="Correlation of correlations" class="centered">
+  <img src="/files/2019/12/correlation.svg" width="500" alt="Correlation of correlations" class="centered">
   <figcaption>Correlation of correlations</figcaption>
 </figure>
 
@@ -86,16 +86,16 @@ but honestly,
 nothing jumps out in any of them.
 
 <figure class="center">
-  <img src="@root/files/2019/12/commits-lines-numpy.svg" width="500" alt="NumPy commits vs. lines" class="centered">
+  <img src="/files/2019/12/commits-lines-numpy.svg" width="500" alt="NumPy commits vs. lines" class="centered">
   <figcaption>NumPy commits vs. lines</figcaption>
 </figure>
 
 <figure class="center">
-  <img src="@root/files/2019/12/commits-lines-shell-novice.svg" width="500" alt="Shell lesson commits vs. lines" class="centered">
+  <img src="/files/2019/12/commits-lines-shell-novice.svg" width="500" alt="Shell lesson commits vs. lines" class="centered">
   <figcaption>Shell lesson commits vs. lines</figcaption>
 </figure>
 
 <figure class="center">
-  <img src="@root/files/2019/12/commits-lines-git-novice.svg" width="500" alt="Git lesson commits vs. lines" class="centered">
+  <img src="/files/2019/12/commits-lines-git-novice.svg" width="500" alt="Git lesson commits vs. lines" class="centered">
   <figcaption>Git lesson commits vs. lines</figcaption>
 </figure>

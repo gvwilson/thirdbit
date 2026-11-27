@@ -1,7 +1,7 @@
 ---
 title: Key Points
 date: 2012-10-23
-category: software-carpentry
+categories: [software-carpentry]
 ---
 
 <p>On the flight back from Vancouver yesterday, I finally did what I should have done eight months ago and compiled the key points from our core lesson content. The results are presented below, broken down by lesson and topic; going forward, we're going to use something like this as a basis for defining what Software Carpentry is, and what workshop attendees can expect to learn.</p>

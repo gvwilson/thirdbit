@@ -1,7 +1,7 @@
 ---
 title: "An Exchange with DataCamp"
 date: 2019-04-15
-category: career ethics favorite
+categories: [career, ethics, favorite]
 ---
 
 I haven't spoken publicly about my experience with DataCamp
@@ -41,7 +41,7 @@ who was fired the same day as me,
 this tweet
 [and post](https://rud.is/b/2019/04/12/a-note-to-our-community-on-how-to-hide-your-content-from-search-engines/)
 for more on DataCamp's attempt to bury their belated acknowledgment of the assault,
-and [my post from ten days ago](@root/2019/04/05/the-worst-behavior/).*
+and [my post from ten days ago](/2019/04/05/the-worst-behavior/).*
 
 *Update: please also see [this well-researched article](https://www.buzzfeednews.com/article/daveyalba/datacamp-sexual-harassment-metoo-tech-startup)
 by Buzzfeed's Davey Alba.*

@@ -1,7 +1,7 @@
 ---
 title: "What Else for the Sudonomicon?"
 date: 2026-11-05
-category: software-carpentry software-engineering
+categories: [software-carpentry, software-engineering]
 ---
 I started work last year on [an introduction to systems programming for data scientists][sudonomicon].
 I assumed learners were comfortable with the material covered in the Carpentries workshops

@@ -1,6 +1,5 @@
 ---
 title: "Riak and Erlang/OTP"
-template: "page"
 ---
 
 *by Francesco Cesarini, Andy Gross, and Justin Sheehy*

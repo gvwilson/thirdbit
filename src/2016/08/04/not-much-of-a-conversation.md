@@ -1,7 +1,7 @@
 ---
 title: "Not Much of a Conversation"
 date: 2016-08-04
-category: noticed
+categories: [noticed]
 ---
 <p>
   I've been reading articles on <a href="https://theconversation.com/us">The Conversation</a> for a while,
@@ -11,7 +11,7 @@ category: noticed
   and got this:
 </p>
 <p>
-  <img src="@root/files/2016/08/conversation.png" class="centered">
+  <img src="/files/2016/08/conversation.png" class="centered">
 </p>
 <p>
   My first reaction was disappointment.

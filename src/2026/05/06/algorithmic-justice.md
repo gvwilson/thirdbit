@@ -1,7 +1,7 @@
 ---
 title: "Algorithmic Criminal Justice"
 date: 2026-05-06
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In May 2016, two reporters at ProPublica named Julia Angwin and Jeff Larson
@@ -134,7 +134,7 @@ or justified why it targeted certain communities.
 The fact that it required a human rights case rather than any technology-specific law
 is as telling as the victory itself.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Chouldechova2017">Chouldechova2017</span>
 :   Alexandra Chouldechova:
@@ -172,4 +172,4 @@ is as telling as the victory itself.
     2015,
     978-0674368279.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

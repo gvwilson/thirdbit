@@ -1,7 +1,7 @@
 ---
 title: "Textbooks (Alone) Are Not Enough"
 date: 2021-08-24
-category: opinion humanities-writing
+categories: [opinion, humanities-writing]
 ---
 
 Yesterday I tweeted:
@@ -49,6 +49,6 @@ We need someone who can explain to programmers steeped in Silicon Valley's small
 why racial discrimination persists even though it's economically inefficient,
 how regulatory capture works,
 why [CEOs keep getting away with sexual assault](https://www.buzzfeednews.com/article/daveyalba/datacamp-sexual-harassment-metoo-tech-startup),
-and why [*Radical Candor* is bullshit in the service of power](@root/2018/11/24/afraid-of-change/).
+and why [*Radical Candor* is bullshit in the service of power](/2018/11/24/afraid-of-change/).
 If this is you,
 please [give me a shout](mailto:gvwilson@third-bit.com).

@@ -1,7 +1,7 @@
 ---
 title: Some Testing Answers
 date: 2025-05-19
-category: programming
+categories: [programming]
 ---
 
 A month ago I [asked for advice][testing-question] on testing a little piece of Python
@@ -37,4 +37,4 @@ we're going to have to figure out how to do this well.
 
 [furnal]: https://nathanfurnal.xyz/
 [stochastic]: https://stochasticsolutions.com/
-[testing-question]: @root/2025/04/20/a-testing-question/
+[testing-question]: /2025/04/20/a-testing-question/

@@ -1,6 +1,5 @@
 ---
 title: "Data Science<br>for Software Engineers"
-template: slides
 date: "2023-05-05"
 ---
 
@@ -12,7 +11,7 @@ date: "2023-05-05"
 
 -   Or build tools, or package managers, or…
 
-<img src="@root/files/talks/ddj.png" alt="Dr Dobb's Journal" class="center">
+<img src="/files/talks/ddj.png" alt="Dr Dobb's Journal" class="center">
 
 ---
 
@@ -28,12 +27,12 @@ date: "2023-05-05"
 
 <div class="center">
   <a href="https://www.amazon.com/Beautiful-Code-Leading-Programmers-Practice/dp/0596510047/">
-    <img src="@root/files/talks/beautiful-code.png" alt="Beautiful Code" width="18%">
+    <img src="/files/talks/beautiful-code.png" alt="Beautiful Code" width="18%">
   </a>
-  <a href="http://aosabook.org/en/#vol1"><img src="@root/files/talks/aosa1.png" alt="AOSA Vol 1" width="18%"></a>
-  <a href="http://aosabook.org/en/#vol2"><img src="@root/files/talks/aosa2.png" alt="AOSA Vol 2" width="18%"></a>
-  <a href="http://aosabook.org/en/#posa"><img src="@root/files/talks/posa.png" alt="POSA" width="18%"></a>
-  <a href="http://aosabook.org/en/#500lines"><img src="@root/files/talks/500-lines.png" alt="500 Lines" width="18%"></a>
+  <a href="http://aosabook.org/en/#vol1"><img src="/files/talks/aosa1.png" alt="AOSA Vol 1" width="18%"></a>
+  <a href="http://aosabook.org/en/#vol2"><img src="/files/talks/aosa2.png" alt="AOSA Vol 2" width="18%"></a>
+  <a href="http://aosabook.org/en/#posa"><img src="/files/talks/posa.png" alt="POSA" width="18%"></a>
+  <a href="http://aosabook.org/en/#500lines"><img src="/files/talks/500-lines.png" alt="500 Lines" width="18%"></a>
 </div>
 
 ---
@@ -45,7 +44,7 @@ date: "2023-05-05"
 -   What do software engineering researchers know that practitioners might care about?
 
 <a href="https://www.amazon.com/Making-Software-Really-Works-Believe/dp/0596808321/">
-  <img src="@root/files/talks/making-software.jpg" alt="Making Software" width="25%" class="center">
+  <img src="/files/talks/making-software.jpg" alt="Making Software" width="25%" class="center">
 </a>
 
 ---
@@ -69,7 +68,7 @@ date: "2023-05-05"
 
 -   So practitioners don't know what they're missing or how to interpret it if they found it
 
-<img src="@root/files/talks/blind-leading-blind.png" alt="The Blind Leading the Blind" width="60%" class="center">
+<img src="/files/talks/blind-leading-blind.png" alt="The Blind Leading the Blind" width="60%" class="center">
 
 ---
 
@@ -209,7 +208,7 @@ date: "2023-05-05"
 ## Thank You
 
 <div class="center">
-  <p><img src="@root/files/talks/gvwilson.png" width="40%"></p>
+  <p><img src="/files/talks/gvwilson.png" width="40%"></p>
   <p><a href="http://third-bit.com">Greg Wilson</a></p>
   <p><a href="mailto:gvwilson@third-bit.com">gvwilson@third-bit.com</a></p>
   <p><a href="http://third-bit.com/talks/ds4se/">http://third-bit.com/talks/ds4se/</a></p>

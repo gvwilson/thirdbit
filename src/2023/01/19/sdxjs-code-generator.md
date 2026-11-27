@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example 15: Code Generator"
 date: 2023-01-19
-category: technical-writing
+categories: [technical-writing]
 ---
 
 [Chapter 14][sdxjs_checker] turned source code into a data structure
@@ -38,10 +38,10 @@ I still believe that [beautiful is possible][bicycle].
 
 > Terms defined: byte code, code coverage (in testing), compiler, Decorator pattern, macro, nested function, two hard problems in computer science.
 
-[bicycle]: @root/2017/12/17/consider-the-bicycle/
+[bicycle]: /2017/12/17/consider-the-bicycle/
 [extensible]: https://queue.acm.org/detail.cfm?id=1039534
 [glamorous]: https://gtoolkit.com/
 [scheme]: https://en.wikipedia.org/wiki/Scheme_(programming_language)
-[sdxjs]: @root/sdxjs/
-[sdxjs_checker]: @root/sdxjs/style/
-[sdxjs_generator]: @root/sdxjs/codegen/
+[sdxjs]: /sdxjs/
+[sdxjs_checker]: /sdxjs/style/
+[sdxjs_generator]: /sdxjs/codegen/

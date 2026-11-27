@@ -1,6 +1,5 @@
 ---
 title: "Yesod"
-template: "page"
 ---
 
 *by Michael Snoyman*

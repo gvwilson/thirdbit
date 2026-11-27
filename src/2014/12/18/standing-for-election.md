@@ -1,7 +1,7 @@
 ---
 title: "Standing for Election"
 date: 2014-12-18
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   From 26-30 January,
@@ -120,12 +120,12 @@ category: software-carpentry
 </p>
 <div class="row">
   <div class="col-6 center">
-    <img src="@root/files/swc/lanl-1998-07.jpg" alt="LANL (July 1998)" class="centered">
+    <img src="/files/swc/lanl-1998-07.jpg" alt="LANL (July 1998)" class="centered">
     <br>
     Los Alamos National Laboratory, July 1998
   </div>
   <div class="col-6 center">
-    <img src="@root/files/swc/lanl-1998-09.jpg" alt="LANL (September 1998)" class="centered">
+    <img src="/files/swc/lanl-1998-09.jpg" alt="LANL (September 1998)" class="centered">
     <br>
     Los Alamos National Laboratory, September 1998
   </div>

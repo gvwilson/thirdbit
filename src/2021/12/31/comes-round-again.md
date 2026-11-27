@@ -1,18 +1,18 @@
 ---
 title: "Comes Round Again"
 date: 2021-12-31
-category: retro workshops
+categories: [retro, workshops]
 ---
 Another year over; what have I learned?
 
 - A story I wrote after my brother died
   [was published by *On Spec*](https://onspecmag.wpcomstaging.com/2021/01/06/issue-115-coming-soon/);
-  you can read it [here](@root/fiction/fall-behind/).
+  you can read it [here](/fiction/fall-behind/).
   I received over a dozen rejections and didn't make any other sales,
   but decided to self-publish a novel called *Beneath Coriandel*;
   I hope you like it.
 
-- *[Research Software Engineering with Python](@root/py-rse/)* was published.
+- *[Research Software Engineering with Python](/py-rse/)* was published.
   It took a lot longer than originally planned,
   but I'm very grateful to have worked with Damien, Kate, Luke, Joel, and Charlotte.
 
@@ -22,7 +22,7 @@ Another year over; what have I learned?
 - RStudio laid me off.
   I don't understand why,
   or why I wasn't allowed to try to find another role within the company,
-  but [asteroids happen](@root/2021/02/20/asteroids-and-dinosaurs/).
+  but [asteroids happen](/2021/02/20/asteroids-and-dinosaurs/).
   What angers me is how they fumbled the wind-down of the instructor certification program:
   a lot of people worked hard to get certified,
   and I think they deserved better.
@@ -31,7 +31,7 @@ Another year over; what have I learned?
   Some companies, like [Automattic](https://artiss.blog/2019/03/the-automattic-hiring-process/),
   do a great job of explaining the process and trying to make it fair.
   Others—well,
-  [here's what happened with Canonical](@root/2021/09/13/iq-and-personality-tests/).
+  [here's what happened with Canonical](/2021/09/13/iq-and-personality-tests/).
 
 - I spent six months with [Metabase](https://www.metabase.com/)
   then moved to a straight-up programming position at [Deep Genomics](https://www.deepgenomics.com/).
@@ -40,14 +40,14 @@ Another year over; what have I learned?
 
 - We mothballed the TidyBlocks project:
   we'd reached the limits of what we could do as volunteers
-  and [nobody wanted to fund it](@root/2021/07/22/whatever-happened-to-tidyblocks/).
+  and [nobody wanted to fund it](/2021/07/22/whatever-happened-to-tidyblocks/).
 
-- I finished [*Software Design by Example Using JavaScript*](@root/sdxjs/),
-  but [there hasn't been a lot of interest](@root/2021/11/23/not-what-i-set-out-to-do/),
+- I finished [*Software Design by Example Using JavaScript*](/sdxjs/),
+  but [there hasn't been a lot of interest](/2021/11/23/not-what-i-set-out-to-do/),
   so I decided to publish it on Leanpub
   until I can figure out what's wrong with my beliefs about what programmers want to learn.
 
-- I ran [a workshop on managing research software projects](@root/mrsp/)
+- I ran [a workshop on managing research software projects](/mrsp/)
   to help raise money for [MetaDocencia](https://www.metadocencia.org/).
   There was much less interest in it than I expected,
   so once again I'm going to pause any further development
@@ -66,7 +66,7 @@ Another year over; what have I learned?
   I've picked up the tenor sax again in its place,
   which I'm probably enjoying more than our neighbors.
 
-- I got [another tattoo](@root/2021/07/22/knitting-mouse/)
+- I got [another tattoo](/2021/07/22/knitting-mouse/)
   to commemorate my mother and sister.
   I hope they would have liked it.
 

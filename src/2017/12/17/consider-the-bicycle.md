@@ -1,13 +1,13 @@
 ---
 title: "Consider the Bicycle"
 date: 2017-12-17
-category: opinion
+categories: [opinion]
 ---
 
 Consider the bicycle–more specifically,
 the De Rosa SK Pininfarina:
 
-<img alt="De Rosa" src="@root/files/2017/12/derosa.jpg" class="centered">
+<img alt="De Rosa" src="/files/2017/12/derosa.jpg" class="centered">
 
 I think it's beautiful,
 but I wouldn't call it art,
@@ -67,7 +67,7 @@ but that hasn't happened.
 Thousands of people are blogging and presenting at tech conferences,
 but their thoughts haven't been gathered into a coherent whole
 in the way that a dozen different books at my local library do for garden design.
-I've [argued](@root/2014/10/02/a-better-software-engineering-course/)
+I've [argued](/2014/10/02/a-better-software-engineering-course/)
 [elsewhere](https://vimeo.com/246347756)
 that software engineering is finally going to live up to its name
 as we start to analyze real-world data.

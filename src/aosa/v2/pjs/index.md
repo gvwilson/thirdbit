@@ -1,6 +1,5 @@
 ---
 title: "Processing.js"
-template: "page"
 ---
 
 *by Mike Kamermans*

@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 20: A Package Manager"
 date: 2024-04-20
-category: technical-writing
+categories: [technical-writing]
 ---
 
 I had to learn almost as much to write [Chapter 20: A Package Manager][sdxpy_pack]
@@ -23,14 +23,14 @@ and things started to make sense.
 I don't know if my exposition does the subject justice,
 but I'm grateful to have had an excuse to dive into it.
 
-<img class="centered" src="@root/sdxpy/pack/concept_map.svg" alt="Concept map for a package manager"/>
+<img class="centered" src="/sdxpy/pack/concept_map.svg" alt="Concept map for a package manager"/>
 
 > Terms defined: accumulator, backward-compatible, Boolean value, combinatorial explosion, cross product, model, patch, Recursive Enumeration pattern, scoring function, search space, semantic versioning.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[sdxpy_db]: @root/sdxpy/db/
-[sdxpy_pack]: @root/sdxpy/pack/
+[sdxpy_db]: /sdxpy/db/
+[sdxpy_pack]: /sdxpy/pack/
 [z3]: https://en.wikipedia.org/wiki/Z3_Theorem_Prover
 [zeller_talk]: https://www.fuzzingbook.org/html/AcademicPrototyping.html

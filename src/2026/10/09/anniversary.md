@@ -1,7 +1,7 @@
 ---
 title: "Anniversary Thoughts"
 date: 2026-10-09
-category: personal
+categories: [personal]
 ---
 Coming up on the anniversary of being laid off,
 I'm thinking about what I'd like to do differently in year 2:
@@ -84,6 +84,6 @@ I'm thinking about what I'd like to do differently in year 2:
 [closure]: https://third-bit.com/closure/
 [email]: mailto:gvwilson@third-bit.com
 [frml]: https://gvwilson.github.io/frml
-[lets-talk]: @root/2011/02/09/lets-talk/
-[projects]: @root/2026/09/25/student-projects/
+[lets-talk]: /2011/02/09/lets-talk/
+[projects]: /2026/09/25/student-projects/
 [sdgc]: https://third-bit.com/sdgc/

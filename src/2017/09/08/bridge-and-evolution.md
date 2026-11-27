@@ -1,7 +1,7 @@
 ---
 title: "Bridge and Evolution"
 date: 2017-09-08
-category: community diversity education
+categories: [community, diversity, education]
 ---
 
 I hate the phrase "thought leader".
@@ -45,6 +45,6 @@ and evolving as fast as they can;
 if you want to work with them to make the world a better place,
 please give them a shout.
 
-<img alt="Bridge School" src="@root/files/2017/09/bridge-logo.svg" class="centered" width="50%">
+<img alt="Bridge School" src="/files/2017/09/bridge-logo.svg" class="centered" width="50%">
 
-<img alt="Mechanics Institute Toronto" src="@root/files/2017/09/mechanics-institute.jpg" class="centered" width="50%">
+<img alt="Mechanics Institute Toronto" src="/files/2017/09/mechanics-institute.jpg" class="centered" width="50%">

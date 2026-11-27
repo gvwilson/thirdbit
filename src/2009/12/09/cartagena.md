@@ -1,7 +1,7 @@
 ---
 title: "Cartagena"
 date: 2009-12-09
-category: proposal student-projects
+categories: [proposal, student-projects]
 ---
 A student was in my office looking for a little AI project today.  After a bit of discussion, she's going to try to write some agents for <em>Cartagena</em>, one of my favorite little games for 2-4 players.  If you haven't run into it, here are the rules we use:
 
@@ -32,10 +32,10 @@ At the start of Green's turn, the board looks like this:
 <tbody>
 <tr>
 <td rowspan="3">
-<img src="@root/files/2009/12/green.gif" alt="green" width="20" height="15" class="centered">
-<img src="@root/files/2009/12/purple.gif" alt="purple" width="20" height="15" class="centered">
-<img src="@root/files/2009/12/purple.gif" alt="purple" width="20" height="15" class="centered">
-<img src="@root/files/2009/12/red.gif" alt="red" width="20" height="15" class="centered"></td>
+<img src="/files/2009/12/green.gif" alt="green" width="20" height="15" class="centered">
+<img src="/files/2009/12/purple.gif" alt="purple" width="20" height="15" class="centered">
+<img src="/files/2009/12/purple.gif" alt="purple" width="20" height="15" class="centered">
+<img src="/files/2009/12/red.gif" alt="red" width="20" height="15" class="centered"></td>
 <td>♠</td>
 <td>♣</td>
 <td>♦</td>
@@ -57,18 +57,18 @@ At the start of Green's turn, the board looks like this:
 <tr>
 <td></td>
 <td></td>
-<td><img src="@root/files/2009/12/green.gif" alt="green" width="20" height="15" class="centered">
-<img src="@root/files/2009/12/red.gif" alt="red" width="20" height="15" class="centered"></td>
-<td><img src="@root/files/2009/12/purple.gif" alt="purple" width="20" height="15" class="centered"></td>
-<td><img src="@root/files/2009/12/red.gif" alt="red" width="20" height="15" class="centered"></td>
+<td><img src="/files/2009/12/green.gif" alt="green" width="20" height="15" class="centered">
+<img src="/files/2009/12/red.gif" alt="red" width="20" height="15" class="centered"></td>
+<td><img src="/files/2009/12/purple.gif" alt="purple" width="20" height="15" class="centered"></td>
+<td><img src="/files/2009/12/red.gif" alt="red" width="20" height="15" class="centered"></td>
 <td></td>
 <td></td>
 <td></td>
-<td><img src="@root/files/2009/12/green.gif" alt="green" width="20" height="15" class="centered">
-<img src="@root/files/2009/12/purple.gif" alt="purple" width="20" height="15" class="centered">
-<img src="@root/files/2009/12/red.gif" alt="red" width="20" height="15" class="centered"></td>
+<td><img src="/files/2009/12/green.gif" alt="green" width="20" height="15" class="centered">
+<img src="/files/2009/12/purple.gif" alt="purple" width="20" height="15" class="centered">
+<img src="/files/2009/12/red.gif" alt="red" width="20" height="15" class="centered"></td>
 <td></td>
-<td><img src="@root/files/2009/12/green.gif" alt="green" width="20" height="15" class="centered"></td>
+<td><img src="/files/2009/12/green.gif" alt="green" width="20" height="15" class="centered"></td>
 <td></td>
 <td></td>
 <td></td>

@@ -1,7 +1,7 @@
 ---
 title: Division of Labor
 date: 2025-01-08
-category: diversity education student-projects
+categories: [diversity, education, student-projects]
 ---
 
 All right, you've [formed a team][forming-teams]:
@@ -137,6 +137,6 @@ and everyone else's at any particular moment.
 [Ensmenger2012]: https://isbnsearch.org/isbn/9780262517966
 [Hicks2018]: https://isbnsearch.org/isbn/9780262535182
 [conways-law]: https://en.wikipedia.org/wiki/Conway's_law
-[forming-teams]: @root/2025/01/07/forming-teams/
+[forming-teams]: /2025/01/07/forming-teams/
 [quarterback-syndrome]: https://en.wikipedia.org/wiki/Racial_issues_faced_by_black_quarterbacks
 [womens-work]: https://en.wikipedia.org/wiki/Women%27s_work

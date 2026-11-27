@@ -1,6 +1,5 @@
 ---
 title: "Book Reviews"
-template: category_page
 category_key: book-reviews
 ---
 

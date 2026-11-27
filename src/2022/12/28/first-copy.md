@@ -1,7 +1,7 @@
 ---
 title: "First Copy"
 date: 2022-12-28
-category: technical-writing
+categories: [technical-writing]
 ---
 It's been an off and on project since 2018
 (with a lot more "off" than "on"),
@@ -13,4 +13,4 @@ Even if you don't want hard copy,
 please consider a donation:
 the last couple of years have been very hard on the people they're trying to help.
 
-<img src="@root/files/2022/sdxjs.jpg" alt="Greg Wilson holding first copy of 'Software Design by Example'" class="centered">
+<img src="/files/2022/sdxjs.jpg" alt="Greg Wilson holding first copy of 'Software Design by Example'" class="centered">

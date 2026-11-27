@@ -1,7 +1,7 @@
 ---
 title: "Seeing Like a Student"
 date: 2023-11-22
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Earlier this month I posted that
@@ -95,4 +95,4 @@ but I'd [welcome your thoughts](mailto:gvwilson@third-bit.com).
 [seeing]: https://en.wikipedia.org/wiki/Seeing_Like_a_State
 [small-giants]: https://www.penguinrandomhouse.ca/books/535902/small-giants-by-bo-burlingham/9780143109600
 [tyranny]: https://en.wikipedia.org/wiki/The_Tyranny_of_Structurelessness
-[unconverted]: @root/2023/11/01/how-to-reach-the-unconverted/
+[unconverted]: /2023/11/01/how-to-reach-the-unconverted/

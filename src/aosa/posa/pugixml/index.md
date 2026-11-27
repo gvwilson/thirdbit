@@ -1,6 +1,5 @@
 ---
 title: "Parsing XML at the Speed of Light"
-template: "page"
 ---
 
 *by Arseny Kapoulkine*

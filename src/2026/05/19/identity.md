@@ -1,7 +1,7 @@
 ---
 title: "Who Are You?"
 date: 2026-05-19
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In 1879, a young police clerk in Paris named Alphonse Bertillon
@@ -155,7 +155,7 @@ The center always wants more information.
 The question is always whether the people most likely to be harmed by that information
 have enough power to say no.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Breckenridge2016">Breckenridge2016</span>
 :   Keith Breckenridge:
@@ -192,4 +192,4 @@ have enough power to say no.
     2000,
     [9780521634939](https://isbnsearch.org/isbn/9780521634939).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

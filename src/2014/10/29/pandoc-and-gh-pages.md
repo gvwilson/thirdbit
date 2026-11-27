@@ -1,7 +1,7 @@
 ---
 title: "Pandoc and Building Pages"
 date: 2014-10-29
-category: programming
+categories: [programming]
 ---
 <p>
   Long-time readers of this blog and

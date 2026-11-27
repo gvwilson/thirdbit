@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 17: Binary Data"
 date: 2024-04-17
-category: technical-writing
+categories: [technical-writing]
 ---
 
 Packing and unpacking binary data is a well-trodden path
@@ -19,13 +19,13 @@ I remember feeling, "That can't possibly work," when I first ran into self-descr
 It still feels a bit like magic,
 but I'm comfortable with that now.
 
-<img class="centered" src="@root/sdxpy/binary/concept_map.svg" alt="Concept map for binary data"/>
+<img class="centered" src="/sdxpy/binary/concept_map.svg" alt="Concept map for binary data"/>
 
 > Terms defined: ANSI character encoding, ASCII character encoding, bit mask, bit shifting, bitwise operation, boxed value, buffer (in memory), character encoding, code point, continuation byte, control code, escape sequence, exclusive or, format string, sign and magnitude, two's complement, Unicode, UTF-32, UTF-8, variable-length encoding.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[sdxpy]: @root/sdxpy/
-[sdxpy_binary]: @root/sdxpy/binary/
-[sdxpy_persist]: @root/sdxpy/persist/
+[sdxpy]: /sdxpy/
+[sdxpy_binary]: /sdxpy/binary/
+[sdxpy_persist]: /sdxpy/persist/

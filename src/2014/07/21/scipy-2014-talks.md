@@ -1,7 +1,7 @@
 ---
 title: "SciPy 2014 Talks and Lessons"
 date: 2014-07-21
-category: conferences software-carpentry
+categories: [conferences, software-carpentry]
 ---
 
 Talks from SciPy 2014 are 

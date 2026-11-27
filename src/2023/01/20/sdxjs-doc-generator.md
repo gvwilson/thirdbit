@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example 16: Documentation Generator"
 date: 2023-01-20
-category: technical-writing
+categories: [technical-writing]
 ---
 
 Many programmers believe they're more likely to write documentation and keep it up to date
@@ -13,7 +13,7 @@ builds on discussion in earlier chapters of [turning code into a data structure]
 to extract Markdown from comments and turn it into HTML.
 
 <figure id="doc-generator-mapping" class="center">
-  <img src="@root/sdxjs/docgen/mapping.svg" alt="Mapping comments to documentation" class="centered">
+  <img src="/sdxjs/docgen/mapping.svg" alt="Mapping comments to documentation" class="centered">
   <figcaption>Figure 16.2: How comments in code map to documentation in HTML.</figcaption>
 </figure>
 
@@ -55,11 +55,11 @@ and frankly,
 I'll start believing Silicon Valley is serious about being desperate for more programmers
 when I see companies putting some real resources behind tools to help teach them better.
 
-[code_textbooks]: @root/2022/11/30/what-i-want-for-code-in-textbooks/
+[code_textbooks]: /2022/11/30/what-i-want-for-code-in-textbooks/
 [doctest]: https://docs.python.org/3/library/doctest.html
-[explain_code]: @root/2022/12/28/ways-to-explain-code/
-[memory_diagram]: @root/2022/12/04/i-want-a-memory-diagram-generator/
-[sdxjs]: @root/sdxjs/
-[sdxjs_checker]: @root/sdxjs/style/
-[sdxjs_doc]: @root/sdxjs/docgen/
-[tools_exist]: @root/2023/01/14/do-these-tools-exist/
+[explain_code]: /2022/12/28/ways-to-explain-code/
+[memory_diagram]: /2022/12/04/i-want-a-memory-diagram-generator/
+[sdxjs]: /sdxjs/
+[sdxjs_checker]: /sdxjs/style/
+[sdxjs_doc]: /sdxjs/docgen/
+[tools_exist]: /2023/01/14/do-these-tools-exist/

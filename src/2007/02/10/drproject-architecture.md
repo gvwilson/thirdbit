@@ -1,11 +1,11 @@
 ---
 title: "DrProject Architecture"
 date: 2007-02-10
-category: student-projects
+categories: [student-projects]
 ---
 I posted a picture of DrProject's database schema a while ago.  Last week, I found myself drawing its architecture on the blackboard in class, so I figured I should post that too.  (It would have been up two hours ago, but my Mac died again…)
 
-<img alt="architecture1.png" src="@root/files/2007/02/architecture1.png" class="centered">
+<img alt="architecture1.png" src="/files/2007/02/architecture1.png" class="centered">
 
 Here are the key elements:
 <ul>

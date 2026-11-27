@@ -1,12 +1,12 @@
 ---
 title: "Not on the Shelves: 20th Anniversary Edition"
 date: 2017-11-11
-category: book-reviews
+categories: [book-reviews]
 ---
 
 Twenty years after writing the first version,
 I have posted yet another update to
-[my list of unwritten books](@root/ideas/).
+[my list of unwritten books](/ideas/).
 If anything on this list already exists,
 I'd be grateful for pointers.
 And if you're interested in writing any of them yourself,

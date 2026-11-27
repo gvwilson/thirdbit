@@ -1,7 +1,7 @@
 ---
 title: "What I Didn't Tweet in March"
 date: 2019-03-31
-category: noticed
+categories: [noticed]
 ---
 
 -   The greatest trick the devil ever pulled was convincing so many people that he needs an advocate.
@@ -66,15 +66,15 @@ category: noticed
     but honestly, I think I'm more of a cautionary tale.
 
 -   Posts:
-    -   [Learning to Program](@root/2019/03/07/learning-to-program/)
-    -   [The Tool I Want](@root/2019/03/10/the-tool-i-want/)
-    -   [Reviewing Lessons](@root/2019/03/12/reviewing-lessons/)
-    -   [Leadership Training for Open Science](@root/2019/01/10/leadership-training-for-open-science/)
-    -   [Christchurch and Shopify](@root/2019/03/15/christchurch-and-shopify/)
-    -   [Educational Paramedics](@root/2019/03/20/educational-paramedics/)
-    -   [Twelve Weeks, Twelve Tools](@root/2019/03/21/twelve-weeks-twelve-tools/)
-    -   [Occupations](@root/2019/03/24/occupations/)
-    -   [You Should Talk to HR](@root/2019/03/27/talk-to-hr/)
-    -   [Curriculum Roadmap](@root/2019/03/30/curriculum-roadmap/)
-    -   [Online Teaching Setup](@root/2019/03/30/online-teaching-setup/)
-    -   [Concept Maps](@root/2019/03/31/concept-maps/)
+    -   [Learning to Program](/2019/03/07/learning-to-program/)
+    -   [The Tool I Want](/2019/03/10/the-tool-i-want/)
+    -   [Reviewing Lessons](/2019/03/12/reviewing-lessons/)
+    -   [Leadership Training for Open Science](/2019/01/10/leadership-training-for-open-science/)
+    -   [Christchurch and Shopify](/2019/03/15/christchurch-and-shopify/)
+    -   [Educational Paramedics](/2019/03/20/educational-paramedics/)
+    -   [Twelve Weeks, Twelve Tools](/2019/03/21/twelve-weeks-twelve-tools/)
+    -   [Occupations](/2019/03/24/occupations/)
+    -   [You Should Talk to HR](/2019/03/27/talk-to-hr/)
+    -   [Curriculum Roadmap](/2019/03/30/curriculum-roadmap/)
+    -   [Online Teaching Setup](/2019/03/30/online-teaching-setup/)
+    -   [Concept Maps](/2019/03/31/concept-maps/)

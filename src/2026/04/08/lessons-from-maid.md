@@ -1,7 +1,7 @@
 ---
 title: "Lessons from MAID"
 date: 2026-04-08
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Eight years on, I still [miss my brother][jeff] almost every day.
@@ -151,8 +151,8 @@ not as bureaucratic compliance but as genuine acts of preservation.
     https://www.fivewishes.org/,
     viewed 2026-04-08.
 
-[business]: @root/2026/04/08/lessons-from-business/
-[crisis]: @root/2026/04/08/lessons-from-crisis/
-[disasters]: @root/2026/04/08/lessons-from-disasters/
-[jeff]: @root/2018/03/20/goodbye-jeff/
-[maid]: @root/2026/04/08/lessons-from-maid/
+[business]: /2026/04/08/lessons-from-business/
+[crisis]: /2026/04/08/lessons-from-crisis/
+[disasters]: /2026/04/08/lessons-from-disasters/
+[jeff]: /2018/03/20/goodbye-jeff/
+[maid]: /2026/04/08/lessons-from-maid/

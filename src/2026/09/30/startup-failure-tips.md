@@ -1,7 +1,7 @@
 ---
 title: "12 Tips for Making Your Startup Fail"
 date: 2026-09-30
-category: education
+categories: [education]
 ---
 Mission-driven startups fail in predictable ways every year
 because good intentions are no substitute for a theory of change,
@@ -94,7 +94,7 @@ I hope this update is still useful, and would welcome feedback.
 ## Tip 10: Believe a well-meaning app can fix a structural problem.
 
 -   Treat poverty, hunger, or injustice as a UI problem.
-    The right tool will fix what [laws, markets, and power](@root/sdgc/) created.
+    The right tool will fix what [laws, markets, and power](/sdgc/) created.
 -   Ignore root causes and who benefits from the status quo.
     An app that "raises awareness" is a complete theory of change.
 -   Assume the problem exists because nobody has thought of a clever solution yet,

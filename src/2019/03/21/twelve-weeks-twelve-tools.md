@@ -1,7 +1,7 @@
 ---
 title: "Twelve Weeks, Twelve Tools"
 date: 2019-03-21
-category: education programming
+categories: [education, programming]
 ---
 
 Suppose you have a group of junior developers

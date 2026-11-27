@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example 20: Debugger"
 date: 2023-01-26
-category: technical-writing
+categories: [technical-writing]
 ---
 
 The [penultimate chapter][sdxjs_debugger] of [*Software Design by Example*][sdxjs]
@@ -31,7 +31,7 @@ when every undergraduate computer science program has a full-semester course
 on how to use tools to find and fix bugs.
 
 <figure id="debugger-test-interact" class="center">
-  <img src="@root/sdxjs/debugger/test-interact.svg" alt="Testing interactive application" class="centered">
+  <img src="/sdxjs/debugger/test-interact.svg" alt="Testing interactive application" class="centered">
   <figcaption>Figure 20.2: Replacing input and output to test interactive applications.</figcaption>
 </figure>
 
@@ -39,6 +39,6 @@ on how to use tools to find and fix bugs.
 
 [debugging_book]: https://www.debuggingbook.org/
 [debugging_chapter]: https://www.debuggingbook.org/html/Debugger.html
-[sdxjs]: @root/sdxjs/
-[sdxjs_debugger]: @root/sdxjs/debugger/
-[sdxjs_vm]: @root/sdxjs/virtual-machine/
+[sdxjs]: /sdxjs/
+[sdxjs_debugger]: /sdxjs/debugger/
+[sdxjs_vm]: /sdxjs/virtual-machine/

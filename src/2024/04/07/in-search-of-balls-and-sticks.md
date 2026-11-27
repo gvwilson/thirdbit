@@ -1,12 +1,12 @@
 ---
 title: "In Search of Balls and Sticks"
 date: 2024-04-07
-category: book-reviews education ethics technical-writing
+categories: [book-reviews, education, ethics, technical-writing]
 ---
 
 This is not a molecule of acetone:
 
-<img class="centered" src="@root/files/2024/acetone.png" alt="ball-and-stick image of an acetone molecule from Wikipedia"/>
+<img class="centered" src="/files/2024/acetone.png" alt="ball-and-stick image of an acetone molecule from Wikipedia"/>
 
 It's not even an accurate representation of a molecule of acetone:
 atoms are not little colored balls,

@@ -1,7 +1,7 @@
 ---
 title: "April 2014 Lab Meeting"
 date: 2014-04-25
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We held another online lab meeting yesterday,

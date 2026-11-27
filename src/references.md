@@ -1,6 +1,5 @@
 ---
 title: "Bibliography"
-template: page
 ---
 
 <p id="abad2018">

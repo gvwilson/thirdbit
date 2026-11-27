@@ -1,7 +1,7 @@
 ---
 title: "Our Process"
 date: 2024-03-08
-category: programming
+categories: [programming]
 ---
 
 Back in 2022 I wrote that there are two ways of looking at roles in a small-to-medium tech company:
@@ -448,5 +448,5 @@ we defer it until after everyone has finished their initial report.
 
 [dottie]: https://www.linkedin.com/in/dottie-omino/
 [linear]: https://linear.app/
-[mitigation]: @root/2022/06/06/mitigation/
+[mitigation]: /2022/06/06/mitigation/
 [reflection]: https://www.taylorfrancis.com/books/mono/10.4324/9781315237473/reflective-practitioner-donald-sch%C3%B6n

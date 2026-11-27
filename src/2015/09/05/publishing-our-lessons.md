@@ -1,7 +1,7 @@
 ---
 title: "Our Lessons Have Now Been Published"
 date: 2015-09-05
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   It's been a long time coming,

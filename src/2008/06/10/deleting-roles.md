@@ -1,7 +1,7 @@
 ---
 title: "Deleting Roles"
 date: 2008-06-10
-category: programming student-projects
+categories: [programming, student-projects]
 ---
 One of the ways DrProject improves on <a href="http://trac.edgewall.org">Trac</a> is role-based access control. A role is a set of capabilities, such as WIKI_VIEW or TICKET_EDIT, and users' relationships to projects are represented by triples of the form (user, project, role). It makes administration a lot easier, and once Qiyu Zhu's <a href="http://qzdrproject.wordpress.com/">web-based role editor</a> comes online, it'll be easier still.
 
@@ -52,12 +52,12 @@ We've decided to go with #4, and Liz Blankenship has mocked up a UI for it. Anin
 
 <strong>Step 1</strong>
 
-<img src="@root/files/2008/06/step1.png" alt="Step 1" class="centered">
+<img src="/files/2008/06/step1.png" alt="Step 1" class="centered">
 
 <strong>Step 2</strong>
 
-<img src="@root/files/2008/06/step2.png" alt="Step 2" class="centered">
+<img src="/files/2008/06/step2.png" alt="Step 2" class="centered">
 
 <strong>Step 3</strong>
 
-<img src="@root/files/2008/06/step3.png" alt="Step 3" class="centered">
+<img src="/files/2008/06/step3.png" alt="Step 3" class="centered">

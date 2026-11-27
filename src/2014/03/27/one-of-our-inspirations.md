@@ -1,7 +1,7 @@
 ---
 title: "One of Our Inspirations"
 date: 2014-03-27
-category: software-carpentry book-reviews
+categories: [software-carpentry, book-reviews]
 ---
 <p>
   Last week's post about our original logo
@@ -13,4 +13,4 @@ category: software-carpentry book-reviews
   but other than that,
   it's held up surprisingly (or depressingly) well.
 </p>
-<a href="http://www.amazon.com/Scientists-Engineers-Guide-Workstations-Supercomputers/dp/0471532711/"><img src="@root/files/2014/03/workstations-and-supercomputers.jpg" alt="Cover of 'Workstations and Supercomputers'" class="centered"></a>
+<a href="http://www.amazon.com/Scientists-Engineers-Guide-Workstations-Supercomputers/dp/0471532711/"><img src="/files/2014/03/workstations-and-supercomputers.jpg" alt="Cover of 'Workstations and Supercomputers'" class="centered"></a>

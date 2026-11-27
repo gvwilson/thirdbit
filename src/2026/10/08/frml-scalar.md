@@ -1,7 +1,7 @@
 ---
 title: "Scalar Code in Frml"
 date: 2026-10-08
-category: education software-engineering
+categories: [education, software-engineering]
 ---
 The [first post][frml-intro] in this series introduced [Frml][frml],
 a little procedural language I created
@@ -345,5 +345,5 @@ Z3 is asked to satisfy `not (hyp => goal)`.
 and anything else is `unknown`.
 
 [frml]: https://gvwilson.github.io/frml
-[frml-intro]: @root/2026/10/05/frml-intro/
+[frml-intro]: /2026/10/05/frml-intro/
 [z3]: https://github.com/Z3Prover/z3

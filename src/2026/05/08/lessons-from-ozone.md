@@ -1,7 +1,7 @@
 ---
 title: "Lessons from Ozone"
 date: 2026-05-08
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In 1974,
@@ -135,7 +135,7 @@ Similarly,
 if we want to mitigate the cognitive pollution caused by social media,
 country-by-country age verification isn't going to make a difference.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Parson2003">Parson2003</span>
 :   Edward A. Parson:
@@ -151,4 +151,4 @@ country-by-country age verification isn't going to make a difference.
     1989,
     [9780471522720](https://isbnsearch.org/isbn/9780471522720).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

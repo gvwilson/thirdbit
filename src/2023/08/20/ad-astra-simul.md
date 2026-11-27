@@ -1,7 +1,7 @@
 ---
 title: "Ad Astra Simul"
 date: 2023-08-20
-category: noticed software-carpentry
+categories: [noticed, software-carpentry]
 ---
 
 From <https://astera.org/unblocking-scientific-publishing/>:
@@ -24,4 +24,4 @@ only help the computational one percent.
 
 *Further reading: [Twenty-Five Years and Counting][25-years]*
 
-[25-years]: @root/2023/07/19/twenty-five-years-and-counting/
+[25-years]: /2023/07/19/twenty-five-years-and-counting/

@@ -1,7 +1,7 @@
 ---
 title: "Cognitive Pollution Revisited"
 date: 2026-04-25
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Engineers learn to reason about direct, traceable failures:
@@ -67,7 +67,7 @@ can come sooner,
 will be far more robust,
 and will have more impact than pious gestures like banning young people from using social media.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Michaels2008">Michaels2008</span>
 :   David Michaels:
@@ -97,4 +97,4 @@ and will have more impact than pious gestures like banning young people from usi
     2023,
     978-1982129668.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

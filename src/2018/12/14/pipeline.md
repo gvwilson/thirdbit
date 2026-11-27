@@ -1,15 +1,15 @@
 ---
 title: "No Straight Pipeline"
 date: 2018-12-14
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
 Most people will probably read
-[*JavaScript versus Data Science*](@root/js4ds/) online for free,
+[*JavaScript versus Data Science*](/js4ds/) online for free,
 but I like having printed copies of books.
 Getting this one out the door gave me a chance to revisit the pipeline I built for
 *[Teaching Tech Together](http://teachtogether.tech)*
-and to think some more about [accessible lesson templates](@root/2018/12/12/twelve-percent/).
+and to think some more about [accessible lesson templates](/2018/12/12/twelve-percent/).
 The constraints I chose to work under are:
 
 -   All content is written in [GitHub Flavored Markdown](https://github.github.com/gfm/)

@@ -1,7 +1,7 @@
 ---
 title: "LLM Programming Exercises"
 date: 2026-08-12
-category: education software-engineering
+categories: [education, software-engineering]
 ---
 What do you do when teaching programming with LLMs that isn't in this list?
 

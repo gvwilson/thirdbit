@@ -1,7 +1,7 @@
 ---
 title: "Moral Panics and the Video Game Debate"
 date: 2026-05-05
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In April 1999,
@@ -190,7 +190,7 @@ Knowing the pattern does not make the current alarm obviously wrong.
 It should make you ask harder questions about the evidence
 before accepting or rejecting the claim.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Ferguson2015">Ferguson2015</span>
 :   Christopher J. Ferguson:
@@ -223,4 +223,4 @@ before accepting or rejecting the claim.
     2017,
     978-1942952992.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

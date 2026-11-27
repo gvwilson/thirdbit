@@ -1,7 +1,7 @@
 ---
 title: "Sustainability"
 date: 2014-08-04
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   I took part in a meeting about

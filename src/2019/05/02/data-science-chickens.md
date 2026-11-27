@@ -1,7 +1,7 @@
 ---
 title: "Sexing Data Science Chickens"
 date: 2019-05-02
-category: data-science diversity research
+categories: [data-science, diversity, research]
 ---
 
 The biggest problem in data science is its bias

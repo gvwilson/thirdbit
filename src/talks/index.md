@@ -1,4 +1,3 @@
 ---
 title: "Talks"
-template: talks
 ---

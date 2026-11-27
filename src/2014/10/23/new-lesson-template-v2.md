@@ -1,7 +1,7 @@
 ---
 title: "A New Lesson Template, Version 2"
 date: 2014-10-23
-category: software-carpentry
+categories: [software-carpentry]
 ---
 
 *Update: this post now includes feedback from participants in the

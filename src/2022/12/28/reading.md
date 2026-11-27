@@ -1,7 +1,7 @@
 ---
 title: "Reading List"
 date: 2022-12-28
-category: book-reviews humanities-writing
+categories: [book-reviews, humanities-writing]
 ---
 Over the last decade,
 I have belatedly realized that programmers can't understand what they ought to build
@@ -11,7 +11,7 @@ just how intellectually impoverished Silicon Valley's worldview is;
 if you find them useful,
 I'd appreciate suggestions for additions.
 
-<img src="@root/files/2022/reading-combined.jpg" alt="Combined books covers" width="90%" class="centered">
+<img src="/files/2022/reading-combined.jpg" alt="Combined books covers" width="90%" class="centered">
 
 1. Karen Armstrong: *[The Great Transformation][great-transformation]*.
    Chronicles the critical centuries in which Confucianism and Daoism arose in China,

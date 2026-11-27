@@ -1,7 +1,7 @@
 ---
 title: "Requirements as Tickets (or, Hierarchy to the Rescue)"
 date: 2006-11-11
-category: student-projects
+categories: [student-projects]
 ---
 Several of the small companies we've spoken to recently have asked whether it would make sense to use an issue tracker to manage requirements.  It's superficially sensible: if you can create tickets for feature requests, why not create them for the needs that drive those features?
 
@@ -11,7 +11,7 @@ The second caveat is that the system must give stakeholders a way to organize th
 
 We're still thinking about the first (tag-directed proximitization in an unstructured graph plus link-drawing?), but we have an idea for the second.  Right now, most ticketing systems' standard display is a flat list sorted by ticket ID, filing date, priority, or something of that ilk (Figure 1).
 
-<img alt="Figure 1" src="@root/files/2006/11/tickets.png" class="centered">
+<img alt="Figure 1" src="/files/2006/11/tickets.png" class="centered">
 
 What if stakeholders had another view, in which they could organize tickets like this:
 <table class="centered">

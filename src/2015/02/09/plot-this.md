@@ -1,7 +1,7 @@
 ---
 title: "Plot This"
 date: 2015-02-09
-category: data-science education
+categories: [data-science, education]
 ---
 <p>
   The most useful little guide to visualization I've ever found
@@ -91,7 +91,7 @@ plt.show()
 <p>
   The plot produced by this program is:
 </p>
-<img src="@root/files/2015/02/per-capita.png" alt="Comparing Workshop Attendees and Instructors per Capita by Country" class="centered">
+<img src="/files/2015/02/per-capita.png" alt="Comparing Workshop Attendees and Instructors per Capita by Country" class="centered">
 <p>
   It's not particularly useful
   (which is Canadian for "it's awful"):

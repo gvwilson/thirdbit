@@ -1,7 +1,7 @@
 ---
 title: In Search of Sturdiness
 date: 2025-12-03
-category: programming
+categories: [programming]
 ---
 
 I took a break from this series of posts for a couple of days
@@ -113,7 +113,7 @@ A few final thoughts:
     I'd be very grateful if you would [reach out](mailto:gvwilson@third-bit.com).
 
 [alloy]: https://alloytools.org/
-[looking-for-work]: @root/2025/11/21/looking-for-work/
-[observability]: @root/2025/11/30/observability/
+[looking-for-work]: /2025/11/21/looking-for-work/
+[observability]: /2025/11/30/observability/
 [simpy]: https://simpy.readthedocs.io/
 [tla]: https://en.wikipedia.org/wiki/TLA%2B

@@ -1,7 +1,7 @@
 ---
 title: "Static Lesson Generators"
 date: 2020-09-13
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
 Yesterday I tweeted:
@@ -118,7 +118,7 @@ but:
 -   Finally, lessons themselves also have some implicit semantics
     that SSGs designed for blogging don't support.
     In our upcoming book
-    *[Research Software Engineering with Python](@root/py-rse/)*,
+    *[Research Software Engineering with Python](/py-rse/)*,
     each chapter starts with learning objectives and ends with a summary of key points.
     The former and latter also appear in appendices for easy reference,
     so we've put each set in its own includable file.

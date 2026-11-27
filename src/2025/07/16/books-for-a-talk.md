@@ -1,10 +1,10 @@
 ---
 title: Books For a Talk
 date: 2025-07-16
-category: book-reviews ethics
+categories: [book-reviews, ethics]
 ---
 
-I'm finally turning [my proposal](@root/sdgc/) for a book titled
+I'm finally turning [my proposal](/sdgc/) for a book titled
 *Sex and Drugs and Guns and Code: What Everyone in Tech Needs to Know About Politics, Economics, Justice, and Power*
 into a talk.
 The sources I plan to mention are listed below;
@@ -26,8 +26,8 @@ I'd be grateful for pointers to ones I've missed.
     -   Steinmacher et al: ["Social Barriers Faced by Newcomers Placing Their First Contribution in Open Source Software Projects"](https://doi.org/10.1145/2675133.2675215) (2015)
     -   Sedano et al: ["Software Development Waste"](http://dx.doi.org/10.1109/icse.2017.20) (2017)
     -   Hicks: ["It's Like Coding in the Dark"](https://www.catharsisinsight.com/reports) (2022)
-    -   See [The Fourth Tradition](@root/2022/12/29/the-fourth-tradition/) for more background
--   What [software engineering management books](@root/2024/12/03/software-engineering-management-books/) *don't* talk about:
+    -   See [The Fourth Tradition](/2022/12/29/the-fourth-tradition/) for more background
+-   What [software engineering management books](/2024/12/03/software-engineering-management-books/) *don't* talk about:
     -   Labor rights
     -   Workplace discrimination: less than 8 pages between 12 books
     -   Professional liability (or rather, why there isn't any)

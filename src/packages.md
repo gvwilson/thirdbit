@@ -1,6 +1,5 @@
 ---
 title: "Packages"
-template: page
 ---
 
 <div class="row" markdown="1">

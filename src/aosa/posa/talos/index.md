@@ -1,6 +1,5 @@
 ---
 title: "Talos"
-template: "page"
 ---
 
 *by Clint Talbert and Joel Maher*

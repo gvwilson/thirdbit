@@ -1,7 +1,7 @@
 ---
 title: "There Ought to Be a Badge"
 date: 2013-12-10
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   I feel like there should be a Software Carpentry badge for drawing one of these for someone for the first time.
@@ -9,5 +9,5 @@ category: software-carpentry
   – Amy Brown on Twitter
 </p>
 <p>
-  <img src="@root/files/2013/12/how-github-works.jpg" alt="How GitHub Works" class="centered">
+  <img src="/files/2013/12/how-github-works.jpg" alt="How GitHub Works" class="centered">
 </p>

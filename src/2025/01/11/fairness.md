@@ -1,7 +1,7 @@
 ---
 title: Fairness
 date: 2025-01-11
-category: diversity education
+categories: [diversity, education]
 ---
 
 This series of posts is about course projects designed to prepare students for real jobs.
@@ -226,7 +226,7 @@ Specify how much time employees can take off.
 [evans-julia]: https://jvns.ca/
 [gender-decoder]: http://gender-decoder.katmatfield.com/
 [gendermag]: http://gendermag.org/
-[making-decisions]: @root/2025/01/06/making-decisions/
+[making-decisions]: /2025/01/06/making-decisions/
 [namely-time-off]: https://library.namely.com/hr-mythbusters-2017
 [wave]: https://wave.webaim.org/
 [wayne-hillel]: https://hillelwayne.com/

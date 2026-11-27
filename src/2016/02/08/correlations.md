@@ -1,13 +1,13 @@
 ---
 title: "Correlations"
 date: 2016-02-08
-category: software-carpentry
+categories: [software-carpentry]
 ---
 
 <p>
   We've run instructor training both online and in person for several years,
   so it's time to look at how they compare.
-  The <a href="@root/files/2016/02/instructor-training-stats.csv">raw data</a> shows:
+  The <a href="/files/2016/02/instructor-training-stats.csv">raw data</a> shows:
 </p>
 <ul>
   <li>the event's start date</li>
@@ -27,7 +27,7 @@ category: software-carpentry
   It also shows the absolute number of participants and the follow-through teaching percentage by date.
 </p>
 <p>
-  <img src="@root/files/2016/02/instructor-training-correlations.png" alt="Correlations in Instructor Training" class="centered">
+  <img src="/files/2016/02/instructor-training-correlations.png" alt="Correlations in Instructor Training" class="centered">
 </p>
 <p>
   There are lots of other ways to analyze this data—if you can find any interesting correlations,
@@ -42,7 +42,7 @@ category: software-carpentry
   So, here is my  attempt to make some pretty correlation plots using the instructor training data.
 </p>
 <p>
-  <img src="@root/files/2016/02/instructor-training-stats-1.png" alt="More Correlations" class="centered" width="80%">
+  <img src="/files/2016/02/instructor-training-stats-1.png" alt="More Correlations" class="centered" width="80%">
 </p>
 <h3>Plot Description and Interpretation</h3>
 <h4>A1 &amp; A2. Not all learners but most badged instructors will teach</h4>

@@ -1,7 +1,7 @@
 ---
 title: "Changing Our Core Curriculum"
 date: 2014-03-27
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We currently say

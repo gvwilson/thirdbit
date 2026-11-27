@@ -1,6 +1,5 @@
 ---
 title: "A Web Crawler With asyncio Coroutines"
-template: "page"
 ---
 
 *by A. Jesse Jiryu Davis and Guido van Rossum*

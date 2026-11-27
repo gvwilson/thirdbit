@@ -1,7 +1,7 @@
 ---
 title: "Library Carpentry"
 date: 2015-04-17
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We wrote about

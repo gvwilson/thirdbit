@@ -1,7 +1,7 @@
 ---
 title: "Two Cheers for GitHub"
 date: 2013-08-23
-category: open-source programming
+categories: [open-source, programming]
 ---
 <p>
   There's been a micro-flurry of excitement in the scientific world

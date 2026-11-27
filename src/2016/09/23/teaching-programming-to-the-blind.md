@@ -1,7 +1,7 @@
 ---
 title: "Teaching Programming to the Blind"
 date: 2016-09-23
-category: education
+categories: [education]
 ---
 
 [Andreas Stefik](https://ramblesblog.files.wordpress.com/2016/05/inpraiseoftweaking.pdf)

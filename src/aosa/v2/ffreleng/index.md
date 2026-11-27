@@ -1,6 +1,5 @@
 ---
 title: "Firefox Release Engineering"
-template: "page"
 ---
 
 *by Chris AtLee, Lukas Blakk, John O'Duinn, and Armen Zambrano Gasparnian*

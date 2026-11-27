@@ -1,7 +1,7 @@
 ---
 title: "Training Data"
 date: 2026-10-30
-category: fiction
+categories: [fiction]
 ---
 It is 1995.
 Edward Thornberg tilts back in his chair,

@@ -1,7 +1,7 @@
 ---
 title: "Today"
 date: 2007-06-28
-category: personal
+categories: [personal]
 ---
 Today I:
 <ul>
@@ -13,8 +13,8 @@ Today I:
 </ul>
 I'm now heading out to the pub with students and colleagues.  Life isn't bad.
 
-<img alt="Beautiful Code cover" src="@root/files/2007/06/bc.jpg" class="centered">
+<img alt="Beautiful Code cover" src="/files/2007/06/bc.jpg" class="centered">
 
 <em>Later: about forty people showed up at the pub.  Madeleine was, of course, the hit of the party ;-)  Thanks to Serguei for the photo below.</em>
 
-<img alt="Duke of York" src="@root/files/2007/06/duke.jpg" class="centered">
+<img alt="Duke of York" src="/files/2007/06/duke.jpg" class="centered">

@@ -1,7 +1,7 @@
 ---
 title: "Regulatory Capture"
 date: 2026-05-14
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In April 2010,
@@ -73,7 +73,7 @@ All of them require active maintenance
 and a belief that business exists to serve the pubilc,
 not the other way around.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Freudenberg2011">Freudenberg2011</span>
 :   William R. Freudenburg and Robert Gramling:
@@ -119,4 +119,4 @@ not the other way around.
     [9780307390998](https://isbnsearch.org/isbn/9780307390998).
 
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

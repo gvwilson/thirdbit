@@ -1,7 +1,7 @@
 ---
 title: "Evening and Morning Routine"
 date: 2021-04-19
-category: personal
+categories: [personal]
 ---
 
 Whoever goes to bed last:

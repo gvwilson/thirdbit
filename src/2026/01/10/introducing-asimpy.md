@@ -1,7 +1,7 @@
 ---
 title: Introducing asimpy
 date: 2026-01-10
-category: programming
+categories: [programming]
 ---
 
 I put [the tutorial on discrete event simulation][sim] on hold a couple of days ago
@@ -179,7 +179,7 @@ I might come back and polish it a bit more.
 [asimpy]: https://gvwilson.github.io/asimpy/
 [asimpy-pypi]: https://pypi.org/project/asimpy/
 [asimpy-repo]: https://github.com/gvwilson/asimpy/
-[interrupts]: @root/2025/12/08/the-real-hardest-problem/
+[interrupts]: /2025/12/08/the-real-hardest-problem/
 [sim]: https://gvwilson.github.io/sim/
 [simpy]: https://simpy.readthedocs.io/
 [taskipy]: https://github.com/taskipy/taskipy

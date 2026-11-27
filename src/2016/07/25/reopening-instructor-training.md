@@ -1,7 +1,7 @@
 ---
 title: "Reopening Instructor Training"
 date: 2016-07-25
-category: software-carpentry
+categories: [software-carpentry]
 ---
 
 For the last ten months,

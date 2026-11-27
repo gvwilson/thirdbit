@@ -1,7 +1,7 @@
 ---
 title: This Book Would Be Really Useful
 date: 2026-11-17
-category: software-engineering
+categories: [software-engineering]
 ---
 
 I've [often blogged][shelves] about books I want to read that I don't know enough to write;
@@ -46,9 +46,9 @@ and a way to get researchers and practitioners to talk to each other.
 If this sounds like something you'd be interested in,
 please [give me a shout][email].
 
-[ai-assess]: @root/talks/ai-assess/
+[ai-assess]: /talks/ai-assess/
 [email]: mailto:gvwilson@third-bit.com
 [hicks]: https://www.drcathicks.com/
 [nwit]: https://neverworkintheory.org/
-[shelves]: @root/ideas/not-on-the-shelves/
+[shelves]: /ideas/not-on-the-shelves/
 

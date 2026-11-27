@@ -1,7 +1,7 @@
 ---
 title: "Close Cousins"
 date: 2016-10-30
-category: community noticed software-carpentry
+categories: [community, noticed, software-carpentry]
 ---
 
 Our process for developing and maintaining lessons has grown and changed over time.

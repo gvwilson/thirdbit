@@ -1,7 +1,7 @@
 ---
 title: Special Issue of Computing in Science and Engineering
 date: 2009-11-18
-category: software-carpentry technical-writing
+categories: [software-carpentry, technical-writing]
 ---
 <p>A special issue of <a href="http://www.computer.org/portal/web/cise/home"><em>Computing in Science &amp; Engineering</em></a> that <a href="http://www.cs.indiana.edu/~lums">Andy Lumsdaine</a> and I edited, devoted to software engineering in computational science, is now available. We'd like to thank everyone who contributed:</p>
 <ul>
@@ -13,4 +13,4 @@ category: software-carpentry technical-writing
 <li><em>The libflame Library for Dense Matrix Computations</em>, by Field G. Van Zee, Ernie Chan, and Robert A. van de Geijn (University of Texas at Austin), and Enrique S. Quintana-Ort&iacute; and Gregorio Quintana-Ort&iacute; (Universidad Jaime I de Castell&oacute;n)</li>
 <li><em>Engineering the Software for Understanding Climate Change</em>, by Steve Easterbrook (University of Toronto) and Timothy Johns (Hadley Centre for Climate Prediction and Research)</li>
 </ul>
-<p><img src="@root/files/2009/11/cover.jpg" class="centered"></p>
+<p><img src="/files/2009/11/cover.jpg" class="centered"></p>

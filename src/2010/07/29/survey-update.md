@@ -1,7 +1,7 @@
 ---
 title: Survey Update
 date: 2010-07-29
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>Here's an update on responses to the <a href="http://www.surveymonkey.com/s/FM9YV9C">survey</a> I posted a couple of weeks ago. 172 people have responded at this point; it's encouraging that priorities are relatively stable as numbers increase.</p>
 <table class="centered">

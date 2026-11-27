@@ -1,13 +1,13 @@
 ---
 title: What Changed Revisited
 date: 2025-11-29
-category: programming
+categories: [programming]
 ---
 
 Let's take another look at the log-scaled version of [yesterday's chart][what-changed]:
 
 <div class="center">
-  <img src="@root/files/2025/11/28/times-log.svg" alt="log-scale time plot" width="90%">
+  <img src="/files/2025/11/28/times-log.svg" alt="log-scale time plot" width="90%">
 </div>
 
 There hasn't been any turnover in the team or a major rewrite of the product,

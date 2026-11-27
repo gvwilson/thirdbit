@@ -1,7 +1,7 @@
 ---
 title: "Poynting Collector"
 date: 2022-07-09
-category: humor
+categories: [humor]
 ---
 
 Back in 2020 I asked:
@@ -33,7 +33,7 @@ By March 2021 I was far enough along to say:
 > but we're getting there…
 
 <div align="center">
-  <img src="@root/files/2022/overthruster.jpg" alt="oscillation overthruster" width="40%" class="centered">
+  <img src="/files/2022/overthruster.jpg" alt="oscillation overthruster" width="40%" class="centered">
 </div>
 
 But nothing's ever done.
@@ -48,7 +48,7 @@ Having taken everything apart and put it back together,
 I now believe the easiest way forward is going to be to take the photozygometer out of this:
 
 <figure class="center">
-  <img src="@root/files/2022/laser.jpg" alt="laser" width="40%" class="centered">
+  <img src="/files/2022/laser.jpg" alt="laser" width="40%" class="centered">
   <figcaption>(not to scale)</figcaption>
 </figure>
 

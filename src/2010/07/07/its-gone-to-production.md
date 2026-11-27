@@ -1,11 +1,11 @@
 ---
 title: "It's Gone to Production"
 date: 2010-07-07
-category: software-carpentry
+categories: [software-carpentry]
 ---
 The collection of essays on evidence-based software engineering that Andy Oram and I edited has gone to production. The final title is <em>Making Software: What Really Works, and Why We Believe It</em>. Individual chapters will be available as Rough Cuts from O'Reilly next month, and the book itself should be on the shelves not long after.
 
-<img src="@root/files/2010/07/making-software1.jpg" alt="making-software1" width="384" height="500" class="centered"/>
+<img src="/files/2010/07/making-software1.jpg" alt="making-software1" width="384" height="500" class="centered"/>
 
 I'd like to thank all the people who volunteered their time; in no particular order, they and their chapters are:
 <ol>

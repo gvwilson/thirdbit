@@ -1,7 +1,7 @@
 ---
 title: "Disruptive Behaviors"
 date: 2026-07-18
-category: software-engineering
+categories: [software-engineering]
 ---
 NOAA's [Dealing with Disruptive Behaviors][ddb]
 describes ten different kinds of people who can disrupt meetings and gives advice for handling each.

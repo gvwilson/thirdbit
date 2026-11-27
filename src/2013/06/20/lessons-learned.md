@@ -1,7 +1,7 @@
 ---
 title: "Software Carpentry: Lessons Learned"
 date: 2013-06-20
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>With contributions from:</p>
 <table class="centered">
@@ -107,11 +107,11 @@ category: software-carpentry
 <p>Reaching more people also allowed us to recruit more instructors from bootcamp participants, which was essential for scaling. Switching to a "host site covers costs" model was equally important: we still need funding for the coordinator positions (one full-time at Mozilla, one part-time covered jointly by Mozilla and a donation from Continuum, and part of one staff member's time at the Software Sustainability Institute in the UK), but our other costs now take care of themselves.</p>
 <p>Our two-day bootcamps have been an unqualified success. Both the number of bootcamps, and the number of people attending, have grown steadily:</p>
 <figure>
-<img src="@root/files/2013/06/bootcamps.png" alt="Cumulative Number of Bootcamps" class="centered">
+<img src="/files/2013/06/bootcamps.png" alt="Cumulative Number of Bootcamps" class="centered">
 <figcaption>Cumulative Number of Bootcamps</figcaption>
 </figure>
 <figure>
-<img src="@root/files/2013/06/enrolment.png" alt="Cumulative Enrolment" class="centered">
+<img src="/files/2013/06/enrolment.png" alt="Cumulative Enrolment" class="centered">
 <figcaption>Cumulative Enrolment</figcaption>
 </figure>
 <p>More importantly, feedback from participants is strongly positive. While there are continuing problems with software setup and the speed of instruction (discussed below), 80-90% of attendees typically report that they were glad they attended and would recommend the bootcamps to colleagues.</p>

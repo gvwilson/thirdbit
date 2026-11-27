@@ -1,7 +1,7 @@
 ---
 title: "In Bloom"
 date: 2019-10-25
-category: personal
+categories: [personal]
 ---
 
 My father kept these four plants on the window sill for years.
@@ -12,10 +12,10 @@ but he always hoped to see it again.
 We gave the plants to a family friend after Dad died.
 She sent us these pictures this morning.
 
-<p><img src="@root/files/2019/10/IMG_1968.jpg" alt="cactus" class="centered"></p>
-<p><img src="@root/files/2019/10/IMG_1970.jpg" alt="cactus" class="centered"></p>
-<p><img src="@root/files/2019/10/IMG_1915.jpg" alt="cactus" class="centered"></p>
-<p><img src="@root/files/2019/10/IMG_1969.jpg" alt="cactus" class="centered"></p>
+<p><img src="/files/2019/10/IMG_1968.jpg" alt="cactus" class="centered"></p>
+<p><img src="/files/2019/10/IMG_1970.jpg" alt="cactus" class="centered"></p>
+<p><img src="/files/2019/10/IMG_1915.jpg" alt="cactus" class="centered"></p>
+<p><img src="/files/2019/10/IMG_1969.jpg" alt="cactus" class="centered"></p>
 
 <blockquote>
 Stephen Colbert: "What do you think happens when we die?"

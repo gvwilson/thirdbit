@@ -1,7 +1,7 @@
 ---
 title: "Stories"
 date: 2022-12-27
-category: fiction
+categories: [fiction]
 ---
 I'm going to spend the next month or two wrapping up the Python version of [*Software Design by Example*][sdxjs]. Once it's done, I want to stop writing technical books and start writing fiction again. I don't expect many people will read them—I've only sold one short in the last ten years—but stories have given me so much pleasure over the years that I'd like to give some back. And yes, having collected over a hundred rejections since I sold *Bottle of Light* in 2008, I'd like to prove to myself that I can actually do this.
 
@@ -37,5 +37,5 @@ The other challenge is that I worry about how solitary my hobbies are. My dad wa
 
 So will I have a story to give my niece and nephew next Christmas? History suggests not, but I'll be disappointed in myself if I give up again. And if I can write a 1300-word blog post before 7:00 am, then surely Iffy can get to the observatory or Finner can stop the Suits or Noxy (short for Noxious Aftertaste) can save her village. I'll keep you posted…
 
-[sdxjs]: @root/sdxjs/
-[still-short]: @root/fiction/still-short/
+[sdxjs]: /sdxjs/
+[still-short]: /fiction/still-short/

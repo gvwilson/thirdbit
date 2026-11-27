@@ -1,7 +1,7 @@
 ---
 title: "Updating the Project List"
 date: 2015-06-15
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Updating my description of

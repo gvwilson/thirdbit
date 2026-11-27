@@ -1,7 +1,7 @@
 ---
 title: "Priority Starvation"
 date: 2026-06-05
-category: programming
+categories: [programming]
 katex: true
 ---
 A single server processes two job classes:

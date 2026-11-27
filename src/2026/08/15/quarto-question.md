@@ -1,7 +1,7 @@
 ---
 title: "A Quarto Question (or Six)"
 date: 2026-08-15
-category: education
+categories: [education]
 ---
 I am converting the notes for "Managing Research Software Projects" from McCole to Quarto.
 Most of the changes have gone smoothly, but I'm stuck on a few things and would appreciate guidance.

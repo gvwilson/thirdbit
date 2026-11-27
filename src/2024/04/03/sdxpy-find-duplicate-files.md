@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 3: Finding Duplicate Files"
 date: 2024-04-03
-category: technical-writing
+categories: [technical-writing]
 ---
 
 The [first chapter][sdxpy_oop] of [*Software Design by Example*][sdxpy] looks inward
@@ -25,14 +25,14 @@ I'm now working sporadically on a [new tutorial][sys_tutorial]
 to figure out where I think the topic's boundaries are,
 which is proof yet again that every lesson leads to three others.
 
-<img class="centered" src="@root/sdxpy/dup/concept_map.svg" alt="Concept map for finding duplicate files"/>
+<img class="centered" src="/sdxpy/dup/concept_map.svg" alt="Concept map for finding duplicate files"/>
 
 > Terms defined: big-oh notation, binary mode, bucket, collision (in hashing), cryptographic hash function, hash code, hash function, hexadecimal, SHA-256 (hash function), streaming API, time complexity.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[sdxpy]: @root/sdxpy/
-[sdxpy_dup]: @root/sdxpy/dup/
-[sdxpy_oop]: @root/sdxpy/oop/
+[sdxpy]: /sdxpy/
+[sdxpy_dup]: /sdxpy/dup/
+[sdxpy_oop]: /sdxpy/oop/
 [sys_tutorial]: https://gvwilson.github.io/sys-tutorial/

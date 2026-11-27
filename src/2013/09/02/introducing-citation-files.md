@@ -1,7 +1,7 @@
 ---
 title: "Introducing Citation Files"
 date: 2013-09-02
-category: open-source research
+categories: [open-source, research]
 ---
 <p>
   Robin Wilson,

@@ -1,7 +1,7 @@
 ---
 title: "Welcome More New Instructors"
 date: 2014-10-16
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We are very pleased to welcome another new batch of instructors to our team:

@@ -1,7 +1,7 @@
 ---
 title: "Twenty-Five Years and Counting"
 date: 2023-07-19
-category: favorite software-carpentry
+categories: [favorite, software-carpentry]
 ---
 
 Next Monday (July 24, 2023) is the 25th anniversary of the first Software Carpentry workshop
@@ -94,5 +94,5 @@ Further reading:
 [fearless-change]: https://isbndb.com/book/9780201741575
 [mpg]: https://www.mpg.de/
 [quiet-before]: https://isbndb.com/book/9781524759209
-[roundtable]: @root/2023/07/05/carpentries-at-25/
+[roundtable]: /2023/07/05/carpentries-at-25/
 [royal-society]: https://royalsociety.org/

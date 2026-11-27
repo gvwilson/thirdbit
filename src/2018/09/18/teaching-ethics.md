@@ -1,10 +1,10 @@
 ---
 title: "Teaching Ethics"
 date: 2018-09-18
-category: education ethics
+categories: [education, ethics]
 ---
 
-[A couple of days ago](@root/2018/09/16/what-works-for-women-at-work/),
+[A couple of days ago](/2018/09/16/what-works-for-women-at-work/),
 I wrote about the excellent book
 *[What Works for Women at Work](https://isbndb.com/book/9781479872664)*
 and said that it would be required reading if I ever taught another undergraduate software engineering class.

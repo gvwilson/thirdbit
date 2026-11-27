@@ -1,7 +1,7 @@
 ---
 title: "Software Carpentry on the CBC"
 date: 2014-03-01
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Greg Wilson was recently interviewed by CBC Radio's "Spark" program:

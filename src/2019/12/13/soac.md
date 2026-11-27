@@ -1,12 +1,12 @@
 ---
 title: "Synchronous Online Active Classes"
 date: 2019-12-13
-category: career community education
+categories: [career, community, education]
 ---
 
 I have run RStudio's instructor training class three times in the last three weeks,
 which has prompted me to think again about the future of teaching and learning.
-As I wrote [last month](@root/2019/11/25/how-i-teach-today/),
+As I wrote [last month](/2019/11/25/how-i-teach-today/),
 I do almost all of my teaching these days online in real time:
 
 1.  Half a dozen to two dozen learners join me on a video conference.
@@ -29,7 +29,7 @@ I do almost all of my teaching these days online in real time:
     so that everyone can see, comment on, and learn from their work.
 
 I have tried to come up with a catchy acronym to describe this model.
-Garrett Grolemund coined the phrase [active teaching](@root/2019/05/26/active-teaching/) a while back
+Garrett Grolemund coined the phrase [active teaching](/2019/05/26/active-teaching/) a while back
 to describe models in which the teacher adapts content and direction in real time
 based on feedback from the learners.
 I think it's essential to making this model work,

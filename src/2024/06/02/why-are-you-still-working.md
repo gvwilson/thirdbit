@@ -1,7 +1,7 @@
 ---
 title: "Why Are You Still Working?"
 date: 2024-06-02
-category: career opinion
+categories: [career, opinion]
 ---
 
 Someone asked me yesterday how [my new job at Plotly][plotly-job] was going.
@@ -20,4 +20,4 @@ amplify hate,
 and foster monopolies.
 What I'm looking forward to most in my new role is helping to figure that out.
 
-[plotly-job]: @root/2024/04/29/new-job-at-plotly/
+[plotly-job]: /2024/04/29/new-job-at-plotly/

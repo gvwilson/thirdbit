@@ -1,7 +1,7 @@
 ---
 title: "Building a Book"
 date: 2021-02-10
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
 I have written or edited five technical books in the last 11 years
@@ -50,7 +50,7 @@ do the things I want:
     I have Makefiles… Lots of Makefiles…
 
 1.  **Support for multiple languages.**
-    [*Software Design by Example Using JavaScript*](@root/sdxjs/)
+    [*Software Design by Example Using JavaScript*](/sdxjs/)
     has examples in Node.js, Python, and the Bash shell;
     other books have an even greater diversity.
     Today's computational notebooks handle this reasonably well;
@@ -88,8 +88,8 @@ do the things I want:
 
 1.  **No mandated editor.**
     So far this week I have edited in Emacs, the RStudio IDE, and Microsoft Visual Code.
-    My co-authors on *[JavaScript for Data Science](@root/js4ds/)*
-    and *[Research Software Engineering with Python](@root/py-rse/)*,
+    My co-authors on *[JavaScript for Data Science](/js4ds/)*
+    and *[Research Software Engineering with Python](/py-rse/)*,
     and the team translating *[Teaching Tech Together](https://teachtogether.tech/)*
     into [Spanish](http://teachtogether.tech/es/index.html),
     use another half-dozen editors between them.

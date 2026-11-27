@@ -1,6 +1,5 @@
 ---
 title: "Violet"
-template: "page"
 ---
 
 *by Cay Horstmann*

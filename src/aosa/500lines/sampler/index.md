@@ -1,6 +1,5 @@
 ---
 title: "A Rejection Sampler"
-template: "page"
 ---
 
 *by Jessica B. Hamrick*

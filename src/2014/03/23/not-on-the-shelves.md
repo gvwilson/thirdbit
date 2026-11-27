@@ -1,7 +1,7 @@
 ---
 title: "Not on the Shelves"
 date: 2014-03-23
-category: book-reviews
+categories: [book-reviews]
 ---
 
 <p>

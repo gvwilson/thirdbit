@@ -1,7 +1,7 @@
 ---
 title: "The Undergraduate Software Project Guide"
 date: 2018-04-01
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
 Back in 2007, I tried to condense everything I had learned from
@@ -28,4 +28,4 @@ projects, but it would be fun to hear what former students who've been
 working for a few years now think of its advice.
 
 [h2tp]: https://teachtogether.tech/
-[v3]: @root/2018/03/20/plan-for-version-3/
+[v3]: /2018/03/20/plan-for-version-3/

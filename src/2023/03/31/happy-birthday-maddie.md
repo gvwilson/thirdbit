@@ -1,7 +1,7 @@
 ---
 title: "Happy Birthday, Maddie"
 date: 2023-03-31
-category: personal
+categories: [personal]
 ---
 
 Our daughter turned 16 today.
@@ -16,5 +16,5 @@ but I'm pleased that the last gift she will ever give was to my daughter.
 Happy Birthday, Maddie—you've come a long way.
 
 <div align="center">
-<img src="@root/files/2007/08/maddie_coy_flower.jpg" alt="Maddie as a baby">
+<img src="/files/2007/08/maddie_coy_flower.jpg" alt="Maddie as a baby">
 </div>

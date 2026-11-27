@@ -1,7 +1,7 @@
 ---
 title: "Human-Scale Software"
 date: 2024-06-14
-category: programming proposal
+categories: [programming, proposal]
 ---
 
 I recently posted on Mastodon:
@@ -144,7 +144,7 @@ Later:
 [bootstrap]: https://getbootstrap.com/
 [bottle]: https://bottlepy.org/
 [click]: https://click.palletsprojects.com/
-[community-norms]: @root/2024/02/25/community-norms/
+[community-norms]: /2024/02/25/community-norms/
 [cors]: https://en.wikipedia.org/wiki/Cross-origin_resource_sharing
 [csrf]: https://en.wikipedia.org/wiki/Cross-site_request_forgery
 [dash]: https://dash.plotly.com/
@@ -160,7 +160,7 @@ Later:
 [mamba]: https://mamba.readthedocs.io/
 [mantine]: https://ui.mantine.dev/
 [netlify]: https://www.netlify.com/
-[new-stack]: @root/2024/04/18/a-new-stack/
+[new-stack]: /2024/04/18/a-new-stack/
 [npm]: https://www.npmjs.com/
 [pa11y]: https://pa11y.org/
 [pytest]: https://docs.pytest.org/
@@ -176,6 +176,6 @@ Later:
 [tremor]: https://en.wikipedia.org/wiki/Essential_tremor
 [uv]: https://github.com/astral-sh/uv
 [vite]: https://vitejs.dev/
-[votes-are-in]: @root/2024/01/23/the-votes-are-in/
+[votes-are-in]: /2024/01/23/the-votes-are-in/
 [vue]: https://vuejs.org/
 [wave-standalone]: https://wave.webaim.org/standalone

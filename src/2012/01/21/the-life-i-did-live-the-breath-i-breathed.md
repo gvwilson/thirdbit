@@ -1,7 +1,7 @@
 ---
 title: "We Have Nothing To Give Them"
 date: 2012-01-21
-category: favorite personal
+categories: [favorite, personal]
 ---
 <p>
   <em>
@@ -17,6 +17,6 @@ category: favorite personal
   </em>
 </p>
 <figure class="center">
-  <img alt="slides sylvia" src="@root/files/2012/01/slides-sylvia-1-209x300.jpg" width="209" height="300" class="centered">
+  <img alt="slides sylvia" src="/files/2012/01/slides-sylvia-1-209x300.jpg" width="209" height="300" class="centered">
   <figcaption>Sylvia Jane Cotton (née Wilson)<br>November 7, 1964 - January 21, 2012</figcaption>
 </figure>

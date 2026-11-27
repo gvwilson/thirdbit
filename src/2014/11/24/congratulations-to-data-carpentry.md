@@ -1,7 +1,7 @@
 ---
 title: "Congratulations to Data Carpentry"
 date: 2014-11-24
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   In case you missed the announcement last week,

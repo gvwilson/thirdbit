@@ -1,7 +1,7 @@
 ---
 title: "Who Won?"
 date: 2023-07-30
-category: anecdote
+categories: [anecdote]
 ---
 
 Years ago,
@@ -15,4 +15,4 @@ he laughed and asked,
 Time to make another cup of tea.
 If you came in peace, be welcome.
 
-[jeff]: @root/2018/03/20/goodbye-jeff/
+[jeff]: /2018/03/20/goodbye-jeff/

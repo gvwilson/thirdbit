@@ -1,10 +1,10 @@
 ---
 title: Workshops I Want
 date: 2025-07-19
-category: education proposal workshops
+categories: [education, proposal, workshops]
 ---
 
-Following up on [yesterday's post](@root/2025/07/18/no-satisfaction/),
+Following up on [yesterday's post](/2025/07/18/no-satisfaction/),
 here are some workshops I'd really like to take.
 If you're offering any of them,
 please let me know.
@@ -14,10 +14,10 @@ please let me know.
 
 1.  **An introduction to the social sciences for programmers**
     who want to understand how power actually works in our society.
-    (See [*Sex and Drugs and Guns and Code*](@root/talks/sdgc/) for some thoughts.)
+    (See [*Sex and Drugs and Guns and Code*](/talks/sdgc/) for some thoughts.)
 
 1.  **Distributed systems design by example**—basically,
-    a sequel to [*Software Design by Example*](@root/sdxpy/)
+    a sequel to [*Software Design by Example*](/sdxpy/)
     in which learners build working models of distributed systems
     in order to understand how the real things work.
 
@@ -35,7 +35,7 @@ please let me know.
     succession planning,
     and similar challenges.
     Again,
-    I've also [tried and failed to create this](@root/mrsp/),
+    I've also [tried and failed to create this](/mrsp/),
     so my interest here is partly professional curiosity.
 
 1.  **Organizational change for research software engineers**.

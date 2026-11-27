@@ -1,7 +1,7 @@
 ---
 title: "Library Carpentry is One Year Old"
 date: 2016-10-22
-category: software-carpentry
+categories: [software-carpentry]
 ---
 
 The indefatigable James Baker

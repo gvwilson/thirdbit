@@ -1,7 +1,7 @@
 ---
 title: "Blackberries"
 date: 2023-01-25
-category: personal
+categories: [personal]
 ---
 
 When I was young,
@@ -25,6 +25,6 @@ I'm sixty years old;
 the seeds will get stuck in my teeth and I'll probably need to wipe my eyes,
 but it'll be worth it for just a little taste of those long-ago summers.
 
-<img src="@root/files/2023/blackberry-pie.jpg" alt="blackberry pie" width="50%" class="centered">
+<img src="/files/2023/blackberry-pie.jpg" alt="blackberry pie" width="50%" class="centered">
 
-[mum]: @root/2020/01/07/goodbye-mum/
+[mum]: /2020/01/07/goodbye-mum/

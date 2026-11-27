@@ -1,7 +1,7 @@
 ---
 title: "And Then Another"
 date: 2019-05-19
-category: personal
+categories: [personal]
 ---
 
 Comes a day, last kiss<br>

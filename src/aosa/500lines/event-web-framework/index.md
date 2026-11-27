@@ -1,6 +1,5 @@
 ---
 title: "An Event-Driven Web Framework"
-template: "page"
 ---
 
 *by Leo Zovic*

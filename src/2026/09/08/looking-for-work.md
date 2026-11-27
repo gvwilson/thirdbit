@@ -1,7 +1,7 @@
 ---
 title: "Looking for Work"
 date: 2026-09-08
-category: personal
+categories: [personal]
 ---
 A friend and I found out last week that our proposal for some government work wasn't accepted,
 so I am once again looking for work.

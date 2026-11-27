@@ -1,7 +1,7 @@
 ---
 title: "Guns in America"
 date: 2026-04-29
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Every argument about politics in the United States
@@ -68,7 +68,7 @@ No single one of these factors is individually decisive,
 but together they have sustained a policy equilibrium
 that has survived Columbine, Sandy Hook, Parkland, and dozens of other mass killings.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Hemenway2009">Hemenway2009</span>
 :   David Hemenway:
@@ -91,4 +91,4 @@ that has survived Columbine, Sandy Hook, Parkland, and dozens of other mass kill
     2013,
     978-0393345834.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

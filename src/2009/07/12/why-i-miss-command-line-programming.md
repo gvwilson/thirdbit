@@ -1,7 +1,7 @@
 ---
 title: "Why I Miss Command-Line Programming"
 date: 2009-07-12
-category: programming software-carpentry
+categories: [programming, software-carpentry]
 ---
 Here is the HTML I'm rendering:
 
@@ -33,8 +33,8 @@ Here is the HTML I'm rendering:
 
 Here is the appearance with Firefox 3 on Windows XP:
 
-<img src="@root/files/2009/07/ff31.png" alt="ff31" width="661" height="398" class="centered">
+<img src="/files/2009/07/ff31.png" alt="ff31" width="661" height="398" class="centered">
 
 And here is the appearance with IE7 on the same platform:
 
-<img src="@root/files/2009/07/ie71.png" alt="ie71" width="669" height="152" class="centered">
+<img src="/files/2009/07/ie71.png" alt="ie71" width="669" height="152" class="centered">

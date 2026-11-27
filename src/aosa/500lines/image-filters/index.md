@@ -1,6 +1,5 @@
 ---
 title: "Making Your Own Image Filters"
-template: "page"
 ---
 
 *by Cate Huston*

@@ -1,10 +1,10 @@
 ---
 title: "Common Misconceptions"
 date: 2017-11-24
-category: book-reviews education
+categories: [book-reviews, education]
 ---
 
-<a href="https://www.amazon.com/Common-Misconceptions-Mathematics-Strategies-Correct/dp/0761858857/"><img src="@root/files/2017/11/ojose.jpg" width="200px" alt="Ojose: Common Misconceptions in Mathematics" class="centered"></a>
+<a href="https://www.amazon.com/Common-Misconceptions-Mathematics-Strategies-Correct/dp/0761858857/"><img src="/files/2017/11/ojose.jpg" width="200px" alt="Ojose: Common Misconceptions in Mathematics" class="centered"></a>
 
 This is a wonderful little book,
 not just for what it contains,

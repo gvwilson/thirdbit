@@ -1,6 +1,5 @@
 ---
 title: "Retro"
-template: category_page
 category_key: retro
 ---
 

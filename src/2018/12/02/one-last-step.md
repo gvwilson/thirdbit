@@ -1,10 +1,10 @@
 ---
 title: "One Last Step"
 date: 2018-12-02
-category: data-science proposal
+categories: [data-science, proposal]
 ---
 
-I've been [saying for a while](@root/2017/05/22/numerical-javascript/)
+I've been [saying for a while](/2017/05/22/numerical-javascript/)
 that within a few years,
 most people who are analyzing data will be doing it in JavaScript.
 It has an enormous user base,

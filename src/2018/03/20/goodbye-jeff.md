@@ -1,7 +1,7 @@
 ---
 title: "Goodbye, Jeff"
 date: 2018-03-20
-category: favorite personal
+categories: [favorite, personal]
 ---
 
 In the end you think about the beginning.
@@ -29,9 +29,9 @@ Goodbye, Jeff.
 I promised you I wouldn't regret anything,
 but I'm going to miss you so much.
 
-<img src="@root/files/2018/03/jeff.png" alt="Jeff Wilson" height="380" class="centered">
+<img src="/files/2018/03/jeff.png" alt="Jeff Wilson" height="380" class="centered">
 
-<img src="@root/files/2018/03/jeff-obituary.jpg" alt="Jeff Wilson" height="380" class="centered">
+<img src="/files/2018/03/jeff-obituary.jpg" alt="Jeff Wilson" height="380" class="centered">
 
 [Jeff Wilson](http://www.inmemoriamts.ca/notices/Jeffrey-Wilson)<br>
 November 18, 1965 - March 20, 2018

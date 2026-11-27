@@ -1,12 +1,11 @@
 ---
 title: "About Me"
-template: page
 ---
 
 <div class="row" markdown="1">
   <div class="col-3">
     <p>
-      <img src="@root/files/cv/gvwilson-gage-2019.png" alt="Greg Wilson" class="image centered" >
+      <img src="/files/cv/gvwilson-gage-2019.png" alt="Greg Wilson" class="image centered" >
     </p>
   </div>
   <div class="col-9" markdown="1">
@@ -18,7 +17,7 @@ and a recipient of [ACM SIGSOFT][sigsoft]'s Influential Educator of the Year awa
 You can reach him by email at [gvwilson@third-bit.com](mailto:gvwilson@third-bit.com).
 
 <div class="center">
-CV (<a href="@root/cv/gvwilson.pdf">PDF</a>, <a href="@root/cv/">HTML</a>)
+CV (<a href="/cv/gvwilson.pdf">PDF</a>, <a href="/cv/">HTML</a>)
 </div>
   </div>
 </div>
@@ -35,7 +34,7 @@ while doing a Ph.D. in Computer Science (which I completed in 1992)
 and writing popular science articles for *The Independent* and [*New Scientist*][new-sci].
 
 Over the next few years
-I wrote and edited [my first few books](@root/bib/)
+I wrote and edited [my first few books](/bib/)
 while doing post-doctoral work at several universities
 and working at IBM, a data visualization startup, and Los Alamos National Laboratory.
 I became involved in open source development, particularly Python,
@@ -73,7 +72,7 @@ if you'd like to chat,
 please [drop me a line](mailto:gvwilson@third-bit.com).
 
 <div class="center">
-<a href="@root/bib/">Bibliography</a>
+<a href="/bib/">Bibliography</a>
 </div>
 
 [aosabook]: https://aosabook.org/
@@ -83,7 +82,7 @@ please [drop me a line](mailto:gvwilson@third-bit.com).
 [dg]: https://deepgenomics.com/
 [epcc]: http://www.epcc.ed.ac.uk/
 [glosario]: https://glosario.carpentries.org/
-[js4ds]: @root/js4ds/
+[js4ds]: /js4ds/
 [lake-cowichan]: http://www.town.lakecowichan.bc.ca/
 [making-software]: https://www.oreilly.com/library/view/making-software/9780596808310/
 [metabase]: http://www.metabase.com/
@@ -94,10 +93,10 @@ please [drop me a line](mailto:gvwilson@third-bit.com).
 [psf]: https://www.python.org/psf-landing/
 [queens]: http://www.queensu.ca
 [rangle]: http://rangle.io
-[rse-py]: @root/py-rse/
+[rse-py]: /py-rse/
 [rstudio-trainers]: http://education.rstudio.com/trainers
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
 [sigsoft]: https://www.sigsoft.org/
 [t3]: http://teachtogether.tech
 [ut]: http://www.utoronto.ca

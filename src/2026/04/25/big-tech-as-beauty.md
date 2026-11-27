@@ -1,7 +1,7 @@
 ---
 title: "Big Tech is Like the Beauty Industry"
 date: 2026-04-25
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 The beauty industry does not merely sell products.
@@ -114,7 +114,7 @@ but perhaps one more purchase will fix that.
 A business model built on that premise
 has no interest in ever letting us feel finished.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Packard1957">Packard1957</span>
 :   Vance Packard:
@@ -142,4 +142,4 @@ has no interest in ever letting us feel finished.
     2016,
     978-0385352024.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

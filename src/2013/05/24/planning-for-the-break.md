@@ -1,7 +1,7 @@
 ---
 title: Planning for the Break
 date: 2013-05-24
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We've had a busy nine months:

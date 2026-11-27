@@ -1,6 +1,5 @@
 ---
 title: "Colophon"
-template: page
 ---
 
 Third Bit's name comes from the saying that data is ones and zeroes,

@@ -1,7 +1,7 @@
 ---
 title: "Timeline of a Conversation That Never Happened"
 date: 2019-10-17
-category: career ethics
+categories: [career, ethics]
 ---
 
 -   In April 2019,

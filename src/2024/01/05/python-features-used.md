@@ -1,7 +1,7 @@
 ---
 title: "What Features of Python Do I Use?"
 date: 2024-01-05
-category: programming
+categories: [programming]
 ---
 
 It's easy to answer the question in this post's title
@@ -119,9 +119,9 @@ but if I *did*,
 I'd want to use a language whose grammer is no more complicated than this.
 
 <div class="center">
-  <img src="@root/files/2024/PascalPosterV1.svg" alt="Apple Pascal poster redrawn by Dana Sibera"/>
+  <img src="/files/2024/PascalPosterV1.svg" alt="Apple Pascal poster redrawn by Dana Sibera"/>
 </div>
 
 [lua]: https://www.lua.org/
-[other-examples]: @root/2024/01/03/the-other-examples/
-[sdxpy]: @root/sdxpy/
+[other-examples]: /2024/01/03/the-other-examples/
+[sdxpy]: /sdxpy/

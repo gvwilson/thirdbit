@@ -1,7 +1,7 @@
 ---
 title: "Oxford, One Year On"
 date: 2013-12-25
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Philip Fowler recently posted

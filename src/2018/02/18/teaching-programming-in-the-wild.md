@@ -1,7 +1,7 @@
 ---
 title: "Teaching Programming in the Wild"
 date: 2018-02-18
-category: academia education technical-writing
+categories: [academia, education, technical-writing]
 ---
 
 Back in 2007,
@@ -28,4 +28,4 @@ and to cast fresh light on practices in institutional classrooms.
 If anyone is tackling this,
 I'd enjoy hearing from you.
 
-<img src="@root/files/2018/02/publications-by-year.png" alt="Publications by Year" width="400" class="centered">
+<img src="/files/2018/02/publications-by-year.png" alt="Publications by Year" width="400" class="centered">

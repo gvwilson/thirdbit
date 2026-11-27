@@ -1,7 +1,7 @@
 ---
 title: Analyzing the Simulation
 date: 2025-11-24
-category: programming
+categories: [programming]
 ---
 
 [Yesterday's post][multiple-stages] added a second stage to the simulation,
@@ -49,7 +49,7 @@ the queue of tasks waiting for a developer's attention grows and grows,
 while tasks only wait occasionally (and briefly) for testing:
 
 <div class="center">
-  <img src="@root/files/2025/11/24/queues.svg" alt="time-series chart of queue lengths">
+  <img src="/files/2025/11/24/queues.svg" alt="time-series chart of queue lengths">
 </div>
 
 A little bit more analysis confirms that yes,
@@ -57,7 +57,7 @@ our testers are spending a lot of their time waiting for work
 while our developers are busy nearly 100% of the time:
 
 <div class="center">
-  <img src="@root/files/2025/11/24/times.svg" alt="time-series chart of developer and tester time">
+  <img src="/files/2025/11/24/times.svg" alt="time-series chart of developer and tester time">
 </div>
 
 ## Little's Law
@@ -80,6 +80,6 @@ Most software development teams don't track *any* of these three numbers;
 I hope this series of posts is convincing you that it's worth doing.
 
 [littles-law]: https://en.wikipedia.org/wiki/Little%27s_law
-[multiple-stages]: @root/2025/11/23/simulating-multiple-stages/
+[multiple-stages]: /2025/11/23/simulating-multiple-stages/
 [plotly-express]: https://plotly.com/python/plotly-express/
 [polars]: https://pola.rs/

@@ -1,7 +1,7 @@
 ---
 title: "What Would Entice Them?"
 date: 2023-01-20
-category: academia career opinion
+categories: [academia, career, opinion]
 ---
 
 [Jordi Cabot][cabot-jordi] recently wrote:
@@ -48,6 +48,6 @@ my wife's reply was,
 
 [aosa]: https://aosabook.org/
 [cabot-jordi]: https://jordicabot.com/
-[sdxjs]: @root/sdxjs/
+[sdxjs]: /sdxjs/
 [software-carpentry]: https://carpentries.org/
-[thoughts]: @root/2020/07/09/acm-sigsoft-award/
+[thoughts]: /2020/07/09/acm-sigsoft-award/

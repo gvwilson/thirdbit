@@ -1,12 +1,12 @@
 ---
 title: "Ten Simple Rules for Being a Good Educational Research Partner"
 date: 2018-01-15
-category: education opinion
+categories: [education, opinion]
 ---
 <p>
   <em>
     This is a companion to last year's
-    <a href="@root/2017/06/19/ten-rules-research-partner/">rules
+    <a href="/2017/06/19/ten-rules-research-partner/">rules
     for academic-industry research partnerships</a>.
   </em>
 </p>

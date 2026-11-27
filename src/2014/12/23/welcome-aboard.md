@@ -1,7 +1,7 @@
 ---
 title: "Welcome Aboard"
 date: 2014-12-23
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   A lot of people qualified as instructors this fall and winter,

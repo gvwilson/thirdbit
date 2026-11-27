@@ -1,7 +1,7 @@
 ---
 title: "Why Discrimination Persists"
 date: 2026-04-25
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Becker's 1957 work on discrimination in labor markets generated an optimistic prediction.
@@ -62,7 +62,7 @@ they were not at the very bottom.
 >
 > – Lyndon B. Johnson
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Banaji2013">Banaji2013</span>
 :   Mahzarin R. Banaji and Anthony G. Greenwald:
@@ -100,4 +100,4 @@ they were not at the very bottom.
     2011,
     978-1608193417.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

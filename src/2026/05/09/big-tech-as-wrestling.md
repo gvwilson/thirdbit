@@ -1,7 +1,7 @@
 ---
 title: "Big Tech is Like Pro Wrestling"
 date: 2026-05-09
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 The French philosopher Roland Barthes wrote about wrestling in 1957.
@@ -149,7 +149,7 @@ The question is whether the performance is producing structural change
 or whether it is performing structural change for an audience
 that finds the performance sufficient.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Barthes1972">Barthes1972</span>
 :   Roland Barthes:
@@ -173,4 +173,4 @@ that finds the performance sufficient.
     1998,
     [9781578060566](https://isbnsearch.org/isbn/9781578060566).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

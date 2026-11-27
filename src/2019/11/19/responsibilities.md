@@ -1,7 +1,7 @@
 ---
 title: "Allocating Responsibilities"
 date: 2019-11-19
-category: management student-projects
+categories: [management, student-projects]
 ---
 
 *I wrote this guide ten years ago when I was supervising undergraduate
@@ -141,7 +141,7 @@ focus the argument.
 
 Drawing up a contract also prevents later disagreements about who actually
 promised or agreed to what.  As with
-[meetings](@root/2018/05/11/meetings/), people often remember
+[meetings](/2018/05/11/meetings/), people often remember
 things differently; having a signed record is everyone's second-best
 defense. (The best, of course, is personal integrity.)
 

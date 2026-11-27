@@ -1,7 +1,7 @@
 ---
 title: "University College London Becomes Software Carpentry Affiliate"
 date: 2015-01-22
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We are very pleased to announce that <a href="http://www.ucl.ac.uk">University College London</a>
@@ -10,7 +10,7 @@ category: software-carpentry
   and look forward to working with them more closely.
 </p>
 <p>
-  <img src="@root/files/2015/01/ucl.png" alt="UCL Logo" class="centered">
+  <img src="/files/2015/01/ucl.png" alt="UCL Logo" class="centered">
 </p>
 <p>
   <strong>

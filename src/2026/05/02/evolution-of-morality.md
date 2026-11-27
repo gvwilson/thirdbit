@@ -1,7 +1,7 @@
 ---
 title: "The Evolution of Morality"
 date: 2026-05-02
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 When I was young,
@@ -128,7 +128,7 @@ and maintained pressure across decades of partial progress and setback.
 Finally, legal strategy matters:
 advocates have to choose which cases to bring, in which courts, at which moment.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Dowbiggin2007">Dowbiggin2007</span>                                                                    
 :   Ian Dowbiggin:
@@ -165,4 +165,4 @@ advocates have to choose which cases to bring, in which courts, at which moment.
 	2011,
     978-0199746415.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

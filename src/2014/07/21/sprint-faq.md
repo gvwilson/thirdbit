@@ -1,7 +1,7 @@
 ---
 title: "Summer Sprint FAQ"
 date: 2014-07-21
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   The Mozilla Science Lab's first-ever two-day sprint

@@ -1,7 +1,7 @@
 ---
 title: "Remembrance"
 date: 2019-12-06
-category: personal
+categories: [personal]
 ---
 
 Thirty years on,
@@ -15,6 +15,6 @@ I'd rather remember <a href="http://en.wikipedia.org/wiki/%C3%89cole_Polytechniq
 - Maryse Laganière would have been the same age as me
 - Sonia Pelletier would have been 58, Maud Haviernick would have been 59, and Barbara Klucznik-Widajewicz would have been 61
 
-<img src="@root/files/dec-6.png" class="centered">
+<img src="/files/dec-6.png" class="centered">
 
 Qu'elles reposent en paix.

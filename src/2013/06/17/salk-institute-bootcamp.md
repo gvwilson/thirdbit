@@ -1,7 +1,7 @@
 ---
 title: Salk Institute Feedback
 date: 2013-06-17
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Preston Holmes recently posted

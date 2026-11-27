@@ -1,12 +1,12 @@
 ---
 title: "Looking for a Model"
 date: 2016-05-18
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   <em>
     Updated:
-    <a href="@root/files/2016/05/teaching-stats-2016-05.csv">this CSV file</a>
+    <a href="/files/2016/05/teaching-stats-2016-05.csv">this CSV file</a>
     has information on who taught when.
     The three columns are the person's unique identifier,
     the date on which they first qualified,

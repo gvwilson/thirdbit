@@ -1,7 +1,7 @@
 ---
 title: "I Can't (Quite) Teach JavaScript"
 date: 2018-03-17
-category: education programming
+categories: [education, programming]
 ---
 
 I've been thinking about what tools I would use to teach librarians how to crunch data
@@ -29,7 +29,7 @@ it has retained some awkward features from its younger days,
 but no more so than (for example) C++ or R,
 and Node has a wealth of libraries to do pretty much anything you might want to do
 (except high-performance number crunching,
-but [that would be easy to fix](@root/2017/05/22/numerical-javascript/)).
+but [that would be easy to fix](/2017/05/22/numerical-javascript/)).
 While I haven't finished my introduction to JavaScript for scientists,
 what I have so far has convinced me that it's a good choice for everyday tasks.
 

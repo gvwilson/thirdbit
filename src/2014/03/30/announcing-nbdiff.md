@@ -1,7 +1,7 @@
 ---
 title: "Announcing NBDiff"
 date: 2014-03-30
-category: programming student-projects
+categories: [programming, student-projects]
 ---
 <p>
   I am very pleased to announce the first release of NBDiff,
@@ -23,5 +23,5 @@ category: programming student-projects
   see the <a href="http://nbdiff.org">NBDiff web site</a>.
 </p>
 <p>
-  <img src="@root/files/2014/03/nbdiff.png" alt="NBDiff logo" class="centered">
+  <img src="/files/2014/03/nbdiff.png" alt="NBDiff logo" class="centered">
 </p>

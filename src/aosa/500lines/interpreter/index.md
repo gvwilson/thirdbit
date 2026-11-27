@@ -1,6 +1,5 @@
 ---
 title: "A Python Interpreter Written in Python"
-template: "page"
 ---
 
 *by Allison Kaptur*

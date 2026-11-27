@@ -1,6 +1,5 @@
 ---
 title: "Technical Writing"
-template: category_page
 category_key: technical-writing
 ---
 

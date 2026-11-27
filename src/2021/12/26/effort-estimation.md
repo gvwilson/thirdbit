@@ -1,11 +1,11 @@
 ---
 title: "Effort Estimation"
 date: 2021-12-26
-category: education programming
+categories: [education, programming]
 ---
 
-A month ago I [wrote](@root/2021/11/23/not-what-i-set-out-to-do/) about
-[*Software Design by Example using JavaScript*](@root/sdxjs/)
+A month ago I [wrote](/2021/11/23/not-what-i-set-out-to-do/) about
+[*Software Design by Example using JavaScript*](/sdxjs/)
 and how it fell short of what I'd hoped to create.
 Part of the problem is that from a teaching point of view,
 JavaScript is still crippled by design decisions made in haste in its early days.
@@ -38,7 +38,7 @@ and enhancing the source of Lox (the little language it builds)
 to include array and table primitives and a few other features.
 Based on that,
 and on a comparison of the size of Dictu's source code with
-a need-to-have list based on [*SDXJS*](@root/sdxjs/),
+a need-to-have list based on [*SDXJS*](/sdxjs/),
 I estimate it would take about 200 hours to turn Dictu into
 what I'd want to take a second run at a book on software tools
 (which itself would only take about another 200 hours,
@@ -50,7 +50,7 @@ so reluctantly—very reluctantly—I'm probably going to have to shelve this on
 Which is a shame,
 because (a) I've been enjoying writing low-level code again,
 (b) I've been learning stuff, which I always enjoy,
-and (c) despite [a long string of failures](@root/2020/07/09/acm-sigsoft-award/),
+and (c) despite [a long string of failures](/2020/07/09/acm-sigsoft-award/),
 I think the final product would help a lot of people.
 If I still had access to a pool of senior undergraduates in need of thesis projects
 I might reach a different answer;

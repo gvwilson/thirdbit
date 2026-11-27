@@ -1,6 +1,5 @@
 ---
 title: "Learner Personas"
-template: page
 ---
 
 A [learner persona][personas] is a short description of a typical
@@ -114,7 +113,7 @@ from a set originally developed by the author for RStudio.
 ## Anya Academic {: #anya-academic}
 
 <p>
-  <img class="title" src="@root/files/learner-personas/anya-academic.png" alt="Anya Academic" width="50" />
+  <img class="title" src="/files/learner-personas/anya-academic.png" alt="Anya Academic" width="50" />
 </p>
 
 1. Anya, a professor of neuropsychology, studies color perception in
@@ -147,7 +146,7 @@ research as in her teaching in order to amortize learning costs.
 ## Celine Certified {: #celine-certified}
 
 <p>
-  <img class="title" src="@root/files/learner-personas/celine-certified.png" alt="Celine Certified" width="50" />
+  <img class="title" src="/files/learner-personas/celine-certified.png" alt="Celine Certified" width="50" />
 </p>
 
 1. Celine has an MBA in finance and is now a certified professional
@@ -177,7 +176,7 @@ like pointers to material on better teaching practices.
 ## Exton Excel {: #exton-excel}
 
 <p>
-  <img class="title" src="@root/files/learner-personas/exton-excel.png" alt="Exton Excel" width="50" />
+  <img class="title" src="/files/learner-personas/exton-excel.png" alt="Exton Excel" width="50" />
 </p>
 
 1. Exton taught business at a community college for several years, and
@@ -209,7 +208,7 @@ comparisons with Excel.
 ## Jacqui Ofalltrades {: #jacqui-ofalltrades}
 
 <p>
-  <img class="title" src="@root/files/learner-personas/jacqui-ofalltrades.png" alt="Jacqui Ofalltrades" width="50" />
+  <img class="title" src="/files/learner-personas/jacqui-ofalltrades.png" alt="Jacqui Ofalltrades" width="50" />
 </p>
 
 1. Jacqui works for a three-person consulting company that does
@@ -239,7 +238,7 @@ short, intensive online training for very specific topics.
 ## Katrin Keener {: #katrin-keener}
 
 <p>
-  <img class="title" src="@root/files/learner-personas/katrin-keener.png" alt="Katrin Keener" width="50" />
+  <img class="title" src="/files/learner-personas/katrin-keener.png" alt="Katrin Keener" width="50" />
 </p>
 
 1. Katrin did a Master's in neuropsychology and a 12-week data science
@@ -268,7 +267,7 @@ asks Claude before looking at reference manuals.
 ## Larry Legacy {: #larry-legacy}
 
 <p>
-  <img class="title" src="@root/files/learner-personas/larry-legacy.png" alt="Larry Legacy" width="50" />
+  <img class="title" src="/files/learner-personas/larry-legacy.png" alt="Larry Legacy" width="50" />
 </p>
 
 1. Larry got a job with a pharmaceutical company the day after he
@@ -300,7 +299,7 @@ starting point.
 ## M'shelle Manager {: #mshelle-manager}
 
 <p>
-  <img class="title" src="@root/files/learner-personas/mshelle-manager.png" alt="M'shelle Manager" width="50" />
+  <img class="title" src="/files/learner-personas/mshelle-manager.png" alt="M'shelle Manager" width="50" />
 </p>
 
 1. A programmer who moved into customer support and then into product
@@ -330,7 +329,7 @@ data manipulation and modeling.)
 ## Nang Newbie {: #nang-newbie}
 
 <p>
-  <img class="title" src="@root/files/learner-personas/nang-newbie.png" alt="Nang Newbie" width="50" />
+  <img class="title" src="/files/learner-personas/nang-newbie.png" alt="Nang Newbie" width="50" />
 </p>
 
 1. Nang is 18 years old and in the first year of an undergraduate
@@ -362,7 +361,7 @@ to.
 ## Toshi Techsupport {: #toshi-techsupport}
 
 <p>
-  <img class="title" src="@root/files/learner-personas/toshi-techsupport.png" alt="Toshi Techsupport" width="50" />
+  <img class="title" src="/files/learner-personas/toshi-techsupport.png" alt="Toshi Techsupport" width="50" />
 </p>
 
 1. Toshi does internal tech support in a 500-person company. While

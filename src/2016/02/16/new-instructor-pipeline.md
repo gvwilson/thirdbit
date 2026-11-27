@@ -1,7 +1,7 @@
 ---
 title: "Our New Instructor Pipeline"
 date: 2016-02-16
-category: software-carpentry
+categories: [software-carpentry]
 ---
 Last fall,
 we decided to reboot

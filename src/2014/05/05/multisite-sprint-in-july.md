@@ -1,7 +1,7 @@
 ---
 title: "A Multi-Site Sprint in July"
 date: 2014-05-05
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   We'll be holding our first-ever global sprint on July 22-23, 2014.

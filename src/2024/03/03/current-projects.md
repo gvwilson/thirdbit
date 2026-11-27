@@ -1,7 +1,7 @@
 ---
 title: "Current Projects"
 date: 2024-03-03
-category: fiction programming technical-writing
+categories: [fiction, programming, technical-writing]
 ---
 
 A week ago I posted [my last to-don't list][to-dont];
@@ -54,10 +54,10 @@ here's what I'm working on instead:
 [rr-sponsor]: https://donate.rainbowrailroad.org/team/515984
 [rsdx]: https://gvwilson.github.io/rsdx/
 [scribophile]: https://www.scribophile.com/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
 [sql-tutorial]: https://gvwilson.github.io/sql-tutorial/
 [sys-tutorial]: https://gvwilson.github.io/sys-tutorial/
 [t3]: https://teachtogether.tech/
-[to-dont]: @root/2024/02/25/my-last-to-dont-list/
+[to-dont]: /2024/02/25/my-last-to-dont-list/
 [yanina]: https://master--yabellini.netlify.app/

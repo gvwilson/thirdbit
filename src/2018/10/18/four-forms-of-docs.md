@@ -1,7 +1,7 @@
 ---
 title: "Four Forms of Documentation"
 date: 2018-10-18
-category: technical-writing
+categories: [technical-writing]
 ---
 
 A colleague recently pointed me at [this article by Daniele Procida](https://www.divio.com/blog/documentation/)
@@ -66,8 +66,8 @@ Later: Neil Brown commented:
 > -   Explanation: something you read years after you should have, to fill in the few remaining knowledge gaps
 
 It's slightly tongue-in-cheek, but there's a lot of truth in it.
-I've also [written](@root/2017/12/30/lesson-competition/)
-[before](@root/2016/09/10/collaborative-choral-software-exegesis/)
+I've also [written](/2017/12/30/lesson-competition/)
+[before](/2016/09/10/collaborative-choral-software-exegesis/)
 about Mike Caulfield's notion of [a chorus of explanations](https://hapgood.us/2016/05/13/choral-explanations/),
 which is still the most accurate description I know of how I am using various resources
 as I slowly teach myself R.

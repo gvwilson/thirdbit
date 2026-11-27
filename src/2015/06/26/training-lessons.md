@@ -1,7 +1,7 @@
 ---
 title: "Training Lessons"
 date: 2015-06-26
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   I wrote about

@@ -1,7 +1,7 @@
 ---
 title: "LLM as Interface"
 date: 2026-11-09
-category: software-engineering
+categories: [software-engineering]
 ---
 I'm old enough to remember when graphical user interfaces appeared on desktop machines in the 1980s.
 Many of them were wrappers around pre-existing programs;

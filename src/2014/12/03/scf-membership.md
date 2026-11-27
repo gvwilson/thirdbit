@@ -1,7 +1,7 @@
 ---
 title: "Software Carpentry Foundation: Organizational Membership"
 date: 2014-12-03
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   As we said in the previous post in this series,

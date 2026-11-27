@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 15: Performance Profiling"
 date: 2024-04-15
-category: technical-writing
+categories: [technical-writing]
 ---
 
 After previous chapters on webbish things,
@@ -33,12 +33,12 @@ if I was in charge of curriculum,
 I would also try to add a senior undergraduate course on performance profiling and optimization
 because of what can be learned about computers by doing it.
 
-<img class="centered" src="@root/sdxpy/perf/concept_map.svg" alt="Concept map for performance profiling"/>
+<img class="centered" src="/sdxpy/perf/concept_map.svg" alt="Concept map for performance profiling"/>
 
 > Terms defined: batch processing, benchmark, column-wise storage, data engineer, dataframe, docstring, immutable, index (a database), join (tables), online analytical processing, online transaction processing, parameter sweeping, profiling, row-wise storage.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[sdxpy]: @root/sdxpy/
-[sdxpy_perf]: @root/sdxpy/perf/
+[sdxpy]: /sdxpy/
+[sdxpy_perf]: /sdxpy/perf/

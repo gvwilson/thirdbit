@@ -1,7 +1,7 @@
 ---
 title: "Somewhere Between Hobbes and Wishful Thinking"
 date: 2023-01-08
-category: ethics politics humanities-writing
+categories: [ethics, politics, humanities-writing]
 ---
 
 A couple of days ago the news broke that a company called Koko<sup>[1](#1)</sup>
@@ -76,5 +76,5 @@ but I'd still like to try.
 </li>
 </ol>
 
-[dad]: @root/2015/09/22/dad/
+[dad]: /2015/09/22/dad/
 [solnit]: http://rebeccasolnit.net/book/a-paradise-built-in-hell/

@@ -1,10 +1,10 @@
 ---
 title: "A Bag of Hippos"
 date: 2024-09-23
-category: anecdote
+categories: [anecdote]
 ---
 
-<img class="centered" src="@root/files/2024/pink-hippo.jpg" alt="pink hippo" width="25%">
+<img class="centered" src="/files/2024/pink-hippo.jpg" alt="pink hippo" width="25%">
 
 Back when I was teaching at the University of Toronto,
 I used to give little pink hippos to my students as prizes:

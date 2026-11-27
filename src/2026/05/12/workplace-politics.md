@@ -1,7 +1,7 @@
 ---
 title: "We're All Family Here"
 date: 2026-05-12
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In November 2022,
@@ -188,7 +188,7 @@ Your organization is political.
 The question is not whether to participate in its politics.
 The question is whether to participate consciously and honestly or not.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="BuenodeMesquita2011">BuenodeMesquita2011</span>
 :   Bruce Bueno de Mesquita and Alastair Smith:
@@ -219,4 +219,4 @@ The question is whether to participate consciously and honestly or not.
     2014,
     [9781846685989](https://isbnsearch.org/isbn/9781846685989).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

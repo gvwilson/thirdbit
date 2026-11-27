@@ -1,7 +1,7 @@
 ---
 title: "Respect"
 date: 2026-07-21
-category: anecdote
+categories: [anecdote]
 ---
 Thirty years ago,
 when I first started writing for *Doctor Dobb's Journal*,

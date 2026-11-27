@@ -1,7 +1,7 @@
 ---
 title: Grades
 date: 2025-01-10
-category: education student-projects
+categories: [education, student-projects]
 ---
 
 Many organizations make the mistake of focusing on outputs rather than on outcomes
@@ -48,7 +48,7 @@ Putting it another way,
 a project course is where your school starts treating you like a competent practitioner
 rather than like a novice.
 
-<img src="@root/files/2025/four-models-of-instruction.svg" alt="four models of instruction">
+<img src="/files/2025/four-models-of-instruction.svg" alt="four models of instruction">
 </div>
 
 Your grade in a project course is typically based on:
@@ -199,6 +199,6 @@ Final state of project (20%)
 [Perri2018]: https://isbnsearch.org/isbn/9781491973790
 [Scharlau2023]: https://leanpub.com/teachingteamcollaboration
 [Spinellis2007]: https://doi.org/10.1109/MS.2007.121
-[division-of-labor]: @root/2025/01/08/division-of-labor/
-[forming-teams]: @root/2025/01/07/forming-teams/
-[time-management]: @root/2025/01/03/time-management/
+[division-of-labor]: /2025/01/08/division-of-labor/
+[forming-teams]: /2025/01/07/forming-teams/
+[time-management]: /2025/01/03/time-management/

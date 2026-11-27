@@ -1,7 +1,7 @@
 ---
 title: "Where Does This Come From?"
 date: 2018-03-23
-category: education noticed
+categories: [education, noticed]
 ---
 
 A few years ago I saw a talk that described a tracing tool for blocks-based programming languages.
@@ -12,7 +12,7 @@ graphical snippets to show drawing and motion,
 and so on.
 It looked something like this:
 
-<img src="@root/files/2018/03/tracing-blocks.png" alt="Tracing Execution of Blocks" width="100%" class="centered">
+<img src="/files/2018/03/tracing-blocks.png" alt="Tracing Execution of Blocks" width="100%" class="centered">
 
 except it had a grid background
 and a slider control to allow the user to scroll backward and forward in time.

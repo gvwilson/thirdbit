@@ -1,7 +1,7 @@
 ---
 title: "Years Too Late"
 date: 2026-06-26
-category: retro
+categories: [retro]
 ---
 I've been unemployed for eight months now,
 and haven't written as much as I thought I would.
@@ -73,23 +73,23 @@ and hope that inspiration strikes.
 Time for another cup of tea.
 If you came in peace, be welcome.
 
-[12-ways]: @root/2026/05/20/twelve-ways-to-be-wrong/
-[acm]: @root/2020/07/09/acm-sigsoft-award/
+[12-ways]: /2026/05/20/twelve-ways-to-be-wrong/
+[acm]: /2020/07/09/acm-sigsoft-award/
 [carpentries]: https://carpentries.org/
-[closure]: @root/closure/
-[fall-behind]: @root/fiction/fall-behind/
-[lets-talk]: @root/2011/02/09/lets-talk/
-[laugh]: @root/2015/11/09/daddy-why-dont-you-ever-laugh/
-[mrsp]: @root/mrsp/
+[closure]: /closure/
+[fall-behind]: /fiction/fall-behind/
+[lets-talk]: /2011/02/09/lets-talk/
+[laugh]: /2015/11/09/daddy-why-dont-you-ever-laugh/
+[mrsp]: /mrsp/
 [nwit]: https://neverworkintheory.org/
-[org-change]: @root/change/
+[org-change]: /change/
 [plausible]: https://plausible.io/
-[release]: @root/fiction/controlled-release/
-[rse-py]: @root/py-rse/
-[sdgc]: @root/sdgc/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
-[still]: @root/fiction/still-short/
+[release]: /fiction/controlled-release/
+[rse-py]: /py-rse/
+[sdgc]: /sdgc/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
+[still]: /fiction/still-short/
 [tns]: https://torontonaturestewards.org/
-[unbreak]: @root/unbreak/
-[whimper]: @root/fiction/but-with-a-whimper/
+[unbreak]: /unbreak/
+[whimper]: /fiction/but-with-a-whimper/

@@ -1,6 +1,5 @@
 ---
 title: "Harper-Lite: Simple Lesson Discovery and Aggregation"
-template: page
 ---
 
 [Harper][harper]'s goal is better learning outcomes with less effort;
@@ -251,7 +250,7 @@ Note that we archive past Harper files but not the actual lesson content.
 [choral-explanations]: https://hapgood.us/2016/05/13/choral-explanations/
 [folksonomy]: https://en.wikipedia.org/wiki/Folksonomy
 [guardians-video]: https://www.youtube.com/watch?v=XC8qrH3Zwog
-[harper]: @root/ideas/harper/harper-full/
+[harper]: /ideas/harper/harper-full/
 [harper-william]: https://en.wikipedia.org/wiki/William_Rainey_Harper
 [oer-landmines]: https://third-bit.com/2018/12/02/oer-landmines/
 [stack]: http://stackoverflow.com

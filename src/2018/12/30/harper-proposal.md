@@ -1,13 +1,13 @@
 ---
 title: "Harper: Lesson Discovery and Aggregation"
 date: 2018-12-30
-category: education proposal
+categories: [education, proposal]
 ---
 
 After feedback from several people,
 I have updated the proposal for a lesson discovery and aggregation system
 (now called "Harper")
-and put it in [its own page](@root/ideas/harper/).
+and put it in [its own page](/ideas/harper/).
 The key differences between this version and earlier ones are:
 
 1.  This version is much shorter.
@@ -30,6 +30,6 @@ and let me know what you think:
 -   Is there anything you believe is unworkable (such as inferring prerequisites from terms that are used but not defined)?
 
 [guardians-video]: https://www.youtube.com/watch?v=XC8qrH3Zwog
-[twelve-percent]: @root/2018/12/12/twelve-percent/
-[thirteen-percent]: @root/2018/12/17/thirteen-percent/
-[fourteen-percent]: @root/2018/12/19/fourteen-percent/
+[twelve-percent]: /2018/12/12/twelve-percent/
+[thirteen-percent]: /2018/12/17/thirteen-percent/
+[fourteen-percent]: /2018/12/19/fourteen-percent/

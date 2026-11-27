@@ -1,7 +1,7 @@
 ---
 title: "Teaching Librarians at Harvard"
 date: 2013-09-02
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   Last weekend,

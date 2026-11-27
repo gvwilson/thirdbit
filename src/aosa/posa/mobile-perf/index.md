@@ -1,6 +1,5 @@
 ---
 title: "Secrets of Mobile Network Performance"
-template: "page"
 ---
 
 *by Bryce Howard*

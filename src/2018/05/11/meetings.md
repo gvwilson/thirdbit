@@ -1,7 +1,7 @@
 ---
 title: "Meetings"
 date: 2018-05-11
-category: management
+categories: [management]
 ---
 
 Most people are really bad at meetings: they don't have an agenda going in, they
@@ -155,6 +155,6 @@ card," is often enough to get them to throttle back.
 This isn't the only way to run a meeting: different cultures have different
 conventions, and every group will evolve its own practices.  If more than half a
 dozen people are involved in decision-making, consider adopting [Martha's
-Rules](@root/2019/06/13/marthas-rules/).  If you think you
+Rules](/2019/06/13/marthas-rules/).  If you think you
 need [Robert's Rules of Order](https://en.wikipedia.org/wiki/Robert%27s_Rules_of_Order),
 you should probably get some training in how to run and participate in meetings.

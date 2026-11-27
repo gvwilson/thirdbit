@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 7: An Interpreter"
 date: 2024-04-07
-category: technical-writing
+categories: [technical-writing]
 ---
 
 A lot of people who have done computer science degrees believe that
@@ -23,11 +23,11 @@ doesn't work as well as showing people that those things we have special notatio
 are looked up in tables like other operations
 and that we can look up something else if we want to.
 
-<img class="centered" src="@root/sdxpy/interp/concept_map.svg" alt="Concept map for an interpreter"/>
+<img class="centered" src="/sdxpy/interp/concept_map.svg" alt="Concept map for an interpreter"/>
 
 > Terms defined: compiler, control flow, defensive programming, dictionary comprehension, dynamic dispatch, environment, expression, infix notation, interpreter, introspection, prefix notation, runtime, statement, type hint.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[sdxpy_interp]: @root/sdxpy/interp/
+[sdxpy_interp]: /sdxpy/interp/

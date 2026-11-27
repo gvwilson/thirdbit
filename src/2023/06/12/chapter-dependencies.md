@@ -1,7 +1,7 @@
 ---
 title: "Chapter Dependencies"
 date: 2023-06-12
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 
 I'm making slow but steady progress
@@ -28,7 +28,7 @@ but I believe it should be possible to do the following:
     but their actual relationship is only a partial order.)
 
 <div align="center">
-<img src="@root/files/2023/sd4ds-preliminary-syllabus.svg" alt="Preliminary syllabus dependency graph for software design book">
+<img src="/files/2023/sd4ds-preliminary-syllabus.svg" alt="Preliminary syllabus dependency graph for software design book">
 </div>
 
 What ties these needs together is the notion of dependency management.
@@ -59,7 +59,7 @@ or if you have a couple of scripts I could tinker with,
 please [reach out](mailto:gvwilson@third-bit.com).
 
 [nltk]: https://www.nltk.org/
-[progress]: @root/2023/06/04/slow-progress/
+[progress]: /2023/06/04/slow-progress/
 [sdxjs]: https://third-bit.com/sdxjs/
 [spacy]: https://spacy.io/
 [yak-shaving]: https://en.wiktionary.org/wiki/yak_shaving

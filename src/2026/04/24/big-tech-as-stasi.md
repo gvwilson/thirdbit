@@ -1,7 +1,7 @@
 ---
 title: "Big Tech is Like the Stasi"
 date: 2026-04-24
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 Privacy is not a timeless natural right.
@@ -71,7 +71,7 @@ than the Stasi could ever have dreamed of knowing.
 The irony is that the Stasi had to coerce their informants;
 we pay subscription fees for the privilege of being surveilled.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Funder2011">Funder2011</span>
 :   Anna Funder:
@@ -87,4 +87,4 @@ we pay subscription fees for the privilege of being surveilled.
     2020,
     978-0674244795.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

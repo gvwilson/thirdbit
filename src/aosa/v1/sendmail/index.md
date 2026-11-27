@@ -1,6 +1,5 @@
 ---
 title: "Sendmail"
-template: "page"
 ---
 
 *by Eric Allman*

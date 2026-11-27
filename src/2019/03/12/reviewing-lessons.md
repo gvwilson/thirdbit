@@ -1,7 +1,7 @@
 ---
 title: "Reviewing Lessons"
 date: 2019-03-12
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
 I had a great discussion yesterday with a colleague about reviewing slides for lessons.
@@ -50,7 +50,7 @@ A few people contributed to them,
 but pull requests didn't really start to arrive until we switched to the explanatory prose
 they're made up of today.
 At the time I thought it was because the file formats we were using made PRs difficult
-(see [yesterday's mini-rant about version control](@root/2019/03/10/the-tool-i-want/)),
+(see [yesterday's mini-rant about version control](/2019/03/10/the-tool-i-want/)),
 but now I'm wondering whether the real reason was that
 I was asking people to review a song by reading the sheet music
 instead of listening to it.

@@ -1,7 +1,7 @@
 ---
 title: "Big Tech is Like the Sharecropping System"
 date: 2026-04-27
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 After the American Civil War,
@@ -100,7 +100,7 @@ The app is not merely a more convenient interface.
 It is supervisory infrastructure that monitors pace and completion rates
 and eliminates the degrees of freedom that less tightly managed arrangement permitted.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Blackmon2008">Blackmon2008</span>
 :   Douglas A. Blackmon:
@@ -130,4 +130,4 @@ and eliminates the degrees of freedom that less tightly managed arrangement perm
     1966,
     978-0394703220.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

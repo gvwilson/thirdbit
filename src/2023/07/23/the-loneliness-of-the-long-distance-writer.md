@@ -1,7 +1,7 @@
 ---
 title: "The Loneliness of the Long Distance Writer"
 date: 2023-07-23
-category: technical-writing
+categories: [technical-writing]
 ---
 
 The Python version of [*Software Design by Example*][sdxpy] is now 346 pages,
@@ -49,9 +49,9 @@ more likely to give me a chance to write with people again.
 > where you can still hope—despite all past experience—that
 > it might live up to your secret dreams.
 
-[25years]: @root/2023/07/19/twenty-five-years-and-counting/
+[25years]: /2023/07/19/twenty-five-years-and-counting/
 [carpentries]: https://carpentries.org/
-[class]: @root/2023/01/29/would-you-take-this-class/
+[class]: /2023/01/29/would-you-take-this-class/
 [dubious]: https://en.wikipedia.org/wiki/In_Dubious_Battle
-[sdxpy]: @root/sdxpy/
-[tidynomicon]: @root/tidynomicon/
+[sdxpy]: /sdxpy/
+[tidynomicon]: /tidynomicon/

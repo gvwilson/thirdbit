@@ -1,6 +1,5 @@
 ---
 title: "The NoSQL Ecosystem"
-template: "page"
 ---
 
 *by Adam Marcus*

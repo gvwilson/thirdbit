@@ -1,7 +1,7 @@
 ---
 title: "Reorganizing"
 date: 2013-11-02
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>TL;DR: We're going to:</p>
 <ul>

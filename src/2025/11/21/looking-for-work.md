@@ -1,7 +1,7 @@
 ---
 title: Looking for Work
 date: 2025-11-21
-category: career
+categories: [career]
 ---
 
 I was laid off by Plotly a few weeks ago,
@@ -64,9 +64,9 @@ If you came in peace, be welcome.
 [carpentries]: https://carpentries.org
 [change]: https://gvwilson.github.io/change/
 [nserc]: https://www.nserc-crsng.gc.ca/
-[sdgc]: @root/talks/sdgc/
-[sisyphus]: @root/2022/08/07/sisyphus/
+[sdgc]: /talks/sdgc/
+[sisyphus]: /2022/08/07/sisyphus/
 [stardew]: https://www.stardewvalley.net/
-[to-dont]: @root/2024/02/25/my-last-to-dont-list/
-[unwritten]: @root/ideas/not-on-the-shelves/2024/
+[to-dont]: /2024/02/25/my-last-to-dont-list/
+[unwritten]: /ideas/not-on-the-shelves/2024/
 [usra]: https://www.nserc-crsng.gc.ca/students-etudiants/ug-pc/usra-brpc_eng.asp

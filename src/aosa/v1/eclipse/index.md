@@ -1,6 +1,5 @@
 ---
 title: "Eclipse"
-template: "page"
 ---
 
 *by Kim Moir*

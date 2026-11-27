@@ -1,7 +1,7 @@
 ---
 title: "One Of Those Days"
 date: 2007-06-12
-category: student-projects
+categories: [student-projects]
 ---
 (Posted on behalf of Pardis Beikzadeh)
 

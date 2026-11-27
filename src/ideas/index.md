@@ -1,13 +1,12 @@
 ---
 title: "Ideas"
-template: page
 ---
 
 [Miscellaneous Advice](./advice/)
 :   My thoughts on everything from how to be fired
     to how to hand over a project and move on.
 
-[Student Project Ideas](@root/projects/)
+[Student Project Ideas](/projects/)
 :   A collection of proposals for student projects.
 
 [Leadership Skills for Open Science](./leadership/)

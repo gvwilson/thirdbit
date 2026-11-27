@@ -1,13 +1,13 @@
 ---
 title: "Bubbles"
 date: 2008-01-01
-category: personal
+categories: [personal]
 ---
 I should be writing a lecture on ethics and professional responsibility for CSC301, or catching up on book reviews, or plowing through some of the 80+ papers that have piled up on my desk. But it's New Year's Day, and my family is napping, so what better time to dream about what I'd do if I had some spare cycles? Why not spend some time doodling and musing about the video game I'd write if I was young and reckless and could stand to listen to the thumpa-thumpa noise kids call "music" these days.
 
 So: the aim of the game is to get your bug from one end of the map to the other. The bug (shown in red below) rides on the surface of bubbles, which drift in the current:
 
-<img alt="Bubbles" id="image1286" src="@root/files/2008/01/bubbles.png" class="centered">
+<img alt="Bubbles" id="image1286" src="/files/2008/01/bubbles.png" class="centered">
 
 The green arrows show where bubbles (shown in blue) and current enter and exit the map cell; the gray circles are fixed obstacles. Bubbles bounce off each other, and off obstacles, deforming as they do so.  Your bug can only move from one bubble to another during collision; to do so, it simply crawls along the surface. Oh, but you have to be careful: if your bug is caught between two bubbles, or between a bubble and an obstacle, it's crushed.
 

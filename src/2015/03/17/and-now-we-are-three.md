@@ -1,7 +1,7 @@
 ---
 title: "And Now We Are Three"
 date: 2015-03-17
-category: software-carpentry
+categories: [software-carpentry]
 ---
 <p>
   The four core topics that every Software Carpentry workshop is supposed to teach are

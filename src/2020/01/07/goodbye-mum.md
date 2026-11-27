@@ -1,7 +1,7 @@
 ---
 title: "Goodbye, Mum"
 date: 2020-01-07
-category: favorite personal
+categories: [favorite, personal]
 ---
 
 In the end you think about the beginning.
@@ -35,13 +35,13 @@ I know you were ready to leave,
 but I wasn't ready to say goodbye.
 I'm going to miss you so much.
 
-<img src="@root/files/2020/01/mum-on-the-beach.jpg" alt="Mum on the beach, 1945" width="50%" class="centered">
+<img src="/files/2020/01/mum-on-the-beach.jpg" alt="Mum on the beach, 1945" width="50%" class="centered">
 
-<img src="@root/files/2020/01/mum-wedding.jpg" alt="Mum at her wedding" width="50%" class="centered">
+<img src="/files/2020/01/mum-wedding.jpg" alt="Mum at her wedding" width="50%" class="centered">
 
-<img src="@root/files/2020/01/mum-graduation.jpg" alt="Mum at her graduation" width="50%" class="centered">
+<img src="/files/2020/01/mum-graduation.jpg" alt="Mum at her graduation" width="50%" class="centered">
 
-<img src="@root/files/2020/01/grandma.jpg" alt="Grandma 2014" width="50%" class="centered">
+<img src="/files/2020/01/grandma.jpg" alt="Grandma 2014" width="50%" class="centered">
 
 Doris Wilson <br>
 July 22, 1927 - January 7, 2020

@@ -1,7 +1,7 @@
 ---
 title: "The Creation of Money"
 date: 2026-05-17
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In the 1660s,
@@ -136,7 +136,7 @@ who gets to create money and who bears the losses when it goes wrong.
 If the past is any guide,
 the answer to the latter question is, "Not the bankers."
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Chang2012">Chang2012</span>
 :   Ha-Joon Chang:
@@ -168,4 +168,4 @@ the answer to the latter question is, "Not the bankers."
     <https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy>.
 
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

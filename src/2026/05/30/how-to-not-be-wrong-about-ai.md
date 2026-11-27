@@ -1,7 +1,7 @@
 ---
 title: "How to Not Be Wrong About AI"
 date: 2026-05-30
-category: education software-engineering
+categories: [education, software-engineering]
 ---
 
 My post [Twelve Ways to Be Wrong About AI-Assisted Coding][12-ways] seemed to hit a nerve,
@@ -19,5 +19,5 @@ my thanks to everyone who contributed entries.
 If you're interested in taking part in the first run,
 please [reach out][email].
 
-[12-ways]: @root/2026/05/20/twelve-ways-to-be-wrong/
+[12-ways]: /2026/05/20/twelve-ways-to-be-wrong/
 [email]: mailto:gvwilson@third-bit.com

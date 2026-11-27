@@ -1,6 +1,5 @@
 ---
 title: "Software Carpentry:<br>Lessons Learned"
-template: slides
 date: "2023-05-01"
 ---
 
@@ -29,7 +28,7 @@ date: "2023-05-01"
 ## The Long and Winding Road
 
 <div class="center">
-  <img src="@root/files/talks/carpentries-logo.svg" alt="Carpentries logo" width="100%">
+  <img src="/files/talks/carpentries-logo.svg" alt="Carpentries logo" width="100%">
   <p>"We teach foundational coding and data science skills to researchers worldwide."</p>
 </div>
 
@@ -48,10 +47,10 @@ date: "2023-05-01"
 
 <div class="row">
   <div class="col-6 center">
-    <img src="@root/files/talks/swc-1998.gif" alt="1998" width="200px">
+    <img src="/files/talks/swc-1998.gif" alt="1998" width="200px">
   </div>
   <div class="col-6 center">
-    <img src="@root/files/talks/swc-2010.png" alt="2010" width="200px">
+    <img src="/files/talks/swc-2010.png" alt="2010" width="200px">
   </div>
 </div>
 
@@ -66,10 +65,10 @@ date: "2023-05-01"
 
 <div class="row">
   <div class="col-6 center">
-    <img src="@root/files/talks/swc-2004.gif" alt="2004" width="200px">
+    <img src="/files/talks/swc-2004.gif" alt="2004" width="200px">
   </div>
   <div class="col-6 center">
-    <img src="@root/files/talks/dc-2014.png" alt="2014" width="200px">
+    <img src="/files/talks/dc-2014.png" alt="2014" width="200px">
   </div>
 </div>
 
@@ -84,10 +83,10 @@ date: "2023-05-01"
 
 <div class="row">
   <div class="col-6 center">
-    <img src="@root/files/talks/swc-2007.jpg" alt="2007" width="200px">
+    <img src="/files/talks/swc-2007.jpg" alt="2007" width="200px">
   </div>
   <div class="col-6 center">
-    <img src="@root/files/talks/lc-2017.png" alt="2017" width="150px">
+    <img src="/files/talks/lc-2017.png" alt="2017" width="150px">
   </div>
 </div>
 
@@ -119,10 +118,10 @@ date: "2023-05-01"
 ## Along the Way
 
 <div class="center">
-  <img src="@root/files/bib/beautiful-code.jpg" width="20%">
-  <img src="@root/files/talks/making-software.jpg" width="20%">
-  <img src="@root/files/talks/aosa1.png" width="20%">
-  <img src="@root/files/talks/aosa2.png" width="20%">
+  <img src="/files/bib/beautiful-code.jpg" width="20%">
+  <img src="/files/talks/making-software.jpg" width="20%">
+  <img src="/files/talks/aosa1.png" width="20%">
+  <img src="/files/talks/aosa2.png" width="20%">
 </div>
 
 ---
@@ -143,7 +142,7 @@ date: "2023-05-01"
 
 -   And even if it wasn't:
 
-<img src="@root/files/talks/blind-leading-blind.png" alt="Cartoon of the blind leading the blind" class="center">
+<img src="/files/talks/blind-leading-blind.png" alt="Cartoon of the blind leading the blind" class="center">
 
 ---
 
@@ -197,7 +196,7 @@ date: "2023-05-01"
 
 -   **Programmers can rationalize _anything_**
 
-<img src="@root/files/talks/spreadsheet.png" alt="Screenshot of a spreadsheet" class="center">
+<img src="/files/talks/spreadsheet.png" alt="Screenshot of a spreadsheet" class="center">
 
 -   This is a good tool
 -   Please stop sneering at scientists for using it
@@ -278,7 +277,7 @@ date: "2023-05-01"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/talks/bpco.jpg" width="80%">
+    <img src="/files/talks/bpco.jpg" width="80%">
   </div>
   <div class="col-8">
     <p>There's no point being able to crunch data if there are questions you're not allowed to ask…</p>
@@ -292,7 +291,7 @@ date: "2023-05-01"
 ## Thank You
 
 <div class="center">
-  <p><img src="@root/files/talks/gvwilson.png" width="40%"></p>
+  <p><img src="/files/talks/gvwilson.png" width="40%"></p>
   <p><a href="http://third-bit.com">Greg Wilson</a></p>
   <p><a href="mailto:gvwilson@third-bit.com">gvwilson@third-bit.com</a></p>
   <p><a href="http://third-bit.com/talks/lessons-learned/">http://third-bit.com/talks/lessons-learned/</a></p>

@@ -1,7 +1,7 @@
 ---
 title: Forming Teams
 date: 2025-01-07
-category: education student-projects
+categories: [education, student-projects]
 ---
 
 Most people learn better together than they do on their own [[Michaelson2004][Michaelson2004]].
@@ -144,4 +144,4 @@ the meeting will drag on into working time or vice versa.
 [Parker2019]: https://www.ijee.ie/1atestissues/Vol35-6B/05_ijee3838.pdf
 [Post2020]: https://scholarworks.iu.edu/journals/index.php/josotl/article/view/24128
 [Zavgorodniaia2021]: http://arxiv.org/abs/2103.01752v1
-[meetings]: @root/2025/01/04/meetings/
+[meetings]: /2025/01/04/meetings/

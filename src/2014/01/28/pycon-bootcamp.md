@@ -1,7 +1,7 @@
 ---
 title: "Workshops at PyCon in Montreal This April"
 date: 2014-01-28
-category: conferences software-carpentry
+categories: [conferences, software-carpentry]
 ---
 <p>
   We are pleased to announce that registration is now open for our largest event ever:

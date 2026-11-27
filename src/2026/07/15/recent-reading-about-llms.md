@@ -1,7 +1,7 @@
 ---
 title: "Recent Reading About LLMs"
 date: 2026-07-15
-category: education software-engineering
+categories: [education, software-engineering]
 ---
 
 I'm co-teaching a lesson for [the Carpentries](https://carpentries.org/) next week

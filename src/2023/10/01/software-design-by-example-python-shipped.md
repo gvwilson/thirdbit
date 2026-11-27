@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example (Python edition) Has Shipped"
 date: 2023-10-01
-category: technical-writing
+categories: [technical-writing]
 ---
 
 The Python version of [*Software Design by Example*][sdxpy] has just gone off to the publisher.
@@ -154,4 +154,4 @@ Debuggers are as much a part of good programmers' working lives as version contr
 
 We have long accepted that software can and should be critiqued by asking if it does what it's supposed to do and if it's pleasurable to use. What is often missing is the question of whether its design facilitated its manufacture and maintenance. We hope that this book has helped you move one step closer to being able to ask and answer that question about the things you build.
 
-[sdxpy]: @root/sdxpy/
+[sdxpy]: /sdxpy/

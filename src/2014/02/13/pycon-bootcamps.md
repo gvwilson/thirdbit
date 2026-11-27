@@ -1,7 +1,7 @@
 ---
 title: "Our Biggest Event Ever"
 date: 2014-02-13
-category: conferences software-carpentry
+categories: [conferences, software-carpentry]
 ---
 <p>
   If you have friends or colleagues in or near Montreal,

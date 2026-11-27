@@ -1,6 +1,5 @@
 ---
 title: "MemShrink"
-template: "page"
 ---
 
 *by Kyle Huey*

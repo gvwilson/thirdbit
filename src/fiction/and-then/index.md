@@ -1,6 +1,5 @@
 ---
 title: "And Then"
-template: page
 ---
 
 - [004-005](./004-005/)

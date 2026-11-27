@@ -1,7 +1,7 @@
 ---
 title: "Ultracrepidarian"
 date: 2023-12-12
-category: education humanities-writing
+categories: [education, humanities-writing]
 ---
 
 Yesterday I [wrote][meetings] about using a lesson on how to run a meeting
@@ -38,5 +38,5 @@ This is another illustration of why these lessons will be hard to write:
 programmers like me don't know the research,
 and the people who do mostly don't know how to talk to programmers.
 
-[meetings]: @root/2023/12/11/meetings-interruptions-and-power/
+[meetings]: /2023/12/11/meetings-interruptions-and-power/
 [ultracrepidarian]: https://en.wiktionary.org/wiki/ultracrepidarian

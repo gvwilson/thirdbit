@@ -1,7 +1,7 @@
 ---
 title: Simulating Multiple Stages
 date: 2025-11-23
-category: programming
+categories: [programming]
 ---
 
 After [yesterday's refactoring][refactoring],
@@ -311,5 +311,5 @@ and finally pivot it to create a wide table for each.
 We'll tackle that tomorrow,
 and then see if our hypothesis about developers being a bottleneck is true.
 
-[refactoring]: @root/2025/11/22/refactoring-the-simulation/
+[refactoring]: /2025/11/22/refactoring-the-simulation/
 [swarmia]: https://www.swarmia.com/

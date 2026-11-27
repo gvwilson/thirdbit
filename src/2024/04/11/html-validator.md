@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 11: An HTML Validator"
 date: 2024-04-11
-category: technical-writing
+categories: [technical-writing]
 ---
 
 [This book][sdxpy] teaches software design by building scale models of tools that programmers actually use.
@@ -26,13 +26,13 @@ if you want something ready for Act 3,
 you need to figure out how to introduce it in Act 1 or Act 2
 without being too obvious.
 
-<img class="centered" src="@root/sdxpy/check/concept_map.svg" alt="Concept map for an HTML validator"/>
+<img class="centered" src="/sdxpy/check/concept_map.svg" alt="Concept map for an HTML validator"/>
 
 > Terms defined: attribute, child (in a tree), closing tag, DOM, DOM tree, element (in HTML), HTML, node, opening tag, self-closing tag, tag (in HTML), tree, Visitor pattern.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[sdxpy]: @root/sdxpy/
-[sdxpy_check]: @root/sdxpy/check/
+[sdxpy]: /sdxpy/
+[sdxpy_check]: /sdxpy/check/
 [ssg]: https://en.wikipedia.org/wiki/Static_site_generator

@@ -1,7 +1,7 @@
 ---
 title: "How It Will Be Used"
 date: 2024-12-14
-category: education opinion politics
+categories: [education, opinion, politics]
 ---
 
 I was a big proponent of MOOCs when they first emerged.
@@ -85,5 +85,5 @@ I hope I'm wrong.
 > – Kenneth Wesson, in Littky and Grabelle's [*The Big Picture*][big-picture]
 
 [big-picture]: https://isbnsearch.org/isbn/9780871209719
-[previous]: @root/2014/03/14/learning-at-scale/
+[previous]: /2014/03/14/learning-at-scale/
 [udell]: https://blog.jonudell.net/

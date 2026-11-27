@@ -1,6 +1,5 @@
 ---
 title: "My To-Don't List"
-template: slides
 date: "2025-11-15"
 ---
 
@@ -54,14 +53,14 @@ date: "2025-11-15"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/talks/debugger.png" alt="Building a Debugger" class="center" width="200px">
+    <img src="/files/talks/debugger.png" alt="Building a Debugger" class="center" width="200px">
   </div>
   <div class="col-8">
     <ul>
       <li>
         <p>
           So I started publishing descriptions of
-          <a href="@root/ideas/not-on-the-shelves/">books that don't exist</a>
+          <a href="/ideas/not-on-the-shelves/">books that don't exist</a>
         </p>
       </li>
       <li><p>Sympathetic magic</p></li>
@@ -120,7 +119,7 @@ date: "2025-11-15"
 -   How long did it take?
 
 <div class="center">
-  <img src="@root/files/talks/productivity.svg">
+  <img src="/files/talks/productivity.svg">
 </div>
 
 ---
@@ -238,7 +237,7 @@ date: "2025-11-15"
     -   Diagrams? Databases? Spreadsheets? Multimedia?
 
 <div class="center">
-  <img src="@root/files/2021/punchcard.jpg" alt="a punchcard" width="300px">
+  <img src="/files/2021/punchcard.jpg" alt="a punchcard" width="300px">
 </div>
 
 ---
@@ -249,7 +248,7 @@ date: "2025-11-15"
 
     -   UML is the best known
 
-    -   [Use case maps](@root/2018/12/27/use-case-maps/) are my favorite
+    -   [Use case maps](/2018/12/27/use-case-maps/) are my favorite
 
 -   None (that I know of) are designed to show system evolution over time
 
@@ -381,7 +380,7 @@ date: "2025-11-15"
 
 <div class="row">
   <div class="col-4">
-    <img src="@root/files/talks/productivity-book.webp" alt="Rethinking Productivity in Software Engineering" class="center" width="200px">
+    <img src="/files/talks/productivity-book.webp" alt="Rethinking Productivity in Software Engineering" class="center" width="200px">
   </div>
   <div class="col-8">
     <ul>
@@ -396,7 +395,7 @@ date: "2025-11-15"
 
 -   And then we need undergrad courses that teach these methods and results
 
--   But that's [another talk](@root/talks/sdgc/)
+-   But that's [another talk](/talks/sdgc/)
 
 ---
 
@@ -413,7 +412,7 @@ date: "2025-11-15"
     -   And then tackle things that really matter
 
 <div class="center">
-  <img src="@root/files/talks/wikipedian_protester.png" alt="Wikipedian Protestor" width="400px">
+  <img src="/files/talks/wikipedian_protester.png" alt="Wikipedian Protestor" width="400px">
 </div>
 
 ---
@@ -422,7 +421,7 @@ date: "2025-11-15"
 
 <div class="row">
   <div class="col-6">
-    <p><img src="@root/files/cv/gvwilson-2025.jpg" alt="Greg Wilson" width="300px"></p>
+    <p><img src="/files/cv/gvwilson-2025.jpg" alt="Greg Wilson" width="300px"></p>
   </div>
   <div class="col-6">
     <p><a href="http://third-bit.com">Greg Wilson</a></p>

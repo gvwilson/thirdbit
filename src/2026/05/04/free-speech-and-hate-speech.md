@@ -1,7 +1,7 @@
 ---
 title: "Free Speech and Hate Speech"
 date: 2026-05-04
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In January 2015,
@@ -240,7 +240,7 @@ Meanwhile,
 the platforms' owners are spending billions to ensure that
 whatever answer emerges will serve their interests.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Dallaire2005">Dallaire2005</span>
 :   Roméo Dallaire with Brent Beardsley:
@@ -270,4 +270,4 @@ whatever answer emerges will serve their interests.
     2014,
     978-0674416864.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

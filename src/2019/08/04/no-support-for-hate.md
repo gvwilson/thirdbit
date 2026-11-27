@@ -1,7 +1,7 @@
 ---
 title: "No Support for Hate"
 date: 2019-08-04
-category: ethics
+categories: [ethics]
 ---
 
 Twitter, Cloudflare, Shopify, and Amazon won't care if they lose my business:
@@ -15,4 +15,4 @@ So:
 > any company that has been cited as an inspiration by a mass killer,
 > or any company that provides hosting or other services for such companies.
 
-<img src="@root/files/2019/08/pledge.png" alt="No Support for Hate" class="centered">
+<img src="/files/2019/08/pledge.png" alt="No Support for Hate" class="centered">

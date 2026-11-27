@@ -1,14 +1,14 @@
 ---
 title: "Things I Didn't Tweet This Month"
 date: 2019-02-28
-category: noticed
+categories: [noticed]
 ---
 
--   [Classifying Data](@root/2019/02/04/classifying-data/)
+-   [Classifying Data](/2019/02/04/classifying-data/)
 
--   [Libraries Tell It Like It Is](@root/2019/02/05/libraries-tell-it-like-it-is/)
+-   [Libraries Tell It Like It Is](/2019/02/05/libraries-tell-it-like-it-is/)
 
--   [Late Binding](@root/2019/02/16/late-binding/)
+-   [Late Binding](/2019/02/16/late-binding/)
 
 -   [Is Code-Along Formative Assessment?](http://third-bit.com/2019/02/20/code-along-as-formative-assessment/)
 

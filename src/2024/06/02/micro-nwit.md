@@ -1,7 +1,7 @@
 ---
 title: "Micro NWIT"
 date: 2024-06-02
-category: software-engineering
+categories: [software-engineering]
 ---
 
 From 2011 to 2023,
@@ -16,5 +16,5 @@ is taught how to do studies like these
 so that they can evaluate and apply these findings.
 
 [nwit]: https://neverworkintheory.org/
-[nwit-page]: @root/ideas/nwit/
+[nwit-page]: /ideas/nwit/
 [postmortem]: https://www.computer.org/csdl/magazine/so/5555/01/10424425/1Ulj1Qa8tJ6

@@ -1,7 +1,7 @@
 ---
 title: "500 Lines"
 date: 2016-07-12
-category: aosa
+categories: [aosa]
 ---
 <p>
   After a lot of hard work by Mike Dibernardo and Amy Brown,
@@ -14,5 +14,5 @@ category: aosa
   I think it's wonderful–congratulations to Amy, Mike, and all the contributors.
 </p>
 <p>
-  <img src="@root/files/2016/07/500lines.jpg" alt="500 Lines cover" class="centered">
+  <img src="/files/2016/07/500lines.jpg" alt="500 Lines cover" class="centered">
 </p>

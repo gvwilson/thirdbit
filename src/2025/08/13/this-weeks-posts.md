@@ -1,7 +1,7 @@
 ---
 title: This Week's Posts
 date: 2025-08-13
-category: software-engineering programming
+categories: [software-engineering, programming]
 ---
 
 (Including one from two weeks ago.)
@@ -18,7 +18,7 @@ which would be the most illuminating part of the whole exercise for them.
 
 ## 2025-08-09
 
-[My sister Sylvia](@root/2012/01/21/the-life-i-did-live-the-breath-i-breathed/)
+[My sister Sylvia](/2012/01/21/the-life-i-did-live-the-breath-i-breathed/)
 died of pancreatic cancer in 2012 at the age of 47,
 leaving three teenage children behind.
 The mRNA cancer vaccine being developed in the US was the best hope we've ever had to prevent this.

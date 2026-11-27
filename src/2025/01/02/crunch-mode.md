@@ -1,7 +1,7 @@
 ---
 title: Crunch Mode
 date: 2025-01-02
-category: education student-projects
+categories: [education, student-projects]
 ---
 
 I'm supervising some undergraduate students at the University of Toronto this semester.

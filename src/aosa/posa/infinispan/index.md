@@ -1,6 +1,5 @@
 ---
 title: "Infinispan"
-template: "page"
 ---
 
 *by Manik Surtani*

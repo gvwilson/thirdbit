@@ -1,7 +1,7 @@
 ---
 title: "A Letter from John von Neumann"
 date: 2014-03-14
-category: noticed
+categories: [noticed]
 ---
 <p>
   Plans to standardize and publish codes of various groups have been made in the past,
@@ -40,4 +40,4 @@ category: noticed
 <p>
   From a tweet by Chris Boshuizen.
 </p>
-<img src="@root/files/2014/03/von-neumann-letter.jpg" alt="Copy of von Neumann Letter" class="centered">
+<img src="/files/2014/03/von-neumann-letter.jpg" alt="Copy of von Neumann Letter" class="centered">

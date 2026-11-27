@@ -1,6 +1,5 @@
 ---
 title: "Mercurial"
-template: "page"
 ---
 
 *by Dirkjan Ochtman*

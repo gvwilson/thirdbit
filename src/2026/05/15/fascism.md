@@ -1,7 +1,7 @@
 ---
 title: "Fascism Plain and Simple"
 date: 2026-05-15
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In 1919,
@@ -159,7 +159,7 @@ Precision here is not pedantry:
 if you call everything fascism,
 you lose the ability to recognize it when it is actually forming.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Black2001">Black2001</span>
 :   Edwin Black:
@@ -202,4 +202,4 @@ you lose the ability to recognize it when it is actually forming.
     March 21, 2018.
     <https://crookedtimber.org/2018/03/21/liberals-against-progressives/#comment-729288>.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

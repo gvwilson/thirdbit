@@ -1,7 +1,7 @@
 ---
 title: "Big Tech is Like the Yakuza"
 date: 2026-05-10
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In the days immediately after the March 2011 Tōhoku earthquake and tsunami,
@@ -117,7 +117,7 @@ to make the cost of association with them prohibitive for legitimate businesses.
 The tech industry's political connections are currently a source of strength;
 this history suggests they can be made a source of vulnerability.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Adelstein2023">Adelstein2023</span>
 :   Jake Adelstein:
@@ -134,4 +134,4 @@ this history suggests they can be made a source of vulnerability.
     2012,
     [9780520269064](https://isbnsearch.org/isbn/9780520269064).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

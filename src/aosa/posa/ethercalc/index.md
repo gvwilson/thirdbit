@@ -1,6 +1,5 @@
 ---
 title: "From SocialCalc to EtherCalc"
-template: "page"
 ---
 
 *by Audrey Tang*

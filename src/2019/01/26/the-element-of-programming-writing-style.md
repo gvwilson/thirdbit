@@ -1,10 +1,10 @@
 ---
 title: "The Elements of Programming Writing Style"
 date: 2019-01-26
-category: book-reviews technical-writing
+categories: [book-reviews, technical-writing]
 ---
 
-Along with my [list of unwritten books](@root/2019/01/06/not-on-the-shelves-2019/) about programming,
+Along with my [list of unwritten books](/2019/01/06/not-on-the-shelves-2019/) about programming,
 I've kept a haphazard list of ones that have influenced the way I write about the subject.
 Sometimes what I've learned from them is stylistic,
 other times it's about how to shape content,

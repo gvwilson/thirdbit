@@ -1,7 +1,7 @@
 ---
 title: "Nice Shirt"
 date: 2023-06-12
-category: anecdote
+categories: [anecdote]
 ---
 
 I biked into the office last Thursday,
@@ -16,7 +16,7 @@ and one of my colleagues looked me up and down and said,
 "Well, Happy Pride to you too."
 
 <div align="center">
-<img src="@root/files/2023/loud-shirt.jpg" alt="Greg in a loud shirt">
+<img src="/files/2023/loud-shirt.jpg" alt="Greg in a loud shirt">
 </div>
 
 Time to make another cup of tea.

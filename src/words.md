@@ -1,6 +1,5 @@
 ---
 title: "Interesting Words"
-template: page
 ---
 
 ## A

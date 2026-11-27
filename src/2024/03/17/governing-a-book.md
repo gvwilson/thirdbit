@@ -1,7 +1,7 @@
 ---
 title: "Governing a Book"
 date: 2024-03-17
-category: open-source politics technical-writing
+categories: [open-source, politics, technical-writing]
 ---
 
 As [I said a couple of days ago][lesson-types],
@@ -74,7 +74,7 @@ and that groups should make them consciously and explicitly.
 <div class="row">
   <div class="col-3">
     <p>
-      <img src="@root/files/2016/07/think-like-a-commoner.jpg" alt="Think Like a Commoner" class="centered">
+      <img src="/files/2016/07/think-like-a-commoner.jpg" alt="Think Like a Commoner" class="centered">
     </p>
   </div>
   <div class="col-9">
@@ -91,7 +91,7 @@ and that groups should make them consciously and explicitly.
   </div>
   <div class="col-3">
     <p>
-      <img src="@root/files/2024/governable-spaces.jpg" alt="Governable Spaces" class="centered">
+      <img src="/files/2024/governable-spaces.jpg" alt="Governable Spaces" class="centered">
     </p>
   </div>
   <div class="col-9">
@@ -104,6 +104,6 @@ and that groups should make them consciously and explicitly.
   </div>
 </div>
 
-[governance]: @root/2024/03/15/thinking-about-lessons/
-[lesson-types]: @root/2024/03/15/thinking-about-lessons/
-[marthas-rules]: @root/files/2020/08/marthas.txt
+[governance]: /2024/03/15/thinking-about-lessons/
+[lesson-types]: /2024/03/15/thinking-about-lessons/
+[marthas-rules]: /files/2020/08/marthas.txt

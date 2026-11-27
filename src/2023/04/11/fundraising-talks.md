@@ -1,7 +1,7 @@
 ---
 title: "Fundraising Talks"
 date: 2023-04-11
-category: community diversity
+categories: [community, diversity]
 ---
 
 If you and your team are looking for an entertaining and informative lunch-and-learn session,
@@ -23,7 +23,7 @@ please [reach out](mailto:gvwilson@third-bit.com).
 
 [meeting]: https://docs.google.com/presentation/d/1HSdgVQjq0d3UYh-aA4uWHXxYYpySn_xXwfn_M4Ms8Ts/
 [nwit]: https://neverworkintheory.org/
-[sdxjs]: @root/sdxjs/
+[sdxjs]: /sdxjs/
 [sd]: https://third-bit.com/talks/sd4ds/#1
 [se]: https://third-bit.com/talks/greatest-hits/#1
 [teach]: https://docs.google.com/presentation/d/1INHfSJzkNpdKonzqYzNlIq6D-H5dyKqs57qoVCAYxB0/

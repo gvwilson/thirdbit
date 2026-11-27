@@ -1,7 +1,7 @@
 ---
 title: "One Damned Thing After Another"
 date: 2023-11-21
-category: proposal technical-writing
+categories: [proposal, technical-writing]
 ---
 
 I promised that I wouldn't write another technical book,
@@ -76,13 +76,13 @@ and (b) a narrative (however fanciful) that connects them to the ongoing story.
     -   Writing queries in Python rather than as embedded SQL strings.
 
 [coverage]: https://coverage.readthedocs.io/
-[cowichan]: @root/2010/06/12/the-cowichan-problems/
+[cowichan]: /2010/06/12/the-cowichan-problems/
 [dvc]: https://dvc.org/
 [geopy]: https://geopy.readthedocs.io/
 [metaflow]: https://metaflow.org/
 [pony]: https://ponyorm.org/
 [profile]: https://docs.python.org/3/library/profile.html
 [pytest]: https://docs.pytest.org/
-[sdxjs]: @root/sdxjs/
-[sdxpy]: @root/sdxpy/
+[sdxjs]: /sdxjs/
+[sdxpy]: /sdxpy/
 [taschuk]: https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005412

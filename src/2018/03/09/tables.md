@@ -1,7 +1,7 @@
 ---
 title: "Tables"
 date: 2018-03-09
-category: opinion programming
+categories: [opinion, programming]
 ---
 
 An imagined dialog:
@@ -64,6 +64,6 @@ will provide ways for people to express their ideas they way *they* want to,
 regardless of whether those expressions have a simple, directly-editable character representation.
 Maybe programming tools will allow art as well as prose before I write my last program.
 Maybe,
-but I'm no longer as hopeful as I was [seven years ago](@root/2011/09/16/extensible-programming-a-new-hope/).
+but I'm no longer as hopeful as I was [seven years ago](/2011/09/16/extensible-programming-a-new-hope/).
 
 (Species names from Dougal Dixon's marvelous *[After Man](https://www.amazon.com/After-Man-Zoology-Published-Hardcover/dp/B00HQ0Y31O/)*.)

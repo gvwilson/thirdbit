@@ -1,7 +1,7 @@
 ---
 title: "A Cacaphony of Explanations"
 date: 2022-01-16
-category: education
+categories: [education]
 ---
 
 I'm programming for a living for the first time in ten years.

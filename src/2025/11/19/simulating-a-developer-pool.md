@@ -1,7 +1,7 @@
 ---
 title: Simulating a Developer Pool
 date: 2025-11-19
-category: programming
+categories: [programming]
 ---
 
 Following [yesterday's post][starting-to-simulate]
@@ -221,5 +221,5 @@ To answer those questions,
 we need to collect some data and do a bit of analysis.
 Stay tuned…
 
-[starting-to-simulate]: @root/2025/11/18/starting-to-simulate/
+[starting-to-simulate]: /2025/11/18/starting-to-simulate/
 [simpy]: https://simpy.readthedocs.io/

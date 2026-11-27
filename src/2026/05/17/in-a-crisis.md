@@ -1,7 +1,7 @@
 ---
 title: "In a Crisis"
 date: 2026-05-17
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 On the morning of December 6, 1917,
@@ -134,7 +134,7 @@ biased reporting can manufacture mistrust,
 and in doing so,
 hurt us all.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Quarantelli1998">Quarantelli1998</span>
 :   E.L. Quarantelli (ed.):
@@ -158,4 +158,4 @@ hurt us all.
     2006,
     [10.1177/0002716205285589](https://doi.org/10.1177/0002716205285589).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

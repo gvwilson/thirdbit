@@ -1,7 +1,7 @@
 ---
 title: "Things I Won't Do This Year"
 date: 2015-01-01
-category: retro
+categories: [retro]
 ---
 <p>
   I've made and broken my share of New Year's resolutions,
@@ -50,11 +50,11 @@ category: retro
   </dd>
   <dt>
     Write a textbook based on the same idea as <a href="https://github.com/aosabook/500lines"><em>500 Lines or Less</em></a>
-    or one on <a href="@root/2014/10/02/a-better-software-engineering-course/">empirical software engineering</a>.
+    or one on <a href="/2014/10/02/a-better-software-engineering-course/">empirical software engineering</a>.
   </dt>
   <dd>
     <p>
-      As I said <a href="@root/2014/10/02/a-better-software-engineering-course/">a few months ago</a>,
+      As I said <a href="/2014/10/02/a-better-software-engineering-course/">a few months ago</a>,
       most intro courses on software engineering are a waste of everyone's time.
       I'd like to create two replacements:
       one in which students analyze data from software projects (and thereby learn how to think about their work like scientists),

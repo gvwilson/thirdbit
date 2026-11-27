@@ -1,7 +1,7 @@
 ---
 title: "Never Look Back"
 date: 2024-12-01
-category: software-engineering personal
+categories: [software-engineering, personal]
 ---
 
 I gave a keynote at [CUSEC][cusec] in 2010 about evidence-based software engineering.

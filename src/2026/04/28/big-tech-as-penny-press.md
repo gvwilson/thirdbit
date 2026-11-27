@@ -1,7 +1,7 @@
 ---
 title: "Big Tech is Like the Penny Press"
 date: 2026-04-28
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 The business model in which content is provided free to audiences
@@ -83,7 +83,7 @@ or content that simply satisfies a question and lets the user close the tab.
 Big tech companies that depend on advertising revenue
 will therefore always amplify inflammatory distortion over mere facts.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Campbell2001">Campbell2001</span>
 :   W. Joseph Campbell:
@@ -119,4 +119,4 @@ will therefore always amplify inflammatory distortion over mere facts.
     2016,
     978-0385352024.
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/

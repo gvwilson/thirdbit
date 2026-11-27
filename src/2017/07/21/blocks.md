@@ -1,7 +1,7 @@
 ---
 title: "Too Soon and From Unexpected Directions"
 date: 2017-07-21
-category: opinion
+categories: [opinion]
 ---
 
 Alvin Toffler once wrote,

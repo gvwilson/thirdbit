@@ -1,6 +1,5 @@
 ---
 title: "Leadership Skills for Open Science"
-template: page
 ---
 
 Because "better" never happens on its own.

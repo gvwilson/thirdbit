@@ -1,7 +1,7 @@
 ---
 title: "Converting PowerPoint to SVG: Help Needed"
 date: 2012-02-22
-category: programming technical-writing
+categories: [programming, technical-writing]
 ---
 Software Carpentry has 110 PowerPoint files, each containing between 20 and 120 slides–call it 5000 slides in total. I'd like to convert them to HTML5 for use with <a href="https://github.com/dseif/slide-drive">Slide Drive</a>, the <a href="http://imakewebthings.github.com/deck.js/">deck.js</a>+audio slideshow tool that <a href="http://dseifried.wordpress.com/">David Seifried</a> is building. Here's the breakdown:
 <ul>
@@ -27,6 +27,6 @@ Please tell me I missed something…
 
 <em>Later: in response to a suggestion, I downloaded a Windows clipboard viewer and copied a diagram out of PowerPoint. The display looked like this (click the image for full-sized):</em>
 
-<img alt="Capture" src="@root/files/2012/02/Capture-300x156.png" width="300" height="156" class="centered">
+<img alt="Capture" src="/files/2012/02/Capture-300x156.png" width="300" height="156" class="centered">
 
 <em>It appears to be a reference into the source file, rather than an actual representation of my boxes, arrows, and text.</em>

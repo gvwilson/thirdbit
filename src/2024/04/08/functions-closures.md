@@ -1,7 +1,7 @@
 ---
 title: "Software Design by Example in Python 8: Functions and Closures"
 date: 2024-04-08
-category: technical-writing
+categories: [technical-writing]
 ---
 
 I didn't initially plan to write [Chapter 8: Functions and Closures][sdxpy_func],
@@ -19,12 +19,12 @@ lambda expressions,
 and a handful of other ideas people need
 when they're trying to debug Python's more advanced features.
 
-<img class="centered" src="@root/sdxpy/func/concept_map.svg" alt="Concept map for functions and closures"/>
+<img class="centered" src="/sdxpy/func/concept_map.svg" alt="Concept map for functions and closures"/>
 
 > Terms defined: anonymous function, call stack, closure, dynamic scoping, eager evaluation, extensibility, lambda expression, lazy evaluation, lexical scoping, name collision, stack frame, variable capture.
 
-<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="@root/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
+<a href="https://www.routledge.com/Software-Design-by-Example-A-Tool-Based-Introduction-with-Python/Wilson/p/book/9781032725215"><img src="/sdxpy/_static/sdxpy-cover.png" alt="Cover of 'Software Design by Example'" width="20%" class="centered">
 </a>
 
-[sdxpy]: @root/sdxpy/
-[sdxpy_func]: @root/sdxpy/func/
+[sdxpy]: /sdxpy/
+[sdxpy_func]: /sdxpy/func/

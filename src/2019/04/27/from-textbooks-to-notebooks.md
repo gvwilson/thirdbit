@@ -1,7 +1,7 @@
 ---
 title: "From Textbooks to Notebooks and Back"
 date: 2019-04-27
-category: education technical-writing
+categories: [education, technical-writing]
 ---
 
 I just converted my introduction to R for Python programmers from Jekyll to [bookdown][bookdown],
@@ -63,5 +63,5 @@ If anyone in our field deserves to have their name become a common noun,
 I think he does.*
 
 [bookdown]: https://bookdown.org/
-[js-vs-ds]: @root/js4ds/
+[js-vs-ds]: /js4ds/
 [sets-pep]: https://www.python.org/dev/peps/pep-0218/

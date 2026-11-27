@@ -1,7 +1,7 @@
 ---
 title: "Cooperatives"
 date: 2026-05-09
-category: humanities-writing
+categories: [humanities-writing]
 ---
 
 In 1956, a Catholic priest named José María Arizmendiarrieta
@@ -129,7 +129,7 @@ They are all choices,
 and the choice that has dominated tech for the past forty years
 is not the only choice available.
 
-*[see the latest version](@root/sdgc/)*
+*[see the latest version](/sdgc/)*
 
 <span id="Blasi2013">Blasi2013</span>
 :   Joseph R. Blasi, Richard B. Freeman, and Douglas L. Kruse:
@@ -159,4 +159,4 @@ is not the only choice available.
     1991,
     [9780875461823](https://isbnsearch.org/isbn/9780875461823).
 
-[sdgc-bib]: @root/sdgc/bibliography/
+[sdgc-bib]: /sdgc/bibliography/
