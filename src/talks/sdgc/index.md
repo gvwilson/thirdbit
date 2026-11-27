@@ -19,7 +19,6 @@ date: "2026-10-06"
     2.  Be humble enough to learn from others
     3.  *Get students to care*
 
----
 
 <br>
 <br>
@@ -29,7 +28,6 @@ date: "2026-10-06"
   <h2>Starting Point</h2>
 </div>
 
----
 
 ## Three Traditions
 
@@ -74,7 +72,6 @@ date: "2026-10-06"
 </tr>
 </table>
 
----
 
 ## A Fourth Tradition
 
@@ -113,7 +110,6 @@ date: "2026-10-06"
 </tr>
 </table>
 
----
 
 ## Examples
 
@@ -128,7 +124,6 @@ date: "2026-10-06"
 -   Hicks: ["It's Like Coding in the Dark"](https://www.catharsisinsight.com/reports) (2022)
     -   Programmers don't learn because they're afraid to reveal ignorance
 
----
 
 ## A Better Threat Model
 
@@ -137,7 +132,7 @@ date: "2026-10-06"
     -   Direct cause-and-effect relationships
     -   But incidents are rare and feel remote
 
---
+. . .
 
 -   *Cognitive pollution* is a better model
     -   [Tetraethyl lead](https://en.wikipedia.org/wiki/Tetraethyllead)
@@ -147,12 +142,11 @@ date: "2026-10-06"
     -   The [fossil fuels lobby](https://en.wikipedia.org/wiki/Fossil_fuels_lobby)'s campaign
         to promote [climate change denial](https://en.wikipedia.org/wiki/Climate_change_denial)
 
---
+. . .
 
 -   Meta's role in the [Rohingya genocide](https://en.wikipedia.org/wiki/Rohingya_genocide)
     -   "…the military used dozens of seemingly unrelated Facebook pages to spread hate speech…before the 2017 attacks."
 
----
 
 ## So How Do We Reach This Guy?
 
@@ -163,14 +157,13 @@ date: "2026-10-06"
 > but makes disparaging jokes about "cancel culture" and "DEI hires" to fit in with his peers.
 > His favorite phrase in arguments is, "Well, actually…"
 
---
+. . .
 
 -   Jay knows little or nothing about the humanities and social sciences
 -   Most material assumes concepts he has never heard of…
     -   …which makes him feel stupid…
     -   …which makes him tune out
 
----
 
 ## Facts Aren't Enough
 
@@ -187,11 +180,10 @@ date: "2026-10-06"
   </div>
 </div>
 
---
+. . .
 
 > People want data, but believe stories.
 
----
 
 <br>
 <br>
@@ -201,7 +193,6 @@ date: "2026-10-06"
   <h2>Build vs. Buy</h2>
 </div>
 
----
 
 ## Will Management Books Save Us?
 
@@ -218,7 +209,6 @@ date: "2026-10-06"
 -   Swerdlow: *[Tech Leadership](https://isbnsearch.org/isbn/9798988984917)* (2023)
 -   Taze: *[Engineers Survival Guide](https://isbnsearch.org/isbn/9798985349900)* (2021)
 
----
 
 ## Disappointing Gaps
 
@@ -228,12 +218,11 @@ date: "2026-10-06"
     -   But all about how to handle it *as a manager*
 -   Why there *isn't* licensure or professional liability: nope
 
---
+. . .
 
 > None of the courses on entrepreneurship or the business of software that I looked at
 > covered these topics either.
 
----
 
 ## Why Don't We Talk About This?
 
@@ -251,13 +240,12 @@ date: "2026-10-06"
   </div>
 </div>
 
---
+. . .
 
 -   People in "hard" disciplines tend to look down on the "soft" ones
     -   Until they become managers…
 -   But these insights can help us build better software *and* a better society
 
----
 
 ## Speaking of Taboo
 
@@ -274,7 +262,6 @@ date: "2026-10-06"
   </div>
 </div>
 
----
 
 ## "Politics" Should't be a Dirty Word
 
@@ -283,12 +270,11 @@ date: "2026-10-06"
 -   Most of the people who use the word "politics" as an insult would struggle to define it correctly
 -   "Decision-making in groups in the absence of agreement on goals"
 
---
+. . .
 
 > Several of the books we're about to discuss don't align with my personal beliefs,
 > but are still examples of deep thinking and deserve to be taken seriously.
 
----
 
 ## Looking Elsewhere
 
@@ -298,11 +284,10 @@ date: "2026-10-06"
 -   Schlossberger: *[Ethical Engineering: A Practical Guide with Case Studies](https://isbnsearch.org/isbn/9781032151120)* (2023)
 -   Steen: *[Ethics for People Who Work in Tech](https://isbnsearch.org/isbn/9780367542436)* (2022)
 
---
+. . .
 
 > It doesn't matter what you say if no one is awake to hear it.
 
----
 
 ## It Can Be Interesting
 
@@ -321,12 +306,11 @@ date: "2026-10-06"
   </div>
 </div>
 
---
+. . .
 
 -   Possibly the most effective piece of propaganda in the last thirty years
 -   Can we do this, but for good?
 
----
 
 ## More Relevant to Big Tech
 
@@ -343,13 +327,12 @@ date: "2026-10-06"
   </div>
 </div>
 
---
+. . .
 
 -   Big tech companies sell deliberately addictive products…
 -   …treat the law as a business expense…
 -   …and are frequently run by narcissists
 
----
 
 <br>
 <br>
@@ -359,7 +342,6 @@ date: "2026-10-06"
   <h2>Well That's Interesting</h2>
 </div>
 
----
 
 ## Recognize Fraud
 
@@ -375,7 +357,6 @@ date: "2026-10-06"
   </div>
 </div>
 
----
 
 ## Organizational Knowledge
 
@@ -392,12 +373,11 @@ date: "2026-10-06"
   </div>
 </div>
 
---
+. . .
 
 > [Conway's Law](https://en.wikipedia.org/wiki/Conway%27s_law) and sociotechnical congruence
 > should be part of every software engineer's education.
 
----
 
 ## Speaking of Conway's Law
 
@@ -414,12 +394,11 @@ date: "2026-10-06"
   </div>
 </div>
 
---
+. . .
 
 -   "If you want to know what parts of the project are suffering the most, pay attention to what the team is having meetings about."
 -   And many other insights
 
----
 
 ## Central vs. Distributed Control
 
@@ -436,11 +415,10 @@ date: "2026-10-06"
   </div>
 </div>
 
---
+. . .
 
 > "Do it however you want" also has a price.
 
----
 
 ## Another Example
 
@@ -460,12 +438,11 @@ date: "2026-10-06"
   </div>
 </div>
 
---
+. . .
 
 > Give programmers the intellectual tools they need to ask these questions
 > and distinguish credible answers from ones that are merely plausible.
 
----
 
 ## Decision Making
 
@@ -481,13 +458,12 @@ date: "2026-10-06"
   </div>
 </div>
 
---
+. . .
 
 -   Freeman: <a href="https://en.wikipedia.org/wiki/The_Tyranny_of_Structurelessness">"The Tyranny of Structurelessness"</a> (1972)
     -   Every social group has a power structure
     -   Only question is whether it is explicit and accountable or implicit and unaccountable
 
----
 
 ## Fairness and Productivity
 
@@ -505,7 +481,7 @@ date: "2026-10-06"
   </div>
 </div>
 
---
+. . .
 
 > If you can convince the lowest white man he's better than the best colored man,
 > he won't notice you're picking his pocket.
@@ -513,7 +489,6 @@ date: "2026-10-06"
 > <br>
 > — Lyndon B. Johnson
 
----
 
 ## Where Does Property Come From?
 
@@ -552,7 +527,6 @@ date: "2026-10-06"
   </div>
 </div>
 
----
 
 ## Professional Responsibility
 
@@ -568,11 +542,10 @@ date: "2026-10-06"
   </div>
 </div>
 
---
+. . .
 
 > Licensure and security make more sense when thought about this way.
 
----
 
 ## How Corporations Fail
 
@@ -616,7 +589,6 @@ date: "2026-10-06"
     </td>
 </table>
 
----
 
 ## Closer to Home
 
@@ -633,7 +605,6 @@ date: "2026-10-06"
   </div>
 </div>
 
----
 
 ## The Point Is To Change It
 
@@ -650,7 +621,6 @@ date: "2026-10-06"
   </div>
 </div>
 
----
 
 <br>
 <br>
@@ -660,7 +630,6 @@ date: "2026-10-06"
   <h2>Wrapping Up</h2>
 </div>
 
----
 
 ## Why This Matters
 
@@ -669,7 +638,7 @@ date: "2026-10-06"
 -   If we don't explain how the world works,
     someone much less pleasant will do so
 
---
+. . .
 
 > It is 2035.
 > Most men under 20 have learned what they "know" about what women like
@@ -679,28 +648,26 @@ date: "2026-10-06"
 >
 > How does that make you feel?
 
----
 
 ## Conclusion (?)
 
 -   My generation squandered the best world we've ever had
 
 
---
+. . .
 
 -   But better *is* possible
 
 
---
+. . .
 
 -   The best we can do now is help you learn things that we chose to ignore
 
 
---
+. . .
 
 -   And it's fun (if you skip the boring bits)
 
----
 
 ## Thank You, and Good Luck
 
@@ -719,7 +686,6 @@ date: "2026-10-06"
   <p><em>start where you are &middot; use what you have &middot; help who you can</em></p>
 </div>
 
----
 
 ## Abstract
 
@@ -740,7 +706,6 @@ such as what can we learn about big tech by studying drug cartels.
 This talk explores what such a course might include
 and how we might get young programmers to take an interest in it.
 
----
 
 ## Bio
 

@@ -19,7 +19,6 @@ date: "2024-10-18"
   <img src="https://third-bit.com/files/bib/js4ds.jpg" alt="JavaScript for Data Science cover" width="15%">
 </div>
 
----
 
 ## Don't Write a Book
 
@@ -30,13 +29,11 @@ date: "2024-10-18"
 -   Don't try to write posts in book order
     -   Blog will help you figure that out
 
----
 
 ## Don't Write a Book
 
 <img src="venn-diagram.png" alt="Venn diagram" width="60%" class="center">
 
----
 
 ## Don't Expect to Make a Profit
 
@@ -48,7 +45,6 @@ date: "2024-10-18"
 -   You're almost certainly better off doing contract coding
     -   Or flipping burgers
 
----
 
 ## So Why Bother Writing?
 
@@ -58,7 +54,6 @@ date: "2024-10-18"
 
 <img src="knitting.jpg" longdesc="https://unsplash.com/photos/vzddrop37Ek" alt="knitting" width="60%" class="center">
 
----
 
 ## Read, Then Write
 
@@ -73,7 +68,6 @@ date: "2024-10-18"
   <img src="./sql-visual-quickstart.jpg" alt="SQL: Visual Quickstart cover" width="20%">
 </div>
 
----
 
 ## Don't Try to Be Funny
 
@@ -84,7 +78,6 @@ date: "2024-10-18"
     -   It won't be a surprise the second time around!
     -   And you should let the reader decide if it's exciting!!
 
----
 
 ## Avoid Banal Advice
 
@@ -94,7 +87,6 @@ date: "2024-10-18"
     -   Checklists are useful
     -   But belong in appendices or online
 
----
 
 ## Create Learner Personas
 
@@ -109,7 +101,6 @@ date: "2024-10-18"
 > This material will flesh out their understanding of callbacks, classes, and data structures,
 > and teach them some common design patterns.
 
----
 
 ## Three Kinds of Learners
 
@@ -119,7 +110,6 @@ date: "2024-10-18"
 
 <p class="center"><em>No book can serve more than one group well.</em></p>
 
----
 
 ## Three Kinds of Learners
 
@@ -127,7 +117,6 @@ date: "2024-10-18"
   <img src="/files/2024/thinking-about-lessons.svg" alt="three kinds of learners" width="70%">
 </div>
 
----
 
 ## Don't Write to Cover Your Ass
 
@@ -138,7 +127,6 @@ date: "2024-10-18"
 -   Authors include these so they can pretend their book is accessible to a wider audience
 -   Please don't do this
 
----
 
 ## Don't Compete With the Web
 
@@ -147,7 +135,6 @@ date: "2024-10-18"
 -   You add value by explaining *how* rather than recapitulating *what*
 -   And by creating a narrative
 
----
 
 ## Check Your Facts
 
@@ -158,7 +145,6 @@ date: "2024-10-18"
     -   What questions do people actually have?
     -   What answers do they actually find useful?
 
----
 
 ## Don't Write a General Introduction
 
@@ -169,7 +155,6 @@ date: "2024-10-18"
 -   …but you'll reach a much higher fraction…
 -   …and a focused book is much easier to write
 
----
 
 ## Publishers
 
@@ -182,7 +167,6 @@ date: "2024-10-18"
     -   If no reputable publisher wants your book,
     maybe you should think about writing something else
 
----
 
 ## Self-Publication
 
@@ -191,7 +175,6 @@ date: "2024-10-18"
 -   But then you have to do all your own marketing
     -   It's really hard to shout loud enough to be heard
 
----
 
 ## Agents
 
@@ -200,7 +183,6 @@ date: "2024-10-18"
 -   Reputable ones are almost always fully booked
 -   A good reason to go to conventions…
 
----
 
 ## Licensing
 
@@ -211,7 +193,6 @@ date: "2024-10-18"
 -   [Taylor & Francis](https://www.routledge.com/) has exclusive rights to print and e-book (including PDF)
 -   Your mileage will vary
 
----
 
 ## Try It Out
 
@@ -224,7 +205,6 @@ date: "2024-10-18"
 
 <img src="./carpentries-workshop.jpg" alt="Carpentries workshop" width="40%" class="center">
 
----
 
 ## Plan to Iterate
 
@@ -233,7 +213,6 @@ date: "2024-10-18"
     -   Often as a result of reorganization
 -   If you can't decide whether X comes before Y or vice versa, the odds are that Z has to come before either of them
 
----
 
 ## Drywall, then Paint
 
@@ -242,7 +221,6 @@ date: "2024-10-18"
 -   Many of these will disappear during editing
 -   There's no point polishing something readers don't ever see
 
----
 
 ## Sketch First
 
@@ -254,7 +232,6 @@ date: "2024-10-18"
 
 <img src="conceptmap-cognitive-load.svg" alt="Cognitive load concept map" width="50%" class="center">
 
----
 
 ## All Authoring Tools Suck
 
@@ -264,7 +241,6 @@ date: "2024-10-18"
     -   …but you have to debug your document
 -   I've built pipelines for every single book I've worked on
 
----
 
 ## You Need At Least Two Friends
 
@@ -274,7 +250,6 @@ date: "2024-10-18"
 
 <img src="dog-reading.jpg" alt="Dog Reading" width="30%" longdesc="https://unsplash.com/photos/X1RQ3b6ZhUs" class="center">
 
----
 
 ## Trust Your Editor and Reviewers
 
@@ -286,7 +261,6 @@ date: "2024-10-18"
 >
 > — Tom Wilkie
 
----
 
 ## Automate, but Proofread
 
@@ -297,7 +271,6 @@ date: "2024-10-18"
     to make sure it hasn't fallen out of sync
 -   *This is where I <strike>expect</strike> hope generative AI will have the biggest short-term impact*
 
----
 
 ## It's OK to Stop
 
@@ -306,7 +279,6 @@ date: "2024-10-18"
 -   I've also set books aside for a couple of years and then come back to them
 -   *This isn't the same as giving up*
 
----
 
 ## Stop and Ship
 
@@ -315,7 +287,6 @@ date: "2024-10-18"
     -   Any more than software does
 -   Ship it anyway
 
----
 
 ## Celebrate
 
@@ -325,7 +296,6 @@ date: "2024-10-18"
 -   To hell with that:
     be proud of what you built and of who you helped by building it
 
----
 
 <div align="center">
   <h2>Thank You</h2>

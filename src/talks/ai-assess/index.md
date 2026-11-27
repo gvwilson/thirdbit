@@ -18,7 +18,6 @@ date: "2026-11-06"
 
     -   How we can get it right
 
----
 
 ## Why Should You Listen to Me?
 
@@ -32,7 +31,6 @@ date: "2026-11-06"
 
     -   Singular and plural
 
----
 
 ## The Real Question
 
@@ -50,7 +48,6 @@ date: "2026-11-06"
 
 -   The answer you get depends entirely on how you operationalize them
 
----
 
 ## This Is Hard
 
@@ -64,7 +61,6 @@ date: "2026-11-06"
 
     -   Developers spend only about a quarter of their day writing code [Meyer2017]
 
----
 
 ## For Example
 
@@ -78,7 +74,6 @@ date: "2026-11-06"
 
 -   The answer depends on exactly what question you ask
 
----
 
 ## How We Get It Wrong
 
@@ -94,7 +89,6 @@ date: "2026-11-06"
 
 -   Each is a way of mistaking *outputs* and *outcomes*
 
----
 
 ## Wrong #1: Measure the Easy Thing
 
@@ -108,13 +102,12 @@ date: "2026-11-06"
 
 -   Acceptance rate: measures whether code looked plausible enough to press Tab [Bakal2025]
 
---
+. . .
 
 -   *Goodhart's Law*: when a measure becomes a target, it ceases to be a good measure [Goodhart1984]
 
 -   Activity is not output, and output is not value
 
----
 
 ## Wrong #2: Measure Too Small
 
@@ -126,7 +119,7 @@ date: "2026-11-06"
 
     -   If review is the bottleneck, more code makes cycle time worse [Forsgren2021]
 
---
+. . .
 
 -   Code generation speed gets measured because it's the easy part
 
@@ -134,7 +127,6 @@ date: "2026-11-06"
 
 -   Five major LLMs evaluated in 2025: none produced web code meeting industry security standards [Dora2025]
 
----
 
 ## Wrong #3: Compare to Nothing
 
@@ -147,7 +139,6 @@ date: "2026-11-06"
 
 -   The question is whether AI beats the alternatives developers already have
 
----
 
 ## Wrong #4: Ask People
 
@@ -159,7 +150,7 @@ date: "2026-11-06"
 
     -   *Social desirability bias*: respondents say what they think management wants to hear
 
---
+. . .
 
 -   Volunteers vs. non-volunteers:
     *early adopters* are more motivated and more likely to be high performers
@@ -167,7 +158,6 @@ date: "2026-11-06"
     -   A two-year study found Copilot users were more active than non-users
         even before the tool was introduced [Stray2026]
 
----
 
 ## Who Does This?
 
@@ -181,13 +171,12 @@ date: "2026-11-06"
 
 -   Good news: "most" isn't "all"
 
---
+. . .
 
 -   Bad news: you don't have ESE researchers in house
 
 -   Good news: you (probably) have someone just as good
 
----
 
 ## Already In House
 
@@ -203,13 +192,12 @@ date: "2026-11-06"
 
 -   They are already trained to ask "does this actually help people do their work?"
 
---
+. . .
 
 -   So turn to your UX research team to create the assessment program
 
 -   The rest of this talk is a tour of their toolkit
 
----
 
 ## Where to Start
 
@@ -221,13 +209,12 @@ date: "2026-11-06"
 
 -   Then pick the metric that answers each question
 
---
+. . .
 
 -   Does the metric actually measure what you care about?
 
 -   If possible, get someone *outside* your organization to challenge you on this
 
----
 
 ## A Checklist for Any Study
 
@@ -239,7 +226,6 @@ date: "2026-11-06"
 
 -   *External validity*: are the subjects representative of the population you care about?
 
----
 
 ## Getting Started
 
@@ -251,7 +237,6 @@ date: "2026-11-06"
 
     -   Invisible to any study that only measures task completion times
 
----
 
 ## Interviews
 
@@ -269,7 +254,6 @@ date: "2026-11-06"
 
     -   And make the changes
 
----
 
 ## Thematic Analysis
 
@@ -283,7 +267,6 @@ date: "2026-11-06"
 
 -   Stop collecting data when new interviews stop introducing new codes [Braun2019]
 
----
 
 ## Controlled Experiments
 
@@ -297,7 +280,6 @@ date: "2026-11-06"
 
     -   The developers know if they're using AI
 
----
 
 ## Pitfalls
 
@@ -313,7 +295,6 @@ date: "2026-11-06"
 
 -   If authors will not share data, there is a decent chance of errors in the work [Wicherts2011]
 
----
 
 ## Observational Studies
 
@@ -329,7 +310,6 @@ date: "2026-11-06"
 
     -   So you cannot attribute lower defect rates to testing alone
 
----
 
 ## Do It Cheaply First
 
@@ -341,13 +321,12 @@ date: "2026-11-06"
 
     -   Not enough for "X% of developers have this problem" or "AI causes more bugs"
 
---
+. . .
 
 -   *Formative evaluation* improves a thing; *summative evaluation* decides whether to deploy it
 
 -   Mislabeling formative evidence as summative kills credibility
 
----
 
 ## Think-Aloud and RITE
 
@@ -362,7 +341,6 @@ date: "2026-11-06"
 -   RITE (Rapid Iterative Testing and Evaluation):
     fix the worst problem you observed before the next session [Medlock2002]
 
----
 
 ## Please
 
@@ -382,11 +360,10 @@ date: "2026-11-06"
 
     -   Was there was a control group?
 
---
+. . .
 
 -   Please document and share your organization's experience
 
----
 
 ## Signs of Maturity
 
@@ -396,7 +373,6 @@ date: "2026-11-06"
 
 3.  "How much should I spend on insurance, and for what?"
 
----
 
 ## Next Steps
 
@@ -408,11 +384,10 @@ date: "2026-11-06"
 
 3.  Hire a law student to put together a half-day workshop on the history of liability
 
---
+. . .
 
 <div class="center"><em>I'd be very happy to help…</em></div>
 
----
 
 ## Conclusion
 
@@ -426,7 +401,6 @@ date: "2026-11-06"
 
     -   They already practice the rigorous qualitative and quantitative methods described here
 
----
 
 <div>
   <div class="center">
@@ -447,7 +421,6 @@ date: "2026-11-06"
   </div>
 </div>
 
----
 
 ## References
 
@@ -478,7 +451,6 @@ Virginia Braun and Victoria Clarke:
 <a class="doi" href="https://doi.org/10.1191/1478088706qp063oa">10.1191/1478088706qp063oa</a>.
 </p>
 
----
 
 ## References
 
@@ -509,7 +481,6 @@ Nicole Forsgren, Margaret-Anne Storey, Chandra Maddila, Thomas Zimmermann, Brian
 <a class="doi" href="https://doi.org/10.1145/3454122.3454124">10.1145/3454122.3454124</a>.
 </p>
 
----
 
 ## References
 
@@ -540,7 +511,6 @@ Jenny T. Liang, Chenyang Yang, and Brad A. Myers:
 <a class="doi" href="https://doi.org/10.1145/3597503.3608128">10.1145/3597503.3608128</a>.
 </p>
 
----
 
 ## References
 
@@ -570,7 +540,6 @@ Jakob Nielsen and Thomas K. Landauer:
 <a class="doi" href="https://doi.org/10.1145/169059.169166">10.1145/169059.169166</a>.
 </p>
 
----
 
 ## References
 
@@ -609,7 +578,6 @@ Morgan Kaufmann, 2016,
 <a class="isbn" href="https://isbnsearch.org/9780128023082">978-0128023082</a>.
 </p>
 
----
 
 ## References
 

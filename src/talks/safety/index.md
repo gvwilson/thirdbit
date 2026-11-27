@@ -18,7 +18,6 @@ Image credit: Max Bender, https://unsplash.com/photos/XIVDN9cxOVc
 
 -->
 
----
 
 class: aside
 
@@ -28,7 +27,6 @@ class: aside
 -   Keeping the data you collect for your research safe is a different (but related) problem
     -   Though compromising you is often the fastest way to get at that data
 
----
 
 ## 1. We have to look after ourselves
 
@@ -39,7 +37,6 @@ class: aside
 
 <img src="oxygen-masks.jpg" alt="Oxygen masks" width="40%" class="center"/>
 
----
 
 ## 2. The real world matters too
 
@@ -63,7 +60,6 @@ and what was almost certainly their mother's maiden name.
 
 -->
 
----
 
 ## 3. Understand your threat models
 
@@ -85,7 +81,6 @@ Image credit: Lafayett Zapata Montero, https://unsplash.com/photos/boy-in-blue-l
 
 -->
 
----
 
 ## 3.1 Casual threats
 
@@ -103,7 +98,6 @@ but online harassment is woefully under-policed.
 
 -->
 
----
 
 ## 3.2 Intimate threats
 
@@ -126,7 +120,6 @@ One of the first things you're given at a shelter is a clean phone.
 
 -->
 
----
 
 ## 3.3 Insider threats
 
@@ -160,7 +153,6 @@ image credit: Tadeu Jnr, https://unsplash.com/photos/woman-standing-near-glass-w
 
 -->
 
----
 
 ## 3.4 Commercial threats
 
@@ -178,7 +170,6 @@ Professionals are technically savvy but not interested in you personally.
 
 -->
 
----
 
 <!--# class=aside -->
 
@@ -192,7 +183,6 @@ Professionals are technically savvy but not interested in you personally.
 
 <img src="pwned.png" alt="Have I been pwned? logo" width="60%" class="center"/>
 
----
 
 <!--# class=aside -->
 
@@ -202,7 +192,6 @@ Professionals are technically savvy but not interested in you personally.
 -   …but many (most?) are security fixes
 -   This is especially critical for your browser
 
----
 
 ## 4. Use a password manager
 
@@ -221,7 +210,6 @@ It's OK if you can't remember your passwords - in fact, it's better.
 
 -->
 
----
 
 <!--# class=aside -->
 
@@ -247,7 +235,6 @@ Image credit: Justin Morgan, https://unsplash.com/photos/Hx-4TbpsoIw
 
 -->
 
----
 
 ## 5. Use two-factor authentication
 
@@ -266,7 +253,6 @@ But note: not everyone has a phone…
 
 -->
 
----
 
 <!--# class=aside -->
 
@@ -288,7 +274,6 @@ VPNs protect the institution more than they protect you.
 
 -->
 
----
 
 <!--# class=aside -->
 
@@ -307,7 +292,6 @@ One Yubikey goes on your keychain, the other goes in the back of your sock drawe
 
 -->
 
----
 
 ## 6. Check before opening
 
@@ -326,7 +310,6 @@ Can you count how many things are wrong with this?
 
 -->
 
----
 
 ## 7. Erase before discarding
 
@@ -337,7 +320,6 @@ Can you count how many things are wrong with this?
 
 <img src="dumpster-diving.jpg" alt="Cover of 'The Art & Science of Dumpster Diving" width="30%" class="center"/>
 
----
 
 <!--# class=aside -->
 
@@ -351,7 +333,6 @@ Can you count how many things are wrong with this?
 
 <img src="gdpr.png" alt="GDPR acronym on European flag" width="40%" class="center"/>
 
----
 
 ## 8. Check accounts periodically
 
@@ -364,7 +345,6 @@ Can you count how many things are wrong with this?
     -   So check your settings at the start of every semester
     -   Or some other biannual event
 
----
 
 <!--# class=aside -->
 
@@ -375,7 +355,6 @@ Can you count how many things are wrong with this?
 -   Others use a burner phone when traveling internationally
     -   But that can arouse suspicion
 
----
 
 <!--# class=aside -->
 
@@ -389,7 +368,6 @@ Can you count how many things are wrong with this?
 -   You should be able to say "no"
     -   Or to be paid a negotiable rate for its use
 
----
 
 ## 9. Help fight back
 
@@ -417,7 +395,6 @@ Image credit: Diana Wing So, https://unsplash.com/photos/Le1tP8M9flQ
 
 -->
 
----
 
 ## 10. It's not just about you
 
@@ -442,7 +419,6 @@ We wear masks to keep others safe, too.
 
 -->
 
----
 
 ## Resources
 
@@ -452,7 +428,6 @@ We wear masks to keep others safe, too.
 -   [How journalists can work from home](https://freedom.press/training/blog/wfh-securely/)
 -   [Tall Poppy](https://www.tallpoppy.com/resources)
 
----
 
 ## Thank You
 

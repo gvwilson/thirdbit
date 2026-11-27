@@ -12,11 +12,10 @@ date: "2026-02-19"
     -   Including writing a few books
 
 
---
+. . .
 
 -   Much better at teaching than graphic design
 
----
 
 ## Are Some Languages Better?
 
@@ -27,11 +26,10 @@ Stefik2013: "An Empirical Investigation into Programming Language Syntax"
     -   Quorum: the language their team is building
     -   Randomo: syntax "designed" by rolling D&D dice
 
---
+. . .
 
 -   Perl is as hard for novices to learn as a language with a randomly-designed syntax
 
----
 
 ## Are Some Languages Better?
 
@@ -42,7 +40,6 @@ Stefik2013: "An Empirical Investigation into Programming Language Syntax"
 -   Ruby and Python are easier
 -   <a href="https://quorumlanguage.com/">Quorum</a> is easier still
 
----
 
 ## Show Me the Data
 
@@ -56,7 +53,6 @@ Stefik2013: "An Empirical Investigation into Programming Language Syntax"
   </div>
 </div>
 
----
 
 ## In the Beginning…
 
@@ -66,11 +62,10 @@ Stefik2013: "An Empirical Investigation into Programming Language Syntax"
 
 
 
---
+. . .
 
 -   Indentation? Really? Bleh
 
----
 
 ## It Was More Teachable
 
@@ -79,17 +74,16 @@ Stefik2013: "An Empirical Investigation into Programming Language Syntax"
 -   More learnable than Bash, Perl, C++, or Java
     -   And cheaper than MATLAB
 
---
+. . .
 
 -   I should say "appeared to be more learnable"
 
----
 
 ## The Golden Age
 
 -   Python 2 was better than its predecessors
 
---
+. . .
 
 -   Raise your hand if you're old enough to remember this:
 
@@ -101,7 +95,6 @@ while True:
     …process the line…
 ```
 
----
 
 ## The Golden Age
 
@@ -109,7 +102,7 @@ while True:
 
 
 
---
+. . .
 
 -   Type hints
 -   `yield` *and* `async`/`await`
@@ -117,13 +110,12 @@ while True:
 -   Meta-your-name-goes-here
 -   Walrus operator
 
---
+. . .
 
 
 
 -   If I wanted to write Java, I'd write Java
 
----
 
 ## Old Man Shakes Fist At Clouds
 
@@ -134,12 +126,11 @@ while True:
 
 
 
---
+. . .
 
 -   [Lua](https://www.lua.org/) proves that boundless growth is not inevitable
 -   [Project Oberon](https://www.projectoberon.net/) proved that it's not necessary
 
----
 
 ## Conclusion
 
@@ -151,12 +142,11 @@ while True:
 
 
 
---
+. . .
 
 1.  Do you know which parts of your software your users are actually using?
 2.  Does your project have a complexity budget?
 
----
 
 <div align="center">
   <h2>Thank You</h2>

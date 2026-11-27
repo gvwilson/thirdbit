@@ -11,7 +11,6 @@ date: "2023-05-01"
 -   Please keep that in mind as you listen to what follows
 
 
----
 
 ## In the Beginning
 
@@ -23,7 +22,6 @@ date: "2023-05-01"
 
 -   2017: I wish people knew how to organize because I think we're in trouble here…
 
----
 
 ## The Long and Winding Road
 
@@ -32,7 +30,6 @@ date: "2023-05-01"
   <p>"We teach foundational coding and data science skills to researchers worldwide."</p>
 </div>
 
----
 
 ## The Long and Winding Road
 
@@ -90,7 +87,6 @@ date: "2023-05-01"
   </div>
 </div>
 
----
 
 ## Growth
 
@@ -107,13 +103,11 @@ date: "2023-05-01"
 </table>
 </div>
 
----
 
 ## Where We've Been
 
 <img src="./workshops.png" alt="Map showing where workshops have been run" width="100%" class="center">
 
----
 
 ## Along the Way
 
@@ -124,7 +118,6 @@ date: "2023-05-01"
   <img src="/files/talks/aosa2.png" width="20%">
 </div>
 
----
 
 ## Lesson #1
 
@@ -134,7 +127,6 @@ date: "2023-05-01"
 
 <p class="center">See <a href="https://www.hanselman.com/blog/DarkMatterDevelopersTheUnseen99.aspx">Scott Hanselman: Dark Matter Developers</a></p>
 
----
 
 ## Lesson #2
 
@@ -144,7 +136,6 @@ date: "2023-05-01"
 
 <img src="/files/talks/blind-leading-blind.png" alt="Cartoon of the blind leading the blind" class="center">
 
----
 
 ## Lesson #3
 
@@ -159,7 +150,6 @@ date: "2023-05-01"
   <img src="./babt.jpg" alt="Book: Building a Better Teacher" width="20%">
 </div>
 
----
 
 ## Examples
 
@@ -170,7 +160,6 @@ date: "2023-05-01"
 
 <a href="http://teachtogether.tech"><img src="../../files/bib/t3.jpg" width="25%" class="center"></a>
 
----
 
 ## Lesson #4
 
@@ -179,7 +168,6 @@ date: "2023-05-01"
 
 <img src="./global-warming-myth.jpg" alt="Magazine cover claiming global warming is a myth" class="center">
 
----
 
 ## Lesson #5
 
@@ -190,7 +178,6 @@ date: "2023-05-01"
 -   Git is as horrible as it is useful
 -   Stop blaming users for its shortcomings
 
----
 
 ## Lesson #5
 
@@ -201,7 +188,6 @@ date: "2023-05-01"
 -   This is a good tool
 -   Please stop sneering at scientists for using it
 
----
 
 ## Lesson #6
 
@@ -235,7 +221,6 @@ date: "2023-05-01"
   <div class="col-2"></div>
 </div>
 
----
 
 ## Lesson #7
 
@@ -247,7 +232,6 @@ date: "2023-05-01"
     -   …reward them…
     -   …and cede power to them
 
----
 
 ## Lesson #7
 
@@ -261,7 +245,6 @@ date: "2023-05-01"
 </table>
 </div>
 
----
 
 ## Lesson #7
 
@@ -271,7 +254,6 @@ date: "2023-05-01"
 
 -   I think we're finally ready
 
----
 
 ## What Really Matters
 
@@ -286,7 +268,6 @@ date: "2023-05-01"
   </div>
 </div>
 
----
 
 ## Thank You
 

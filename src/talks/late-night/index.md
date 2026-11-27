@@ -26,7 +26,6 @@ and how we got to where we are today…
 
 -->
 
----
 
 ## The Team
 
@@ -41,7 +40,6 @@ I could talk about the Carpentries' plans for the future…
 
 -->
 
----
 
 ## Lessons Learned (?)
 
@@ -65,7 +63,6 @@ and waited for inspiration to strike.
 
 -->
 
----
 
 ## To Do
 
@@ -82,7 +79,6 @@ that I realized I did still have something to say that some of you wouldn't have
 
 -->
 
----
 
 ## The End
 
@@ -105,7 +101,6 @@ and that's what I'd like to start with today.
 
 -->
 
----
 
 ## Safety Kitten
 
@@ -120,7 +115,6 @@ so here's a picture of some kittens.
 
 -->
 
----
 
 ## The Beginning
 
@@ -144,7 +138,6 @@ this is what I'd tell my younger self.
 
 -->
 
----
 
 ## 1. Be sure you mean it.
 
@@ -160,7 +153,6 @@ so be sure you're actually going to do it.
 
 -->
 
----
 
 ## 2. Do it when others think it's time.
 
@@ -176,7 +168,6 @@ so ask people and pay attention to what they say.
 
 -->
 
----
 
 ## 3. Explain what, when, and why.
 
@@ -191,7 +182,6 @@ Tell people that you're leaving and what the succession plan is as soon as possi
 
 -->
 
----
 
 ## 4. Don't pick a successor yourself.
 
@@ -206,7 +196,6 @@ but you should still check those opinions with someone more objective.
 
 -->
 
----
 
 ## 5. Train them before you go.
 
@@ -224,7 +213,6 @@ You'll discover even more things you would otherwise forget to pass on.
 
 -->
 
----
 
 ## 6. When you leave, leave.
 
@@ -240,7 +228,6 @@ since people are used to looking to you for answers.
 
 -->
 
----
 
 ## 7. Have some fun before you go.
 
@@ -255,7 +242,6 @@ take that back burner project you've been dreaming about and give it a shot.
 
 -->
 
----
 
 ## 8. Reflect on what you learned.
 
@@ -273,7 +259,6 @@ obsessing over only-ifs and might-have-beens won't help anyone.
 
 -->
 
----
 
 ## 9. Remember the good things too.
 
@@ -292,7 +277,6 @@ even if you're Canadian.
 
 -->
 
----
 
 ## 10. Do something next.
 
@@ -321,7 +305,6 @@ I keep thinking I have to innovate.
 
 -->
 
----
 
 ## Inspiration
 
@@ -345,7 +328,6 @@ I do occasionally pick up something new…
 
 -->
 
----
 
 ## Git
 
@@ -359,7 +341,6 @@ I do occasionally pick up something new…
 
 -->
 
----
 
 ## Variations
 
@@ -384,7 +365,6 @@ that I was able to give myself permission to work full time on something that wa
 
 -->
 
----
 
 ## Inspiration
 
@@ -425,7 +405,6 @@ you have to do something <em>new</em>.
 
 -->
 
----
 
 ## It's OK…
 
@@ -448,7 +427,6 @@ and it makes the world a slightly better place.
 
 -->
 
----
 
 ## A New Beginning
 
@@ -472,7 +450,6 @@ recording yourself in groups of three…
 
 -->
 
----
 
 ## Inspiration
 
@@ -503,7 +480,6 @@ but what we teach them about how to teach and learn together.
 
 -->
 
----
 
 ## More Inspiration
 
@@ -525,7 +501,6 @@ or using a condom or keeping your shots up to date—can help you protect yourse
 
 -->
 
----
 
 ## More Inspiration
 
@@ -552,7 +527,6 @@ and that's worked out OK, hasn't it?
 
 -->
 
----
 
 ## You've Been There
 
@@ -566,7 +540,6 @@ and that's worked out OK, hasn't it?
 
 -->
 
----
 
 ## Apple Pie
 
@@ -597,7 +570,6 @@ you need to be able to hold everyone accountable for harassment and discriminati
 
 -->
 
----
 
 ## What Really Matters
 
@@ -629,7 +601,6 @@ and no change for the better ever happened by itself.
 
 -->
 
----
 
 ## The Fight We're In
 
@@ -651,7 +622,6 @@ whether or not someone uses version control will be the least of our problems.
 
 -->
 
----
 
 ## You Need a Kitten
 
@@ -666,7 +636,6 @@ so here's another kitten.
 
 -->
 
----
 
 ## Recommended Reading
 
@@ -676,7 +645,6 @@ Bauer et al: "An Introduction to Implementation Science for the Non-Specialist."
 
 Borrego &amp; Henderson: "Increasing the Use of Evidence-Based Teaching in STEM Higher Education: A Comparison of Eight Change Strategies." 10.1002/jee.20040, 2014.
 
----
 
 <br>
 <br>
@@ -717,7 +685,6 @@ Thank you all for listening.
 
 -->
 
----
 
 ## Thank You
 
@@ -728,7 +695,6 @@ Thank you all for listening.
   <p><a href="http://third-bit.com/talks/late-night/">http://third-bit.com/talks/late-night/</a></p>
 </div>
 
----
 
 ## Reading
 

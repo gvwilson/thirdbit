@@ -13,7 +13,6 @@ date: "2023-05-05"
 
 <img src="/files/talks/ddj.png" alt="Dr Dobb's Journal" class="center">
 
----
 
 ## Early 2000s
 
@@ -35,7 +34,6 @@ date: "2023-05-05"
   <a href="http://aosabook.org/en/#500lines"><img src="/files/talks/500-lines.png" alt="500 Lines" width="18%"></a>
 </div>
 
----
 
 ## Countervailing Currents
 
@@ -47,7 +45,6 @@ date: "2023-05-05"
   <img src="/files/talks/making-software.jpg" alt="Making Software" width="25%" class="center">
 </a>
 
----
 
 ## Short and Sweet
 
@@ -58,7 +55,6 @@ date: "2023-05-05"
 
 <img src="./nwit.png" alt="It Will Never Work in Theory" width="60%" class="center">
 
----
 
 ## What Impact Has This Had?
 
@@ -70,7 +66,6 @@ date: "2023-05-05"
 
 <img src="/files/talks/blind-leading-blind.png" alt="The Blind Leading the Blind" width="60%" class="center">
 
----
 
 ## Which Is a Shame
 
@@ -84,7 +79,6 @@ date: "2023-05-05"
 -   [No significant difference between test-driven and test-after development](http://people.brunel.ac.uk/~csstmms/FucciEtAl_ESEM2016.pdf)
     -   But there *is* a difference between coarse-grained and fine-grained coding
 
----
 
 ## A Window of Opportunity
 
@@ -96,7 +90,6 @@ date: "2023-05-05"
 
 -   *Teach empirical software engineering in disguise*
 
----
 
 ## More Specifically
 
@@ -121,7 +114,6 @@ date: "2023-05-05"
   <div class="col-3"></div>
 </div>
 
----
 
 ## For Example
 
@@ -134,7 +126,6 @@ date: "2023-05-05"
 
 -   And is *culturally defensible*
 
----
 
 ## This Is Also Software Engineering
 
@@ -147,7 +138,6 @@ date: "2023-05-05"
 > 2. Compare and contrast your arguments with those made about
 >    the under-representation of women in computing.
 
----
 
 ## Practicalities
 
@@ -165,7 +155,6 @@ date: "2023-05-05"
 
 </div>
 
----
 
 ## The Way Forward
 
@@ -177,7 +166,6 @@ date: "2023-05-05"
 
 -   Preferably recapitulate interesting published results
 
----
 
 ## Prerequisites
 
@@ -187,7 +175,6 @@ date: "2023-05-05"
 
 -   …and vaguely remember what standard deviation means
 
----
 
 ## Publishing
 
@@ -203,7 +190,6 @@ date: "2023-05-05"
 
     -   I'm fond of [Books for Africa](https://www.booksforafrica.org/)
 
----
 
 ## Thank You
 

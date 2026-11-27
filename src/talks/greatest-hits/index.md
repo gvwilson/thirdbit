@@ -11,7 +11,6 @@ date: "2024-11-01"
 -   British lost 1512 sailors to enemy action…
 -   …and almost 100,000 to scurvy
 
----
 
 ## Irony
 
@@ -44,7 +43,6 @@ date: "2024-11-01"
 -   Those given oranges survived
 -   Admiralty ignored the result until 1794
 
----
 
 ## It Took a While
 
@@ -54,7 +52,6 @@ date: "2024-11-01"
 -   Found that smoking causes lung cancer…
 -   …and that many people would rather fail than change
 
----
 
 ## Is Software Engineering?
 
@@ -63,7 +60,6 @@ date: "2024-11-01"
 -   "The use of the scientific method to design novel things"
 -   So… no
 
----
 
 ## Chickens and Eggs
 
@@ -73,7 +69,6 @@ date: "2024-11-01"
 -   But students aren't taught methods or results in school
 -   And we're all too busy to learn them later
 
----
 
 ## We Can Do Better
 
@@ -84,7 +79,6 @@ date: "2024-11-01"
 
 <img src="./icse-2023.png" alt="ICSE 2023" width="80%" class="center">
 
----
 
 ## Are Some Languages Better?
 
@@ -96,7 +90,6 @@ date: "2024-11-01"
     -   Randomo: syntax "designed" by rolling D&D dice
 -   Perl is as hard for novices to learn as a language with a randomly-designed syntax
 
----
 
 ## Are Some Languages Better?
 
@@ -107,7 +100,6 @@ date: "2024-11-01"
 -   Ruby and Python are significantly easier
 -   <a href="https://quorumlanguage.com/">Quorum</a> is easier still
 
----
 
 ## Productivity
 
@@ -116,7 +108,6 @@ date: "2024-11-01"
 
 <img src="/files/talks/productivity.svg" class="center">
 
----
 
 ## Productivity
 
@@ -127,7 +118,6 @@ date: "2024-11-01"
 -   But comparing best and worst exaggerates differences
 -   90th percentile vs. 50th gives 3.7X
 
----
 
 ## Test-Driven Development
 
@@ -142,7 +132,6 @@ date: "2024-11-01"
 > studies…the evidence is equally split for and against a
 > positive effect.
 
----
 
 ## Test-Driven Development
 
@@ -154,7 +143,6 @@ date: "2024-11-01"
 
 > I practice TDD…and it works great. We don't need to prove that it works anymore.
 
----
 
 ## Nobody Knows Anything
 
@@ -166,7 +154,6 @@ date: "2024-11-01"
 -   Weak correlation with observations
 -   Educator experience had only weak impact on results
 
----
 
 ## Nobody Knows Anything
 
@@ -182,7 +169,6 @@ The three that take the most time to fix are:
 -   Using `==` instead of `.equals` to compare strings
 -   Ignoring the return value from a non-void method
 
----
 
 ## A Caution
 
@@ -193,7 +179,6 @@ The three that take the most time to fix are:
 -   They *don't* want assessments of individual performance
     -   Because they're afraid such measures will be weaponized
 
----
 
 ## Coding in the Dark
 
@@ -205,7 +190,6 @@ The three that take the most time to fix are:
 -   "Code writers navigated this by divesting from their own learning and from the invisible work of knowledge transfer"
 -   "[They] frequently expressed a poignant loneliness, even in highly resourced teams"
 
----
 
 ## Open Source
 
@@ -217,7 +201,6 @@ The three that take the most time to fix are:
     1.  How easy it is to find a task to start with
 -   Other work has also identified "how warmly first contribution was received"
 
----
 
 ## There Is No "Geek Gene"
 
@@ -228,7 +211,6 @@ The three that take the most time to fix are:
 -   But CS faculty are more likely to see distributions as bimodal if they think they're from a CS class
 -   Even *more* likely if they believe some students are innately predisposed to do well in CS
 
----
 
 ## Code Metrics
 
@@ -240,7 +222,6 @@ The three that take the most time to fix are:
     -   <a href="./bibliography/#ElEmam2001">ElEmam2001</a>: "Confounding Effects of Class Size on the Validity of Object-Oriented Metrics"
     -   <a href="./bibliography/#Herraiz2010">Herraiz2010</a>: "Beyond Lines of Code: Do We Need More Complexity Metrics?"
 
----
 
 ## Test Flakiness
 
@@ -248,7 +229,6 @@ The three that take the most time to fix are:
 
 <img src="costa2022-table6.png" class="center">
 
----
 
 ## Who Fixes What?
 
@@ -264,7 +244,6 @@ The three that take the most time to fix are:
   </div>
 </div>
 
----
 
 ## Language Features
 
@@ -278,7 +257,6 @@ The three that take the most time to fix are:
 
 -   Nobody knows anything…
 
----
 
 ## Miscellaneous
 
@@ -293,7 +271,6 @@ The three that take the most time to fix are:
     -   Thirty years later, "only" 12-20% still crash
     -   [*The Fuzzing Book*](https://www.fuzzingbook.org/)
 
----
 
 ## Miscellaneous
 
@@ -309,7 +286,6 @@ The three that take the most time to fix are:
         we show that bloat accounts for up to 80% of machine learning container sizes,
 	increasing container provisioning times by up to 370% and exacerbating vulnerabilities by up to 99%."
 
----
 
 ## What Hasn't Worked?
 
@@ -325,7 +301,6 @@ The three that take the most time to fix are:
   <a href="https://neverworkintheory.org/"><strong>https://neverworkintheory.org/</strong></a>
 </div>
 
----
 
 ## What Might?
 
@@ -337,7 +312,6 @@ The three that take the most time to fix are:
 -   Then replicate a few simple results
 -   At this point, students will be able to understand and assess the claims
 
----
 
 ## When We're Done
 
@@ -352,7 +326,6 @@ The three that take the most time to fix are:
     -   So they *understand* it
     -   So they *value* it
 
----
 
 ## Conclusions
 
@@ -361,7 +334,6 @@ The three that take the most time to fix are:
 -   The world needs more of this
 -   What are you waiting for?
 
----
 
 ## Thank You
 

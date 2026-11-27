@@ -9,7 +9,6 @@ date: "2026-09-30"
 -   Supervised over 200 undergraduate interns
 -   Hired or helped hire that many again while at various companies
 
----
 
 ## Why Shouldn't You Listen to Me?
 
@@ -17,7 +16,6 @@ date: "2026-09-30"
 -   You're probably not a middle-aged straight white guy
 -   You're probably not applying for the same jobs I would
 
----
 
 ## The Pipeline (Fall 2024 Edition)
 
@@ -32,7 +30,6 @@ date: "2026-09-30"
 | Coding Interview | 8 |
 | Offers | 4 |
 
----
 
 ## Before We Talk to You
 
@@ -43,7 +40,6 @@ date: "2026-09-30"
 -   Tell me your GPA
     -   I prefer B-B-B-B to A-C-A-C
 
----
 
 ## Screening
 
@@ -51,7 +47,6 @@ date: "2026-09-30"
 -   If they find out you have misrepresented yourself, the conversation is over
 -   Second screen is 30 minutes with me
 
----
 
 ## My Script
 
@@ -64,7 +59,6 @@ date: "2026-09-30"
 | Our company | 5:00 |
 | Your questions | 5:00 |
 
----
 
 ## What I'm Looking For
 
@@ -76,7 +70,6 @@ date: "2026-09-30"
 -   Do you have interesting questions?
     -   I.e., have you looked at my company's website?
 
----
 
 ## Behavioral Questions
 
@@ -85,7 +78,6 @@ date: "2026-09-30"
     -   Situation to Action to Result in two minutes or less
 -   Own your part: "I" not "we"
 
----
 
 ## Coding Interview
 
@@ -97,7 +89,6 @@ date: "2026-09-30"
 -   How well do you use your tools?
     -   3.5 minutes vs. 28 minutes
 
----
 
 ## What About AI?
 
@@ -108,14 +99,12 @@ date: "2026-09-30"
     -   Pasting answers you don't understand is the same as lying on your resume
 -   Use it to practice
 
----
 
 ## The Offer Process
 
 -   Internships usually aren't negotiable
 -   But please negotiate for real jobs
 
----
 
 ## How to Improve Your Chances
 
@@ -127,7 +116,6 @@ date: "2026-09-30"
     -   Hosted and interactive is better
 -   Be kind
 
----
 
 ## How to Improve Your Chances
 
@@ -141,7 +129,6 @@ date: "2026-09-30"
 -   Learn (about) the other 90% of the business
 -   Be kind
 
----
 
 ## When You Don't Know the Answer
 
@@ -151,7 +138,6 @@ date: "2026-09-30"
 -   Show how you'd find out, don't just promise you will
 -   The goal isn't to know everything: it's to show how you think when you don't
 
----
 
 ## After the Interview
 
@@ -160,7 +146,6 @@ date: "2026-09-30"
 -   Debrief while it's fresh: what went well, what to practice
 -   A "no" is data: ask for one thing you can improve
 
----
 
 ## Thank You, and Good Luck
 

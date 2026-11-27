@@ -10,7 +10,7 @@ date: "2025-07-20"
 -   I've made mistakes so you don't have to
 
 
---
+. . .
 
 -   Lectured to the wrong class (once)
 -   Fallen off stage while lecturing (twice)
@@ -22,7 +22,6 @@ date: "2025-07-20"
 </div>
 
 
----
 
 ## Who Are You Speaking To?
 
@@ -30,7 +29,7 @@ date: "2025-07-20"
 -   Otherwise you'll wind up speaking to yourself
 
 
---
+. . .
 
 > **Organizational Change for Open Science**
 >
@@ -43,7 +42,6 @@ date: "2025-07-20"
 > -   Sabina doesn't mind public speaking,
 >     but finds face-to-face conflict very stressful.
 
----
 
 ## What Does Your Talk Change?
 
@@ -52,7 +50,7 @@ date: "2025-07-20"
     -   Work backward from the latter to the former
 
 
---
+. . .
 
 > **Organizational Change for Open Science**
 >
@@ -62,7 +60,6 @@ date: "2025-07-20"
 > and how to achieve them.
 
 
----
 
 ## What Story Should You Tell?
 
@@ -74,18 +71,16 @@ date: "2025-07-20"
 5.  A catalog of curiosities
 
 
---
+. . .
 
 > Which of the five patterns above does this talk follow?
 
----
 
 ## Is It a Story?
 
 -   "And then" is weak
 -   "But" and "therefore" are strong
 
----
 
 ## What Are You Going to Ask?
 
@@ -99,7 +94,7 @@ date: "2025-07-20"
     -   Helps you trim unneeded material
 
 
---
+. . .
 
 > 1.  How often have you sat through a talk
 >     where everyone in the audience
@@ -107,7 +102,6 @@ date: "2025-07-20"
 > 2.  Did you notice when the speaker hit material
 >     that you *didn't* already know?
 
----
 
 ## How Do You Choose What To Say?
 
@@ -116,14 +110,13 @@ date: "2025-07-20"
 -   I'm very fond of *concept maps* as well
 
 
---
+. . .
 
 <div class="center">
   <img src="/sdxpy/test/concept_map.svg" alt="concept map of unit testing">
 </div>
 
 
----
 
 ## When Are You Done?
 
@@ -133,13 +126,12 @@ date: "2025-07-20"
 -   Get feedback from a friend
     -   Unless you're comfortable seeing/hearing yourself
 
---
+. . .
 
 > No lesson survives first contact with its audience.
 >
 > — Robert Wilson
 
----
 
 ## How Do You Deliver the Talk?
 
@@ -154,12 +146,11 @@ date: "2025-07-20"
 -   A glass of water can save your career (or your marriage)
 
 
---
+. . .
 
 > 1.  What two adjectives would people who know you well use to describe you?
 > 2.  How can you use these on stage?
 
----
 
 ## What *Shouldn't* You Do?
 
@@ -171,7 +162,6 @@ date: "2025-07-20"
 6.  Lose track of time
 7.  Lose control of your audience
 
----
 
 ## How Do You Fail Gracefully?
 
@@ -182,18 +172,17 @@ date: "2025-07-20"
 -   "That guy"
 
 
---
+. . .
 
 -   Show up early to test things
 -   Give the next speaker time and space to do this
 
 
---
+. . .
 
 > 1.  How do you handle someone who really wishes he was giving the talk instead of you?
 > 2.  What do you do if your demo just doesn't work?
 
----
 
 ## Where Do You Start?
 
@@ -204,7 +193,6 @@ date: "2025-07-20"
     -   Follow up with questions to specific people
     -   Specifically, those who are still talking
 
----
 
 ## How Do You Finish?
 
@@ -213,11 +201,10 @@ date: "2025-07-20"
 -   A memorable story (poignant, funny, or angry)
 
 
---
+. . .
 
 -   Plan to end a few minutes early
 
----
 
 ## What Tools Can You Use?
 
@@ -225,27 +212,26 @@ date: "2025-07-20"
     -   You are probably not the first person to talk about this
 
 
---
+. . .
 
 -   Accessibility auditing tools
     -   Everything that helps people with challenges
         helps everyone else
 
 
---
+. . .
 
 -   Record yourself
     -   If athletes and musicians can do it, so can you
     -   The discomfort fades…eventually
 
 
---
+. . .
 
 -   Use genAI to review, *not* to create
     -   Good at spotting contradictions and omissions
     -   Which inevitably creep in as you revise
 
----
 
 <div align="center">
   <h2>Thank You</h2>

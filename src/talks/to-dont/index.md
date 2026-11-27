@@ -19,12 +19,11 @@ date: "2025-11-15"
     -   Because I am really tired of living in
         <a href="https://en.wikipedia.org/wiki/Two_Solitudes_(Canadian_society)">two solitudes</a>
 
---
+. . .
 
 > Software engineering research has had as much impact on programmers
 > as astronomy has had on stars.
 
----
 
 ## Who Am I?
 
@@ -41,7 +40,6 @@ date: "2025-11-15"
 
 -   Fellow of the [Python Software Foundation](https://www.python.org/psf/)
 
----
 
 ## How This Started
 
@@ -68,7 +66,6 @@ date: "2025-11-15"
   </div>
 </div>
 
----
 
 ## Getting Attention
 
@@ -85,11 +82,10 @@ date: "2025-11-15"
 
     -   <a href="https://quorumlanguage.com/">Quorum</a> is easier still
 
---
+. . .
 
 > It is not enough to be right: you must also be *heard*.
 
----
 
 ## Test-Driven Development
 
@@ -103,13 +99,12 @@ date: "2025-11-15"
 
     -   Are we giving credit for improvement to the wrong cause?
 
---
+. . .
 
 > I practice TDD…and it works great. We don't need to prove that it works anymore.
 >
 > — posted by someone who sells TDD training
 
----
 
 ## Do 10X Programmers Exist?
 
@@ -122,7 +117,6 @@ date: "2025-11-15"
   <img src="/files/talks/productivity.svg">
 </div>
 
----
 
 ## Do 10X Programmers Exist?
 
@@ -138,7 +132,6 @@ date: "2025-11-15"
 
 -   Which is consistent with productivity variation in other white collar professions
 
----
 
 ## So Why *Is* This Cool?
 
@@ -150,13 +143,12 @@ date: "2025-11-15"
 
     -   Which becomes quite irritating when you know better
 
---
+. . .
 
 -   But mostly because *it gets practitioners' attention*
 
     -   The projects I cited in "Who Am I?" were a great way to make new friends
 
----
 
 ## Establish a Base Case
 
@@ -168,7 +160,7 @@ date: "2025-11-15"
 
     -   So strongly that if you find no effect we will believe your methodology is flawed
 
---
+. . .
 
 -   So have several researchers design and critique a calibration study
 
@@ -178,7 +170,6 @@ date: "2025-11-15"
 
     -   Then apply the method to other problems
 
----
 
 ## Variable Roles
 
@@ -196,7 +187,6 @@ date: "2025-11-15"
 -   As with the version control study,
     the real goal is an agreed-on methodology
 
----
 
 ## A WYSIWYG Notebook
 
@@ -217,11 +207,10 @@ date: "2025-11-15"
 
     -   Create tables, draw diagrams, and be taken seriously
 
---
+. . .
 
 > It's OK to be usable.
 
----
 
 ## `diff` Considered Harmful
 
@@ -240,7 +229,6 @@ date: "2025-11-15"
   <img src="/files/2021/punchcard.jpg" alt="a punchcard" width="300px">
 </div>
 
----
 
 ## Evolution Over Time
 
@@ -260,7 +248,6 @@ date: "2025-11-15"
 
 -   Do programmers find them useful, and if so, how can we tell?
 
----
 
 ## Do We Use What We Teach?
 
@@ -274,13 +261,12 @@ date: "2025-11-15"
 
     -   I have never used dynamic programming in a 40-year career
 
---
+. . .
 
 -   Note: [Denny2019](https://dl.acm.org/doi/10.1145/3291279.3339402) found no overlap
     between the things CS education researchers study
     and the things CS educators want to know
 
----
 
 ## Validity of Popular Claims
 
@@ -294,12 +280,11 @@ date: "2025-11-15"
 
 -   And check that against the literature to see which are currently considered true
 
---
+. . .
 
 > Programmers know as much about software engineering research
 > as stars know about astronomers.
 
----
 
 ## Calibrated Code Review
 
@@ -317,7 +302,6 @@ date: "2025-11-15"
 
 -   Does this help them use genAI coding assistants more effectively?
 
----
 
 ## Speaking of Which…
 
@@ -329,7 +313,7 @@ date: "2025-11-15"
 
     -   Less than 10% of undergraduates routinely use a breakpointing debugger
 
---
+. . .
 
 -   (How) can we teach debugging?
 
@@ -337,7 +321,6 @@ date: "2025-11-15"
 
 -   *How can we tell if it's making a difference?*
 
----
 
 ## What We Don't Teach
 
@@ -353,7 +336,6 @@ date: "2025-11-15"
 
     -   How does the answer vary by country and by the nature of the institution?
 
----
 
 ## Understanding Ethics
 
@@ -370,11 +352,10 @@ date: "2025-11-15"
 > but it will allow drunk drivers to avoid them as well.
 > Should you add it?
 
---
+. . .
 
 -   Prediction: professionals will do no better than students
 
----
 
 ## What Ties These Together
 
@@ -391,13 +372,12 @@ date: "2025-11-15"
   </div>
 </div>
 
---
+. . .
 
 -   And then we need undergrad courses that teach these methods and results
 
 -   But that's [another talk](/talks/sdgc/)
 
----
 
 ## My Real Purpose
 
@@ -415,7 +395,6 @@ date: "2025-11-15"
   <img src="/files/talks/wikipedian_protester.png" alt="Wikipedian Protestor" width="400px">
 </div>
 
----
 
 ## Thank You, and Good Luck
 
@@ -434,7 +413,6 @@ date: "2025-11-15"
   <p><em>start where you are &middot; use what you have &middot; help who you can</em></p>
 </div>
 
----
 
 ## Abstract
 

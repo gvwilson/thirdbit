@@ -14,7 +14,6 @@ date: "2024-09-24"
   <img src="/files/talks/aosa2.png" alt="AOSA vol 2 cover">
 </div>
 
----
 
 ## The Most Important Thing
 
@@ -24,7 +23,6 @@ date: "2024-09-24"
 -   But courses where students analyze and critique others' programs are rare
 -   So no, you haven't missed something obvious
 
----
 
 ## 1. Design after the fact
 
@@ -34,7 +32,6 @@ date: "2024-09-24"
 -   Challenge and response
     -   Can only understand why it does what it does by understanding the problem it was designed to solve
 
----
       
 ## 1. Design after the fact
 
@@ -44,7 +41,6 @@ date: "2024-09-24"
 -   These do to code what tidying steps in a data pipeline do to data (<a href="#Wickham2017">Wickham2017</a>):
     move it toward well-understood forms (<a href="#Kerievsky2004">Kerievsky2004</a>)
 
----
 
 ## 2. Design for cognitive capacity
 
@@ -52,7 +48,6 @@ date: "2024-09-24"
 -   You can manage 7±2 things at a time (<a href="#Miller1956">Miller1956</a>)
 -   So design software to keep *cognitive load* manageable
 
----
 
 ## 2. Design for cognitive capacity
 
@@ -62,7 +57,6 @@ date: "2024-09-24"
 -   Pipes with strict left-to-right reading order are easier to understand than nested function calls
 -   *Build frameworks that encourage this*
 
----
 
 ## Aside
 
@@ -71,7 +65,6 @@ date: "2024-09-24"
 -   Newcomers need help building a *mental model* of the code and problem
 -   And everyone needs the "why" that code alone doesn't capture
 
----
 
 ## 3. Design in coherent levels
 
@@ -88,7 +81,6 @@ def main():
     report(config, state)
 ```
 
----
 
 ## 3. Design in coherent levels
 
@@ -105,7 +97,6 @@ def main():
     report(config, state)
 ```
 
----
 
 ## 3. Design in coherent levels
 
@@ -122,7 +113,6 @@ def main():
     report(config, state)
 ```
 
----
 
 <h2>Levels</h2>
 
@@ -131,7 +121,6 @@ def main():
 -   Depth-first design is therefore a good strategy *if* you write the hard parts first
     -   Which most of us avoid
 
----
 
 ## 4. Design for evolution
 
@@ -142,7 +131,6 @@ def main():
     -   Realistically, should only require a small number of changes in limited, predictable places
 -   The switch to `stillEvolving` in the previous slide insulates `main` from lower-level changes
 
----
 
 ## 4. Design for evolution
 
@@ -154,7 +142,6 @@ def main():
     -   Polymorphic functions
     -   Explicit interfaces or traits
 
----
 
 ## 4. Design for evolution
 
@@ -163,7 +150,6 @@ def main():
     -   *Post-conditions* are what the function guarantees will be true when it completes
     -   Can be used to define and verify tests
 
----
 
 ## 4. Design for evolution
 
@@ -173,7 +159,6 @@ def main():
 -   Post-conditions can only be strengthened
     -   I.e., the function can only produce a subset of the earlier implementation's output
 
----
 
 ## 5. Group related information
 
@@ -192,7 +177,6 @@ def enclose(p0, p1, nearness):
     …
 ```
 
----
 
 ## 6. Use common patterns
 
@@ -204,7 +188,6 @@ def enclose(p0, p1, nearness):
     -   Nested loops over 2D array
     -   Filter-group-summarize
 
----
 
 ## 6. Use common patterns
 
@@ -218,7 +201,6 @@ for (i=0; i<a.width; i++) {
 }
 ```
 
----
 
 ## 6. Use common patterns
 
@@ -234,7 +216,6 @@ for (i=0; i<a.width; i++) {
 
 -   The eye (literally) doesn't see it
 
----
 
 ## 6. Use common patterns
 
@@ -246,7 +227,6 @@ a = cos(abs(a) - lemaitre(b_norm, a.transpose()))
 
 -   *Build frameworks that encourage this*
 
----
 
 ## 6. Use common patterns
 
@@ -257,7 +237,6 @@ a = cos(abs(a) - lemaitre(b_norm, a.transpose()))
   <div class="col-6 center"><img src="/files/2018/11/comprehension-02.svg" alt="Expert comprehension" width="80%"></div>
 </div>
 
----
 
 ## 6. Use common patterns
 
@@ -265,7 +244,6 @@ a = cos(abs(a) - lemaitre(b_norm, a.transpose()))
 
 <img src="/files/talks/design-patterns-ruby.jpg" alt="cover of 'Design Patterns in Ruby'" width="40%" class="center">
 
----
 
 ## 7. Design for delivery
 
@@ -276,7 +254,6 @@ a = cos(abs(a) - lemaitre(b_norm, a.transpose()))
 -   Investment in automation pays off many times over
     -   *If* you design things so that they can be automated
 
----
 
 ## 7. Design for delivery
 
@@ -286,7 +263,6 @@ a = cos(abs(a) - lemaitre(b_norm, a.transpose()))
     -   Many conflicting options for JavaScript
 -   Organize code and files the way your build system expects
 
----
 
 ## 7. Design for delivery
 
@@ -296,7 +272,6 @@ a = cos(abs(a) - lemaitre(b_norm, a.transpose()))
     -   …but only if the messages are helpful
 -   And follow the rest of <a href="#Taschuk2017">Taschuk2017</a>
 
----
       
 ## 8. Design for testability
 
@@ -305,7 +280,6 @@ a = cos(abs(a) - lemaitre(b_norm, a.transpose()))
     -   But we need testable pieces in order to create tests economically
     -   Brings us back to pre-and-post rather than how
 
----
       
 ## 8. Design for testability
 
@@ -315,7 +289,6 @@ a = cos(abs(a) - lemaitre(b_norm, a.transpose()))
 -   How easy is it to figure out what "right" is?
 -   How easy is it to delete the feature?
 
----
 
 <h2>Test-Driven Development</h2>
 
@@ -325,7 +298,6 @@ a = cos(abs(a) - lemaitre(b_norm, a.transpose()))
     (<a href="#Fucci2016">Fucci2016</a>)
 -   But alternating rapidly between testing and coding seems to
 
----
 
 ## 9. Design as if code was data
 
@@ -335,7 +307,6 @@ a = cos(abs(a) - lemaitre(b_norm, a.transpose()))
     -   Specially-formatted comments as embedded documentation
 -   But wait…
 
----
 
 ## 9. Design as if code was data
 
@@ -348,7 +319,6 @@ a = cos(abs(a) - lemaitre(b_norm, a.transpose()))
 -   Lazy evaluation in R
 -   Decorators in Python
 
----
 
 ## 9. Design as if code was data
 
@@ -363,7 +333,6 @@ def count_positive(array):
     return number
 ```
 
----
 
 ## 9. Design as if code was data
 
@@ -383,14 +352,12 @@ def is_positive(value):                             ##
 count_interesting(array, is_positive)               ##
 ```
 
----
 
 ## The Audience Matters
 
 -   But see the discussion earlier of comprehension curves
 -   What is powerful in the hands of experts is spooky action-at-a-distance for novices
 
----
 
 ## 10. Design graphically
 
@@ -398,7 +365,6 @@ count_interesting(array, is_positive)               ##
 -   But almost all draw pictures to help them design (<a href="#Cherubini2007">Cherubini2007</a>)
 -   Blueprints versus brainstorming
 
----
 
 ## 10. Design graphically
 
@@ -406,7 +372,6 @@ count_interesting(array, is_positive)               ##
 
 <img src="flowchart.svg" alt=" complaint flowchart" width="30%" class="center">
 
----
 
 ## 10. Design graphically
 
@@ -414,7 +379,6 @@ count_interesting(array, is_positive)               ##
 
 <img src="architecture-diagram.png" alt="Architecture diagram" width="60%" class="center">
 
----
 
 ## 10. Design graphically
 
@@ -422,7 +386,6 @@ count_interesting(array, is_positive)               ##
 
 <img src="er-diagram.png" alt="Entity-relationship diagram" width="80%" class="center">
 
----
 
 ## 10. Design graphically
 
@@ -430,7 +393,6 @@ count_interesting(array, is_positive)               ##
 
 <img src="use-case-map.png" alt="Use case map" width="70%" class="center">
 
----
 
 ## 11. Design with everyone in mind
 
@@ -441,7 +403,6 @@ count_interesting(array, is_positive)               ##
     -   Systems that email attachments train people to be vulnerable to phishing attacks
     -   Most social media isn't designed with abusive ex-partners in mind…
 
----
 
 ## 11. Design with everyone in mind
 
@@ -450,7 +411,6 @@ count_interesting(array, is_positive)               ##
     -   Or tape popsicle sticks to your fingers to simulate severe arthritis
 -   More important as the population ages (<a href="#Johnson2017">Johnson2017</a>)
 
----
 
 ## 12. Design for contribution
 
@@ -458,7 +418,6 @@ count_interesting(array, is_positive)               ##
     (<a href="#Gompers2018">Gompers2018</a>,<a href="#Gomez2019">Gomez2019</a>)
 -   But you should do it because *it's the right thing to do*
 
----
 
 ## 12. Design for contribution
 
@@ -467,7 +426,6 @@ count_interesting(array, is_positive)               ##
 -   Plugin architectures make small additions more approachable
 -   Discoverable designs do too (<a href="#Sholler2019">Sholler2019</a>)
 
----
 
 ## Conclusion
 
@@ -478,7 +436,6 @@ count_interesting(array, is_positive)               ##
 
 -   I believe we can make bicycles too
 
----
 
 <div class="center">
   <h2>Thank You</h2>
@@ -488,7 +445,6 @@ count_interesting(array, is_positive)               ##
   <p><a href="http://third-bit.com/talks/sd4ds/">http://third-bit.com/talks/sd4ds/</a></p>
 </div>
 
----
 
 <!--# class=bibliography -->
 
@@ -536,7 +492,6 @@ Martin Fowler:
 Addison-Wesley Professional, 2018, 978-0134757599.
 </p>
 
----
 
 <!--# class=bibliography -->
 
@@ -585,7 +540,6 @@ Joshua Kerievsky:
 Addison-Wesley Professional, 2004, 978-0321213358.
 </p>
 
----
 
 <!--# class=bibliography -->
 
@@ -639,7 +593,6 @@ Dan Sholler, Igor Steinmacher, Denae Ford, Mara Averick, Mike Hoye, and Greg Wil
 <em>PLOS Computational Biology</em>, 15(9), 2019, <a class="doi" href="https://doi.org/10.1371/journal.pcbi.1007296">10.1371/journal.pcbi.1007296</a>.
 </p>
 
----
 
 <!--# class=bibliography -->
 

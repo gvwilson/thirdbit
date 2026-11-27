@@ -16,7 +16,6 @@ date: "2024-10-03"
   </p>
 </div>
 
----
 
 <!--# class=aside -->
 
@@ -30,7 +29,6 @@ date: "2024-10-03"
 -   *Please see the bibliographies of the cited works for pointers to the original material,
     and please accept my apologies in advance for over-simplifications.*
 
----
 
 ## Starting Point
 
@@ -44,7 +42,6 @@ date: "2024-10-03"
   <img src="./frank-wang-PndRZBtlSCE-unsplash.jpg" width="50%" alt="Photo by Frank Wang https://unsplash.com/photos/PndRZBtlSCE">
 </div>
 
----
 
 ## Twelve Rules
 
@@ -65,7 +62,6 @@ From [[Wi22a](https://doi.org/10.1371/journal.pcbi.1009809)]
   <li>Design for contribution</li>
 </ol>
 
----
 
 ## "But What Do They <em>Mean</em>?"
 
@@ -78,7 +74,6 @@ From [[Wi22a](https://doi.org/10.1371/journal.pcbi.1009809)]
 -   "Plan for reasonable future changes" is unhelpful if you haven't seen how code evolves over time
 -   Top-down instruction (almost) never works because novices don't know what the generalizations are generalizing *from*
 
----
 
 ## The PETE Pedagogical Pattern
 
@@ -95,7 +90,6 @@ From [[Wi19a](#Wi19a)]
   <li>And on understanding what the audience is ready for at each stage</li>
 </ul>
 
----
 
 ## Learner Personas
 
@@ -113,7 +107,6 @@ From [[Wi19a](#Wi19a)]
     but frustrated that books about the latter are so abstract
     and use examples that their students can't relate to.
 
----
 
 ## Learner Personas
 
@@ -125,7 +118,6 @@ From [[Wi19a](#Wi19a)]
 
 -   This material will give **Yim** starting points for a wide variety of course assignments.
 
----
 
 ## Prerequisites
 
@@ -137,7 +129,6 @@ From [[Wi19a](#Wi19a)]
 -     Know what a tree is and how to process one recursively.
       (This is the most complicated data structure and algorithm we *don't* explain.)
 
----
 
 ## Inspirations
 
@@ -168,7 +159,6 @@ From [[Wi19a](#Wi19a)]
   </div>
 </div>
 
----
 
 ## Choosing Examples
 
@@ -178,7 +168,6 @@ From [[Wi19a](#Wi19a)]
 -   The applications ranged from 3D modeling to OCR to a scheduling system for assembly lines
     -   …most of which will be new to most readers
 
----
 
 ## Choosing Examples
 
@@ -188,7 +177,6 @@ From [[Wi19a](#Wi19a)]
     -   And if people realize their tools are just software,
     maybe they'll build more tools of their own
 
----
 
 ## Version 1: <a href="/sdxjs/">JavaScript</a>
 
@@ -222,7 +210,6 @@ From [[Wi19a](#Wi19a)]
   </div>
 </div>
 
----
 
 ## A Better Way to Think About It
 
@@ -239,7 +226,6 @@ From [[Wi19a](#Wi19a)]
 <tr><td>2</td><td>hashing</td></tr>
 </table>
 
----
 
 ## Bibliography
 
