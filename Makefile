@@ -4,14 +4,26 @@
 commands:
 	@grep -h -E '^##' ${MAKEFILE_LIST} | sed -e 's/## //g' | column -t -s ':'
 
-## site: rebuild site without running server
+## site: rebuild the site (Quarto + slides) and copy into docs/
 site:
 	python bin/reading-list.py reading.csv src/reading-list.md
-	ark build
+	cd src && quarto render
+	@$(MAKE) slides
+	@$(MAKE) publish
 
-## serve: build site and run server
+## slides: build the talk slide decks with pandoc
+slides:
+	python bin/build-slides.py
+
+## publish: copy the staging output into docs/ (preserving external HTML)
+publish:
+	@$(MAKE) sterile
+	@rsync -a _site/ docs/
+	@touch docs/.nojekyll
+
+## serve: build and serve locally
 serve:
-	ark serve
+	cd src && quarto preview
 
 ## categories: show categories
 categories:
@@ -74,11 +86,13 @@ clean:
 	@find . -name '*~' -exec rm {} \;
 	@find . -name '.DS_Store' -exec rm {} \;
 
-## sterile: clean up and erase generated site
+## sterile: erase the site's generated content in docs/ (keeps external HTML)
 sterile:
 	@make clean
-	@rm -r docs/20*
-	@rm -r docs/about docs/archive docs/atom.xml docs/blog
-	@rm -r docs/colophon docs/conduct docs/cv docs/fiction
-	@rm -r docs/ideas docs/index.html docs/license docs/projects
-	@rm -r docs/selected docs/talks
+	@rm -rf docs/20*
+	@rm -rf docs/about docs/aosa docs/archive docs/bib docs/blog
+	@rm -rf docs/colophon docs/conduct docs/cv docs/fiction
+	@rm -rf docs/ideas docs/license docs/packages docs/projects
+	@rm -rf docs/reading-list docs/references docs/sdx docs/shapers-and-bots
+	@rm -rf docs/talks docs/words
+	@rm -f docs/index.html docs/404.html docs/atom.xml
