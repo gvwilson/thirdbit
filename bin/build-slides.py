@@ -7,11 +7,12 @@ HTML page; this overwrites it with the slide deck, matching the two-step
 mccole build.
 """
 
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-SLIDES_CSS = "mccole/mccole-slides.css"
+SLIDES_CSS = "../../mccole/mccole-slides.css"
 
 
 def build(deck, out):
@@ -33,12 +34,19 @@ def build(deck, out):
     )
 
 
+def copy_css():
+    dst = Path("_site/mccole/mccole-slides.css")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy("src/mccole/mccole-slides.css", dst)
+
+
 def main():
     decks = sorted(Path("src/talks").glob("*/index.md"))
     for deck in decks:
         rel = deck.relative_to("src")            # talks/<slug>/index.md
         out = Path("_site") / rel.with_suffix(".html")
         build(deck, out)
+    copy_css()
     print(f"built {len(decks)} slide decks", file=sys.stderr)
 
 
