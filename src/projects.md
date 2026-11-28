@@ -9,6 +9,17 @@ please [get in touch][email].
 
 ## Tools
 
+Spex:
+:   The [Spex][spex] project (SQLite Packaged Executables)
+    expands on Fareed Sakaria's SQLite-As-Executable research
+    to create a new approach to package management
+    that radically simplifies software delivery, installation and legibility.
+    By starting from the position that the executable is also a database,
+    and can easily be investigated and extended with standard tools,
+    Spex proposes to improve the comprehensibility and security of the systems we use
+    by eliminating entire classes of complexity
+    and replacing the associated tools with tiny and easily understood SQL statements.
+
 Bram
 :   [Bram][bram] ("Bram runs agents mindfully") is a desktop app that embeds
     Claude Code and Codex in a GUI that provides structured, audited workflows.
@@ -108,6 +119,7 @@ Research Software Engineering Retrospective
 [jorma]: https://github.com/gvwilson/jorma
 [legible]: @root/2026/11/13/rationalizing-the-command-line/
 [sdxpy]: @root/sdxpy/
+[spex]: https://github.com/mhoye/spex-main
 [stardew]: https://www.stardewvalley.net/
 [tower-defense]: https://en.wikipedia.org/wiki/Tower_defense
 [unbreak]: @root/unbreak/
