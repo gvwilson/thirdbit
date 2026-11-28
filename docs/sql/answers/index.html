@@ -1,404 +1,383 @@
 <!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Answers to Practice Questions</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
 
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Answers to Practice Questions</title>
-<meta content="Introduction to SQL" name="description"/>
-<link href="../_static/favicon.ico" rel="icon" type="image/x-icon"/>
-<link href="../_static/pygments.css" rel="stylesheet" type="text/css"/>
-<link href="../_static/chota.css" rel="stylesheet" type="text/css"/>
-<link href="../_static/mccole.css" rel="stylesheet" type="text/css"/>
-<script data-domain="third-bit.com" defer="" src="https://plausible.io/js/plausible.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<nav aria-label="Site navigation" class="nav">
-<div class="nav-left">
-<a class="brand" href="../">SQL</a>
-<div class="dropdown">
-<button aria-controls="nav-lessons" aria-haspopup="true">Lessons</button>
-<ul class="dropdown-content" id="nav-lessons">
-<li><a href="../intro/">Introduction</a></li>
-<li><a href="../basic_select/">Basic Selection</a></li>
-<li><a href="../filter/">Filtering</a></li>
-<li><a href="../aggregate_group/">Aggregation and Grouping</a></li>
-<li><a href="../null/">Missing Data</a></li>
-<li><a href="../join/">Joins</a></li>
-<li><a href="../keys/">Keys</a></li>
-<li><a href="../subquery/">Subqueries</a></li>
-<li><a href="../modify/">Modifying Data</a></li>
-<li><a href="../conditional/">Conditionals</a></li>
-<li><a href="../advanced/">Advanced Topics</a></li>
-<li><a href="../practice/">Practice</a></li>
-</ul>
-</div>
-<div class="dropdown">
-<button aria-controls="nav-appendices" aria-haspopup="true">Appendices</button>
-<ul class="dropdown-content" id="nav-appendices">
-<li><a href="../license/">License</a></li>
-<li><a href="../conduct/">Code of Conduct</a></li>
-<li><a href="../contributing/">Contributing</a></li>
-<li><a href="../bibliography/">Bibliography</a></li>
-<li><a href="../glossary/">Glossary</a></li>
-<li><a class="active" href="../answers/">Answers</a></li>
-</ul>
-</div>
-<a href="https://github.com/gvwilson/sqlshort">Repository</a>
-</div>
-</nav>
-<main id="main-content">
-<h1>Answers to Practice Questions</h1>
-<h2>Using penguins.db</h2>
-<h3 id="show-all-penguins">1. Show all penguins</h3>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../basic_select/index.html">Basic Selection</a></li><li><a href="../filter/index.html">Filtering</a></li><li><a href="../aggregate_group/index.html">Aggregating and Grouping</a></li><li><a href="../null/index.html">Missing Data</a></li><li><a href="../join/index.html">Combining Tables</a></li><li><a href="../keys/index.html">Primary and Foreign Keys</a></li><li><a href="../subquery/index.html">Subqueries</a></li><li><a href="../modify/index.html">Modifying Data</a></li><li><a href="../conditional/index.html">Conditionals and Pattern Matching</a></li><li><a href="../advanced/index.html">Advanced Features</a></li><li><a href="../practice/index.html">Practice Questions</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li><li><a href="../answers/index.html">Answers to Practice Questions</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#using-penguins.db" id="toc-using-penguins.db"><span class="header-section-number">F.1</span> Using penguins.db</a></li>
+<li><a href="#using-survey.db" id="toc-using-survey.db"><span class="header-section-number">F.2</span> Using survey.db</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/sqlshort">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Answers to Practice Questions</h1>
+<h2 data-number="F.1" id="using-penguins.db"><span class="header-section-number">F.1</span> Using penguins.db</h2>
+<h3 data-number="F.1.1" id="show-all-penguins"><span class="header-section-number">F.1.1</span> 1. Show all penguins</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">penguins</span><span class="p">;</span>
-</code></pre></div>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> penguins;</span></code></pre></div>
 <p>The <code>*</code> shorthand selects every column; without an <code>order by</code> clause, rows may appear in any order.</p>
 </details>
-<h3 id="show-species-and-island">2. Show species and island</h3>
+<h3 data-number="F.1.2" id="show-species-and-island"><span class="header-section-number">F.1.2</span> 2. Show species and island</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">species</span><span class="p">,</span><span class="w"> </span><span class="n">island</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">penguins</span><span class="p">;</span>
-</code></pre></div>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> species, island <span class="kw">from</span> penguins;</span></code></pre></div>
 <p>Listing column names instead of <code>*</code> controls which columns appear and in what order.</p>
 </details>
-<h3 id="distinct-islands">3. Distinct islands</h3>
+<h3 data-number="F.1.3" id="distinct-islands"><span class="header-section-number">F.1.3</span> 3. Distinct islands</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">island</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">island</span><span class="p">;</span>
-</code></pre></div>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="kw">distinct</span> island</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">order</span> <span class="kw">by</span> island;</span></code></pre></div>
 <p><code>distinct</code> removes duplicate values so each island name appears exactly once.</p>
 </details>
-<h3 id="lightest-penguins-first">4. Lightest penguins first</h3>
+<h3 data-number="F.1.4" id="lightest-penguins-first"><span class="header-section-number">F.1.4</span> 4. Lightest penguins first</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">species</span><span class="p">,</span><span class="w"> </span><span class="n">island</span><span class="p">,</span><span class="w"> </span><span class="n">body_mass_g</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">body_mass_g</span>
-<span class="k">limit</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
-</code></pre></div>
-<p>SQLite sorts <code>null</code> values before any real number in ascending order,
-so the two penguins with unknown mass appear first.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> species, island, body_mass_g</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">order</span> <span class="kw">by</span> body_mass_g</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">limit</span> <span class="dv">10</span>;</span></code></pre></div>
+<p>SQLite sorts <code>null</code> values before any real number in ascending order, so the two penguins with unknown mass appear first.</p>
 </details>
-<h3 id="body-mass-in-kilograms">5. Body mass in kilograms</h3>
+<h3 data-number="F.1.5" id="body-mass-in-kilograms"><span class="header-section-number">F.1.5</span> 5. Body mass in kilograms</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">species</span><span class="p">,</span><span class="w"> </span><span class="n">sex</span><span class="p">,</span>
-<span class="w">    </span><span class="k">coalesce</span><span class="p">(</span><span class="n">body_mass_g</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000</span><span class="p">.</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s1">'unknown'</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">mass_kg</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span><span class="p">;</span>
-</code></pre></div>
-<p><code>coalesce</code> returns its first non-<code>null</code> argument,
-so when <code>body_mass_g</code> is <code>null</code> it falls through to the string <code>'unknown'</code>.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> species, sex,</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">coalesce</span>(body_mass_g <span class="op">/</span> <span class="fl">1000.0</span>, <span class="st">'unknown'</span>) <span class="kw">as</span> mass_kg</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins;</span></code></pre></div>
+<p><code>coalesce</code> returns its first non-<code>null</code> argument, so when <code>body_mass_g</code> is <code>null</code> it falls through to the string <code>'unknown'</code>.</p>
 </details>
-<h3 id="gentoo-penguins-only">6. Gentoo penguins only</h3>
+<h3 data-number="F.1.6" id="gentoo-penguins-only"><span class="header-section-number">F.1.6</span> 6. Gentoo penguins only</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">num_gentoo</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="k">where</span><span class="w"> </span><span class="n">species</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Gentoo'</span><span class="p">;</span>
-</code></pre></div>
-<p>The <code>where</code> clause filters rows before <code>count</code> sees them,
-so only Gentoo rows are counted.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">as</span> num_gentoo</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> species <span class="op">=</span> <span class="st">'Gentoo'</span>;</span></code></pre></div>
+<p>The <code>where</code> clause filters rows before <code>count</code> sees them, so only Gentoo rows are counted.</p>
 </details>
-<h3 id="long-flippers">7. Long flippers</h3>
+<h3 data-number="F.1.7" id="long-flippers"><span class="header-section-number">F.1.7</span> 7. Long flippers</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">species</span><span class="p">,</span><span class="w"> </span><span class="n">flipper_length_mm</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="k">where</span><span class="w"> </span><span class="n">flipper_length_mm</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">210</span><span class="p">;</span>
-</code></pre></div>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> species, flipper_length_mm</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> flipper_length_mm <span class="op">&gt;</span> <span class="dv">210</span>;</span></code></pre></div>
 <p>Rows where <code>flipper_length_mm</code> is <code>null</code> do not pass the <code>&gt;</code> test and are excluded automatically.</p>
 </details>
-<h3 id="heavy-penguins-on-biscoe">8. Heavy penguins on Biscoe</h3>
+<h3 data-number="F.1.8" id="heavy-penguins-on-biscoe"><span class="header-section-number">F.1.8</span> 8. Heavy penguins on Biscoe</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="o">*</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="k">where</span><span class="w"> </span><span class="n">island</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Biscoe'</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">body_mass_g</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">4000</span><span class="p">;</span>
-</code></pre></div>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="op">*</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> island <span class="op">=</span> <span class="st">'Biscoe'</span> <span class="kw">and</span> body_mass_g <span class="op">&gt;</span> <span class="dv">4000</span>;</span></code></pre></div>
 <p>Both conditions must be true for a row to appear.</p>
 </details>
-<h3 id="chinstrap-or-torgersen">9. Chinstrap or Torgersen</h3>
+<h3 data-number="F.1.9" id="chinstrap-or-torgersen"><span class="header-section-number">F.1.9</span> 9. Chinstrap or Torgersen</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">species</span><span class="p">,</span><span class="w"> </span><span class="n">island</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="k">where</span><span class="w"> </span><span class="n">species</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Chinstrap'</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">island</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Torgersen'</span><span class="p">;</span>
-</code></pre></div>
-<p><code>or</code> includes a row if either condition is true,
-so Adelie penguins on Torgersen and all Chinstrap penguins (on Dream) both appear.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="kw">distinct</span> species, island</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> species <span class="op">=</span> <span class="st">'Chinstrap'</span> <span class="kw">or</span> island <span class="op">=</span> <span class="st">'Torgersen'</span>;</span></code></pre></div>
+<p><code>or</code> includes a row if either condition is true, so Adelie penguins on Torgersen and all Chinstrap penguins (on Dream) both appear.</p>
 </details>
-<h3 id="summary-statistics">10. Summary statistics</h3>
+<h3 data-number="F.1.10" id="summary-statistics"><span class="header-section-number">F.1.10</span> 10. Summary statistics</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span>
-<span class="w">    </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">num_penguins</span><span class="p">,</span>
-<span class="w">    </span><span class="k">max</span><span class="p">(</span><span class="n">body_mass_g</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">max_mass_g</span><span class="p">,</span>
-<span class="w">    </span><span class="k">min</span><span class="p">(</span><span class="n">body_mass_g</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">min_mass_g</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span><span class="p">;</span>
-</code></pre></div>
-<p>All three aggregation functions operate over the same set of rows
-and collapse the table to a single result row.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb10"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">as</span> num_penguins,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">max</span>(body_mass_g) <span class="kw">as</span> max_mass_g,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">min</span>(body_mass_g) <span class="kw">as</span> min_mass_g</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins;</span></code></pre></div>
+<p>All three aggregation functions operate over the same set of rows and collapse the table to a single result row.</p>
 </details>
-<h3 id="average-mass-by-species">11. Average mass by species</h3>
+<h3 data-number="F.1.11" id="average-mass-by-species"><span class="header-section-number">F.1.11</span> 11. Average mass by species</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">species</span><span class="p">,</span><span class="w"> </span><span class="k">avg</span><span class="p">(</span><span class="n">body_mass_g</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">avg_mass_g</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">species</span>
-<span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">avg_mass_g</span><span class="w"> </span><span class="k">desc</span><span class="p">;</span>
-</code></pre></div>
-<p><code>group by</code> creates one bucket per species.
-<code>avg</code> is then applied within each bucket,
-and <code>desc</code> reverses the default ascending sort.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb11"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> species, <span class="fu">avg</span>(body_mass_g) <span class="kw">as</span> avg_mass_g</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">group</span> <span class="kw">by</span> species</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">order</span> <span class="kw">by</span> avg_mass_g <span class="kw">desc</span>;</span></code></pre></div>
+<p><code>group by</code> creates one bucket per species. <code>avg</code> is then applied within each bucket, and <code>desc</code> reverses the default ascending sort.</p>
 </details>
-<h3 id="islands-with-large-average-flippers">12. Islands with large average flippers</h3>
+<h3 data-number="F.1.12" id="islands-with-large-average-flippers"><span class="header-section-number">F.1.12</span> 12. Islands with large average flippers</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">island</span><span class="p">,</span><span class="w"> </span><span class="k">avg</span><span class="p">(</span><span class="n">flipper_length_mm</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">avg_flipper_mm</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">island</span>
-<span class="k">having</span><span class="w"> </span><span class="n">avg_flipper_mm</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">195</span><span class="p">;</span>
-</code></pre></div>
-<p><code>having</code> filters <em>after</em> aggregation,
-so only islands whose computed average exceeds 195mm appear.
-Using <code>where</code> here would not work because <code>avg_flipper_mm</code> does not exist until after grouping.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb12"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> island, <span class="fu">avg</span>(flipper_length_mm) <span class="kw">as</span> avg_flipper_mm</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">group</span> <span class="kw">by</span> island</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="kw">having</span> avg_flipper_mm <span class="op">&gt;</span> <span class="dv">195</span>;</span></code></pre></div>
+<p><code>having</code> filters <em>after</em> aggregation, so only islands whose computed average exceeds 195mm appear. Using <code>where</code> here would not work because <code>avg_flipper_mm</code> does not exist until after grouping.</p>
 </details>
-<h3 id="counting-nulls-in-sex">13. Counting nulls in sex</h3>
+<h3 data-number="F.1.13" id="counting-nulls-in-sex"><span class="header-section-number">F.1.13</span> 13. Counting nulls in sex</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="n">sex</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">known_sex</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">total_rows</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span><span class="p">;</span>
-</code></pre></div>
-<p><code>count(column_name)</code> skips <code>null</code>, while <code>count(*)</code> never does.
-There are 344 rows but only 333 recorded sexes,
-so the 11-row difference is the number of penguins whose sex was not recorded.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb13"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="fu">count</span>(sex) <span class="kw">as</span> known_sex, <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">as</span> total_rows</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins;</span></code></pre></div>
+<p><code>count(column_name)</code> skips <code>null</code>, while <code>count(*)</code> never does. There are 344 rows but only 333 recorded sexes, so the 11-row difference is the number of penguins whose sex was not recorded.</p>
 </details>
-<h3 id="known-mass-unknown-sex">14. Known mass, unknown sex</h3>
+<h3 data-number="F.1.14" id="known-mass-unknown-sex"><span class="header-section-number">F.1.14</span> 14. Known mass, unknown sex</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="o">*</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="k">where</span><span class="w"> </span><span class="n">body_mass_g</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">sex</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
-</code></pre></div>
-<p><code>is null</code> and <code>is not null</code> are the only reliable way to test for missing values.
-Comparing with <code>= null</code> or <code>!= null</code> always produces <code>null</code>, never <code>true</code>.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb14"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="op">*</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> body_mass_g <span class="kw">is</span> <span class="kw">not</span> <span class="kw">null</span> <span class="kw">and</span> sex <span class="kw">is</span> <span class="kw">null</span>;</span></code></pre></div>
+<p><code>is null</code> and <code>is not null</code> are the only reliable way to test for missing values. Comparing with <code>= null</code> or <code>!= null</code> always produces <code>null</code>, never <code>true</code>.</p>
 </details>
-<h2>Using survey.db</h2>
-<h3 id="distinct-machine-types">15. Distinct machine types</h3>
+<h2 data-number="F.2" id="using-survey.db"><span class="header-section-number">F.2</span> Using survey.db</h2>
+<h3 data-number="F.2.1" id="distinct-machine-types"><span class="header-section-number">F.2.1</span> 15. Distinct machine types</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">machine_type</span>
-<span class="k">from</span><span class="w"> </span><span class="n">machine</span>
-<span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">machine_type</span><span class="p">;</span>
-</code></pre></div>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb15"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="kw">distinct</span> machine_type</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> machine</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">order</span> <span class="kw">by</span> machine_type;</span></code></pre></div>
 <p>Each row in <code>machine</code> has one type, so <code>distinct</code> removes any repeated type names before sorting.</p>
 </details>
-<h3 id="full-names">16. Full names</h3>
+<h3 data-number="F.2.2" id="full-names"><span class="header-section-number">F.2.2</span> 16. Full names</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">personal</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">' '</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">family</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">full_name</span>
-<span class="k">from</span><span class="w"> </span><span class="n">person</span>
-<span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">family</span><span class="p">,</span><span class="w"> </span><span class="n">personal</span><span class="p">;</span>
-</code></pre></div>
-<p>The <code>||</code> operator concatenates text.
-Inserting a literal space between the two names produces a readable full name.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb16"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> personal <span class="op">||</span> <span class="st">' '</span> <span class="op">||</span> family <span class="kw">as</span> full_name</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> person</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="kw">order</span> <span class="kw">by</span> family, personal;</span></code></pre></div>
+<p>The <code>||</code> operator concatenates text. Inserting a literal space between the two names produces a readable full name.</p>
 </details>
-<h3 id="surveys-without-an-end-date">17. Surveys without an end date</h3>
+<h3 data-number="F.2.3" id="surveys-without-an-end-date"><span class="header-section-number">F.2.3</span> 17. Surveys without an end date</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">survey_id</span><span class="p">,</span><span class="w"> </span><span class="n">person_id</span>
-<span class="k">from</span><span class="w"> </span><span class="n">survey</span>
-<span class="k">where</span><span class="w"> </span><span class="n">end_date</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
-</code></pre></div>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb17"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> survey_id, person_id</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> survey</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> end_date <span class="kw">is</span> <span class="kw">null</span>;</span></code></pre></div>
 <p><code>end_date</code> is <code>null</code> for surveys that are still in progress or whose end was never recorded.</p>
 </details>
-<h3 id="survey-count-per-person">18. Survey count per person</h3>
+<h3 data-number="F.2.4" id="survey-count-per-person"><span class="header-section-number">F.2.4</span> 18. Survey count per person</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">person_id</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">num_surveys</span>
-<span class="k">from</span><span class="w"> </span><span class="n">survey</span>
-<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">person_id</span>
-<span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">num_surveys</span><span class="w"> </span><span class="k">desc</span><span class="p">;</span>
-</code></pre></div>
-<p>Grouping on <code>person_id</code> puts all rows for one person into the same bucket,
-and <code>count(*)</code> then counts those rows.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb18"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> person_id, <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">as</span> num_surveys</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> survey</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="kw">group</span> <span class="kw">by</span> person_id</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="kw">order</span> <span class="kw">by</span> num_surveys <span class="kw">desc</span>;</span></code></pre></div>
+<p>Grouping on <code>person_id</code> puts all rows for one person into the same bucket, and <code>count(*)</code> then counts those rows.</p>
 </details>
-<h3 id="people-and-their-surveys">19. People and their surveys</h3>
+<h3 data-number="F.2.5" id="people-and-their-surveys"><span class="header-section-number">F.2.5</span> 19. People and their surveys</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span>
-<span class="w">    </span><span class="n">person</span><span class="p">.</span><span class="n">personal</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">' '</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">family</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">full_name</span><span class="p">,</span>
-<span class="w">    </span><span class="n">survey</span><span class="p">.</span><span class="n">survey_id</span>
-<span class="k">from</span><span class="w"> </span><span class="n">person</span><span class="w"> </span><span class="k">inner</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">survey</span>
-<span class="k">on</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">person_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">survey</span><span class="p">.</span><span class="n">person_id</span>
-<span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">full_name</span><span class="p">;</span>
-</code></pre></div>
-<p>The inner join matches each survey row to its owner in <code>person</code> using the shared <code>person_id</code> column.
-People with no surveys do not appear.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb19"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    person.personal <span class="op">||</span> <span class="st">' '</span> <span class="op">||</span> person.family <span class="kw">as</span> full_name,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    survey.survey_id</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> person <span class="kw">inner</span> <span class="kw">join</span> survey</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="kw">on</span> person.person_id <span class="op">=</span> survey.person_id</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="kw">order</span> <span class="kw">by</span> full_name;</span></code></pre></div>
+<p>The inner join matches each survey row to its owner in <code>person</code> using the shared <code>person_id</code> column. People with no surveys do not appear.</p>
 </details>
-<h3 id="people-with-machine-ratings">20. People with machine ratings</h3>
+<h3 data-number="F.2.6" id="people-with-machine-ratings"><span class="header-section-number">F.2.6</span> 20. People with machine ratings</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">personal</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">' '</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">family</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">full_name</span>
-<span class="k">from</span><span class="w"> </span><span class="n">person</span><span class="w"> </span><span class="k">inner</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">rating</span>
-<span class="k">on</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">person_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rating</span><span class="p">.</span><span class="n">person_id</span><span class="p">;</span>
-</code></pre></div>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb20"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="kw">distinct</span> person.personal <span class="op">||</span> <span class="st">' '</span> <span class="op">||</span> person.family <span class="kw">as</span> full_name</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> person <span class="kw">inner</span> <span class="kw">join</span> rating</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="kw">on</span> person.person_id <span class="op">=</span> rating.person_id;</span></code></pre></div>
 <p>The join produces one row per rating entry, so <code>distinct</code> is needed to show each person only once.</p>
 </details>
-<h3 id="average-rating-by-machine-type">21. Average rating by machine type</h3>
+<h3 data-number="F.2.7" id="average-rating-by-machine-type"><span class="header-section-number">F.2.7</span> 21. Average rating by machine type</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">machine</span><span class="p">.</span><span class="n">machine_type</span><span class="p">,</span><span class="w"> </span><span class="k">avg</span><span class="p">(</span><span class="n">rating</span><span class="p">.</span><span class="k">level</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">avg_level</span>
-<span class="k">from</span><span class="w"> </span><span class="n">machine</span><span class="w"> </span><span class="k">inner</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">rating</span>
-<span class="k">on</span><span class="w"> </span><span class="n">machine</span><span class="p">.</span><span class="n">machine_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rating</span><span class="p">.</span><span class="n">machine_id</span>
-<span class="k">where</span><span class="w"> </span><span class="n">rating</span><span class="p">.</span><span class="k">level</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span>
-<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">machine</span><span class="p">.</span><span class="n">machine_type</span>
-<span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">avg_level</span><span class="w"> </span><span class="k">desc</span><span class="p">;</span>
-</code></pre></div>
-<p><code>avg</code> already ignores <code>null</code> values,
-but the explicit <code>where</code> makes the intent clear
-and matches what would be needed if using <code>sum</code> / <code>count</code> manually.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb21"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> machine.machine_type, <span class="fu">avg</span>(rating.<span class="kw">level</span>) <span class="kw">as</span> avg_level</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> machine <span class="kw">inner</span> <span class="kw">join</span> rating</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="kw">on</span> machine.machine_id <span class="op">=</span> rating.machine_id</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> rating.<span class="kw">level</span> <span class="kw">is</span> <span class="kw">not</span> <span class="kw">null</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="kw">group</span> <span class="kw">by</span> machine.machine_type</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="kw">order</span> <span class="kw">by</span> avg_level <span class="kw">desc</span>;</span></code></pre></div>
+<p><code>avg</code> already ignores <code>null</code> values, but the explicit <code>where</code> makes the intent clear and matches what would be needed if using <code>sum</code> / <code>count</code> manually.</p>
 </details>
-<h3 id="raters-per-machine-type">22. Raters per machine type</h3>
+<h3 data-number="F.2.8" id="raters-per-machine-type"><span class="header-section-number">F.2.8</span> 22. Raters per machine type</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">machine</span><span class="p">.</span><span class="n">machine_type</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="n">rating</span><span class="p">.</span><span class="n">person_id</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">num_raters</span>
-<span class="k">from</span><span class="w"> </span><span class="n">machine</span><span class="w"> </span><span class="k">left</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">rating</span>
-<span class="k">on</span><span class="w"> </span><span class="n">machine</span><span class="p">.</span><span class="n">machine_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rating</span><span class="p">.</span><span class="n">machine_id</span>
-<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">machine</span><span class="p">.</span><span class="n">machine_type</span><span class="p">;</span>
-</code></pre></div>
-<p>A left join keeps every machine even if no rating row matches.
-<code>rating.person_id</code> is <code>null</code> for those machines, so <code>count(rating.person_id)</code> returns 0.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb22"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> machine.machine_type, <span class="fu">count</span>(rating.person_id) <span class="kw">as</span> num_raters</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> machine <span class="kw">left</span> <span class="kw">join</span> rating</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="kw">on</span> machine.machine_id <span class="op">=</span> rating.machine_id</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="kw">group</span> <span class="kw">by</span> machine.machine_type;</span></code></pre></div>
+<p>A left join keeps every machine even if no rating row matches. <code>rating.person_id</code> is <code>null</code> for those machines, so <code>count(rating.person_id)</code> returns 0.</p>
 </details>
-<h3 id="done-surveys-and-ratings">23. Done surveys and ratings</h3>
+<h3 data-number="F.2.9" id="done-surveys-and-ratings"><span class="header-section-number">F.2.9</span> 23. Done surveys and ratings</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">personal</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">' '</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">family</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">full_name</span>
-<span class="k">from</span><span class="w"> </span><span class="n">person</span>
-<span class="k">inner</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">survey</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">person_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">survey</span><span class="p">.</span><span class="n">person_id</span>
-<span class="k">inner</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">rating</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">person_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rating</span><span class="p">.</span><span class="n">person_id</span><span class="p">;</span>
-</code></pre></div>
-<p>Chaining two inner joins keeps only people who appear in both <code>survey</code> and <code>rating</code>.
-<code>distinct</code> removes the duplicates that arise when a person has multiple surveys or ratings.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb23"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="kw">distinct</span> person.personal <span class="op">||</span> <span class="st">' '</span> <span class="op">||</span> person.family <span class="kw">as</span> full_name</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> person</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="kw">inner</span> <span class="kw">join</span> survey <span class="kw">on</span> person.person_id <span class="op">=</span> survey.person_id</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="kw">inner</span> <span class="kw">join</span> rating <span class="kw">on</span> person.person_id <span class="op">=</span> rating.person_id;</span></code></pre></div>
+<p>Chaining two inner joins keeps only people who appear in both <code>survey</code> and <code>rating</code>. <code>distinct</code> removes the duplicates that arise when a person has multiple surveys or ratings.</p>
 </details>
-<h3 id="ratings-on-multiple-machines">24. Ratings on multiple machines</h3>
+<h3 data-number="F.2.10" id="ratings-on-multiple-machines"><span class="header-section-number">F.2.10</span> 24. Ratings on multiple machines</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span>
-<span class="w">    </span><span class="n">person</span><span class="p">.</span><span class="n">personal</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">' '</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">family</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">full_name</span><span class="p">,</span>
-<span class="w">    </span><span class="k">count</span><span class="p">(</span><span class="k">distinct</span><span class="w"> </span><span class="n">rating</span><span class="p">.</span><span class="n">machine_id</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">num_machines</span>
-<span class="k">from</span><span class="w"> </span><span class="n">person</span><span class="w"> </span><span class="k">inner</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">rating</span>
-<span class="k">on</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">person_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rating</span><span class="p">.</span><span class="n">person_id</span>
-<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">person_id</span>
-<span class="k">having</span><span class="w"> </span><span class="n">num_machines</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
-</code></pre></div>
-<p><code>count(distinct ...)</code> counts unique machine IDs rather than rows,
-so a person rated the same machine twice is not double-counted.
-<code>having</code> then filters to those with at least two distinct machines.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb24"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    person.personal <span class="op">||</span> <span class="st">' '</span> <span class="op">||</span> person.family <span class="kw">as</span> full_name,</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(<span class="kw">distinct</span> rating.machine_id) <span class="kw">as</span> num_machines</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> person <span class="kw">inner</span> <span class="kw">join</span> rating</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="kw">on</span> person.person_id <span class="op">=</span> rating.person_id</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="kw">group</span> <span class="kw">by</span> person.person_id</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="kw">having</span> num_machines <span class="op">&gt;=</span> <span class="dv">2</span>;</span></code></pre></div>
+<p><code>count(distinct ...)</code> counts unique machine IDs rather than rows, so a person rated the same machine twice is not double-counted. <code>having</code> then filters to those with at least two distinct machines.</p>
 </details>
-<h3 id="supervisors-and-their-team-size">25. Supervisors and their team size</h3>
+<h3 data-number="F.2.11" id="supervisors-and-their-team-size"><span class="header-section-number">F.2.11</span> 25. Supervisors and their team size</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span>
-<span class="w">    </span><span class="n">sup</span><span class="p">.</span><span class="n">personal</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">' '</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">sup</span><span class="p">.</span><span class="n">family</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">supervisor</span><span class="p">,</span>
-<span class="w">    </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">num_reports</span>
-<span class="k">from</span><span class="w"> </span><span class="n">person</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">sup</span>
-<span class="k">inner</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">person</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">rep</span>
-<span class="k">on</span><span class="w"> </span><span class="n">sup</span><span class="p">.</span><span class="n">person_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rep</span><span class="p">.</span><span class="n">supervisor_id</span>
-<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">sup</span><span class="p">.</span><span class="n">person_id</span><span class="p">;</span>
-</code></pre></div>
-<p>The self-join gives the <code>person</code> table two roles:
-<code>sup</code> for supervisors and <code>rep</code> for the people they supervise.
-The inner join naturally excludes anyone who supervises nobody,
-because they have no matching rows on the right-hand side.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb25"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    sup.personal <span class="op">||</span> <span class="st">' '</span> <span class="op">||</span> sup.family <span class="kw">as</span> supervisor,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">as</span> num_reports</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> person <span class="kw">as</span> sup</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="kw">inner</span> <span class="kw">join</span> person <span class="kw">as</span> rep</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="kw">on</span> sup.person_id <span class="op">=</span> rep.supervisor_id</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="kw">group</span> <span class="kw">by</span> sup.person_id;</span></code></pre></div>
+<p>The self-join gives the <code>person</code> table two roles: <code>sup</code> for supervisors and <code>rep</code> for the people they supervise. The inner join naturally excludes anyone who supervises nobody, because they have no matching rows on the right-hand side.</p>
 </details>
-<h3 id="people-who-have-done-surveys">26. People who have done surveys</h3>
+<h3 data-number="F.2.12" id="people-who-have-done-surveys"><span class="header-section-number">F.2.12</span> 26. People who have done surveys</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">personal</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">' '</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">family</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">full_name</span>
-<span class="k">from</span><span class="w"> </span><span class="n">person</span>
-<span class="k">where</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">person_id</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="k">select</span><span class="w"> </span><span class="n">person_id</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">survey</span><span class="p">)</span>
-<span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">family</span><span class="p">;</span>
-</code></pre></div>
-<p>The subquery collects every <code>person_id</code> that appears in <code>survey</code>.
-<code>in</code> then keeps only the people whose ID is in that set.
-<code>distinct</code> is needed because a person appears in <code>person</code> once
-but may appear many times in <code>survey</code>.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb26"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="kw">distinct</span> person.personal <span class="op">||</span> <span class="st">' '</span> <span class="op">||</span> person.family <span class="kw">as</span> full_name</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> person</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> person.person_id <span class="kw">in</span> (<span class="kw">select</span> person_id <span class="kw">from</span> survey)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="kw">order</span> <span class="kw">by</span> person.family;</span></code></pre></div>
+<p>The subquery collects every <code>person_id</code> that appears in <code>survey</code>. <code>in</code> then keeps only the people whose ID is in that set. <code>distinct</code> is needed because a person appears in <code>person</code> once but may appear many times in <code>survey</code>.</p>
 </details>
-<h3 id="people-who-have-never-done-a-survey">27. People who have never done a survey</h3>
+<h3 data-number="F.2.13" id="people-who-have-never-done-a-survey"><span class="header-section-number">F.2.13</span> 27. People who have never done a survey</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">personal</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">' '</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">family</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">full_name</span>
-<span class="k">from</span><span class="w"> </span><span class="n">person</span>
-<span class="k">where</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">person_id</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="k">select</span><span class="w"> </span><span class="n">person_id</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">survey</span><span class="p">);</span>
-</code></pre></div>
-<p>The subquery produces the set of IDs that <em>have</em> done a survey.
-<code>not in</code> keeps only people whose ID is absent from that set—
-the complement of question 26.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb27"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> person.personal <span class="op">||</span> <span class="st">' '</span> <span class="op">||</span> person.family <span class="kw">as</span> full_name</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> person</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> person.person_id <span class="kw">not</span> <span class="kw">in</span> (<span class="kw">select</span> person_id <span class="kw">from</span> survey);</span></code></pre></div>
+<p>The subquery produces the set of IDs that <em>have</em> done a survey. <code>not in</code> keeps only people whose ID is absent from that set— the complement of question 26.</p>
 </details>
-<h3 id="people-with-no-machine-ratings">28. People with no machine ratings</h3>
+<h3 data-number="F.2.14" id="people-with-no-machine-ratings"><span class="header-section-number">F.2.14</span> 28. People with no machine ratings</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">personal</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">' '</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">family</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">full_name</span>
-<span class="k">from</span><span class="w"> </span><span class="n">person</span>
-<span class="k">where</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">person_id</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="k">select</span><span class="w"> </span><span class="n">person_id</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">rating</span><span class="p">);</span>
-</code></pre></div>
-<p>The subquery collects every <code>person_id</code> that has any row in <code>rating</code>,
-regardless of whether the rating level is <code>null</code> or not.
-<code>not in</code> then keeps only people who appear nowhere in <code>rating</code>.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb28"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> person.personal <span class="op">||</span> <span class="st">' '</span> <span class="op">||</span> person.family <span class="kw">as</span> full_name</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> person</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> person.person_id <span class="kw">not</span> <span class="kw">in</span> (<span class="kw">select</span> person_id <span class="kw">from</span> rating);</span></code></pre></div>
+<p>The subquery collects every <code>person_id</code> that has any row in <code>rating</code>, regardless of whether the rating level is <code>null</code> or not. <code>not in</code> then keeps only people who appear nowhere in <code>rating</code>.</p>
 </details>
-<h3 id="surveys-done-by-supervisors">29. Surveys done by supervisors</h3>
+<h3 data-number="F.2.15" id="surveys-done-by-supervisors"><span class="header-section-number">F.2.15</span> 29. Surveys done by supervisors</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">survey_id</span><span class="p">,</span><span class="w"> </span><span class="n">start_date</span>
-<span class="k">from</span><span class="w"> </span><span class="n">survey</span>
-<span class="k">where</span><span class="w"> </span><span class="n">person_id</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="n">supervisor_id</span>
-<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">person</span>
-<span class="w">    </span><span class="k">where</span><span class="w"> </span><span class="n">supervisor_id</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span>
-<span class="p">)</span>
-<span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">start_date</span><span class="p">;</span>
-</code></pre></div>
-<p>The subquery finds every <code>person_id</code> that is listed as someone else's supervisor.
-The <code>where supervisor_id is not null</code> guard is important: without it,
-<code>in</code> would include <code>null</code> in the set, which can cause unexpected results
-because <code>null</code> comparisons always produce <code>null</code>, not <code>true</code>.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb29"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> survey_id, start_date</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> survey</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> person_id <span class="kw">in</span> (</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">select</span> supervisor_id</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">from</span> person</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">where</span> supervisor_id <span class="kw">is</span> <span class="kw">not</span> <span class="kw">null</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a><span class="kw">order</span> <span class="kw">by</span> start_date;</span></code></pre></div>
+<p>The subquery finds every <code>person_id</code> that is listed as someone else’s supervisor. The <code>where supervisor_id is not null</code> guard is important: without it, <code>in</code> would include <code>null</code> in the set, which can cause unexpected results because <code>null</code> comparisons always produce <code>null</code>, not <code>true</code>.</p>
 </details>
-<h3 id="machine-types-with-no-non-null-ratings">30. Machine types with no non-null ratings</h3>
+<h3 data-number="F.2.16" id="machine-types-with-no-non-null-ratings"><span class="header-section-number">F.2.16</span> 30. Machine types with no non-null ratings</h3>
 <details>
-<summary>Answer</summary>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">machine_type</span>
-<span class="k">from</span><span class="w"> </span><span class="n">machine</span>
-<span class="k">where</span><span class="w"> </span><span class="n">machine_id</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="n">machine_id</span>
-<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">rating</span>
-<span class="w">    </span><span class="k">where</span><span class="w"> </span><span class="k">level</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span>
-<span class="p">);</span>
-</code></pre></div>
-<p>The subquery finds machines that have received at least one non-<code>null</code> rating.
-<code>not in</code> then keeps only the machines absent from that set—
-those that have either never been rated or have only <code>null</code> rating entries.</p>
+<summary>
+Answer
+</summary>
+<div class="sourceCode" id="cb30"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> machine_type</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> machine</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> machine_id <span class="kw">not</span> <span class="kw">in</span> (</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">select</span> machine_id</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">from</span> rating</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">where</span> <span class="kw">level</span> <span class="kw">is</span> <span class="kw">not</span> <span class="kw">null</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<p>The subquery finds machines that have received at least one non-<code>null</code> rating. <code>not in</code> then keeps only the machines absent from that set— those that have either never been rated or have only <code>null</code> rating entries.</p>
 </details>
+
 </main>
-<footer aria-label="Page navigation">
-<div class="row">
-<div class="col-3 left">
-<span aria-hidden="true">⇐</span> <a href="../glossary/">Glossary</a>
-</div>
-<div class="col-6 center">
-<a href="../">SQL</a>
-	  ©
-	  <a href="../#acknowledgments">the authors</a>
-</div>
-<div class="col-3 right">
-</div>
-</div>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../glossary/index.html">← Glossary</a>
+    
+  </nav>
 </footer>
-</body>
-</html>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

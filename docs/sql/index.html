@@ -1,110 +1,56 @@
 <!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Introduction to SQL</title>
+  <link rel="stylesheet" href="../mccole/mccole.css">
+  <link rel="stylesheet" href="../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../mccole/tango.css">
 
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Introduction to SQL</title>
-<meta content="Introduction to SQL" name="description"/>
-<link href="./_static/favicon.ico" rel="icon" type="image/x-icon"/>
-<link href="./_static/pygments.css" rel="stylesheet" type="text/css"/>
-<link href="./_static/chota.css" rel="stylesheet" type="text/css"/>
-<link href="./_static/mccole.css" rel="stylesheet" type="text/css"/>
-<script data-domain="third-bit.com" defer="" src="https://plausible.io/js/plausible.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<nav aria-label="Site navigation" class="nav">
-<div class="nav-left">
-<a class="brand" href="./">SQL</a>
-<div class="dropdown">
-<button aria-controls="nav-lessons" aria-haspopup="true">Lessons</button>
-<ul class="dropdown-content" id="nav-lessons">
-<li><a href="./intro/">Introduction</a></li>
-<li><a href="./basic_select/">Basic Selection</a></li>
-<li><a href="./filter/">Filtering</a></li>
-<li><a href="./aggregate_group/">Aggregation and Grouping</a></li>
-<li><a href="./null/">Missing Data</a></li>
-<li><a href="./join/">Joins</a></li>
-<li><a href="./keys/">Keys</a></li>
-<li><a href="./subquery/">Subqueries</a></li>
-<li><a href="./modify/">Modifying Data</a></li>
-<li><a href="./conditional/">Conditionals</a></li>
-<li><a href="./advanced/">Advanced Topics</a></li>
-<li><a href="./practice/">Practice</a></li>
-</ul>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="intro/index.html">Introduction</a></li><li><a href="basic_select/index.html">Basic Selection</a></li><li><a href="filter/index.html">Filtering</a></li><li><a href="aggregate_group/index.html">Aggregating and Grouping</a></li><li><a href="null/index.html">Missing Data</a></li><li><a href="join/index.html">Combining Tables</a></li><li><a href="keys/index.html">Primary and Foreign Keys</a></li><li><a href="subquery/index.html">Subqueries</a></li><li><a href="modify/index.html">Modifying Data</a></li><li><a href="conditional/index.html">Conditionals and Pattern Matching</a></li><li><a href="advanced/index.html">Advanced Features</a></li><li><a href="practice/index.html">Practice Questions</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="license/index.html">License</a></li><li><a href="conduct/index.html">Code of Conduct</a></li><li><a href="contributing/index.html">Contributing</a></li><li><a href="bibliography/index.html">Bibliography</a></li><li><a href="glossary/index.html">Glossary</a></li><li><a href="answers/index.html">Answers to Practice Questions</a></li></ul></div>
+    </details>
+    <span class="topnav-item disabled">Contents</span>
+    <a class="topnav-item source" href="https://github.com/gvwilson/sqlshort">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Introduction to SQL</h1>
+<p><em>Introduction to SQL</em> is a short introduction to relational databases using SQLite.</p>
+<div class="center">
+<p><a href="https://raw.githubusercontent.com/gvwilson/sqlshort/main/docs/databases.zip">download the databases</a></p>
 </div>
-<div class="dropdown">
-<button aria-controls="nav-appendices" aria-haspopup="true">Appendices</button>
-<ul class="dropdown-content" id="nav-appendices">
-<li><a href="./license/">License</a></li>
-<li><a href="./conduct/">Code of Conduct</a></li>
-<li><a href="./contributing/">Contributing</a></li>
-<li><a href="./bibliography/">Bibliography</a></li>
-<li><a href="./glossary/">Glossary</a></li>
-<li><a href="./answers/">Answers</a></li>
-</ul>
+<p>All of the material is available under an <a href="./license/index.html">open license</a>, and contributions through our <a href="https://github.com/gvwilson/sqlshort">repository</a> are welcome. All contributors are required to respect our <a href="./conduct/index.html">Code of Conduct</a>.</p>
+<div class="center">
+<p><em>start where you are · use what you have · help who you can</em></p>
 </div>
-<a href="https://github.com/gvwilson/sqlshort">Repository</a>
-</div>
-</nav>
-<main id="main-content">
-<h1>Introduction to SQL</h1>
-<p class="center"><a href="https://raw.githubusercontent.com/gvwilson/sqlshort/main/docs/databases.zip">download the databases</a></p>
-<div class="row">
-<div class="col-6">
-<h2>Lessons</h2>
-<div id="lessons">
-<ol>
-<li><a href="./intro/">Introduction</a></li>
-<li><a href="./basic_select/">Basic Selection</a></li>
-<li><a href="./filter/">Filtering</a></li>
-<li><a href="./aggregate_group/">Aggregation and Grouping</a></li>
-<li><a href="./null/">Missing Data</a></li>
-<li><a href="./join/">Joins</a></li>
-<li><a href="./keys/">Keys</a></li>
-<li><a href="./subquery/">Subqueries</a></li>
-<li><a href="./modify/">Modifying Data</a></li>
-<li><a href="./conditional/">Conditionals</a></li>
-<li><a href="./advanced/">Advanced Topics</a></li>
-<li><a href="./practice/">Practice</a></li>
-</ol>
-</div>
-</div>
-<div class="col-6">
-<h2>Appendices</h2>
-<div id="appendices">
-<ol>
-<li><a href="./license/">License</a></li>
-<li><a href="./conduct/">Code of Conduct</a></li>
-<li><a href="./contributing/">Contributing</a></li>
-<li><a href="./bibliography/">Bibliography</a></li>
-<li><a href="./glossary/">Glossary</a></li>
-<li><a href="./answers/">Answers</a></li>
-</ol>
-</div>
-</div>
-</div>
-<p class="center">
-<em>
-    start where you are ·
-    use what you have ·
-    help who you can
-  </em>
-</p>
+
 </main>
-<footer aria-label="Page navigation">
-<div class="row">
-<div class="col-3 left">
-</div>
-<div class="col-6 center">
-<a href="./">SQL</a>
-	  ©
-	  <a href="./#acknowledgments">the authors</a>
-</div>
-<div class="col-3 right">
-</div>
-</div>
+<footer class="page-footer">
+  <nav class="pager">
+    
+    <a class="pager-link next" href="intro/index.html">Introduction →</a>
+  </nav>
 </footer>
-</body>
-</html>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

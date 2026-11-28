@@ -1,285 +1,242 @@
 <!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Subqueries</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
 
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Subqueries</title>
-<meta content="Introduction to SQL" name="description"/>
-<link href="../_static/favicon.ico" rel="icon" type="image/x-icon"/>
-<link href="../_static/pygments.css" rel="stylesheet" type="text/css"/>
-<link href="../_static/chota.css" rel="stylesheet" type="text/css"/>
-<link href="../_static/mccole.css" rel="stylesheet" type="text/css"/>
-<script data-domain="third-bit.com" defer="" src="https://plausible.io/js/plausible.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<nav aria-label="Site navigation" class="nav">
-<div class="nav-left">
-<a class="brand" href="../">SQL</a>
-<div class="dropdown">
-<button aria-controls="nav-lessons" aria-haspopup="true">Lessons</button>
-<ul class="dropdown-content" id="nav-lessons">
-<li><a href="../intro/">Introduction</a></li>
-<li><a href="../basic_select/">Basic Selection</a></li>
-<li><a href="../filter/">Filtering</a></li>
-<li><a href="../aggregate_group/">Aggregation and Grouping</a></li>
-<li><a href="../null/">Missing Data</a></li>
-<li><a href="../join/">Joins</a></li>
-<li><a href="../keys/">Keys</a></li>
-<li><a class="active" href="../subquery/">Subqueries</a></li>
-<li><a href="../modify/">Modifying Data</a></li>
-<li><a href="../conditional/">Conditionals</a></li>
-<li><a href="../advanced/">Advanced Topics</a></li>
-<li><a href="../practice/">Practice</a></li>
-</ul>
-</div>
-<div class="dropdown">
-<button aria-controls="nav-appendices" aria-haspopup="true">Appendices</button>
-<ul class="dropdown-content" id="nav-appendices">
-<li><a href="../license/">License</a></li>
-<li><a href="../conduct/">Code of Conduct</a></li>
-<li><a href="../contributing/">Contributing</a></li>
-<li><a href="../bibliography/">Bibliography</a></li>
-<li><a href="../glossary/">Glossary</a></li>
-<li><a href="../answers/">Answers</a></li>
-</ul>
-</div>
-<a href="https://github.com/gvwilson/sqlshort">Repository</a>
-</div>
-</nav>
-<main id="main-content">
-<h1>Subqueries</h1>
-<p>The <a href="../aggregate_group/">grouping and aggregation tutorial</a> explained that we can't use an aggregation function directly inside a <code>where</code> clause. For example, the query below tries to find all the penguins that are heavier than average, but is illegal in SQL:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="c1">-- This query is ILLEGAL -- you cannot use avg() in a where clause.</span>
-<span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="k">where</span><span class="w"> </span><span class="n">body_mass_g</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">avg</span><span class="p">(</span><span class="n">body_mass_g</span><span class="p">);</span>
-</code></pre></div>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../basic_select/index.html">Basic Selection</a></li><li><a href="../filter/index.html">Filtering</a></li><li><a href="../aggregate_group/index.html">Aggregating and Grouping</a></li><li><a href="../null/index.html">Missing Data</a></li><li><a href="../join/index.html">Combining Tables</a></li><li><a href="../keys/index.html">Primary and Foreign Keys</a></li><li><a href="../subquery/index.html">Subqueries</a></li><li><a href="../modify/index.html">Modifying Data</a></li><li><a href="../conditional/index.html">Conditionals and Pattern Matching</a></li><li><a href="../advanced/index.html">Advanced Features</a></li><li><a href="../practice/index.html">Practice Questions</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li><li><a href="../answers/index.html">Answers to Practice Questions</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#nested-queries" id="toc-nested-queries"><span class="header-section-number">8.1</span> Nested Queries</a></li>
+<li><a href="#set-membership" id="toc-set-membership"><span class="header-section-number">8.2</span> Set Membership</a></li>
+<li><a href="#subqueries-with-not-in" id="toc-subqueries-with-not-in"><span class="header-section-number">8.3</span> Subqueries with <code>not in</code></a></li>
+<li><a href="#common-table-expressions" id="toc-common-table-expressions"><span class="header-section-number">8.4</span> Common Table Expressions</a></li>
+<li><a href="#check-understanding" id="toc-check-understanding"><span class="header-section-number">8.5</span> Check Understanding</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/sqlshort">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Subqueries</h1>
+<p>The <a href="../aggregate_group/index.html">grouping and aggregation tutorial</a> explained that we can’t use an aggregation function directly inside a <code>where</code> clause. For example, the query below tries to find all the penguins that are heavier than average, but is illegal in SQL:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- This query is ILLEGAL -- you cannot use avg() in a where clause.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="op">*</span> <span class="kw">from</span> penguins</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> body_mass_g <span class="op">&gt;</span> <span class="fu">avg</span>(body_mass_g);</span></code></pre></div>
 <p>The reason is that SQL evaluates <code>where</code> row by row, deciding whether each row passes the test, but it can only calculate <code>avg(body_mass_g)</code> after looking at all the rows. We need a way to calculate the average first and then use that result in our filter.</p>
-<h2>Subqueries</h2>
-<p>The solution is to write one query inside another. The inner query, called a <a class="gl-ref" href="../glossary/#subquery">subquery</a>, is evaluated first, and its result is then used by the outer query.</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">species</span><span class="p">,</span><span class="w"> </span><span class="n">body_mass_g</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="k">where</span><span class="w"> </span><span class="n">body_mass_g</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="k">avg</span><span class="p">(</span><span class="n">body_mass_g</span><span class="p">)</span>
-<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="p">);</span>
-</code></pre></div>
+<h2 data-number="8.1" id="nested-queries"><span class="header-section-number">8.1</span> Nested Queries</h2>
+<p>The solution is to write one query inside another. The inner query, called a <a href="../glossary/index.html#subquery">subquery</a>, is evaluated first, and its result is then used by the outer query.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> species, body_mass_g</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> body_mass_g <span class="op">&gt;</span> (</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">select</span> <span class="fu">avg</span>(body_mass_g)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">from</span> penguins</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
 <p>The database evaluates this in two steps:</p>
-<ol>
+<ol type="1">
 <li>It runs the inner query to find the average mass of all the penguins, which produces a single number.</li>
-<li>It uses that number in the outer query's <code>where</code> clause to filter for penguins whose mass is greater than that value.</li>
+<li>It uses that number in the outer query’s <code>where</code> clause to filter for penguins whose mass is greater than that value.</li>
 </ol>
-<p>The parentheses around the inner query are required. Notice also that the subquery is a complete <code>select</code> <a class="gl-ref" href="../glossary/#statement">statement</a>: it has its own <code>from</code> clause and can reference the same tables as the outer query.</p>
-<p>Let's make the output more informative by also showing what the overall average is for comparison.</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span>
-<span class="w">    </span><span class="n">species</span><span class="p">,</span>
-<span class="w">    </span><span class="n">body_mass_g</span><span class="p">,</span>
-<span class="w">    </span><span class="n">round</span><span class="p">((</span><span class="k">select</span><span class="w"> </span><span class="k">avg</span><span class="p">(</span><span class="n">body_mass_g</span><span class="p">)</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">penguins</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">avg_mass_g</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="k">where</span><span class="w"> </span><span class="n">body_mass_g</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="k">avg</span><span class="p">(</span><span class="n">body_mass_g</span><span class="p">)</span>
-<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="p">);</span>
-</code></pre></div>
+<p>The parentheses around the inner query are required. Notice also that the subquery is a complete <code>select</code> <a href="../glossary/index.html#statement">statement</a>: it has its own <code>from</code> clause and can reference the same tables as the outer query.</p>
+<p>Let’s make the output more informative by also showing what the overall average is for comparison.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    species,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    body_mass_g,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>((<span class="kw">select</span> <span class="fu">avg</span>(body_mass_g) <span class="kw">from</span> penguins), <span class="dv">1</span>) <span class="kw">as</span> avg_mass_g</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> body_mass_g <span class="op">&gt;</span> (</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">select</span> <span class="fu">avg</span>(body_mass_g)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">from</span> penguins</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
 <p>We have used the subquery in two places here: once in the <code>select</code> clause to display the average alongside each row, and once in the <code>where</code> clause to filter the rows. The database manager is smart enough to calculate the average only once, even though it appears twice.</p>
-<div class="callout">
-<ol>
-<li>
-<p>Modify the query to find all the penguins with a flipper length greater than the average flipper length.</p>
-</li>
-<li>
-<p>How many penguins are heavier than average? (Hint: wrap the query above in a <code>count(*)</code> or use <code>count(*)</code> with the same <code>where</code> condition.)</p>
-</li>
-<li>
-<p>Are there more above-average-mass penguins of one species than another? Write a query to find out.</p>
-</li>
+<div class="note">
+<ol type="1">
+<li><p>Modify the query to find all the penguins with a flipper length greater than the average flipper length.</p></li>
+<li><p>How many penguins are heavier than average? (Hint: wrap the query above in a <code>count(*)</code> or use <code>count(*)</code> with the same <code>where</code> condition.)</p></li>
+<li><p>Are there more above-average-mass penguins of one species than another? Write a query to find out.</p></li>
 </ol>
 </div>
-<h2>Set Membership</h2>
+<h2 data-number="8.2" id="set-membership"><span class="header-section-number">8.2</span> Set Membership</h2>
 <p>Before looking at more complex uses of subqueries, it helps to understand the <code>in</code> operator. <code>in</code> checks whether a value is present in a list of values, and <code>not in</code> checks whether it is not. The list is written in parentheses and the items are separated by commas.</p>
-<p>Recall the <code>job</code> and <code>work</code> tables from the <code>lab</code> database, which we used in the <a href="../join/">lesson on joins</a>:</p>
-<table>
+<p>Recall the <code>job</code> and <code>work</code> tables from the <code>lab</code> database, which we used in the <a href="../join/index.html">lesson on joins</a>:</p>
+<table class="caption-top">
 <thead>
-<tr>
-<th scope="col" style="text-align: left;">name</th>
-<th scope="col" style="text-align: right;">credits</th>
+<tr class="header">
+<th style="text-align: left;">name</th>
+<th style="text-align: right;">credits</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td style="text-align: left;">calibrate</td>
 <td style="text-align: right;">1.5</td>
 </tr>
-<tr>
+<tr class="even">
 <td style="text-align: left;">clean</td>
 <td style="text-align: right;">0.5</td>
 </tr>
 </tbody>
 </table>
-<table>
+<table class="caption-top">
 <thead>
-<tr>
-<th scope="col" style="text-align: left;">person</th>
-<th scope="col" style="text-align: left;">job</th>
+<tr class="header">
+<th style="text-align: left;">person</th>
+<th style="text-align: left;">job</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td style="text-align: left;">Amal</td>
 <td style="text-align: left;">calibrate</td>
 </tr>
-<tr>
+<tr class="even">
 <td style="text-align: left;">Amal</td>
 <td style="text-align: left;">clean</td>
 </tr>
-<tr>
+<tr class="odd">
 <td style="text-align: left;">Amal</td>
 <td style="text-align: left;">complain</td>
 </tr>
-<tr>
+<tr class="even">
 <td style="text-align: left;">Gita</td>
 <td style="text-align: left;">clean</td>
 </tr>
-<tr>
+<tr class="odd">
 <td style="text-align: left;">Gita</td>
 <td style="text-align: left;">clean</td>
 </tr>
-<tr>
+<tr class="even">
 <td style="text-align: left;">Gita</td>
 <td style="text-align: left;">complain</td>
 </tr>
-<tr>
+<tr class="odd">
 <td style="text-align: left;">Madhi</td>
 <td style="text-align: left;">complain</td>
 </tr>
 </tbody>
 </table>
 <p>We can find everyone who did either calibration or cleaning with <code>in</code>:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">person</span>
-<span class="k">from</span><span class="w"> </span><span class="k">work</span>
-<span class="k">where</span><span class="w"> </span><span class="n">job</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="s1">'calibrate'</span><span class="p">,</span><span class="w"> </span><span class="s1">'clean'</span><span class="p">);</span>
-</code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="kw">distinct</span> person</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> <span class="kw">work</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> job <span class="kw">in</span> (<span class="st">'calibrate'</span>, <span class="st">'clean'</span>);</span></code></pre></div>
 <p>And everyone who did neither with <code>not in</code>:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">person</span>
-<span class="k">from</span><span class="w"> </span><span class="k">work</span>
-<span class="k">where</span><span class="w"> </span><span class="n">job</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="s1">'calibrate'</span><span class="p">,</span><span class="w"> </span><span class="s1">'clean'</span><span class="p">);</span>
-</code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="kw">distinct</span> person</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> <span class="kw">work</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> job <span class="kw">not</span> <span class="kw">in</span> (<span class="st">'calibrate'</span>, <span class="st">'clean'</span>);</span></code></pre></div>
 <p><code>in</code> and <code>not in</code> work the same way with numbers, but there is a catch: <code>3 in (1, 2, 3)</code> is true, but <code>3.0 in (1, 2, 3)</code> may or may not be, depending on the database (because 3.0 is a real number rather than an integer).</p>
-<div class="callout">
-<ol>
-<li>
-<p>Use <code>in</code> to write a query that finds all the penguins from either Biscoe or Dream island.</p>
-</li>
-<li>
-<p>Use <code>not in</code> to write a query that finds all the penguins that are not Gentoo or Chinstrap.</p>
-</li>
-<li>
-<p>What happens if you write <code>where job in ()</code> (i.e., ask for membership in an empty list)? What do you think <em>should</em> happen?</p>
-</li>
-<li>
-<p>Suppose <code>not in</code> didn't exist. How would you rewrite a query that used it?</p>
-</li>
+<div class="note">
+<ol type="1">
+<li><p>Use <code>in</code> to write a query that finds all the penguins from either Biscoe or Dream island.</p></li>
+<li><p>Use <code>not in</code> to write a query that finds all the penguins that are not Gentoo or Chinstrap.</p></li>
+<li><p>What happens if you write <code>where job in ()</code> (i.e., ask for membership in an empty list)? What do you think <em>should</em> happen?</p></li>
+<li><p>Suppose <code>not in</code> didn’t exist. How would you rewrite a query that used it?</p></li>
 </ol>
 </div>
-<h2>Subqueries with <code>not in</code></h2>
-<p>Now let's combine <code>not in</code> with a subquery. Suppose we want to find everyone in the <code>work</code> table who has never done calibration. A tempting but incorrect approach is to filter directly:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="c1">-- This query is WRONG.</span>
-<span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">person</span>
-<span class="k">from</span><span class="w"> </span><span class="k">work</span>
-<span class="k">where</span><span class="w"> </span><span class="n">job</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s1">'calibrate'</span><span class="p">;</span>
-</code></pre></div>
+<h2 data-number="8.3" id="subqueries-with-not-in"><span class="header-section-number">8.3</span> Subqueries with <code>not in</code></h2>
+<p>Now let’s combine <code>not in</code> with a subquery. Suppose we want to find everyone in the <code>work</code> table who has never done calibration. A tempting but incorrect approach is to filter directly:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- This query is WRONG.</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="kw">distinct</span> person</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> <span class="kw">work</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> job <span class="op">!=</span> <span class="st">'calibrate'</span>;</span></code></pre></div>
 <p>This returns Amal, Gita, and Madhi, but Amal <em>has</em> calibrated: she also cleaned and complained, and those rows pass the test <code>job != 'calibrate'</code>. The filter operates row by row, not person by person.</p>
 <p>The right approach is to find the set of people who <em>have</em> calibrated and then select everyone who is <em>not</em> in that set.</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">person</span>
-<span class="k">from</span><span class="w"> </span><span class="k">work</span>
-<span class="k">where</span><span class="w"> </span><span class="n">person</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">person</span>
-<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="k">work</span>
-<span class="w">    </span><span class="k">where</span><span class="w"> </span><span class="n">job</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'calibrate'</span>
-<span class="p">);</span>
-</code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> <span class="kw">distinct</span> person</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> <span class="kw">work</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> person <span class="kw">not</span> <span class="kw">in</span> (</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">select</span> <span class="kw">distinct</span> person</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">from</span> <span class="kw">work</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">where</span> job <span class="op">=</span> <span class="st">'calibrate'</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
 <p>The inner query returns just Amal (the only person who calibrated). The outer query then selects everyone whose name does not appear in that result, giving us Gita and Madhi. Using a subquery to create a set, then filtering with <code>not in</code> is one of the most common uses of subqueries.</p>
-<div class="callout">
-<ol>
-<li>
-<p>Write a query that finds all the penguins on islands where at least one Gentoo penguin has been observed. (Hint: use a subquery to find the names of islands where Gentoo penguins live, then use <code>in</code> to find all penguins on those islands.)</p>
-</li>
-<li>
-<p>Write a query that finds all the penguins on islands where <em>no</em> Chinstrap penguin has ever been observed.</p>
-</li>
-<li>
-<p>In the <code>work</code> table, write a query to find all the people who have <em>never</em> complained.</p>
-</li>
+<div class="note">
+<ol type="1">
+<li><p>Write a query that finds all the penguins on islands where at least one Gentoo penguin has been observed. (Hint: use a subquery to find the names of islands where Gentoo penguins live, then use <code>in</code> to find all penguins on those islands.)</p></li>
+<li><p>Write a query that finds all the penguins on islands where <em>no</em> Chinstrap penguin has ever been observed.</p></li>
+<li><p>In the <code>work</code> table, write a query to find all the people who have <em>never</em> complained.</p></li>
 </ol>
 </div>
-<h2>Common Table Expressions</h2>
-<p>Subqueries can be nested inside one another, but deeply nested queries are hard to read and understand. <a class="gl-ref" href="../glossary/#common_table_expression">Common table expressions</a> (also called CTEs) give us a way to write the same logic in a more readable form. Instead of putting one query inside another, we define a named temporary table at the top of our query using <code>with</code>, and then refer to it by name.</p>
+<h2 data-number="8.4" id="common-table-expressions"><span class="header-section-number">8.4</span> Common Table Expressions</h2>
+<p>Subqueries can be nested inside one another, but deeply nested queries are hard to read and understand. <a href="../glossary/index.html#common_table_expression">Common table expressions</a> (also called CTEs) give us a way to write the same logic in a more readable form. Instead of putting one query inside another, we define a named temporary table at the top of our query using <code>with</code>, and then refer to it by name.</p>
 <p>Here is the heavier-than-average query rewritten using a CTE:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">with</span><span class="w"> </span><span class="n">avg_mass</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="k">avg</span><span class="p">(</span><span class="n">body_mass_g</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">threshold</span>
-<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="p">)</span>
-<span class="k">select</span>
-<span class="w">    </span><span class="n">penguins</span><span class="p">.</span><span class="n">species</span><span class="p">,</span>
-<span class="w">    </span><span class="n">penguins</span><span class="p">.</span><span class="n">body_mass_g</span><span class="p">,</span>
-<span class="w">    </span><span class="n">round</span><span class="p">(</span><span class="n">avg_mass</span><span class="p">.</span><span class="n">threshold</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">avg_mass_g</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span><span class="w"> </span><span class="k">inner</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">avg_mass</span>
-<span class="k">where</span><span class="w"> </span><span class="n">penguins</span><span class="p">.</span><span class="n">body_mass_g</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">avg_mass</span><span class="p">.</span><span class="n">threshold</span><span class="p">;</span>
-</code></pre></div>
-<p>The <code>with avg_mass as (…)</code> block defines a temporary table called <code>avg_mass</code>. That table is then available in the <code>from</code> clause of the main query just like a real table. We join it to <code>penguins</code> so we can compare each penguin's mass to the threshold. The <code>join</code> is important: (almost) every use of CTEs requires at least one join to connect the temporary table(s) with the real ones.</p>
-<p>CTEs are even more valuable when we need several intermediate results. For example, suppose we want to show each penguin's mass alongside both the average for its species and the overall average:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">with</span>
-<span class="w">    </span><span class="n">species_avg</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
-<span class="w">        </span><span class="k">select</span><span class="w"> </span><span class="n">species</span><span class="p">,</span><span class="w"> </span><span class="k">avg</span><span class="p">(</span><span class="n">body_mass_g</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">avg_for_species</span>
-<span class="w">        </span><span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="w">        </span><span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">species</span>
-<span class="w">    </span><span class="p">),</span>
-<span class="w">    </span><span class="n">overall_avg</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
-<span class="w">        </span><span class="k">select</span><span class="w"> </span><span class="k">avg</span><span class="p">(</span><span class="n">body_mass_g</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">avg_overall</span>
-<span class="w">        </span><span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="k">select</span>
-<span class="w">    </span><span class="n">penguins</span><span class="p">.</span><span class="n">species</span><span class="p">,</span>
-<span class="w">    </span><span class="n">penguins</span><span class="p">.</span><span class="n">body_mass_g</span><span class="p">,</span>
-<span class="w">    </span><span class="n">round</span><span class="p">(</span><span class="n">species_avg</span><span class="p">.</span><span class="n">avg_for_species</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">species_avg_g</span><span class="p">,</span>
-<span class="w">    </span><span class="n">round</span><span class="p">(</span><span class="n">overall_avg</span><span class="p">.</span><span class="n">avg_overall</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">overall_avg_g</span>
-<span class="k">from</span><span class="w"> </span><span class="n">penguins</span>
-<span class="w">    </span><span class="k">inner</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">species_avg</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">penguins</span><span class="p">.</span><span class="n">species</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">species_avg</span><span class="p">.</span><span class="n">species</span>
-<span class="w">    </span><span class="k">inner</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">overall_avg</span>
-<span class="k">limit</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
-</code></pre></div>
-<p>We defined two CTEs separated by a comma. The first calculates the per-species average, and the second calculates the overall average. Both are then joined into the main query. Notice that joining <code>overall_avg</code> doesn't need an <code>on</code> condition because it only has one row, so every penguin row naturally combines with it.</p>
-<div class="callout">
-<ol>
-<li>
-<p>Rewrite the "who has never calibrated?" query from the previous section using a CTE instead of a nested subquery.</p>
-</li>
-<li>
-<p>Write a CTE-based query that shows, for each species on each island, how many penguins were observed and what percentage of all penguins (across all species and islands) that represents. Round the percentage to one decimal place.</p>
-</li>
-<li>
-<p>When would you choose a subquery over a CTE, and when would you choose a CTE over a subquery? Think about readability, reuse within a single query, and any trade-offs you can identify.</p>
-</li>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">with</span> avg_mass <span class="kw">as</span> (</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">select</span> <span class="fu">avg</span>(body_mass_g) <span class="kw">as</span> threshold</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">from</span> penguins</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    penguins.species,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    penguins.body_mass_g,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(avg_mass.threshold, <span class="dv">1</span>) <span class="kw">as</span> avg_mass_g</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins <span class="kw">inner</span> <span class="kw">join</span> avg_mass</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> penguins.body_mass_g <span class="op">&gt;</span> avg_mass.threshold;</span></code></pre></div>
+<p>The <code>with avg_mass as (…)</code> block defines a temporary table called <code>avg_mass</code>. That table is then available in the <code>from</code> clause of the main query just like a real table. We join it to <code>penguins</code> so we can compare each penguin’s mass to the threshold. The <code>join</code> is important: (almost) every use of CTEs requires at least one join to connect the temporary table(s) with the real ones.</p>
+<p>CTEs are even more valuable when we need several intermediate results. For example, suppose we want to show each penguin’s mass alongside both the average for its species and the overall average:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">with</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    species_avg <span class="kw">as</span> (</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        <span class="kw">select</span> species, <span class="fu">avg</span>(body_mass_g) <span class="kw">as</span> avg_for_species</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        <span class="kw">from</span> penguins</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        <span class="kw">group</span> <span class="kw">by</span> species</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    overall_avg <span class="kw">as</span> (</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        <span class="kw">select</span> <span class="fu">avg</span>(body_mass_g) <span class="kw">as</span> avg_overall</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        <span class="kw">from</span> penguins</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    penguins.species,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    penguins.body_mass_g,</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(species_avg.avg_for_species, <span class="dv">1</span>) <span class="kw">as</span> species_avg_g,</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(overall_avg.avg_overall, <span class="dv">1</span>) <span class="kw">as</span> overall_avg_g</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="kw">from</span> penguins</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">inner</span> <span class="kw">join</span> species_avg <span class="kw">on</span> penguins.species <span class="op">=</span> species_avg.species</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">inner</span> <span class="kw">join</span> overall_avg</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="kw">limit</span> <span class="dv">10</span>;</span></code></pre></div>
+<p>We defined two CTEs separated by a comma. The first calculates the per-species average, and the second calculates the overall average. Both are then joined into the main query. Notice that joining <code>overall_avg</code> doesn’t need an <code>on</code> condition because it only has one row, so every penguin row naturally combines with it.</p>
+<div class="note">
+<ol type="1">
+<li><p>Rewrite the “who has never calibrated?” query from the previous section using a CTE instead of a nested subquery.</p></li>
+<li><p>Write a CTE-based query that shows, for each species on each island, how many penguins were observed and what percentage of all penguins (across all species and islands) that represents. Round the percentage to one decimal place.</p></li>
+<li><p>When would you choose a subquery over a CTE, and when would you choose a CTE over a subquery? Think about readability, reuse within a single query, and any trade-offs you can identify.</p></li>
 </ol>
 </div>
-<h2>Check Understanding</h2>
-<p><img alt="concept map" src="./concepts.svg"/></p>
+<h2 data-number="8.5" id="check-understanding"><span class="header-section-number">8.5</span> Check Understanding</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img src="./concepts.svg" alt="Diagram of the concepts in this lesson and the relationships between them"></p>
+<figcaption>Concept map</figcaption>
+</figure>
+</div>
+
 </main>
-<footer aria-label="Page navigation">
-<div class="row">
-<div class="col-3 left">
-<span aria-hidden="true">⇐</span> <a href="../keys/">Keys</a>
-</div>
-<div class="col-6 center">
-<a href="../">SQL</a>
-	  ©
-	  <a href="../#acknowledgments">the authors</a>
-</div>
-<div class="col-3 right">
-<a href="../modify/">Modifying Data</a> <span aria-hidden="true">⇒</span>
-</div>
-</div>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../keys/index.html">← Primary and Foreign Keys</a>
+    <a class="pager-link next" href="../modify/index.html">Modifying Data →</a>
+  </nav>
 </footer>
-</body>
-</html>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

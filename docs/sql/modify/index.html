@@ -1,210 +1,162 @@
 <!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Modifying Data</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
 
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Modifying Data</title>
-<meta content="Introduction to SQL" name="description"/>
-<link href="../_static/favicon.ico" rel="icon" type="image/x-icon"/>
-<link href="../_static/pygments.css" rel="stylesheet" type="text/css"/>
-<link href="../_static/chota.css" rel="stylesheet" type="text/css"/>
-<link href="../_static/mccole.css" rel="stylesheet" type="text/css"/>
-<script data-domain="third-bit.com" defer="" src="https://plausible.io/js/plausible.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<nav aria-label="Site navigation" class="nav">
-<div class="nav-left">
-<a class="brand" href="../">SQL</a>
-<div class="dropdown">
-<button aria-controls="nav-lessons" aria-haspopup="true">Lessons</button>
-<ul class="dropdown-content" id="nav-lessons">
-<li><a href="../intro/">Introduction</a></li>
-<li><a href="../basic_select/">Basic Selection</a></li>
-<li><a href="../filter/">Filtering</a></li>
-<li><a href="../aggregate_group/">Aggregation and Grouping</a></li>
-<li><a href="../null/">Missing Data</a></li>
-<li><a href="../join/">Joins</a></li>
-<li><a href="../keys/">Keys</a></li>
-<li><a href="../subquery/">Subqueries</a></li>
-<li><a class="active" href="../modify/">Modifying Data</a></li>
-<li><a href="../conditional/">Conditionals</a></li>
-<li><a href="../advanced/">Advanced Topics</a></li>
-<li><a href="../practice/">Practice</a></li>
-</ul>
-</div>
-<div class="dropdown">
-<button aria-controls="nav-appendices" aria-haspopup="true">Appendices</button>
-<ul class="dropdown-content" id="nav-appendices">
-<li><a href="../license/">License</a></li>
-<li><a href="../conduct/">Code of Conduct</a></li>
-<li><a href="../contributing/">Contributing</a></li>
-<li><a href="../bibliography/">Bibliography</a></li>
-<li><a href="../glossary/">Glossary</a></li>
-<li><a href="../answers/">Answers</a></li>
-</ul>
-</div>
-<a href="https://github.com/gvwilson/sqlshort">Repository</a>
-</div>
-</nav>
-<main id="main-content">
-<h1>Modifying Data</h1>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../basic_select/index.html">Basic Selection</a></li><li><a href="../filter/index.html">Filtering</a></li><li><a href="../aggregate_group/index.html">Aggregating and Grouping</a></li><li><a href="../null/index.html">Missing Data</a></li><li><a href="../join/index.html">Combining Tables</a></li><li><a href="../keys/index.html">Primary and Foreign Keys</a></li><li><a href="../subquery/index.html">Subqueries</a></li><li><a href="../modify/index.html">Modifying Data</a></li><li><a href="../conditional/index.html">Conditionals and Pattern Matching</a></li><li><a href="../advanced/index.html">Advanced Features</a></li><li><a href="../practice/index.html">Practice Questions</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li><li><a href="../answers/index.html">Answers to Practice Questions</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#creating-tables" id="toc-creating-tables"><span class="header-section-number">9.1</span> Creating Tables</a></li>
+<li><a href="#inserting-data" id="toc-inserting-data"><span class="header-section-number">9.2</span> Inserting Data</a></li>
+<li><a href="#updating-rows" id="toc-updating-rows"><span class="header-section-number">9.3</span> Updating Rows</a></li>
+<li><a href="#deleting-rows" id="toc-deleting-rows"><span class="header-section-number">9.4</span> Deleting Rows</a></li>
+<li><a href="#dropping-tables" id="toc-dropping-tables"><span class="header-section-number">9.5</span> Dropping Tables</a></li>
+<li><a href="#check-understanding" id="toc-check-understanding"><span class="header-section-number">9.6</span> Check Understanding</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/sqlshort">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Modifying Data</h1>
 <p>The lessons so far have read data from tables that already exist. This lesson shows how to create, update, and delete data.</p>
-<h2>Creating Tables</h2>
-<p>The <code>create table</code> statement defines a table's name and its columns. Each column has a name and a <strong>data type</strong>, and we can add constraints that the database will enforce.</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">sighting</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">species</span><span class="w">  </span><span class="nb">text</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="p">,</span>
-<span class="w">    </span><span class="n">island</span><span class="w">   </span><span class="nb">text</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="p">,</span>
-<span class="w">    </span><span class="n">mass_g</span><span class="w">   </span><span class="nb">real</span><span class="p">,</span>
-<span class="w">    </span><span class="n">observed</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span>
-<span class="p">);</span>
-</code></pre></div>
+<h2 data-number="9.1" id="creating-tables"><span class="header-section-number">9.1</span> Creating Tables</h2>
+<p>The <code>create table</code> statement defines a table’s name and its columns. Each column has a name and a <strong>data type</strong>, and we can add constraints that the database will enforce.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">table</span> sighting (</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    species  text <span class="kw">not</span> <span class="kw">null</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    island   text <span class="kw">not</span> <span class="kw">null</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    mass_g   <span class="dt">real</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    observed text <span class="kw">not</span> <span class="kw">null</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
 <p>The most common data types in SQLite are <code>text</code> (strings), <code>real</code> (floating-point numbers), and <code>integer</code> (whole numbers). The <code>not null</code> constraint means the database will refuse to store a row that is missing a value for that column; columns without <code>not null</code> allow <code>null</code> values. Notice that <code>mass_g</code> has no <code>not null</code> constraint, because a sighting might be recorded without a mass measurement.</p>
 <p>If we try to create a table that already exists, we get an error. To avoid this, we can use <code>create table if not exists</code>:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">exists</span><span class="w"> </span><span class="n">sighting</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">species</span><span class="w">  </span><span class="nb">text</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="p">,</span>
-<span class="w">    </span><span class="n">island</span><span class="w">   </span><span class="nb">text</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="p">,</span>
-<span class="w">    </span><span class="n">mass_g</span><span class="w">   </span><span class="nb">real</span><span class="p">,</span>
-<span class="w">    </span><span class="n">observed</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span>
-<span class="p">);</span>
-</code></pre></div>
-<div class="callout">
-<ol>
-<li>
-<p>What happens if you omit the data type from a column definition, writing just <code>species not null</code> instead of <code>species text not null</code>? Does SQLite accept it?</p>
-</li>
-<li>
-<p>Design a table called <code>researcher</code> to store a researcher's name, their institution, and the year they started working at that institution. Which columns should be <code>not null</code>? Are there any columns where <code>null</code> would be a reasonable default?</p>
-</li>
-<li>
-<p>What happens if you try to create a table with two columns that have the same name?</p>
-</li>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">table</span> <span class="cf">if</span> <span class="kw">not</span> <span class="kw">exists</span> sighting (</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    species  text <span class="kw">not</span> <span class="kw">null</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    island   text <span class="kw">not</span> <span class="kw">null</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    mass_g   <span class="dt">real</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    observed text <span class="kw">not</span> <span class="kw">null</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<div class="note">
+<ol type="1">
+<li><p>What happens if you omit the data type from a column definition, writing just <code>species not null</code> instead of <code>species text not null</code>? Does SQLite accept it?</p></li>
+<li><p>Design a table called <code>researcher</code> to store a researcher’s name, their institution, and the year they started working at that institution. Which columns should be <code>not null</code>? Are there any columns where <code>null</code> would be a reasonable default?</p></li>
+<li><p>What happens if you try to create a table with two columns that have the same name?</p></li>
 </ol>
 </div>
-<h2>Inserting Data</h2>
+<h2 data-number="9.2" id="inserting-data"><span class="header-section-number">9.2</span> Inserting Data</h2>
 <p>The <code>insert into</code> statement adds rows to a table. We list the columns we are providing values for, and then supply the values themselves. The values must match the columns in order.</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">insert</span><span class="w"> </span><span class="k">into</span><span class="w"> </span><span class="n">sighting</span><span class="w"> </span><span class="p">(</span><span class="n">species</span><span class="p">,</span><span class="w"> </span><span class="n">island</span><span class="p">,</span><span class="w"> </span><span class="n">mass_g</span><span class="p">,</span><span class="w"> </span><span class="n">observed</span><span class="p">)</span><span class="w"> </span><span class="k">values</span>
-<span class="w">    </span><span class="p">(</span><span class="s1">'Adelie'</span><span class="p">,</span><span class="w">    </span><span class="s1">'Torgersen'</span><span class="p">,</span><span class="w"> </span><span class="mi">3750</span><span class="p">.</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s1">'2025-09-01'</span><span class="p">),</span>
-<span class="w">    </span><span class="p">(</span><span class="s1">'Gentoo'</span><span class="p">,</span><span class="w">    </span><span class="s1">'Biscoe'</span><span class="p">,</span><span class="w">    </span><span class="mi">5000</span><span class="p">.</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s1">'2025-09-01'</span><span class="p">),</span>
-<span class="w">    </span><span class="p">(</span><span class="s1">'Chinstrap'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Dream'</span><span class="p">,</span><span class="w">     </span><span class="mi">3500</span><span class="p">.</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s1">'2025-09-02'</span><span class="p">);</span>
-</code></pre></div>
-<p>We can insert multiple rows in a single statement by separating them with commas, as shown above. We can also omit the column list if we are providing values for every column in the order they were defined. <em>Don't do this.</em> Including the column list makes the query easier to read, and more importantly, protects against errors if the table structure changes later.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">insert</span> <span class="kw">into</span> sighting (species, island, mass_g, observed) <span class="kw">values</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    (<span class="st">'Adelie'</span>,    <span class="st">'Torgersen'</span>, <span class="fl">3750.0</span>, <span class="st">'2025-09-01'</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">'Gentoo'</span>,    <span class="st">'Biscoe'</span>,    <span class="fl">5000.0</span>, <span class="st">'2025-09-01'</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">'Chinstrap'</span>, <span class="st">'Dream'</span>,     <span class="fl">3500.0</span>, <span class="st">'2025-09-02'</span>);</span></code></pre></div>
+<p>We can insert multiple rows in a single statement by separating them with commas, as shown above. We can also omit the column list if we are providing values for every column in the order they were defined. <em>Don’t do this.</em> Including the column list makes the query easier to read, and more importantly, protects against errors if the table structure changes later.</p>
 <p>To insert a row without a value for a nullable column, we either omit it from the column list or explicitly write <code>null</code>:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">insert</span><span class="w"> </span><span class="k">into</span><span class="w"> </span><span class="n">sighting</span><span class="w"> </span><span class="p">(</span><span class="n">species</span><span class="p">,</span><span class="w"> </span><span class="n">island</span><span class="p">,</span><span class="w"> </span><span class="n">observed</span><span class="p">)</span><span class="w"> </span><span class="k">values</span>
-<span class="w">    </span><span class="p">(</span><span class="s1">'Adelie'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Dream'</span><span class="p">,</span><span class="w"> </span><span class="s1">'2025-09-03'</span><span class="p">);</span>
-</code></pre></div>
-<p>This row will have <code>null</code> for <code>mass_g</code> because we didn't supply a value.</p>
-<div class="callout">
-<ol>
-<li>
-<p>Write an <code>insert</code> statement that adds three researchers to the <code>researcher</code> table you designed in the previous exercise.</p>
-</li>
-<li>
-<p>What happens if you try to insert a row without providing a value for a <code>not null</code> column?</p>
-</li>
-<li>
-<p>What happens if you provide more values than columns?</p>
-</li>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">insert</span> <span class="kw">into</span> sighting (species, island, observed) <span class="kw">values</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    (<span class="st">'Adelie'</span>, <span class="st">'Dream'</span>, <span class="st">'2025-09-03'</span>);</span></code></pre></div>
+<p>This row will have <code>null</code> for <code>mass_g</code> because we didn’t supply a value.</p>
+<div class="note">
+<ol type="1">
+<li><p>Write an <code>insert</code> statement that adds three researchers to the <code>researcher</code> table you designed in the previous exercise.</p></li>
+<li><p>What happens if you try to insert a row without providing a value for a <code>not null</code> column?</p></li>
+<li><p>What happens if you provide more values than columns?</p></li>
 </ol>
 </div>
-<h2>Updating Rows</h2>
+<h2 data-number="9.3" id="updating-rows"><span class="header-section-number">9.3</span> Updating Rows</h2>
 <p>The <code>update</code> statement changes values in existing rows. We specify the table, the new values using <code>set</code>, and (almost always) a <code>where</code> clause to specify which rows are changed:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">update</span><span class="w"> </span><span class="n">sighting</span>
-<span class="k">set</span><span class="w"> </span><span class="n">mass_g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5200</span><span class="p">.</span><span class="mi">0</span>
-<span class="k">where</span><span class="w"> </span><span class="n">species</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Gentoo'</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">island</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Biscoe'</span><span class="p">;</span>
-</code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">update</span> sighting</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> mass_g <span class="op">=</span> <span class="fl">5200.0</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> species <span class="op">=</span> <span class="st">'Gentoo'</span> <span class="kw">and</span> island <span class="op">=</span> <span class="st">'Biscoe'</span>;</span></code></pre></div>
 <p>We can update multiple columns in one statement by separating them with commas:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">update</span><span class="w"> </span><span class="n">sighting</span>
-<span class="k">set</span><span class="w"> </span><span class="n">mass_g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3600</span><span class="p">.</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">observed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2025-09-04'</span>
-<span class="k">where</span><span class="w"> </span><span class="n">species</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Chinstrap'</span><span class="p">;</span>
-</code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">update</span> sighting</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> mass_g <span class="op">=</span> <span class="fl">3600.0</span>, observed <span class="op">=</span> <span class="st">'2025-09-04'</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> species <span class="op">=</span> <span class="st">'Chinstrap'</span>;</span></code></pre></div>
 <p>The <code>where</code> clause in <code>update</code> works exactly like the <code>where</code> clause in <code>select</code>. If you omit it, the update applies to every row in the table, which is almost never what you want. For example:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="c1">-- WARNING: this updates every row.</span>
-<span class="k">update</span><span class="w"> </span><span class="n">sighting</span><span class="w"> </span><span class="k">set</span><span class="w"> </span><span class="n">mass_g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">0</span><span class="p">;</span>
-</code></pre></div>
-<div class="callout">
-<ol>
-<li>
-<p>Write a query to verify the current contents of <code>sighting</code> before and after an update so that you can confirm the change had the intended effect.</p>
-</li>
-<li>
-<p>What happens if the <code>where</code> clause in an <code>update</code> matches no rows? Is an error produced?</p>
-</li>
-<li>
-<p>Update the <code>researcher</code> table from earlier: change the institution of one of your researchers to a new institution.</p>
-</li>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- </span><span class="al">WARNING</span><span class="co">: this updates every row.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">update</span> sighting <span class="kw">set</span> mass_g <span class="op">=</span> <span class="fl">0.0</span>;</span></code></pre></div>
+<div class="note">
+<ol type="1">
+<li><p>Write a query to verify the current contents of <code>sighting</code> before and after an update so that you can confirm the change had the intended effect.</p></li>
+<li><p>What happens if the <code>where</code> clause in an <code>update</code> matches no rows? Is an error produced?</p></li>
+<li><p>Update the <code>researcher</code> table from earlier: change the institution of one of your researchers to a new institution.</p></li>
 </ol>
 </div>
-<h2>Deleting Rows</h2>
+<h2 data-number="9.4" id="deleting-rows"><span class="header-section-number">9.4</span> Deleting Rows</h2>
 <p>The <code>delete from</code> statement removes rows from a table. Like <code>update</code>, it almost always needs a <code>where</code> clause:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">delete</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">sighting</span>
-<span class="k">where</span><span class="w"> </span><span class="n">species</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Chinstrap'</span><span class="p">;</span>
-</code></pre></div>
-<p>If we omit the <code>where</code>, all rows are deleted.
-The table structure remains, but it is empty:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="c1">-- WARNING: this deletes every row.</span>
-<span class="k">delete</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">sighting</span><span class="p">;</span>
-</code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">delete</span> <span class="kw">from</span> sighting</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">where</span> species <span class="op">=</span> <span class="st">'Chinstrap'</span>;</span></code></pre></div>
+<p>If we omit the <code>where</code>, all rows are deleted. The table structure remains, but it is empty:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- </span><span class="al">WARNING</span><span class="co">: this deletes every row.</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">delete</span> <span class="kw">from</span> sighting;</span></code></pre></div>
 <p>There is no <code>undo</code> for <code>delete</code>, so it is always worth double-checking with a <code>select</code> using the same <code>where</code> condition first.</p>
-<div class="callout">
-<ol>
-<li>
-<p>Delete all sightings from <code>'Torgersen'</code> island. Verify the result with a <code>select</code>.</p>
-</li>
-<li>
-<p>What happens if you delete a row that doesn't exist (e.g., <code>delete from sighting where species = 'Emperor'</code>)?</p>
-</li>
+<div class="note">
+<ol type="1">
+<li><p>Delete all sightings from <code>'Torgersen'</code> island. Verify the result with a <code>select</code>.</p></li>
+<li><p>What happens if you delete a row that doesn’t exist (e.g., <code>delete from sighting where species = 'Emperor'</code>)?</p></li>
 </ol>
 </div>
-<h2>Dropping Tables</h2>
+<h2 data-number="9.5" id="dropping-tables"><span class="header-section-number">9.5</span> Dropping Tables</h2>
 <p><code>drop table</code> removes a table and all of its data permanently. This is irreversible, so use it with care.</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">drop</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">sighting</span><span class="p">;</span>
-</code></pre></div>
-<p>Just as <code>create table if not exists</code> avoids an error when the table already exists, <code>drop table if exists</code> avoids an error when the table doesn't exist:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">drop</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">exists</span><span class="w"> </span><span class="n">sighting</span><span class="p">;</span>
-</code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">drop</span> <span class="kw">table</span> sighting;</span></code></pre></div>
+<p>Just as <code>create table if not exists</code> avoids an error when the table already exists, <code>drop table if exists</code> avoids an error when the table doesn’t exist:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">drop</span> <span class="kw">table</span> <span class="cf">if</span> <span class="kw">exists</span> sighting;</span></code></pre></div>
 <p>A common pattern when rebuilding a table from scratch is to drop it first (if it exists) and then recreate it:</p>
-<div class="codehilite"><pre class="" tabindex="0"><span></span><code><span class="k">drop</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">exists</span><span class="w"> </span><span class="n">sighting</span><span class="p">;</span>
-
-<span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">sighting</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">species</span><span class="w">  </span><span class="nb">text</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="p">,</span>
-<span class="w">    </span><span class="n">island</span><span class="w">   </span><span class="nb">text</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="p">,</span>
-<span class="w">    </span><span class="n">mass_g</span><span class="w">   </span><span class="nb">real</span><span class="p">,</span>
-<span class="w">    </span><span class="n">observed</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span>
-<span class="p">);</span>
-</code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">drop</span> <span class="kw">table</span> <span class="cf">if</span> <span class="kw">exists</span> sighting;</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">table</span> sighting (</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    species  text <span class="kw">not</span> <span class="kw">null</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    island   text <span class="kw">not</span> <span class="kw">null</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    mass_g   <span class="dt">real</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    observed text <span class="kw">not</span> <span class="kw">null</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
 <p>This approach is useful in scripts that need to be run repeatedly, such as scripts that load data from files.</p>
-<div class="callout">
-<ol>
-<li>
-<p>What is the difference between <code>delete from sighting</code> (without a <code>where</code> clause) and <code>drop table sighting</code>? When would you use each?</p>
-</li>
-<li>
-<p>What happens if you try to drop a table that other tables reference through a foreign key? (If you have <code>survey.db</code> handy, try dropping the <code>person</code> table and observe the result.)</p>
-</li>
-<li>
-<p>Write a short SQL script (three or four statements) that drops the <code>researcher</code> table if it exists, recreates it, and inserts two rows. Running the script twice in a row should produce the same result each time.</p>
-</li>
+<div class="note">
+<ol type="1">
+<li><p>What is the difference between <code>delete from sighting</code> (without a <code>where</code> clause) and <code>drop table sighting</code>? When would you use each?</p></li>
+<li><p>What happens if you try to drop a table that other tables reference through a foreign key? (If you have <code>survey.db</code> handy, try dropping the <code>person</code> table and observe the result.)</p></li>
+<li><p>Write a short SQL script (three or four statements) that drops the <code>researcher</code> table if it exists, recreates it, and inserts two rows. Running the script twice in a row should produce the same result each time.</p></li>
 </ol>
 </div>
-<h2>Check Understanding</h2>
-<p><img alt="concept map" src="./concepts.svg"/></p>
+<h2 data-number="9.6" id="check-understanding"><span class="header-section-number">9.6</span> Check Understanding</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img src="./concepts.svg" alt="Diagram of the concepts in this lesson and the relationships between them"></p>
+<figcaption>Concept map</figcaption>
+</figure>
+</div>
+
 </main>
-<footer aria-label="Page navigation">
-<div class="row">
-<div class="col-3 left">
-<span aria-hidden="true">⇐</span> <a href="../subquery/">Subqueries</a>
-</div>
-<div class="col-6 center">
-<a href="../">SQL</a>
-	  ©
-	  <a href="../#acknowledgments">the authors</a>
-</div>
-<div class="col-3 right">
-<a href="../conditional/">Conditionals</a> <span aria-hidden="true">⇒</span>
-</div>
-</div>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../subquery/index.html">← Subqueries</a>
+    <a class="pager-link next" href="../conditional/index.html">Conditionals and Pattern Matching →</a>
+  </nav>
 </footer>
-</body>
-</html>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>
