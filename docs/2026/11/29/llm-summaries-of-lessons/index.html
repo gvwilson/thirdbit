@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="me" href="https://mastodon.social/@gvwilson">
+<link rel="shortcut icon" type="image/x-icon" href="../../../../favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="The Third Bit" href="../../../../atom.xml">
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+    <link rel="stylesheet" href="../../../../files/mccole.css" type="text/css">
+    <link rel="stylesheet" href="../../../../mccole/mccole-book.css" type="text/css">
+    <link rel="stylesheet" href="../../../../files/thirdbit.css" type="text/css">
+    
+<title>The Third Bit: LLM Summaries of Lessons</title>
+
+    
+    
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav class="nav" aria-label="Site navigation">
+  <div class="nav-left">
+    <a class="brand" href="../../../../">Third&nbsp;Bit</a>
+  </div>
+  <div class="nav-right">
+    <a href="../../../../about/">about</a>
+    <a href="../../../../blog/">blog</a>
+    <a href="../../../../talks/">talks</a>
+    <a href="../../../../packages/">packages</a>
+    <a href="../../../../bib/">bibliography</a>
+    <a href="../../../../ideas/">ideas</a>
+    <a href="../../../../fiction/">fiction</a>
+  </div>
+</nav>
+    <main id="main-content">
+      
+<h1>LLM Summaries of Lessons</h1>
+
+
+<div class="row">
+  <div class="col-2 left">
+    
+      <a href="../../../../2026/11/28/describing-a-lesson/">
+        &lArr; <span class="pagination-text">previous</span>
+      </a>
+    
+  </div>
+  <div class="col-8 center">
+    Posted <time datetime="2026-11-29" class="post-date">2026-11-29</time>
+  </div>
+  <div class="col-2 right">
+    
+  </div>
+</div>
+<!-- content --><p>Following up on <a href="../../../../2026/11/28/describing-a-lesson/">yesterday&rsquo;s post</a>
+about using LLMs to generate and check concepts maps for lessons,
+I gave DeepSeek the <a href="../../../../sql/">SQL lessons</a>
+and the textual descriptions of the corresponding concept maps,
+and prompted it to
+(a) fix any important omissions or inconsistencies in the latter
+and (b) write <code>.dot</code> files for <a href="https://graphviz.org/">graphviz</a>
+to generate a new set of concept maps.</p>
+<p>The results (shown below) aren&rsquo;t terrible,
+but they&rsquo;re also not usable.
+Setting aside the number of crossed lines (which aren&rsquo;t the LLM&rsquo;s fault),
+some key relationships are garbled or missing entirely.
+And despite explicit prompting,
+the LLM conflates multiple uses of the same relationship:
+<code>A--X-&gt;B</code> and <code>C--X-&gt;D</code> becomes <code>{A,C}--X-&gt;{C,D}</code>,
+which just ain&rsquo;t so.</p>
+<p>I&rsquo;m interested in this line of thought
+because I want to be able to interact with the LLM at a higher level than punchcards
+(which is what all text formats are, with or without ASCII arrows or Markdown conventions).
+I use concept maps because I can get an overview of a lesson (or anything else)
+much more quickly from a diagram than I can from point-form text.
+I also think that I&rsquo;m more likely to review a diagram
+than I am to review an equivalent textual expression
+of the same information.
+However,
+if the diagrams that the LLM produces have gaps or are misleading,
+the fact that those mistakes are happening at a higher level
+also means that they&rsquo;re going to have more impact.</p>
+<blockquote>
+<p>Later: someone has pointed out that
+using an LLM to generate a diagram may be a category error.
+An LLM is a large <em>language</em> model;
+it can only generate meaningful diagrams
+insofar as what&rsquo;s meaningful in those diagrams can be captured accurately in text.
+I don&rsquo;t know enough to know if this is a valid argument or not.
+If you&rsquo;re working in this area,
+or can point me at evidence-backed results (not vendor hype or &ldquo;it seems to me&rdquo; claims),
+please <a href="mailto:gvwilson@third-bit.com">reach out</a>.</p>
+</blockquote>
+<h2>Introduction</h2>
+<div class="row">
+<div class="col-6">
+<a href="../../../../files/2026/sql_intro.svg">
+<img src="../../../../files/2026/sql_intro.svg" alt="introduction" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../../../../files/2026/llm_intro.svg">
+<img src="../../../../files/2026/llm_intro.svg" alt="introduction (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Basic Selection</h2>
+<div class="row">
+<div class="col-6">
+<a href="../../../../files/2026/sql_basic_select.svg">
+<img src="../../../../files/2026/sql_basic_select.svg" alt="basic selection" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../../../../files/2026/llm_basic_select.svg">
+<img src="../../../../files/2026/llm_basic_select.svg" alt="basic selection (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Filtering</h2>
+<div class="row">
+<div class="col-6">
+<a href="../../../../files/2026/sql_filter.svg">
+<img src="../../../../files/2026/sql_filter.svg" alt="filtering" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../../../../files/2026/llm_filter.svg">
+<img src="../../../../files/2026/llm_filter.svg" alt="filtering (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Grouping and Aggregation</h2>
+<div class="row">
+<div class="col-6">
+<a href="../../../../files/2026/sql_aggregate_group.svg">
+<img src="../../../../files/2026/sql_aggregate_group.svg" alt="grouping and aggregation" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../../../../files/2026/llm_aggregate_group.svg">
+<img src="../../../../files/2026/llm_aggregate_group.svg" alt="grouping and aggregation (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Nulls</h2>
+<div class="row">
+<div class="col-6">
+<a href="../../../../files/2026/sql_null.svg">
+<img src="../../../../files/2026/sql_null.svg" alt="nulls" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../../../../files/2026/llm_null.svg">
+<img src="../../../../files/2026/llm_null.svg" alt="nulls (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Joins</h2>
+<div class="row">
+<div class="col-6">
+<a href="../../../../files/2026/sql_join.svg">
+<img src="../../../../files/2026/sql_join.svg" alt="joins" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../../../../files/2026/llm_join.svg">
+<img src="../../../../files/2026/llm_join.svg" alt="joins (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Keys</h2>
+<div class="row">
+<div class="col-6">
+<a href="../../../../files/2026/sql_keys.svg">
+<img src="../../../../files/2026/sql_keys.svg" alt="keys" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../../../../files/2026/llm_keys.svg">
+<img src="../../../../files/2026/llm_keys.svg" alt="keys (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Subqueries</h2>
+<div class="row">
+<div class="col-6">
+<a href="../../../../files/2026/sql_subquery.svg">
+<img src="../../../../files/2026/sql_subquery.svg" alt="subqueries" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../../../../files/2026/llm_subquery.svg">
+<img src="../../../../files/2026/llm_subquery.svg" alt="subqueries (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Modifying Data</h2>
+<div class="row">
+<div class="col-6">
+<a href="../../../../files/2026/sql_modify.svg">
+<img src="../../../../files/2026/sql_modify.svg" alt="modifying data" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../../../../files/2026/llm_modify.svg">
+<img src="../../../../files/2026/llm_modify.svg" alt="modifying data (LLM)" width="90%">
+</a>
+</div>
+</div><!-- /content -->
+
+<div class="row post-categories">
+  <div class="col-12">
+    Categories:
+    <a href="../../../../blog/education/">education</a>
+  </div>
+</div>
+
+
+    </main>
+    <footer>
+  &copy; 2004-2026 <a href="../../../../about/">Greg Wilson</a>
+  <a href="mailto:gvwilson@third-bit.com"><img src="../../../../files/icons/envelope.svg" alt="email" class="footer-icon"></a>
+  <a href="https://www.linkedin.com/in/gvwilson/"><img src="../../../../files/icons/linkedin.svg" alt="LinkedIn" class="footer-icon"></a>
+  <a href="https://mastodon.social/@gvwilson"><img src="../../../../files/icons/mastodon.svg" alt="Mastodon" class="footer-icon"></a>
+  <!-- <a href="https://calendly.com/gvwilson/30min"><img src="../../../../files/icons/calendar.svg" alt="Calendly" class="footer-icon"></a> -->
+  <a href="https://github.com/gvwilson"><img src="../../../../files/icons/github.svg" alt="GitHub" class="footer-icon"></a>
+  <a href="https://www.youtube.com/channel/UCbDQ7FIeYB3FHRADAjUjfrg"><img src="../../../../files/icons/youtube.svg" alt="YouTube" class="footer-icon"></a>
+  <a href="../../../../bib/"><img src="../../../../files/icons/orcid.svg" alt="ORCID" class="footer-icon"></a>
+  <a href="../../../../atom.xml"><img src="../../../../files/icons/rss.svg" alt="RSS feed" class="footer-icon"></a>
+  <a href="../../../../license/"><img src="../../../../files/icons/cc-by.svg" alt="license" class="footer-icon"></a>
+  <a href="../../../../colophon/"><img src="../../../../files/icons/pencil.svg" alt="colophon" class="footer-icon"></a>
+  <a href="../../../../cv/"><img src="../../../../files/icons/file.svg" alt="CV" class="footer-icon"></a>
+  <br>
+  The material on this site may not be used to train AI models without the express permission of the author.
+</footer>
+    
+  </body>
+</html>

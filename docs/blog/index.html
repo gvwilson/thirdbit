@@ -132,6 +132,179 @@
 
 <article class="post">
   <h3 class="post-title">
+    <a href="../2026/11/29/llm-summaries-of-lessons/">
+      LLM Summaries of Lessons
+    </a>
+  </h3>
+  <p><time datetime="2026-11-29" class="post-date">2026-11-29</time></p>
+  <p>Following up on <a href="../2026/11/28/describing-a-lesson/">yesterday&rsquo;s post</a>
+about using LLMs to generate and check concepts maps for lessons,
+I gave DeepSeek the <a href="../sql/">SQL lessons</a>
+and the textual descriptions of the corresponding concept maps,
+and prompted it to
+(a) fix any important omissions or inconsistencies in the latter
+and (b) write <code>.dot</code> files for <a href="https://graphviz.org/">graphviz</a>
+to generate a new set of concept maps.</p>
+<p>The results (shown below) aren&rsquo;t terrible,
+but they&rsquo;re also not usable.
+Setting aside the number of crossed lines (which aren&rsquo;t the LLM&rsquo;s fault),
+some key relationships are garbled or missing entirely.
+And despite explicit prompting,
+the LLM conflates multiple uses of the same relationship:
+<code>A--X-&gt;B</code> and <code>C--X-&gt;D</code> becomes <code>{A,C}--X-&gt;{C,D}</code>,
+which just ain&rsquo;t so.</p>
+<p>I&rsquo;m interested in this line of thought
+because I want to be able to interact with the LLM at a higher level than punchcards
+(which is what all text formats are, with or without ASCII arrows or Markdown conventions).
+I use concept maps because I can get an overview of a lesson (or anything else)
+much more quickly from a diagram than I can from point-form text.
+I also think that I&rsquo;m more likely to review a diagram
+than I am to review an equivalent textual expression
+of the same information.
+However,
+if the diagrams that the LLM produces have gaps or are misleading,
+the fact that those mistakes are happening at a higher level
+also means that they&rsquo;re going to have more impact.</p>
+<blockquote>
+<p>Later: someone has pointed out that
+using an LLM to generate a diagram may be a category error.
+An LLM is a large <em>language</em> model;
+it can only generate meaningful diagrams
+insofar as what&rsquo;s meaningful in those diagrams can be captured accurately in text.
+I don&rsquo;t know enough to know if this is a valid argument or not.
+If you&rsquo;re working in this area,
+or can point me at evidence-backed results (not vendor hype or &ldquo;it seems to me&rdquo; claims),
+please <a href="mailto:gvwilson@third-bit.com">reach out</a>.</p>
+</blockquote>
+<h2>Introduction</h2>
+<div class="row">
+<div class="col-6">
+<a href="../files/2026/sql_intro.svg">
+<img src="../files/2026/sql_intro.svg" alt="introduction" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../files/2026/llm_intro.svg">
+<img src="../files/2026/llm_intro.svg" alt="introduction (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Basic Selection</h2>
+<div class="row">
+<div class="col-6">
+<a href="../files/2026/sql_basic_select.svg">
+<img src="../files/2026/sql_basic_select.svg" alt="basic selection" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../files/2026/llm_basic_select.svg">
+<img src="../files/2026/llm_basic_select.svg" alt="basic selection (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Filtering</h2>
+<div class="row">
+<div class="col-6">
+<a href="../files/2026/sql_filter.svg">
+<img src="../files/2026/sql_filter.svg" alt="filtering" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../files/2026/llm_filter.svg">
+<img src="../files/2026/llm_filter.svg" alt="filtering (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Grouping and Aggregation</h2>
+<div class="row">
+<div class="col-6">
+<a href="../files/2026/sql_aggregate_group.svg">
+<img src="../files/2026/sql_aggregate_group.svg" alt="grouping and aggregation" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../files/2026/llm_aggregate_group.svg">
+<img src="../files/2026/llm_aggregate_group.svg" alt="grouping and aggregation (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Nulls</h2>
+<div class="row">
+<div class="col-6">
+<a href="../files/2026/sql_null.svg">
+<img src="../files/2026/sql_null.svg" alt="nulls" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../files/2026/llm_null.svg">
+<img src="../files/2026/llm_null.svg" alt="nulls (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Joins</h2>
+<div class="row">
+<div class="col-6">
+<a href="../files/2026/sql_join.svg">
+<img src="../files/2026/sql_join.svg" alt="joins" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../files/2026/llm_join.svg">
+<img src="../files/2026/llm_join.svg" alt="joins (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Keys</h2>
+<div class="row">
+<div class="col-6">
+<a href="../files/2026/sql_keys.svg">
+<img src="../files/2026/sql_keys.svg" alt="keys" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../files/2026/llm_keys.svg">
+<img src="../files/2026/llm_keys.svg" alt="keys (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Subqueries</h2>
+<div class="row">
+<div class="col-6">
+<a href="../files/2026/sql_subquery.svg">
+<img src="../files/2026/sql_subquery.svg" alt="subqueries" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../files/2026/llm_subquery.svg">
+<img src="../files/2026/llm_subquery.svg" alt="subqueries (LLM)" width="90%">
+</a>
+</div>
+</div>
+
+<h2>Modifying Data</h2>
+<div class="row">
+<div class="col-6">
+<a href="../files/2026/sql_modify.svg">
+<img src="../files/2026/sql_modify.svg" alt="modifying data" width="90%">
+</a>
+</div>
+<div class="col-6">
+<a href="../files/2026/llm_modify.svg">
+<img src="../files/2026/llm_modify.svg" alt="modifying data (LLM)" width="90%">
+</a>
+</div>
+</div>
+</article>
+
+<article class="post">
+  <h3 class="post-title">
     <a href="../2026/11/28/describing-a-lesson/">
       Describing a Lesson
     </a>
@@ -1276,26 +1449,6 @@ I&rsquo;m now wondering whether &ldquo;LLMs make it feasible for non-specialists
 is the same as &ldquo;X&rsquo;s interface never actually needed to be so user-hostile&rdquo;,
 and whether &ldquo;talk through it with an LLM&rdquo;
 is going to make complex software more accessible in the same way that GUIs did.</p>
-</article>
-
-<article class="post">
-  <h3 class="post-title">
-    <a href="../2026/11/06/generating-a-lesson/">
-      Generating a Lesson
-    </a>
-  </h3>
-  <p><time datetime="2026-11-06" class="post-date">2026-11-06</time></p>
-  <p>It took me the better part of a year to write <a href="../sdxpy/"><em>Software Design by Example in Python</em></a>.
-It would have had more impact and a wider readership if I&rsquo;d done it a decade earlier,
-but I learned a lot along the way,
-and I&rsquo;m proud of it.</p>
-<p>It took less than ten minutes for DeepSeek to write <a href="../sdxpy/fs/">this lesson explaining how a filesystem works</a>.
-I told the LLM to read three of the existing lessons,
-then create one of similar length, depth, and style;
-it came back with working code
-and prose that&rsquo;s as good as any first draft I might have created.
-I don&rsquo;t know how well it would have done without my work to guide its pseudo-random number generation,
-but I expect I&rsquo;m going to be thinking about this and its implications for quite some time.</p>
 </article>
 
 
