@@ -88,11 +88,10 @@ please &lt;a href=&#34;mailto:gvwilson@third-bit.com&#34;&gt;get in touch&lt;/a&
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;database -- contains -&amp;gt; information
 database -- managed by -&amp;gt; DBMS
 DBMS -- can be implemented as -&amp;gt; {library, server}
-database -- can be -&amp;gt; {NoSQL, relational}
-NoSQL -- manages -&amp;gt; something else
-information -- stored as -&amp;gt; {something else, tables}
-relational -- manages -&amp;gt; tables
-relational -- queried with -&amp;gt; SQL
+DBMS -- can be -&amp;gt; {NoSQL, RDBMS}
+NoSQL -- does not use -&amp;gt; tables
+RDBMS -- stores information as -&amp;gt; tables
+RDBMS -- queried with -&amp;gt; SQL
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 &lt;h2&gt;Basic Selection&lt;/h2&gt;
 &lt;p&gt;&lt;img src=&#34;https://third-bit.com/files/2026/sql_basic_select.svg&#34; alt=&#34;basic selection&#34;&gt;&lt;/p&gt;
@@ -100,7 +99,7 @@ relational -- queried with -&amp;gt; SQL
 rows -- can be paged with -&amp;gt; {limit, offset}
 {rows, columns} -- from -&amp;gt; table
 columns -- specified by -&amp;gt; {names, calculations, * (for all)}
-table -&amp;gt; specified by -&amp;gt; name
+table -- specified by -&amp;gt; name
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 &lt;h2&gt;Filtering&lt;/h2&gt;
 &lt;p&gt;&lt;img src=&#34;https://third-bit.com/files/2026/sql_filter.svg&#34; alt=&#34;filtering&#34;&gt;&lt;/p&gt;
@@ -117,7 +116,7 @@ table -- has -&amp;gt; columns
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;group by -- specifies -&amp;gt; columns
 group by &amp;lt;- usually used with -&amp;gt; aggregation
 aggregation -- specifies -&amp;gt; {column, function}
-column -- usually not one of -&amp;gt; columns
+grouping column -- usually not -&amp;gt; aggregated column
 function -- combines values from -&amp;gt; rows
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 &lt;h2&gt;Nulls&lt;/h2&gt;
@@ -133,7 +132,7 @@ null -- checked using -&amp;gt; {is null, is not null}
 &lt;div class=&#34;highlight&#34;&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;join -- can be -&amp;gt; {left join, inner join, outer join}
 join -- usually uses -&amp;gt; condition
 condition -- selects rows of -&amp;gt; temporary table
-join -- combines rows from {left table, right table}
+join -- combines rows from -&amp;gt; {left table, right table}
 {left table, right table} -- to create -&amp;gt; temporary table
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 &lt;h2&gt;Keys&lt;/h2&gt;
@@ -144,24 +143,25 @@ foreign key -- refers to -&amp;gt; primary key
 {primary key, foreign key} -- used in -&amp;gt; join
 foreign key -- expresses -&amp;gt; {one-to-many, many-to-many}
 relationship -- can be -&amp;gt; {one-to-many, many-to-many}
-tables -- can be -&amp;gt; join tables
-join tables -- capture -&amp;gt; many-to-many
+join table -- is a -&amp;gt; table
+join table -- captures -&amp;gt; many-to-many
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 &lt;h2&gt;Subqueries&lt;/h2&gt;
-&lt;p&gt;&lt;img src=&#34;https://third-bit.com/files/2026/sql_subquery.svg&#34; alt=&#34;subqueries&#34;&gt;
-CTE &amp;lt;- alternative to -&amp;gt; subquery
-{CTE, subquery} &amp;ndash; is a -&amp;gt; complete query
-CTE &amp;ndash; defines a -&amp;gt; temporary table
-{CTE, subquery} &amp;ndash; often used for -&amp;gt; negation
-subquery &amp;ndash; evaluated before -&amp;gt; outer query
-outer query &amp;ndash; uses result of -&amp;gt; subquery&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://third-bit.com/files/2026/sql_subquery.svg&#34; alt=&#34;subqueries&#34;&gt;&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;CTE &amp;lt;- alternative to -&amp;gt; subquery
+{CTE, subquery} -- is a -&amp;gt; complete query
+CTE -- defines a -&amp;gt; temporary table
+{CTE, subquery} -- often used for -&amp;gt; negation
+subquery -- evaluated before -&amp;gt; outer query
+outer query -- uses result of -&amp;gt; subquery
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 &lt;h2&gt;Modifying Data&lt;/h2&gt;
 &lt;p&gt;&lt;img src=&#34;https://third-bit.com/files/2026/sql_modify.svg&#34; alt=&#34;modifying data&#34;&gt;&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;tables -- defined with -&amp;gt; {names, rows}
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;tables -- defined with -&amp;gt; {name, columns}
 rows -- can be -&amp;gt; {created, updated, deleted, copied to other tables}
-rows -- must have -&amp;gt; {names, types}
+columns -- must have -&amp;gt; {name, type}
 types -- may be -&amp;gt; {integer, text, real, blob}
-rows -- may have -&amp;gt; constraint
+columns -- may have -&amp;gt; constraint
 constraint -- may be -&amp;gt; {unique, primary key, autoincrement, not null}
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</content>
  </entry>

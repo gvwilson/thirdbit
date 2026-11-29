@@ -72,11 +72,10 @@ please [get in touch][email].
 database -- contains -> information
 database -- managed by -> DBMS
 DBMS -- can be implemented as -> {library, server}
-database -- can be -> {NoSQL, relational}
-NoSQL -- manages -> something else
-information -- stored as -> {something else, tables}
-relational -- manages -> tables
-relational -- queried with -> SQL
+DBMS -- can be -> {NoSQL, RDBMS}
+NoSQL -- does not use -> tables
+RDBMS -- stores information as -> tables
+RDBMS -- queried with -> SQL
 ```
 
 ## Basic Selection
@@ -88,7 +87,7 @@ select -- chooses -> {rows, columns}
 rows -- can be paged with -> {limit, offset}
 {rows, columns} -- from -> table
 columns -- specified by -> {names, calculations, * (for all)}
-table -> specified by -> name
+table -- specified by -> name
 ```
 
 ## Filtering
@@ -113,7 +112,7 @@ table -- has -> columns
 group by -- specifies -> columns
 group by <- usually used with -> aggregation
 aggregation -- specifies -> {column, function}
-column -- usually not one of -> columns
+grouping column -- usually not -> aggregated column
 function -- combines values from -> rows
 ```
 
@@ -137,7 +136,7 @@ null -- checked using -> {is null, is not null}
 join -- can be -> {left join, inner join, outer join}
 join -- usually uses -> condition
 condition -- selects rows of -> temporary table
-join -- combines rows from {left table, right table}
+join -- combines rows from -> {left table, right table}
 {left table, right table} -- to create -> temporary table
 ```
 
@@ -152,30 +151,33 @@ foreign key -- refers to -> primary key
 {primary key, foreign key} -- used in -> join
 foreign key -- expresses -> {one-to-many, many-to-many}
 relationship -- can be -> {one-to-many, many-to-many}
-tables -- can be -> join tables
-join tables -- capture -> many-to-many
+join table -- is a -> table
+join table -- captures -> many-to-many
 ```
 
 ## Subqueries
 
 <img src="@root/files/2026/sql_subquery.svg" alt="subqueries">
+
+```
 CTE <- alternative to -> subquery
 {CTE, subquery} -- is a -> complete query
 CTE -- defines a -> temporary table
 {CTE, subquery} -- often used for -> negation
 subquery -- evaluated before -> outer query
 outer query -- uses result of -> subquery
+```
 
 ## Modifying Data
 
 <img src="@root/files/2026/sql_modify.svg" alt="modifying data">
 
 ```
-tables -- defined with -> {names, rows}
+tables -- defined with -> {name, columns}
 rows -- can be -> {created, updated, deleted, copied to other tables}
-rows -- must have -> {names, types}
+columns -- must have -> {name, type}
 types -- may be -> {integer, text, real, blob}
-rows -- may have -> constraint
+columns -- may have -> constraint
 constraint -- may be -> {unique, primary key, autoincrement, not null}
 ```
 

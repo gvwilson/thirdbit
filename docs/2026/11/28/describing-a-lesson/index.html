@@ -126,11 +126,10 @@ please <a href="mailto:gvwilson@third-bit.com">get in touch</a>.</p>
 <div class="highlight"><pre><span></span><code>database -- contains -&gt; information
 database -- managed by -&gt; DBMS
 DBMS -- can be implemented as -&gt; {library, server}
-database -- can be -&gt; {NoSQL, relational}
-NoSQL -- manages -&gt; something else
-information -- stored as -&gt; {something else, tables}
-relational -- manages -&gt; tables
-relational -- queried with -&gt; SQL
+DBMS -- can be -&gt; {NoSQL, RDBMS}
+NoSQL -- does not use -&gt; tables
+RDBMS -- stores information as -&gt; tables
+RDBMS -- queried with -&gt; SQL
 </code></pre></div>
 <h2>Basic Selection</h2>
 <p><img src="../../../../files/2026/sql_basic_select.svg" alt="basic selection"></p>
@@ -138,7 +137,7 @@ relational -- queried with -&gt; SQL
 rows -- can be paged with -&gt; {limit, offset}
 {rows, columns} -- from -&gt; table
 columns -- specified by -&gt; {names, calculations, * (for all)}
-table -&gt; specified by -&gt; name
+table -- specified by -&gt; name
 </code></pre></div>
 <h2>Filtering</h2>
 <p><img src="../../../../files/2026/sql_filter.svg" alt="filtering"></p>
@@ -155,7 +154,7 @@ table -- has -&gt; columns
 <div class="highlight"><pre><span></span><code>group by -- specifies -&gt; columns
 group by &lt;- usually used with -&gt; aggregation
 aggregation -- specifies -&gt; {column, function}
-column -- usually not one of -&gt; columns
+grouping column -- usually not -&gt; aggregated column
 function -- combines values from -&gt; rows
 </code></pre></div>
 <h2>Nulls</h2>
@@ -171,7 +170,7 @@ null -- checked using -&gt; {is null, is not null}
 <div class="highlight"><pre><span></span><code>join -- can be -&gt; {left join, inner join, outer join}
 join -- usually uses -&gt; condition
 condition -- selects rows of -&gt; temporary table
-join -- combines rows from {left table, right table}
+join -- combines rows from -&gt; {left table, right table}
 {left table, right table} -- to create -&gt; temporary table
 </code></pre></div>
 <h2>Keys</h2>
@@ -182,24 +181,25 @@ foreign key -- refers to -&gt; primary key
 {primary key, foreign key} -- used in -&gt; join
 foreign key -- expresses -&gt; {one-to-many, many-to-many}
 relationship -- can be -&gt; {one-to-many, many-to-many}
-tables -- can be -&gt; join tables
-join tables -- capture -&gt; many-to-many
+join table -- is a -&gt; table
+join table -- captures -&gt; many-to-many
 </code></pre></div>
 <h2>Subqueries</h2>
-<p><img src="../../../../files/2026/sql_subquery.svg" alt="subqueries">
-CTE &lt;- alternative to -&gt; subquery
-{CTE, subquery} &ndash; is a -&gt; complete query
-CTE &ndash; defines a -&gt; temporary table
-{CTE, subquery} &ndash; often used for -&gt; negation
-subquery &ndash; evaluated before -&gt; outer query
-outer query &ndash; uses result of -&gt; subquery</p>
+<p><img src="../../../../files/2026/sql_subquery.svg" alt="subqueries"></p>
+<div class="highlight"><pre><span></span><code>CTE &lt;- alternative to -&gt; subquery
+{CTE, subquery} -- is a -&gt; complete query
+CTE -- defines a -&gt; temporary table
+{CTE, subquery} -- often used for -&gt; negation
+subquery -- evaluated before -&gt; outer query
+outer query -- uses result of -&gt; subquery
+</code></pre></div>
 <h2>Modifying Data</h2>
 <p><img src="../../../../files/2026/sql_modify.svg" alt="modifying data"></p>
-<div class="highlight"><pre><span></span><code>tables -- defined with -&gt; {names, rows}
+<div class="highlight"><pre><span></span><code>tables -- defined with -&gt; {name, columns}
 rows -- can be -&gt; {created, updated, deleted, copied to other tables}
-rows -- must have -&gt; {names, types}
+columns -- must have -&gt; {name, type}
 types -- may be -&gt; {integer, text, real, blob}
-rows -- may have -&gt; constraint
+columns -- may have -&gt; constraint
 constraint -- may be -&gt; {unique, primary key, autoincrement, not null}
 </code></pre></div><!-- /content -->
 
