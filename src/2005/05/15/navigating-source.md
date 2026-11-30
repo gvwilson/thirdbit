@@ -18,11 +18,17 @@ The footer is similar.
 
 Step 2: That <code>&lt;div id="header"&gt;</code> tag looks like a good landmark.  I find it like this:
 
-<pre>$ cd ~/argon/trunk/trac $ fgrep -e 'id="header"' templates/*.cs templates/header.cs:</pre>
+```
+$ cd ~/argon/trunk/trac
+$ fgrep -e 'id="header"' templates/*.cs templates/header.cs:
+```
 
 Notice that I'm relying here on what I've already learned about Trac: I know that the Python code generates pages based on ClearSilver templates, which live in the <code>templates</code> directory, and have a <code>.cs</code> extension.  If I didn't know that, I'd have run this command instead:
 
-<pre>$ cd ~/argon/trunk/trac $ fgrep -e 'id="header"' `find . -type f -print | fgrep -v -e '.svn'`</pre>
+```
+$ cd ~/argon/trunk/trac
+$ fgrep -e 'id="header"' `find . -type f -print | fgrep -v -e '.svn'`
+```
 
 (I pipe the results of <code>find</code> through <code>fgrep</code> to filter out everything in the <code>.svn</code> directories that Subversion uses to manage metadata.)
 
@@ -32,7 +38,8 @@ Step 3: take a closer look at the contents of <code>header.cs</code>:
 
 The notation <code>var:header_logo.link</code> tells ClearSilver to look in the HDF (Hierarchical Data Format) structure that the Python CGI builds up for it, find the <code>header_logo</code> key, and use the value associated with its <code>link</code> subkey.  Do another search:
 
-<pre>$ fgrep header_logo `find . -name '*.py' -print`
+```
+$ fgrep header_logo `find . -name '*.py' -print`
 ./trac/db_default.py:  ('header_logo', 'link', 'http://trac.edgewall.com/')
 ./trac/db_default.py:  ('header_logo', 'src', 'trac_banner.png')
 ./trac/db_default.py:  ('header_logo', 'alt', 'Trac')
@@ -43,15 +50,19 @@ The notation <code>var:header_logo.link</code> tells ClearSilver to look in the 
 ./trac/web/chrome.py:            'link': self.config.get('header_logo', 'link')
 ./trac/web/chrome.py:            'alt': escape(self.config.get('header_logo', 'alt'))
 ./trac/web/chrome.py:            'width': self.config.get('header_logo', 'width'),
-./trac/web/chrome.py:            'height': self.config.get('header_logo', 'height')</pre>
+./trac/web/chrome.py:            'height': self.config.get('header_logo', 'height')
+```
 
 The first set of hits, from <code>db_default.py</code>, are from the code that builds up a tuple of tuples called <code>default_config</code>:
 
-<pre>default_config = (('trac', 'htdocs_location', '/trac/'), … ('header_logo', 'link', 'http://trac.edgewall.com/'), ('header_logo', 'src', 'trac_banner.png'), ('header_logo', 'alt', 'Trac'), ('header_logo', 'width', '236'), ('header_logo', 'height', '73'), … )</pre>
+```
+default_config = (('trac', 'htdocs_location', '/trac/'), … ('header_logo', 'link', 'http://trac.edgewall.com/'), ('header_logo', 'src', 'trac_banner.png'), ('header_logo', 'alt', 'Trac'), ('header_logo', 'width', '236'), ('header_logo', 'height', '73'), … )
+```
 
 Make a note of that, then look in <code>chrome.py</code> at the second set of hits, which come from the following block of code:
 
-<pre>logo_src = self.config.get('header_logo', 'src')
+```
+logo_src = self.config.get('header_logo', 'src')
 logo_src_abs = logo_src.startswith('http://') or logo_src.startswith('https://')
 if not logo_src[0] == '/' and not logo_src_abs:
     logo_src = htdocs_location + logo_src
@@ -60,23 +71,29 @@ if not logo_src[0] == '/' and not logo_src_abs:
         'alt': escape(self.config.get('header_logo', 'alt')),
         'src': logo_src, 'src_abs': logo_src_abs, 'width': self.config.get('header_logo', 'width'),
         'height': self.config.get('header_logo', 'height')
-    }</pre>
+    }
+```
 
 OK, <code>chrome.py</code> is looking in the configuration object that Trac creates each time it services a request, pulling out the values that describe the header logo, and sticking them into the HDF for ClearSilver to use.  That leaves two questions: how do values get from <code>db_default.default_config</code> into the configuration object, and where do files like <code>trac_banner.png</code> actually live on disk?
 
 Step 4: grepping for <code>default_config</code> gets two hits in <code>env.py</code>:
 
-<pre>def insert_default_data(self): … for section,name,value in db_default.default_config: self.config.set(section, name, value) self.config.save()</pre>
+```
+def insert_default_data(self): … for section,name,value in db_default.default_config: self.config.set(section, name, value) self.config.save()
+```
 
 and:
 
-<pre>def load_config(self): self.config = Configuration(os.path.join(self.path, 'conf', 'trac.ini')) for section,name,value in db_default.default_config: self.config.setdefault(section, name, value)</pre>
+```
+def load_config(self): self.config = Configuration(os.path.join(self.path, 'conf', 'trac.ini')) for section,name,value in db_default.default_config: self.config.setdefault(section, name, value)
+```
 
 Ah ha!  The configuration object initializes itself by reading from <code>trac.ini</code>.  All we have to do now is find that…
 
 Step 5: Our Trac is run by Apache 2 on Debian Linux, which keeps configuration information under the <code>/etc/apache2/conf.d</code> directory.  Sure enough, there's a <code>trac</code> file in <code>conf.d</code>, which contains the following lines:
 
-<pre>Alias /trac-static/ "/usr/share/trac/htdocs/" &lt;Directory "/usr/share/trac/htdocs/"&gt; Options Indexes MultiViews AllowOverride None Order allow,deny Allow from all &lt;/Directory&gt;  &lt;Directory "/usr/share/trac/cgi-bin"&gt; AllowOverride None Options ExecCGI -MultiViews +SymLinksIfOwnerMatch AddHandler cgi-script .cgi  Order allow,deny Allow from all &lt;/Directory&gt;  &lt;LocationMatch "/trac/[[:alnum:]]+/login"&gt; AuthPAM_Enabled on AuthName "Pyre Trac" AuthType Basic require valid-user &lt;/LocationMatch&gt;</pre>
+```
+Alias /trac-static/ "/usr/share/trac/htdocs/" &lt;Directory "/usr/share/trac/htdocs/"&gt; Options Indexes MultiViews AllowOverride None Order allow,deny Allow from all &lt;/Directory&gt;  &lt;Directory "/usr/share/trac/cgi-bin"&gt; AllowOverride None Options ExecCGI -MultiViews +SymLinksIfOwnerMatch AddHandler cgi-script .cgi  Order allow,deny Allow from all &lt;/Directory&gt;  &lt;LocationMatch "/trac/[[:alnum:]]+/login"&gt; AuthPAM_Enabled on AuthName "Pyre Trac" AuthType Basic require valid-user &lt;/LocationMatch&gt;</pre>
 
 Remember looking at the HTML source in Step 1?  The image path specified there was <code>/trac-static/trac_banner.png</code>, so only the first stanza matters right now.  It specifies that <code>/trac-static</code> is translated into <code>/usr/share/trac/htdocs</code>, and sure enough, that directory contains the PNG images for the two logos.  It also contains a <code>trac.ico</code> file, which produces the little pawprint logo next to Trac URLs in the browser and in Favorites links.
 

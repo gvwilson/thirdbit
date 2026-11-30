@@ -12,18 +12,19 @@ This chapter will delve into the overall internal structure of GDB, showing how 
 
 GDB is designed to be a symbolic debugger for programs written in compiled imperative languages such as C, C++, Ada, and Fortran. Using its original command-line interface, a typical usage looks something like this:
 
-    % gdb myprog
-    [...]
-    (gdb) break buggy_function
-    Breakpoint 1 at 0x12345678: file myprog.c, line 232.
-    (gdb) run 45 92
-    Starting program: myprog
-    Breakpoint 1, buggy_function (arg1=45, arg2=92) at myprog.c:232
-    232     result = positive_variable * arg1 + arg2;
-    (gdb) print positive_variable
-    $$1 = -34
-    (gdb)
-
+```sh
+% gdb myprog
+[...]
+(gdb) break buggy_function
+Breakpoint 1 at 0x12345678: file myprog.c, line 232.
+(gdb) run 45 92
+Starting program: myprog
+Breakpoint 1, buggy_function (arg1=45, arg2=92) at myprog.c:232
+232     result = positive_variable * arg1 + arg2;
+(gdb) print positive_variable
+$$1 = -34
+(gdb)
+```
 GDB shows something that is not right, the developer says "aha" or "hmmm", and then has to decide both what the mistake is and how to fix it.
 
 The important point for design is that a tool like GDB is basically an interactive toolbox for poking around in a program, and as such it needs to be responsive to an unpredictable series of requests. In addition, it will be used with programs that have been optimized by the compiler, and programs that exploit every hardware option for performance, so it needs to have detailed knowledge down to the lowest levels of a system.
@@ -58,17 +59,18 @@ To take a simple case of how it all ties together, consider the `print` command 
 
 To display source code and its compiled version, GDB does a combination of reads from the source file and the target system, then uses compiler-generated line number information to connect the two. In the example here, line 232 has the address `0x4004be`, line 233 is at `0x4004ce`, and so on.
 
-    [...]
-    232  result = positive_variable * arg1 + arg2;
-    0x4004be <+10>:  mov  0x200b64(%rip),%eax  # 0x601028 <positive_variable>
-    0x4004c4 <+16>:  imul -0x14(%rbp),%eax
-    0x4004c8 <+20>:  add  -0x18(%rbp),%eax
-    0x4004cb <+23>:  mov  %eax,-0x4(%rbp)
+```xml
+[...]
+232  result = positive_variable * arg1 + arg2;
+0x4004be <+10>:  mov  0x200b64(%rip),%eax  # 0x601028 <positive_variable>
+0x4004c4 <+16>:  imul -0x14(%rbp),%eax
+0x4004c8 <+20>:  add  -0x18(%rbp),%eax
+0x4004cb <+23>:  mov  %eax,-0x4(%rbp)
 
-    233  return result;
-    0x4004ce <+26>:  mov  -0x4(%rbp),%eax
-    [...]
-
+233  return result;
+0x4004ce <+26>:  mov  -0x4(%rbp),%eax
+[...]
+```
 The single-stepping command `step` conceals a complicated dance going on behind the scenes. When the user asks to step to the next line in the program, the target side is asked to execute only a single instruction of the program and then stop it again (this is one of the things that `ptrace` can do). Upon being informed that the program has stopped, GDB asks for the program counter (PC) register (another target side operation) and then compares it with the range of addresses that the symbol side says is associated with the current line. If the PC is outside that range, then GDB leaves the program stopped, figures out the new source line, and reports that to the user. If the PC is still in the range of the current line, then GDB steps by another instruction and checks again, repeating until the PC gets to a different line. This basic algorithm has the advantage that it always does the right thing, whether the line has jumps, subroutine calls, etc., and does not require GDB to interpret all the details of the machine's instruction set. A disadvantage is that there are many interactions with the target for each single-step which, for some embedded targets, results in noticeably slow stepping.
 
 ## Portability
@@ -173,19 +175,21 @@ The introduced constructs are called `gdbarch` objects, and at this point may co
 
 To get a sense of how the old and new ways compare, see the declaration that x86 long doubles are 96 bits in size from `gdb/config/i386/tm-i386.h`, circa 2002:
 
-    #define TARGET_LONG_DOUBLE_BIT 96
-
+```
+#define TARGET_LONG_DOUBLE_BIT 96
+```
 and from `gdb/i386-tdep.c`, in 2012:
 
-    i386_gdbarch_init( [...] )
-    {
-      [...]
+```
+i386_gdbarch_init( [...] )
+{
+  [...]
 
-      set_gdbarch_long_double_bit (gdbarch, 96);
+  set_gdbarch_long_double_bit (gdbarch, 96);
 
-      [...]
-    }
-
+  [...]
+}
+```
 ### Execution Control
 
 The heart of GDB is its execution control loop. We touched on it earlier when describing single-stepping over a line; the algorithm entailed looping over multiple instructions until finding one associated with a different source line. The loop is called `wait_for_inferior`, or "wfi" for short.
@@ -242,24 +246,26 @@ To solve this problem, GDB has an alternate "user" interface, known as the Machi
 
 To see how the two forms compare, here is a normal step command and GDB's response:
 
-    (gdb) step
+```
+(gdb) step
 
-    buggy_function (arg1=45, arg2=92) at ex.c:232
-    232  result = positive_variable * arg1 + arg2;
-
+buggy_function (arg1=45, arg2=92) at ex.c:232
+232  result = positive_variable * arg1 + arg2;
+```
 With the MI, the input and output are more verbose, but easier for other software to parse accurately:
 
-    4321-exec-step
+```
+4321-exec-step
 
-    4321^done,reason="end-stepping-range",
-          frame={addr="0x00000000004004be",
-                 func="buggy_function",
-                 args=[{name="arg1",value="45"},
-                       {name="arg2",value="92"}],
-                 file="ex.c",
-                 fullname="/home/sshebs/ex.c",
-                 line="232"}
-
+4321^done,reason="end-stepping-range",
+      frame={addr="0x00000000004004be",
+             func="buggy_function",
+             args=[{name="arg1",value="45"},
+                   {name="arg2",value="92"}],
+             file="ex.c",
+             fullname="/home/sshebs/ex.c",
+             line="232"}
+```
 The Eclipse(Eclipse home page) development environment is the most notable client of the MI.
 
 ### Other User Interfaces

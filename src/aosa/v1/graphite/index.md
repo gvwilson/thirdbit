@@ -26,33 +26,37 @@ The primary function of `carbon` is to store data points for metrics provided by
 
 When a client application wishes to send data points to Graphite it must establish a TCP connection to `carbon`, usually on port 2003[^2]. The client does all the talking; `carbon` does not send anything over the connection. The client sends data points in a simple plain-text format while the connection may be left open and re-used as needed. The format is one line of text per data point where each line contains the dotted metric name, value, and a Unix epoch timestamp separated by spaces. For example, a client might send:
 
-    servers.www01.cpuUsage 42 1286269200
-    products.snake-oil.salesPerMinute 123 1286269200
-    [one minute passes]
-    servers.www01.cpuUsageUser 44 1286269260
-    products.snake-oil.salesPerMinute 119 1286269260
-
+```
+servers.www01.cpuUsage 42 1286269200
+products.snake-oil.salesPerMinute 123 1286269200
+[one minute passes]
+servers.www01.cpuUsageUser 44 1286269260
+products.snake-oil.salesPerMinute 119 1286269260
+```
 On a high level, all `carbon` does is listen for data in this format and try to store it on disk as quickly as possible using `whisper`. Later on we will discuss the details of some tricks used to ensure scalability and get the best performance we can out of a typical hard drive.
 
 ## The Front End: Graphs On-Demand
 
 The Graphite webapp allows users to request custom graphs with a simple URL-based API. Graphing parameters are specified in the query-string of an HTTP GET request, and a PNG image is returned in response. For example, the URL:
 
-    http://graphite.example.com/render?target=servers.www01.cpuUsage&
-    width=500&height=300&from=-24h
-
+```
+http://graphite.example.com/render?target=servers.www01.cpuUsage&
+width=500&height=300&from=-24h
+```
 requests a $500{\times}300$ graph for the metric `servers.www01.cpuUsage` and the past 24 hours of data. Actually, only the target parameter is required; all the others are optional and use your default values if omitted.
 
 Graphite supports a wide variety of display options as well as data manipulation functions that follow a simple functional syntax. For example, we could graph a 10-point moving average of the metric in our previous example like this:
 
-    target=movingAverage(servers.www01.cpuUsage,10)
-
+```
+target=movingAverage(servers.www01.cpuUsage,10)
+```
 Functions can be nested, allowing for complex expressions and calculations.
 
 Here is another example that gives the running total of sales for the day using per-product metrics of sales-per-minute:
 
-    target=integral(sumSeries(products.*.salesPerMinute))\&from=midnight
-
+```
+target=integral(sumSeries(products.*.salesPerMinute))\&from=midnight
+```
 The `sumSeries` function computes a time-series that is the sum of each metric matching the pattern `products.*.salesPerMinute`. Then `integral` computes a running total rather than a per-minute count. From here it isn't too hard to imagine how one might build a web UI for viewing and manipulating graphs. Graphite comes with its own Composer UI, shown in Figure 3, that does this using Javascript to modify the graph's URL parameters as the user clicks through menus of the available features.
 
 ![Figure 3: Graphite’s Composer Interface](composer-ui.png)
@@ -61,8 +65,9 @@ The `sumSeries` function computes a time-series that is the sum of each metric m
 
 Since its inception Graphite has been used as a tool for creating web-based dashboards. The URL API makes this a natural use case. Making a dashboard is as simple as making an HTML page full of tags like this:
 
-    <img src="http://graphite.example.com/render?parameters-for-my-awesome-graph">
-
+```xml
+<img src="http://graphite.example.com/render?parameters-for-my-awesome-graph">
+```
 However, not everyone likes crafting URLs by hand, so Graphite's Composer UI provides a point-and-click method to create a graph from which you can simply copy and paste the URL. When coupled with another tool that allows rapid creation of web pages (like a wiki) this becomes easy enough that non-technical users can build their own dashboards pretty easily.
 
 ## An Obvious Bottleneck

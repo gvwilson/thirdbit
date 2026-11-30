@@ -5,7 +5,7 @@ categories: [software-carpentry]
 ---
 I'm on my way home after two and a half weeks on the road. I have missed Sadie and Maddie more each day–Skype video calls are a lot better than just phoning, but that's like saying that starving to death is better than dying of thirst. But the trip was worthwhile: I met lots of interesting people, and have many ideas to follow up on once I'm home.
 
-So, with seven weeks to go 'til the end of another year, here are my goals:
+So, with seven weeks to go \'til the end of another year, here are my goals:
 <ol>
   <li>Spend lots of time with family.</li>
   <li>Help <a href="http://mikeconley.ca/blog/">Mike Conley</a> and <a href="http://zuzelvp47uoft.wordpress.com/">Zuzel Vera</a> finish their Master's degrees on time.</li>

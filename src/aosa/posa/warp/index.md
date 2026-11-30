@@ -72,8 +72,9 @@ Warp is an HTTP engine for the Web Application Interface (WAI). It runs WAI appl
 
 The type of a WAI application is as follows:
 
-    type Application = Request -> ResourceT IO Response
-
+```
+type Application = Request -> ResourceT IO Response
+```
 In Haskell, argument types of functions are separated by right arrows and the rightmost one is the type of the return value. So, we can interpret the definition as: a WAI `Application` takes a `Request` and returns a `Response`, used in the context where I/O is possible and resources are well managed.
 
 After accepting a new HTTP connection, a dedicated user thread is spawned for the connection. It first receives an HTTP request from a client and parses it to `Request`. Then, Warp gives the `Request` to the WAI application and receives a `Response` from it. Finally, Warp builds an HTTP response based on the `Response` value and sends it back to the client. This is illustrated in Figure 7.
@@ -94,8 +95,9 @@ Before we explain how to improve the performance of Warp, we would like to show 
 
 We tested several benchmark tools in the past and our favorite one was `httperf`. Since it uses `select()` and is just a single process program, it reaches its performance limits when we try to measure HTTP servers on multi-core machines. So, we switched to `weighttp`, which is based on `libev` (the `epoll` family) and can use multiple native threads. We used `weighttp` from FreeBSD as follows:
 
-    weighttp -n 100000 -c 1000 -t 10 -k http://<ip_address>:<port_number>/
-
+```xml
+weighttp -n 100000 -c 1000 -t 10 -k http://<ip_address>:<port_number>/
+```
 This means that 1,000 HTTP connections are established, with each connection sending 100 requests. 10 native threads are spawned to carry out these jobs.
 
 The target web servers were compiled on Linux. For all requests, the same `index.html` file is returned. We used `nginx`'s `index.html`, whose size is 151 bytes.
@@ -148,8 +150,9 @@ GHC provides a profiling mechanism, but it has a limitation: correct profiling i
 
 When we profiled `mighty`, we were surprised that the standard function to format date strings consumed the majority of CPU time. As many know, an HTTP server should return GMT date strings in header fields such as `Date`, `Last-Modified`, etc.:
 
-    Date: Mon, 01 Oct 2012 07:38:50 GMT
-
+```
+Date: Mon, 01 Oct 2012 07:38:50 GMT
+```
 So, we implemented a special formatter to generate GMT date strings. A comparison of our specialized function and the standard Haskell implementation using the `criterion` benchmark library showed that ours was much faster. But if an HTTP server accepts more than one request per second, the server repeats the same formatting again and again. So, we also implemented a cache mechanism for date strings.
 
 We also explain specialization and avoiding recalculation in Section sec.warp.writingparser and Section sec.warp.composer.
@@ -172,18 +175,19 @@ The request body itself presents some interesting challenges. Warp provides full
 
 As an example, consider the following theoretical request from a client:
 
-    POST /some/path HTTP/1.1
-    Transfer-Encoding: chunked
-    Content-Type: application/x-www-form-urlencoded
+```
+POST /some/path HTTP/1.1
+Transfer-Encoding: chunked
+Content-Type: application/x-www-form-urlencoded
 
-    0008
-    message=
-    000a
-    helloworld
-    0000
+0008
+message=
+000a
+helloworld
+0000
 
-    GET / HTTP/1.1
-
+GET / HTTP/1.1
+```
 The HTTP parser must extract the `/some/path` pathname and the `Content-Type` header and pass these to the application. When the application begins reading the request body, it must strip off the chunk headers (e.g., `0008` and `000a`) and instead provide the actual content, i.e., `message=helloworld`. It must also ensure that no more bytes are consumed after the chunk terminator (`0000`) so as to not interfere with the next pipelined request.
 
 ### Writing the Parser {#sec.warp.writingparser}
@@ -206,8 +210,9 @@ This combination is perfect for our use case. When a client sends a request over
 
 Once the buffer has been broken into lines, we perform a similar maneuver to turn the header lines into key/value pairs. For the request line, we parse the requested path fairly deeply. Suppose we have a request for:
 
-    GET /buenos/d%C3%ADas HTTP/1.1
-
+```
+GET /buenos/d%C3%ADas HTTP/1.1
+```
 In this case, we would need to perform the following steps:
 
 1.  Separate the request method, path, and version into individual pieces.
@@ -234,8 +239,9 @@ The final piece of parsing we perform is dechunking. In many ways, dechunking is
 
 This article has mentioned a few times the concept of passing the request body to the application. It has also hinted at the issue of the application passing a response back to the server, and the server receiving data from and sending data to the socket. A final related point not yet discussed is *middleware*, which are components sitting between the server and application that modify the request or response. The definition of a middleware is:
 
-    type Middleware = Application -> Application
-
+```
+type Middleware = Application -> Application
+```
 The intuition behind this is that a middleware will take some "internal" application, preprocess the request, pass it to the internal application to get a response, and then postprocess the response. For our purposes, a good example would be a gzip middleware, which automatically compresses response bodies.
 
 A prerequisite for the creation of such middlewares is a means of modifying both incoming and outgoing data streams. A standard approach historically in the Haskell world has been *lazy I/O*. With lazy I/O, we represent a stream of values as a single, pure data structure. As more data is requested from this structure, I/O actions are performed to grab the data from its source. Lazy I/O provides a huge level of composability. However, for a high-throughput server, it presents a major obstacle: resource finalization in lazy I/O is non-deterministic. Using lazy I/O, it would be easy for a server under high load to quickly run out of file descriptors.
@@ -262,10 +268,11 @@ We discuss the timeout manager in more detail below, which is the true heart of 
 
 This section describes the HTTP response composer of Warp. A WAI `Response` has three constructors:
 
-    ResponseFile Status ResponseHeaders FilePath (Maybe FilePart)
-    ResponseBuilder Status ResponseHeaders Builder
-    ResponseSource Status ResponseHeaders (Source (ResourceT IO) (Flush Builder))
-
+```
+ResponseFile Status ResponseHeaders FilePath (Maybe FilePart)
+ResponseBuilder Status ResponseHeaders Builder
+ResponseSource Status ResponseHeaders (Source (ResourceT IO) (Flush Builder))
+```
 `ResponseFile` is used to send a static file while `ResponseBuilder` and `ResponseSource` are for sending dynamic contents created in memory. Each constructor includes both `Status` and `ResponseHeaders`. `ResponseHeaders` is defined as a list of key/value header pairs.
 
 ### Composer for HTTP Response Header {#sec.warp.composer}
@@ -298,12 +305,14 @@ This section explain how to implement connection timeout and how to cache file d
 
 To prevent Slowloris attacks, communication with a client should be canceled if the client does not send a significant amount of data for a certain period. Haskell provides a standard function called `timeout` whose type is as follows:
 
-    Int -> IO a -> IO (Maybe a)
-
+```
+Int -> IO a -> IO (Maybe a)
+```
 The first argument is the duration of the timeout, in microseconds. The second argument is an action which handles input/output (`IO`). This function returns a value of `Maybe a` in the `IO` context. `Maybe` is defined as follows:
 
-    data Maybe a = Nothing | Just a
-
+```
+data Maybe a = Nothing | Just a
+```
 `Nothing` indicates an error (with no reason specified) and `Just` encloses a successful value `a`. So, `timeout` returns `Nothing` if an action is not completed in a specified time. Otherwise, a successful value is returned wrapped with `Just`. The `timeout` function eloquently shows how great Haskell's composability is.
 
 `timeout` is useful for many purposes, but its performance is inadequate for implementing high-performance servers. The problem is that for each timeout created, this function will spawn a new user thread. While user threads are cheaper than system threads, they still involve an overhead which can add up. We need to avoid the creation of a user thread for each connection's timeout handling. So, we implemented a timeout system which uses only one user thread, called the timeout manager, to handle the timeouts of all connections. At its core are the following two ideas:
@@ -324,10 +333,11 @@ A standard way to keep consistency in Haskell is `MVar`. But `MVar` is slow, sin
 
 The following is the outline of the safe swap and merge algorithm:
 
-    do xs <- atomicModifyIORef ref (\ys -> ([], ys)) -- swap with an empty list, []
-       xs' <- manipulates_status xs
-       atomicModifyIORef ref (\ys -> (merge xs' ys, ()))
-
+```
+do xs <- atomicModifyIORef ref (\ys -> ([], ys)) -- swap with an empty list, []
+   xs' <- manipulates_status xs
+   atomicModifyIORef ref (\ys -> (merge xs' ys, ()))
+```
 The timeout manager atomically swaps the list with an empty list. Then it manipulates the list by toggling thread status or removing unnecessary status for killed user threads. During this process, new connections may be created and their status values are inserted via `atomicModifyIORef` by their corresponding user threads. Then, the timeout manager atomically merges the pruned list and the new list. Thanks to the lazy evaluation of Haskell, the application of the merge function is done in O(1) and the merge operation, which is in O(N), is postponed until its values are actually consumed.
 
 ### Timers for File Descriptors {#sec.warp.timers}

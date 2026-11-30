@@ -5,7 +5,8 @@ categories: [software-carpentry]
 ---
 <p>Two days ago, I asked how to generates tests from tables of fixtures using Nose:</p>
 <blockquote><p>…does Nose already have a tool for running through a table of fixtures and expected results?  My hand-rolled version is:</p>
-<pre>Tests = (
+```python
+Tests = (
     #  R1                 R2                  Expected
     ( ((0, 0), (0, 0)),   ((0, 0), (0, 0)),   None ),
     ( ((0, 0), (0, 0)),   ((0, 0), (1, 1)),   None ),
@@ -19,10 +20,11 @@ def test_table():
 
 def run_it(R1, R2, expected):
     assert overlap(R1, R2) == expected
-</pre>
+```
 <p>which is simple enough if students already understand generators and function application, but hell to explain if they don't–and they won't.</p></blockquote>
 <p>After some back and forth, <a href="http://jacobian.org/">Jacob Kaplan-Moss</a> (of <a href="https://www.djangoproject.com/">Django</a> fame) came up with this:</p>
-<pre>def tabletest(table):
+```python
+def tabletest(table):
     def decorator(func):
         def _inner():
             for args in table:
@@ -36,17 +38,19 @@ table = [(1, 2), (3, 4)]
 @tabletest(table)
 def check_pair(left, right):
     assert left &gt; right
-</pre>
+```
 <p>The outer function <code>tabletest</code> takes the table of fixtures as an argument, and produces a function of one argument. That argument is supposed to be the function that is being wrapped up by the decorator, so:</p>
-<pre>@tabletest(table)
+```python
+@tabletest(table)
 def check_pair(…):
     …
-</pre>
+```
 <p>means:</p>
-<pre>decorator = tabletest(table)
+```
+decorator = tabletest(table)
 check_pair = …what the 'def' creates…
 check_pair = decorator(check_pair)
-</pre>
+```
 <p>With me so far?  Now, what <code>decorator</code> does is take a function F as an argument, and create a new function F' that produces each combination of the original F with the entries in the table: in jargon, it creates a <em>generator</em> that <em>yields</em> F and the arguments that F should be applied to.</p>
 <p>But what's that <code>inner_.__name__</code> stuff? That's to make sure that the wrapped function's name starts with the letters "test_", because that's how Nose knows to run it.</p>
 <p>This does exactly what I wanted, but sparks three comments:</p>

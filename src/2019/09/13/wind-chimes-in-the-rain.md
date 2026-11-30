@@ -22,7 +22,7 @@ His earliest memory was sneaking down to the beach with his brother
 and watching the adults collect body parts that had washed ashore
 from a hospital ship that had been torpedoed.
 Education was his salvation,
-and I remember him saying after the wall came down in '89
+and I remember him saying after the wall came down in \'89
 that maybe—just maybe—we were going to make it.
 
 Next week will be the fourth anniversary of his death.

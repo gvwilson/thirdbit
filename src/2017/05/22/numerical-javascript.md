@@ -22,11 +22,12 @@ and have been pleasantly surprised.
 Yes,
 there are plenty of unpleasant surprises left over from its initial hasty design:
 
-    [] + [] → ""              // Concatenating two empty arrays produces a string
-    [] + {} → [object object] // Empty array plus empty object creates an object…
-    {} + [] → 0               // …but empty object plus empty array is 0…
-    {} + {} → NaN             // …and adding two objects is Not A Number
-
+```
+[] + [] → ""              // Concatenating two empty arrays produces a string
+[] + {} → [object object] // Empty array plus empty object creates an object…
+{} + [] → 0               // …but empty object plus empty array is 0…
+{} + {} → NaN             // …and adding two objects is Not A Number
+```
 but there are many pleasant surprises too,
 and derivatives like [TypeScript](https://www.typescriptlang.org/)
 are as comfortable and robust as anything I've ever used.

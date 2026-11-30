@@ -216,7 +216,7 @@ Canadian</a> of all time).
 </dd> </dl><strong>The Best of the Rest</strong>
 
 <dl> <dt>Best album: John Hammond's Wicked Grin.</dt> <dd>Veteran blues singer/guitarist John Hammond doing a baker's dozen
-of Tom Waits' best songs?  Including 2:19, 'Til the
+of Tom Waits' best songs?  Including 2:19, \'Til the
 Money Runs Out, and I Know I've Been Changed?  How
 can this not be a good thing?
 

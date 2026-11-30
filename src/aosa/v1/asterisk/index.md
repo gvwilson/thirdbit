@@ -108,48 +108,54 @@ Using the Asterisk dialplan, multiple applications can be used together to custo
 
 Before we get into an example, let's have a look at the syntax of an Asterisk dialplan that handles calls to the number `1234`. Note that the choice of `1234` here is arbitrary. It invokes three dialplan applications. First, it answers the call. Next, it plays back a sound file. Finally, it hangs up the call.
 
-    ; Define the rules for what happens when someone dials 1234.
-    ;
-    exten => 1234,1,Answer()
-        same => n,Playback(demo-congrats)
-        same => n,Hangup()
-
+```javascript
+; Define the rules for what happens when someone dials 1234.
+;
+exten => 1234,1,Answer()
+    same => n,Playback(demo-congrats)
+    same => n,Hangup()
+```
 The `exten` keyword is used to define the extension. On the right side of the `exten` line, the `1234` means that we are defining the rules for when someone calls `1234`. The next `1` means this is the first step that is taken when that number is dialed. Finally, `Answer` instructs the system to answer the call. The next two lines that begin with the `same` keyword are rules for the last extension that was specified, which in this case is `1234`. The `n` is short for saying that this is the next step to take. The last item on those lines specifies what action to take.
 
 Here is another example of using the Asterisk dialplan. In this case, an incoming call is answered. The caller is played a beep, and then up to 4 digits are read from the caller and stored into the `DIGITS` variable. Then, the digits are read back to the caller. Finally, the call is ended.
 
-    exten => 5678,1,Answer()
-        same => n,Read(DIGITS,beep,4)
-        same => n,SayDigits(${DIGITS})
-        same => n,Hangup()
-
+```javascript
+exten => 5678,1,Answer()
+    same => n,Read(DIGITS,beep,4)
+    same => n,SayDigits(${DIGITS})
+    same => n,Hangup()
+```
 As previously mentioned, the definition of an application is very loose---the function prototype registered is very simple:
 
-    int (*execute)(struct ast_channel *chan, const char *args);
-
+```c
+int (*execute)(struct ast_channel *chan, const char *args);
+```
 However, the application implementations use virtually all of the APIs found in `include/asterisk/`.
 
 ### Dialplan Functions
 
 Most dialplan applications take a string of arguments. While some values may be hard coded, variables are used in places where behavior needs to be more dynamic. The following example shows a dialplan snippet that sets a variable and then prints out its value to the Asterisk command line interface using the `Verbose` application.
 
-    exten => 1234,1,Set(MY_VARIABLE=foo)
-        same => n,Verbose(MY_VARIABLE is ${MY_VARIABLE})
-
+```javascript
+exten => 1234,1,Set(MY_VARIABLE=foo)
+    same => n,Verbose(MY_VARIABLE is ${MY_VARIABLE})
+```
 Dialplan functions are invoked by using the same syntax as the previous example. Asterisk modules are able to register dialplan functions that can retrieve some information and return it to the dialplan. Alternatively, these dialplan functions can receive data from the dialplan and act on it. As a general rule, while dialplan functions may set or retrieve channel meta data, they do not do any signalling or media processing. That is left as the job of dialplan applications.
 
 The following example demonstrates usage of a dialplan function. First, it prints out the CallerID of the current channel to the Asterisk command line interface. Then, it changes the CallerID by using the `Set` application. In this example, `Verbose` and `Set` are applications, and `CALLERID` is a function.
 
-    exten => 1234,1,Verbose(The current CallerID is ${CALLERID(num)})
-        same => n,Set(CALLERID(num)=<256>555-1212)
-
+```xml
+exten => 1234,1,Verbose(The current CallerID is ${CALLERID(num)})
+    same => n,Set(CALLERID(num)=<256>555-1212)
+```
 A dialplan function is needed here instead of just a simple variable since the CallerID information is stored in data structures on the instance of `ast_channel`. The dialplan function code knows how to set and retrieve the values from these data structures.
 
 Another example of using a dialplan function is for adding custom information into the call logs, which are referred to as CDRs (Call Detail Records). The `CDR` function allows the retrieval of call detail record information, as well as adding custom information.
 
-    exten => 555,1,Verbose(Time this call started: ${CDR(start)})
-        same => n,Set(CDR(mycustomfield)=snickerdoodle)
-
+```javascript
+exten => 555,1,Verbose(Time this call started: ${CDR(start)})
+    same => n,Set(CDR(mycustomfield)=snickerdoodle)
+```
 ### Codec Translators
 
 In the world of VOIP, many different codecs are used for encoding media to be sent across networks. The variety of choices offers tradeoffs in media quality, CPU consumption, and bandwidth requirements. Asterisk supports many different codecs and knows how to translate between them when necessary.
@@ -200,9 +206,10 @@ If the channel driver verifies that the Asterisk configuration has extensions de
 
 The main loop of the channel thread handles dialplan execution. It goes to the rules defined for the dialed extension and executes the steps that have been defined. The following is an example extension expressed in the `extensions.conf` dialplan syntax. This extension answers the call and executes the `VoicemailMain` application when someone dials `*123`. This application is what a user would call to be able to check messages left in their mailbox.
 
-    exten => *123,1,Answer()
-        same => n,VoicemailMain()
-
+```javascript
+exten => *123,1,Answer()
+    same => n,VoicemailMain()
+```
 When the channel thread executes the `Answer` application, Asterisk will answer the incoming call. Answering a call requires technology specific processing, so in addition to some generic answer handling, the `answer` callback in the associated `ast_channel_tech` structure is called to handle answering the call. This may involve sending a special packet over an IP network, taking an analog line off hook, etc.
 
 The next step is for the channel thread to execute `VoicemailMain` (Figure 6`). This application is provided by the `app_voicemail` module. One important thing to note is that while the Voicemail code handles a lot of call interaction, it knows nothing about the technology that is being used to deliver the call into the Asterisk system. The Asterisk channel abstraction hides these details from the Voicemail implementation.
@@ -221,8 +228,9 @@ Another very common call scenario in Asterisk is a bridged call between two chan
 
 The following dialplan is a simple example that results in a bridged call. Using this extension, when a phone dials `1234`, the dialplan will execute the `Dial` application, which is the main application used to initiate an outbound call.
 
-    exten => 1234,1,Dial(SIP/bob)
-
+```javascript
+exten => 1234,1,Dial(SIP/bob)
+```
 The argument specified to the `Dial` application says that the system should make an outbound call to the device referred to as `SIP/bob`. The `SIP` portion of this argument specifies that the SIP protocol should be used to deliver the call. `bob` will be interpreted by the channel driver that implements the SIP protocol, `chan_sip`. Assuming the channel driver has been properly configured with an account called `bob`, it will know how to reach Bob's phone.
 
 The `Dial` application will ask the Asterisk core to allocate a new Asterisk channel using the `SIP/bob` identifier. The core will request that the SIP channel driver perform technology specific initialization. The channel driver will also initiate the process of making a call out to the phone. As the request proceeds, it will pass events back into the Asterisk core, which will be received by the `Dial` application. These events may include a response that the call has been answered, the destination is busy, the network is congested, the call was rejected for some reason, or a number of other possible responses. In the ideal case, the call will be answered. The fact that the call has been answered is propagated back to the inbound channel. Asterisk will not answer the part of the call that came into the system until the outbound call was answered. Once both channels are answered, the bridging of the channels begins (Figure 7).

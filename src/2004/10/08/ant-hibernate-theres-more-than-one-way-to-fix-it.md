@@ -13,50 +13,66 @@ William Lopez's solution was to create all of the temporary directories the buil
 
 ```
 <target name="clean">
-    <delete dir="${gen}"/>
-    <delete dir="${class}"/>
-    <delete dir="${data}"/>
+```xml
+<delete dir="${gen}"/>
+<delete dir="${class}"/>
+<delete dir="${data}"/>
+```
 </target>
 
 <target name="codegen">
-    <b><mkdir dir="${gen}"/></b>
-    <hbm2java output="${gen}"> />
+```xml
+<b><mkdir dir="${gen}"/></b>
+<hbm2java output="${gen}"> />
+```
 </target>
 
 <target name="compile" depends="codegen">
-    <b><mkdir dir="${class}"/></b>
-    <javac srcdir="${gen}" destdir="${class}" …> />
-    <javac srcdir="${src}" destdir="${class}" …> />
+```xml
+<b><mkdir dir="${class}"/></b>
+<javac srcdir="${gen}" destdir="${class}" …> />
+<javac srcdir="${src}" destdir="${class}" …> />
+```
 </target>
 
 <target name="schema" depends="compile">
-    <b><mkdir dir="${data}"/></b>
-    <schemaexport … />
+```xml
+<b><mkdir dir="${data}"/></b>
+<schemaexport … />
+```
 </target>
 
 and William changed it by moving the <code>mkdir</code> actions inside the <code>clean</code> target:
 
 ```
 <target name="clean">
-    <delete dir="${gen}"/>
-    <delete dir="${class}"/>
-    <delete dir="${data}"/>
-    <b><mkdir dir="${gen}"/></b>
-    <b><mkdir dir="${class}"/></b>
-    <b><mkdir dir="${data}"/></b>
+```xml
+<delete dir="${gen}"/>
+<delete dir="${class}"/>
+<delete dir="${data}"/>
+<b><mkdir dir="${gen}"/></b>
+<b><mkdir dir="${class}"/></b>
+<b><mkdir dir="${data}"/></b>
+```
 </target>
 
 <target name="codegen">
-    <hbm2java output="${gen}"> />
+```xml
+<hbm2java output="${gen}"> />
+```
 </target>
 
 <target name="compile" depends="codegen">
-    <javac srcdir="${gen}" destdir="${class}" …> />
-    <javac srcdir="${src}" destdir="${class}" …> />
+```xml
+<javac srcdir="${gen}" destdir="${class}" …> />
+<javac srcdir="${src}" destdir="${class}" …> />
+```
 </target>
 
 <target name="schema" depends="compile">
-    <schemaexport … />
+```xml
+<schemaexport … />
+```
 </target>
 ```
 
@@ -65,14 +81,15 @@ So it has to be an Ant problem—except that Eric Burke <a href="http://www.eric
 ```
 <target name="schema" depends="compile">
 
-    <taskdef name="schemaexport"
-             classname="net.sf.hibernate.tool.hbm2ddl.SchemaExportTask"
-             classpathref="cpath.compile" />
+```xml
+<taskdef name="schemaexport"
+         classname="net.sf.hibernate.tool.hbm2ddl.SchemaExportTask"
+         classpathref="cpath.compile" />
 
-    <mkdir dir="${data}"/>
+<mkdir dir="${data}"/>
 
-    <schemaexport …/>
-
+<schemaexport …/>
+```
 </target>
 ```
 

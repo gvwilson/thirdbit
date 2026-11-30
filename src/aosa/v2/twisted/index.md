@@ -84,13 +84,14 @@ The core of Twisted is the reactor event loop. The reactor knows about network, 
 
 The reactor essentially accomplishes:
 
-    while True:
-        timeout = time_until_next_timed_event()
-        events = wait_for_events(timeout)
-        events += timed_events_until(now())
-        for event in events:
-            event.process()
-
+```
+while True:
+    timeout = time_until_next_timed_event()
+    events = wait_for_events(timeout)
+    events += timed_events_until(now())
+    for event in events:
+        event.process()
+```
 A reactor based on the `poll` API[^4] is the current default on all platforms. Twisted additionally supports a number of platform-specific high-volume multiplexing APIs. Platform-specific reactors include the KQueue reactor based on FreeBSD's `kqueue` mechanism, an `epoll`-based reactor for systems supporting the `epoll` interface (currently Linux 2.6), and an IOCP reactor based on Windows Input/Output Completion Ports.
 
 Examples of polling implementation-dependent details that Twisted takes care of include:
@@ -113,7 +114,8 @@ Let's examine some of the pitfalls of event-driven programs by comparing synchro
 
 
 <p>Synchronous URL fetcher:</p>
-<pre><code>import getPage
+```python
+<code>import getPage
 
 
 def processPage(page):
@@ -133,9 +135,11 @@ try:
 except Error, e:
     logError(error)
 finally:
-    finishProcessing()</code></pre>
+    finishProcessing()</code>
+```
 <p>Asynchronous URL fetcher:</p>
-<pre><code>from twisted.internet import reactor
+```python
+<code>from twisted.internet import reactor
 import getPage
 
 def processPage(page):
@@ -155,7 +159,8 @@ url = &quot;http://google.com&quot;
 #    success callback, error callback
 getPage(url, processPage, logError)
 
-reactor.run()</code></pre>
+reactor.run()</code>
+```
 
 
 In the asynchronous URL fetcher, `reactor.run()` starts the reactor event loop. In both the synchronous and asynchronous versions, a hypothetical `getPage` function does the work of page retrieval. `processPage` is invoked if the retrieval is successful, and `logError` is invoked if an `Exception` is raised while attempting to retrieve the page. In either case, `finishProcessing` is called afterwards.
@@ -174,26 +179,27 @@ The `Deferred` object is an abstraction of the idea of a result that doesn't exi
 
 Here is a version of the asynchronous URL fetcher pseudo-code which uses `Deferred`s:
 
-    from twisted.internet import reactor
-    import getPage
+```python
+from twisted.internet import reactor
+import getPage
 
-    def processPage(page):
-        print page
+def processPage(page):
+    print page
 
-    def logError(error):
-        print error
+def logError(error):
+    print error
 
-    def finishProcessing(value):
-        print "Shutting down..."
-        reactor.stop()
+def finishProcessing(value):
+    print "Shutting down..."
+    reactor.stop()
 
-    url = "http://google.com"
-    deferred = getPage(url) # getPage returns a Deferred
-    deferred.addCallbacks(processPage, logError)
-    deferred.addBoth(finishProcessing)
+url = "http://google.com"
+deferred = getPage(url) # getPage returns a Deferred
+deferred.addCallbacks(processPage, logError)
+deferred.addBoth(finishProcessing)
 
-    reactor.run()
-
+reactor.run()
+```
 In this version, the same event handlers are invoked, but they are all registered with a single `Deferred` object instead of spread out in the code and passed as arguments to `getPage`.
 
 The `Deferred` is created with two stages of callbacks. First, `addCallbacks` adds the `processPage` callback and `logError` errback to the first stage of their respective chains. Then `addBoth` adds `finishProcessing` to the second stage of both chains. Diagrammatically, the callback chains look like Figure 2.
@@ -233,50 +239,52 @@ Procotols describe how to process network events asynchronously. HTTP, DNS, and 
 
 The relationship between the reactor, protocols, and transports is best illustrated with an example. Here are complete implementations of an echo server and client, first the server:
 
-    from twisted.internet import protocol, reactor
+```python
+from twisted.internet import protocol, reactor
 
-    class Echo(protocol.Protocol):
-        def dataReceived(self, data):
-            # As soon as any data is received, write it back
-            self.transport.write(data)
+class Echo(protocol.Protocol):
+    def dataReceived(self, data):
+        # As soon as any data is received, write it back
+        self.transport.write(data)
 
-    class EchoFactory(protocol.Factory):
-        def buildProtocol(self, addr):
-            return Echo()
+class EchoFactory(protocol.Factory):
+    def buildProtocol(self, addr):
+        return Echo()
 
-    reactor.listenTCP(8000, EchoFactory())
-    reactor.run()
-
+reactor.listenTCP(8000, EchoFactory())
+reactor.run()
+```
 And the client:
 
-    from twisted.internet import reactor, protocol
+```python
+from twisted.internet import reactor, protocol
 
-    class EchoClient(protocol.Protocol):
-       def connectionMade(self):
-           self.transport.write("hello, world!")
+class EchoClient(protocol.Protocol):
+   def connectionMade(self):
+       self.transport.write("hello, world!")
 
-       def dataReceived(self, data):
-           print "Server said:", data
-           self.transport.loseConnection()
+   def dataReceived(self, data):
+       print "Server said:", data
+       self.transport.loseConnection()
 
-       def connectionLost(self, reason):
-           print "connection lost"
+   def connectionLost(self, reason):
+       print "connection lost"
 
-    class EchoFactory(protocol.ClientFactory):
-       def buildProtocol(self, addr):
-           return EchoClient()
+class EchoFactory(protocol.ClientFactory):
+   def buildProtocol(self, addr):
+       return EchoClient()
 
-       def clientConnectionFailed(self, connector, reason):
-           print "Connection failed - goodbye!"
-           reactor.stop()
+   def clientConnectionFailed(self, connector, reason):
+       print "Connection failed - goodbye!"
+       reactor.stop()
 
-       def clientConnectionLost(self, connector, reason):
-           print "Connection lost - goodbye!"
-           reactor.stop()
+   def clientConnectionLost(self, connector, reason):
+       print "Connection lost - goodbye!"
+       reactor.stop()
 
-    reactor.connectTCP("localhost", 8000, EchoFactory())
-    reactor.run()
-
+reactor.connectTCP("localhost", 8000, EchoFactory())
+reactor.run()
+```
 Running the server script starts a TCP server listening for connections on port 8000. The server uses the `Echo` protocol, and data is written out over a TCP transport. Running the client makes a TCP connection to the server, echoes the server response, and then terminates the connection and stops the reactor. Factories are used to produce instances of protocols for both sides of the connection. The communication is asynchronous on both sides; `connectTCP` takes care of registering callbacks with the reactor to get notified when data is available to read from a socket.
 
 ### Applications
@@ -316,54 +324,59 @@ To turn our echo server into an echo application, we can follow a simple algorit
 
 2.  Inside a TAC file:
 
-    1.  Create an echo Application.
+```sh
+1.  Create an echo Application.
 
-    2.  Create an instance of the `TCPServer` Service which will use our `EchoFactory`, and register it with the Application.
-
+2.  Create an instance of the `TCPServer` Service which will use our `EchoFactory`, and register it with the Application.
+```
 The code for managing the reactor will be taken care of by `twistd`, discussed below. The application code ends up looking like this:
 
 The `echo.py` file:
 
-    from twisted.internet import protocol, reactor
+```python
+from twisted.internet import protocol, reactor
 
-    class Echo(protocol.Protocol):
-        def dataReceived(self, data):
-            self.transport.write(data)
+class Echo(protocol.Protocol):
+    def dataReceived(self, data):
+        self.transport.write(data)
 
-    class EchoFactory(protocol.Factory):
-        def buildProtocol(self, addr):
-            return Echo()
-
+class EchoFactory(protocol.Factory):
+    def buildProtocol(self, addr):
+        return Echo()
+```
 The `echo_server.tac` file:
 
-    from twisted.application import internet, service
-    from echo import EchoFactory
+```python
+from twisted.application import internet, service
+from echo import EchoFactory
 
-    application = service.Application("echo")
-    echoService = internet.TCPServer(8000, EchoFactory())
-    echoService.setServiceParent(application)
-
+application = service.Application("echo")
+echoService = internet.TCPServer(8000, EchoFactory())
+echoService.setServiceParent(application)
+```
 #### twistd {#twistd .unnumbered}
 
 `twistd` (pronounced "twist-dee") is a cross-platform utility for deploying Twisted applications. It runs TAC files and handles starting and stopping an application. As part of Twisted's batteries-included approach to network programming, `twistd` comes with a number of useful configuration flags, including daemonizing the application, the location of log files, dropping privileges, running in a chroot, running under a non-default reactor, or even running the application under a profiler.
 
 We can run our echo server Application with:
 
-    $ twistd -y echo_server.tac
-
+```sh
+$ twistd -y echo_server.tac
+```
 In this simplest case, `twistd` starts a daemonized instance of the application, logging to `twistd.log`. After starting and stopping the application, the log looks like this:
 
-    2011-11-19 22:23:07-0500 [-] Log opened.
-    2011-11-19 22:23:07-0500 [-] twistd 11.0.0 (/usr/bin/python 2.7.1) starting up.
-    2011-11-19 22:23:07-0500 [-] reactor class: twisted.internet.selectreactor.SelectReactor.
-    2011-11-19 22:23:07-0500 [-] echo.EchoFactory starting on 8000
-    2011-11-19 22:23:07-0500 [-] Starting factory <echo.EchoFactory instance at 0x12d8670>
-    2011-11-19 22:23:20-0500 [-] Received SIGTERM, shutting down.
-    2011-11-19 22:23:20-0500 [-] (TCP Port 8000 Closed)
-    2011-11-19 22:23:20-0500 [-] Stopping factory <echo.EchoFactory instance at 0x12d8670>
-    2011-11-19 22:23:20-0500 [-] Main loop terminated.
-    2011-11-19 22:23:20-0500 [-] Server Shut Down.
-
+```xml
+2011-11-19 22:23:07-0500 [-] Log opened.
+2011-11-19 22:23:07-0500 [-] twistd 11.0.0 (/usr/bin/python 2.7.1) starting up.
+2011-11-19 22:23:07-0500 [-] reactor class: twisted.internet.selectreactor.SelectReactor.
+2011-11-19 22:23:07-0500 [-] echo.EchoFactory starting on 8000
+2011-11-19 22:23:07-0500 [-] Starting factory <echo.EchoFactory instance at 0x12d8670>
+2011-11-19 22:23:20-0500 [-] Received SIGTERM, shutting down.
+2011-11-19 22:23:20-0500 [-] (TCP Port 8000 Closed)
+2011-11-19 22:23:20-0500 [-] Stopping factory <echo.EchoFactory instance at 0x12d8670>
+2011-11-19 22:23:20-0500 [-] Main loop terminated.
+2011-11-19 22:23:20-0500 [-] Server Shut Down.
+```
 Running a service using the Twisted application infrastructure allows developers to skip writing boilerplate code for common service functionalities like logging and daemonization. It also establishes a standard command line interface for deploying applications.
 
 #### Plugins {#plugins .unnumbered}
@@ -380,32 +393,33 @@ To extend a program using the Twisted plugin system, all one has to do is create
 
 Having already converted our echo server to a Twisted application, transformation into a Twisted plugin is straightforward. Alongside the `echo` module from before, which contains the `Echo` protocol and `EchoFactory` definitions, we add a directory called `twisted`, containing a subdirectory called `plugins`, containing our echo plugin definition. This plugin will allow us to start an echo server and specify the port to use as arguments to the `twistd` utility:
 
-    from zope.interface import implements
+```python
+from zope.interface import implements
 
-    from twisted.python import usage
-    from twisted.plugin import IPlugin
-    from twisted.application.service import IServiceMaker
-    from twisted.application import internet
+from twisted.python import usage
+from twisted.plugin import IPlugin
+from twisted.application.service import IServiceMaker
+from twisted.application import internet
 
-    from echo import EchoFactory
+from echo import EchoFactory
 
-    class Options(usage.Options):
-        optParameters = [["port", "p", 8000, "The port number to listen on."]]
+class Options(usage.Options):
+    optParameters = [["port", "p", 8000, "The port number to listen on."]]
 
-    class EchoServiceMaker(object):
-        implements(IServiceMaker, IPlugin)
-        tapname = "echo"
-        description = "A TCP-based echo server."
-        options = Options
+class EchoServiceMaker(object):
+    implements(IServiceMaker, IPlugin)
+    tapname = "echo"
+    description = "A TCP-based echo server."
+    options = Options
 
-        def makeService(self, options):
-            """
-            Construct a TCPServer from a factory defined in myproject.
-            """
-            return internet.TCPServer(int(options["port"]), EchoFactory())
+    def makeService(self, options):
+        """
+        Construct a TCPServer from a factory defined in myproject.
+        """
+        return internet.TCPServer(int(options["port"]), EchoFactory())
 
-    serviceMaker = EchoServiceMaker()
-
+serviceMaker = EchoServiceMaker()
+```
 Our echo server will now show up as a server option in the output of `twistd --help`, and running `twistd echo --port=1235` will start an echo server on port 1235.
 
 Twisted comes with a pluggable authentication system for servers called `twisted.cred`, and a common use of the plugin system is to add an authentication pattern to an application. One can use `twisted.cred AuthOptionMixin` to add command-line support for various kinds of authentication off the shelf, or to add a new kind. For example, one could add authentication via a local Unix password database or an LDAP server using the plugin system.

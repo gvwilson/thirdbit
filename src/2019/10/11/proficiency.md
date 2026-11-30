@@ -52,7 +52,7 @@ The deeper idea here is that we're pretty good in computing at assessing what st
 but we suck when it comes to assessing how they create it (the verbs).
 I had to do lab exams in chemistry and electrical engineering
 because my instructors wanted to be sure that I could use the equipment well.
-It was partly a safety concern (you don't really appreciate your eyebrows 'til they're gone),
+It was partly a safety concern (you don't really appreciate your eyebrows \'til they're gone),
 but they also wanted us to be able to focus on what we were trying to accomplish
 and not be distracted by the mechanics of accomplishing it.
 

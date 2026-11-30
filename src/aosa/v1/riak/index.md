@@ -16,13 +16,14 @@ What *differs* among systems are the applications that are part of the release w
 
 Erlang is a concurrent functional programming language that compiles to byte code and runs in a virtual machine. Programs consist of functions that call each other, often resulting in side effects such as inter-process message passing, I/O and database operations. Erlang variables are single assignment, i.e., once they have been given values, they cannot be updated. The language makes extensive use of pattern matching, as shown in the factorial example below:
 
-    -module(factorial).
-    -export([fac/1]).
-    fac(0) -> 1;
-    fac(N) when N>0 ->
-       Prev = fac(N-1),
-       N*Prev.
-
+```
+-module(factorial).
+-export([fac/1]).
+fac(0) -> 1;
+fac(N) when N>0 ->
+   Prev = fac(N-1),
+   N*Prev.
+```
 Here, the first clause gives the factorial of zero, the second factorials of positive numbers. The body of each clause is a sequence of expressions, and the final expression in the body is the result of that clause. Calling the function with a negative number will result in a run time error, as none of the clauses match. Not handling this case is an example of non-defensive programming, a practice encouraged in Erlang.
 
 Within the module, functions are called in the usual way; outside, the name of the module is prepended, as in `factorial:fac(3)`. It is possible to define functions with the same name but different numbers of arguments---this is called their *arity*. In the export directive in the `factorial` module the `fac` function of arity one is denoted by `fac/1`.
@@ -37,13 +38,14 @@ Processes are identified by process identifiers, called PIDs, but they can also 
 
 A message `Msg` is sent to a process with process id `Pid` using `Pid ! Msg`. A process can find out its PID by calling the BIF `self`, and this can then be sent to other processes for them to use to communicate with the original process. Suppose that a process expects to receive messages of the form `{ok, N}` and `{error, Reason}`. To process these it uses a receive statement:
 
-    receive
-       {ok, N} ->
-          N+1;
-       {error, _} ->
-          0
-    end
-
+```
+receive
+   {ok, N} ->
+      N+1;
+   {error, _} ->
+      0
+end
+```
 The result of this is a number determined by the pattern-matched clause. When the value of a variable is not needed in the pattern match, the underscore wild-card can be used as shown above.
 
 Message passing between processes is asynchronous, and the messages received by a process are placed in the process's mailbox in the order in which they arrive. Suppose that now the `receive` expression above is to be executed: if the first element in the mailbox is either `{ok, N}` or `{error, Reason}` the corresponding result will be returned. If the first message in the mailbox is not of this form, it is retained in the mailbox and the second is processed in a similar way. If no message matches, the receive will wait for a matching message to be received.
@@ -118,90 +120,96 @@ The functionality to be included in the callback module for the generic server a
 
 Generic servers that implement client/server behaviors are defined in the `gen_server` behavior that comes as part of the standard library application. In explaining generic servers, we will use the `riak_core_node_watcher.erl` module from the `riak_core` application. It is a server that tracks and reports on which sub-services and nodes in a Riak cluster are available. The module headers and directives are as follows:
 
-    -module(riak_core_node_watcher).
-    -behavior(gen_server).
-    %% API
-    -export([start_link/0,service_up/2,service_down/1,node_up/0,node_down/0,services/0,
-             services/1,nodes/1,avsn/0]).
-    %% gen_server callbacks
-    -export([init/1,handle_call/3,handle_cast/2,handle_info/2,terminate/2, code_change/3]).
+```
+-module(riak_core_node_watcher).
+-behavior(gen_server).
+%% API
+-export([start_link/0,service_up/2,service_down/1,node_up/0,node_down/0,services/0,
+         services/1,nodes/1,avsn/0]).
+%% gen_server callbacks
+-export([init/1,handle_call/3,handle_cast/2,handle_info/2,terminate/2, code_change/3]).
 
-    -record(state, {status=up, services=[], peers=[], avsn=0, bcast_tref,
-                    bcast_mod={gen_server, abcast}}).
-
+-record(state, {status=up, services=[], peers=[], avsn=0, bcast_tref,
+                bcast_mod={gen_server, abcast}}).
+```
 We can easily recognize generic servers through the `-behavior(gen_server).` directive. This directive is used by the compiler to ensure all callback functions are properly exported. The record state is used in the server loop data.
 
 ### Starting Your Server
 
 With the `gen_server` behavior, instead of using the `spawn` and `spawn_link` BIFs, you will use the `gen_server:start` and `gen_server:start_link` functions. The main difference between `spawn` and `start` is the synchronous nature of the call. Using `start` instead of `spawn` makes starting the worker process more deterministic and prevents unforeseen race conditions, as the call will not return the PID of the worker until it has been initialized. You call the functions with either of:
 
-    gen_server:start_link(ServerName, CallbackModule, Arguments, Options)
-    gen_server:start_link(CallbackModule, Arguments, Options)
-
+```
+gen_server:start_link(ServerName, CallbackModule, Arguments, Options)
+gen_server:start_link(CallbackModule, Arguments, Options)
+```
 `ServerName` is a tuple of the format `{local, Name}` or `{global, Name}`, denoting a local or global `Name` for the process alias if it is to be registered. Global names allow servers to be transparently accessed across a cluster of distributed Erlang nodes. If you do not want to register the process and instead reference it using its PID, you omit the argument and use a `start_link/3` or `start/3` function call instead. `CallbackModule` is the name of the module in which the specific callback functions are placed, `Arguments` is a valid Erlang term that is passed to the `init/1` callback function, while `Options` is a list that allows you to set the memory management flags `fullsweep_after` and `heapsize`, as well as other tracing and debugging flags.
 
 In our example, we call `start_link/4`, registering the process with the same name as the callback module, using the `?MODULE` macro call. This macro is expanded to the name of the module it is defined in by the preprocessor when compiling the code. It is always good practice to name your behavior with an alias that is the same as the callback module it is implemented in. We don't pass any arguments, and as a result, just send the empty list. The options list is kept empty:
 
-    start_link() ->
-        gen_server:start_link({local, ?MODULE}, ?MODULE, [], []).
-
+```
+start_link() ->
+    gen_server:start_link({local, ?MODULE}, ?MODULE, [], []).
+```
 The obvious difference between the `start_link` and `start` functions is that `start_link` links to its parent, most often a supervisor, while `start` doesn't. This needs a special mention as it is an OTP behavior's responsibility to link itself to the supervisor. The `start` functions are often used when testing behaviors from the shell, as a typing error causing the shell process to crash would not affect the behavior. All variants of the `start` and `start_link` functions return `{ok, Pid}`.
 
 The `start` and `start_link` functions will spawn a new process that calls the `init(Arguments)` callback function in the `CallbackModule`, with the `Arguments` supplied. The `init` function must initialize the `LoopData` of the server and has to return a tuple of the format `{ok, LoopData}`. `LoopData` contains the first instance of the loop data that will be passed between the callback functions. If you want to store some of the arguments you passed to the `init` function, you would do so in the `LoopData` variable. The `LoopData` in the Riak node watcher server is the result of the `schedule_broadcast/1` called with a record of type `state` where the fields are set to the default values:
 
-    init([]) ->
+```
+init([]) ->
 
-        %% Watch for node up/down events
-        net_kernel:monitor_nodes(true),
+    %% Watch for node up/down events
+    net_kernel:monitor_nodes(true),
 
-        %% Setup ETS table to track node status
-        ets:new(?MODULE, [protected, named_table]),
+    %% Setup ETS table to track node status
+    ets:new(?MODULE, [protected, named_table]),
 
-        {ok, schedule_broadcast(#state{})}.
-
+    {ok, schedule_broadcast(#state{})}.
+```
 Although the supervisor process might call the `start_link/4` function, a different process calls the `init/1` callback: the one that was just spawned. As the purpose of this server is to notice, record, and broadcast the availability of sub-services within Riak, the initialization asks the Erlang runtime to notify it of such events, and sets up a table to store this information in. This needs to be done during initialization, as any calls to the server would fail if that structure did not yet exist. Do only what is necessary and minimize the operations in your `init` function, as the call to `init` is a synchronous call that prevents all of the other serialized processes from starting until it returns.
 
 ### Passing Messages
 
 If you want to send a synchronous message to your server, you use the `gen_server:call/2` function. Asynchronous calls are made using the `gen_server:cast/2` function. Let's start by taking two functions from Riak's service API; we will provide the rest of the code later. They are called by the client process and result in a synchronous message being sent to the server process registered with the same name as the callback module. Note that validating the data sent to the server should occur on the client side. If the client sends incorrect information, the server should terminate.
 
-    service_up(Id, Pid) ->
-        gen_server:call(?MODULE, {service_up, Id, Pid}).
+```
+service_up(Id, Pid) ->
+    gen_server:call(?MODULE, {service_up, Id, Pid}).
 
-    service_down(Id) ->
-        gen_server:call(?MODULE, {service_down, Id}).
-
+service_down(Id) ->
+    gen_server:call(?MODULE, {service_down, Id}).
+```
 Upon receiving the messages, the `gen_server` process calls the `handle_call/3` callback function dealing with the messages in the same order in which they were sent:
 
-    handle_call({service_up, Id, Pid}, _From, State) ->
-        %% Update the set of active services locally
-        Services = ordsets:add_element(Id, State#state.services),
-        S2 = State#state { services = Services },
+```sql
+handle_call({service_up, Id, Pid}, _From, State) ->
+    %% Update the set of active services locally
+    Services = ordsets:add_element(Id, State#state.services),
+    S2 = State#state { services = Services },
 
-        %% Remove any existing mrefs for this service
-        delete_service_mref(Id),
+    %% Remove any existing mrefs for this service
+    delete_service_mref(Id),
 
-        %% Setup a monitor for the Pid representing this service
-        Mref = erlang:monitor(process, Pid),
-        erlang:put(Mref, Id),
-        erlang:put(Id, Mref),
+    %% Setup a monitor for the Pid representing this service
+    Mref = erlang:monitor(process, Pid),
+    erlang:put(Mref, Id),
+    erlang:put(Id, Mref),
 
-        %% Update our local ETS table and broadcast
-        S3 = local_update(S2),
-        {reply, ok, update_avsn(S3)};
+    %% Update our local ETS table and broadcast
+    S3 = local_update(S2),
+    {reply, ok, update_avsn(S3)};
 
-    handle_call({service_down, Id}, _From, State) ->
-        %% Update the set of active services locally
-        Services = ordsets:del_element(Id, State#state.services),
-        S2 = State#state { services = Services },
+handle_call({service_down, Id}, _From, State) ->
+    %% Update the set of active services locally
+    Services = ordsets:del_element(Id, State#state.services),
+    S2 = State#state { services = Services },
 
-        %% Remove any existing mrefs for this service
-        delete_service_mref(Id),
+    %% Remove any existing mrefs for this service
+    delete_service_mref(Id),
 
-        %% Update local ETS table and broadcast
-        S3 = local_update(S2),
-        {reply, ok, update_avsn(S3)};
-
+    %% Update local ETS table and broadcast
+    S3 = local_update(S2),
+    {reply, ok, update_avsn(S3)};
+```
 Note the return value of the callback function. The tuple contains the control atom `reply`, telling the `gen_server` generic code that the second element of the tuple (which in both of these cases is the atom `ok`) is the reply sent back to the client. The third element of the tuple is the new `State`, which, in a new iteration of the server, is passed as the third argument to the `handle_call/3` function; in both cases here it is updated to reflect the new set of available services. The argument `_From` is a tuple containing a unique message reference and the client process identifier. The tuple as a whole is used in library functions that we will not be discussing in this chapter. In the majority of cases, you will not need it.
 
 The `gen_server` library module has a number of mechanisms and safeguards built in that operate behind the scenes. If your client sends a synchronous message to your server and you do not get a response within five seconds, the process executing the `call/2` function is terminated. You can override this by using `gen_server:call(Name, Message, Timeout)` where `Timeout` is a value in milliseconds or the atom `infinity`.
@@ -218,10 +226,11 @@ How do you stop the server? In your `handle_call/3` and `handle_cast/2` callback
 
 The `terminate` function is the natural place to insert the code needed to clean up the `State` of the server and any other persistent data used by the system. In our example, we send out one last message to our peers so that they know that this node watcher is no longer up and watching. In this example, the variable `State` contains a record with the fields `status` and `peers`:
 
-    terminate(_Reason, State) ->
-        %% Let our peers know that we are shutting down
-        broadcast(State#state.peers, State#state { status = down }).
-
+```
+terminate(_Reason, State) ->
+    %% Let our peers know that we are shutting down
+    broadcast(State#state.peers, State#state { status = down }).
+```
 Use of the behavior callbacks as library functions and invoking them from other parts of your program is an extremely bad practice. For example, you should never call from another module to retrieve the initial loop data. Such retrievals should be done through a synchronous call to the server. Calls to behavior callback functions should originate only from the behavior library modules as a result of an event occurring in the system, and never directly by the user.
 
 ## Other Worker Behaviors
@@ -242,19 +251,20 @@ One of the uses for the `gen_event` behavior in Riak is for managing subscriptio
 
 Most common concurrency and communication patterns are handled with the three primary behaviors we've just discussed: `gen_server`, `gen_fsm`, and `gen_event`. However, in large systems, some application-specific patterns emerge over time that warrant the creation of new behaviors. Riak includes one such behavior, `riak_core_vnode`, which formalizes how virtual nodes are implemented. Virtual nodes are the primary storage abstraction in Riak, exposing a uniform interface for key-value storage to the request-driving FSMs. The interface for callback modules is specified using the `behavior_info/1` function, as follows:
 
-    behavior_info(callbacks) ->
-        [{init,1},
-         {handle_command,3},
-         {handoff_starting,2},
-         {handoff_cancelled,1},
-         {handoff_finished,2},
-         {handle_handoff_command,3},
-         {handle_handoff_data,2},
-         {encode_handoff_item,2},
-         {is_empty,1},
-         {terminate,2},
-         {delete,1}];
-
+```
+behavior_info(callbacks) ->
+    [{init,1},
+     {handle_command,3},
+     {handoff_starting,2},
+     {handoff_cancelled,1},
+     {handoff_finished,2},
+     {handle_handoff_command,3},
+     {handle_handoff_data,2},
+     {encode_handoff_item,2},
+     {is_empty,1},
+     {terminate,2},
+     {delete,1}];
+```
 The above example shows the `behavior_info/1` function from `riak_core_vnode`. The list of `{CallbackFunction, Arity}` tuples defines the contract that callback modules must follow. Concrete virtual node implementations must export these functions, or the compiler will emit a warning. Implementing your own OTP behaviors is relatively straightforward. Alongside defining your callback functions, using the `proc_lib` and `sys` modules, you need to start them with particular functions, handle system messages and monitor the parent in case it terminates.
 
 ## Supervisors
@@ -267,20 +277,22 @@ To demonstrate how the supervisor behavior is implemented, we will use the `riak
 
 Looking at the first few lines of code in the `riak_core_sup.erl` module, alongside the behavior directive and a macro we will describe later, we notice the `start_link/3` function:
 
-    -module(riak_core_sup).
-    -behavior(supervisor).
-    %% API
-    -export([start_link/0]).
-    %% Supervisor callbacks
-    -export([init/1]).
-    -define(CHILD(I, Type), {I, {I, start_link, []}, permanent, 5000, Type, [I]}).
-    start_link() ->
-        supervisor:start_link({local, ?MODULE}, ?MODULE, []).
-
+```
+-module(riak_core_sup).
+-behavior(supervisor).
+%% API
+-export([start_link/0]).
+%% Supervisor callbacks
+-export([init/1]).
+-define(CHILD(I, Type), {I, {I, start_link, []}, permanent, 5000, Type, [I]}).
+start_link() ->
+    supervisor:start_link({local, ?MODULE}, ?MODULE, []).
+```
 Starting a supervisor will result in a new process being spawned, and the `init/1` callback function being called in the callback module `riak_core_sup.erl`. The `ServerName` is a tuple of the format `{local, Name}` or `{global, Name}`, where `Name` is the supervisor's registered name. In our example, both the registered name and the callback module are the atom `riak_core_sup`, originating form the `?MODULE` macro. We pass the empty list as an argument to `init/1`, treating it as a null value. The `init` function is the only supervisor callback function. It has to return a tuple with format:
 
-    {ok,  {SupervisorSpecification, ChildSpecificationList}}
-
+```
+{ok,  {SupervisorSpecification, ChildSpecificationList}}
+```
 where `SupervisorSpecification` is a 3-tuple `{RestartStrategy, AllowedRestarts, MaxSeconds}` containing information on how to handle process crashes and restarts. `Restart­Strategy` is one of three configuration parameters determining how the behavior's siblings are affected upon abnormal termination:
 
 - `one_for_one`: other processes in the supervision tree are not affected.
@@ -295,8 +307,9 @@ Examining the last line of the `init/1` callback function in the `riak_core_sup.
 
 `ChildSpecificationList` specifies which children the supervisor has to start and monitor, together with information on how to terminate and restart them. It consists of a list of tuples of the following format:
 
-    {Id, {Module, Function, Arguments}, Restart, Shutdown, Type, ModuleList}
-
+```
+{Id, {Module, Function, Arguments}, Restart, Shutdown, Type, ModuleList}
+```
 `Id` is a unique identifier for that particular supervisor. `Module`, `Function`, and `Arguments` is an exported function which results in the behavior `start_link` function being called, returning the tuple of the format `{ok, Pid}`. The `Restart` strategy dictates what happens depending on the termination type of the process, which can be:
 
 - `transient` processes, which are never restarted;
@@ -309,32 +322,33 @@ Examining the last line of the `init/1` callback function in the `riak_core_sup.
 
 With this knowledge at hand, we should now be able to formulate a restart strategy defining inter-process dependencies, fault tolerance thresholds and escalation procedures based on a common architecture. We should also be able to understand what is going on in the `init/1` example of the `riak_core_sup.erl` module. First of all, study the `CHILD` macro. It creates the child specification for one child, using the callback module name as `Id`, making it permanent and giving it a shut down time of 5 seconds. Different child types can be workers or supervisors. Have a look at the example, and see what you can make out of it:
 
-    -define(CHILD(I, Type), {I, {I, start_link, []}, permanent, 5000, Type, [I]}).
+```
+-define(CHILD(I, Type), {I, {I, start_link, []}, permanent, 5000, Type, [I]}).
 
-    init([]) ->
-        RiakWebs = case lists:flatten(riak_core_web:bindings(http),
-                                      riak_core_web:bindings(https)) of
-                       [] ->
-                           %% check for old settings, in case app.config
-                           %% was not updated
-                           riak_core_web:old_binding();
-                       Binding ->
-                           Binding
-                   end,
+init([]) ->
+    RiakWebs = case lists:flatten(riak_core_web:bindings(http),
+                                  riak_core_web:bindings(https)) of
+                   [] ->
+                       %% check for old settings, in case app.config
+                       %% was not updated
+                       riak_core_web:old_binding();
+                   Binding ->
+                       Binding
+               end,
 
-        Children =
-                     [?CHILD(riak_core_vnode_sup, supervisor),
-                      ?CHILD(riak_core_handoff_manager, worker),
-                      ?CHILD(riak_core_handoff_listener, worker),
-                      ?CHILD(riak_core_ring_events, worker),
-                      ?CHILD(riak_core_ring_manager, worker),
-                      ?CHILD(riak_core_node_watcher_events, worker),
-                      ?CHILD(riak_core_node_watcher, worker),
-                      ?CHILD(riak_core_gossip, worker) |
-                      RiakWebs
-                     ],
-        {ok, {{one_for_one, 10, 10}, Children}}.
-
+    Children =
+                 [?CHILD(riak_core_vnode_sup, supervisor),
+                  ?CHILD(riak_core_handoff_manager, worker),
+                  ?CHILD(riak_core_handoff_listener, worker),
+                  ?CHILD(riak_core_ring_events, worker),
+                  ?CHILD(riak_core_ring_manager, worker),
+                  ?CHILD(riak_core_node_watcher_events, worker),
+                  ?CHILD(riak_core_node_watcher, worker),
+                  ?CHILD(riak_core_gossip, worker) |
+                  RiakWebs
+                 ],
+    {ok, {{one_for_one, 10, 10}, Children}}.
+```
 Most of the `Children` started by this supervisor are statically defined workers (or in the case of the `vnode_sup`, a supervisor). The exception is the `RiakWebs` portion, which is dynamically defined depending on the HTTP portion of Riak's configuration file.
 
 With the exception of library applications, every OTP application, including those in Riak, will have their own supervision tree. In Riak, various top-level applications are running in the Erlang node, such as `riak_core` for distributed systems algorithms, `riak_kv` for key/value storage semantics, `webmachine` for HTTP, and more. We have shown the expanded tree under `riak_core` to demonstrate the multi-level supervision going on. One of the many benefits of this structure is that a given subsystem can be crashed (due to bug, environmental problem, or intentional action) and only that subtree will in a first instance be terminated.

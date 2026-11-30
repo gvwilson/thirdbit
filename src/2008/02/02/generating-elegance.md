@@ -54,7 +54,7 @@ which gives:
 </tr>
 </table>
 Using <a href="http://www.sqlalchemy.org/">SQLAlchemy</a> and <a href="http://elixir.ematia.de/trac/wiki">Elixir</a>, this schema is:
-<pre>
+```python
 class Enum(Entity):
 
     has_field('whatfor', Unicode(), primary_key = True)
@@ -65,9 +65,10 @@ class Enum(Entity):
 
     using_options(tablename='enums', order_by=['value'])class Ticket(Entity):
 
-    belongs_to('status', of_kind='Enum')</pre>
+    belongs_to('status', of_kind='Enum')
+```
 The problem is, we also want to define default values for the fields <code>whatfor</code> and <code>name</code> when declaring those columns.  Normally, this would be done like this:
-<pre>
+```
 belongs_to(
 
     'status',
@@ -76,9 +77,10 @@ belongs_to(
 
     column_kwargs = {'default': lambda 'some_default'}
 
-)</pre>
+)
+```
 But that doesn't work in this case, because there are two fields in the primary key of <code>Enum</code> (and they both get assigned <code>'some_value'</code>).  In the long run, there doesn't seem to be any reason why we shouldn't be able to specify per-column settings when the primary key spans multiple fields, like this:
-<pre>
+```
 belongs_to(
 
     'status',
@@ -93,18 +95,22 @@ belongs_to(
 
     }
 
-)</pre>
+)
+```
 But that doesn't work yet, so <a href="http://blog.codekills.net/">David</a> came up with this:
-<pre>
+```python
 def enum_default(whatfor, value):
 
     def _enum_generator(whatfor, value):
 
         yield whatfor
 
-        yield value</pre>
-<pre>    return _enum_generator(whatfor, value).next
+        yield value
 
+    return _enum_generator(whatfor, value).next
+```
+
+```python
 belongs_to(
 
     'status',
@@ -117,5 +123,6 @@ belongs_to(
 
     }
 
-)</pre>
+)
+```
 It took me a moment to figure it out, but when I did, I thought it was actually rather elegant.  I wonder what I'll learn from my students next week?

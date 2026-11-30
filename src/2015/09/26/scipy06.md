@@ -154,7 +154,7 @@ and another two years after that before I started taking it seriously.
 
 <img class="center" src="/files/2015/09/scipy06/thumb12.png">
 
--   Teach 'em how to build stuff
+-   Teach \'em how to build stuff
     -   Class design
     -   Modularization
     -   Debugging

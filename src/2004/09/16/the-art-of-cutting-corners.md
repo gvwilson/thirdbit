@@ -15,7 +15,7 @@ categories: [education, programming, student-projects]
 
 <li>Denial.  This is very popular, but doesn't actually solve the problem.</li>
 
-<li>Tell yourself that you'll just have to work harder, and start putting in evenings and weekends.  This is also very popular, but ultimately self-defeating.  When you're tired, the quality of your work goes down; any ground you gain by working 'til three a.m. you lose again to extra debugging and rewriting.</li>
+<li>Tell yourself that you'll just have to work harder, and start putting in evenings and weekends.  This is also very popular, but ultimately self-defeating.  When you're tired, the quality of your work goes down; any ground you gain by working \'til three a.m. you lose again to extra debugging and rewriting.</li>
 
 <li>Ask for more time.  Groups working in industry often do this (usually in combination with the previous solution), but it usually isn't an option in an academic setting.  Instructors have to submit marks at the end of the term; as far as the university is concerned, whatever hasn't been done by then might as well not be done at all.</li>
 

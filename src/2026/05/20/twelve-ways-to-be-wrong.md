@@ -261,7 +261,7 @@ Goodhart1984
 He2026
 :   Hao He, Courtney Miller, Shyam Agarwal, Christian Kästner, and Bogdan Vasilescu:
     "Speed at the Cost of Quality: How Cursor AI Increases Short-Term Velocity and Long-Term Complexity in Open-Source Projects."
-    *Proc. MSR '26*,
+    *Proc. MSR'26*,
     2026.
 
 Hicks2025

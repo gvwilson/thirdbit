@@ -97,7 +97,7 @@ categories: [education, favorite, personal]
   inequality on a scale we haven't seen in a century,
   the re-emergence of racist nationalism:
   my generation has watched it all happen and shrugged.
-  The bill for our cowardice, lethargy, and greed won't come due 'til my daughter is grown,
+  The bill for our cowardice, lethargy, and greed won't come due \'til my daughter is grown,
   but it <em>will</em> come,
   and by the time it does there will be no easy solutions to these problems
   (and possibly no solutions at all).

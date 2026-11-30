@@ -35,6 +35,6 @@ categories: [student-projects]
 
 <p>[<a name="2">2</a>] Even when people brought lunches from home at the start of the summer, we tried to drag them along for anyway.  Food consumption was the secondary activity at these lunches compared to an opportunity for conversation.</p>
 
-<p>[<a name="3">3</a>] HippoHippoHippo (to the tune of BadgerBadgerBadger), 'enry the 8th, I shot the sherif, etc.</p>
+<p>[<a name="3">3</a>] HippoHippoHippo (to the tune of BadgerBadgerBadger), \'enry the 8th, I shot the sherif, etc.</p>
 
 <p>[<a name="4">4</a>] …which I'm sure you were all holding your breath to hear ;-)</p>

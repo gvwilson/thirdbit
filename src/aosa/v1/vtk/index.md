@@ -30,14 +30,16 @@ In terms of software process, VTK has adopted CMake to control the build; CDash/
 
 As VTK is an object-oriented system, the access of class and instance data members is carefully controlled in VTK. In general, all data members are either protected or private. Access to them is through `Set` and `Get` methods, with special variations for Boolean data, modal data, strings and vectors. Many of these methods are actually created by inserting macros into the class header files. So for example:
 
-    vtkSetMacro(Tolerance,double);
-    vtkGetMacro(Tolerance,double);
-
+```
+vtkSetMacro(Tolerance,double);
+vtkGetMacro(Tolerance,double);
+```
 become on expansion:
 
-    virtual void SetTolerance(double);
-    virtual double GetTolerance();
-
+```
+virtual void SetTolerance(double);
+virtual double GetTolerance();
+```
 There are many reasons for using these macros beyond simply code clarity. In VTK there are important data members controlling debugging, updating an object's modified time (MTime), and properly managing reference counting. These macros correctly manipulate these data and their use is highly recommended. For example, a particularly pernicious bug in VTK occurs when the object's MTime is not managed properly. In this case code may not execute when it should, or may execute too often.
 
 One of the strengths of VTK is its relatively simplistic means of representing and managing data. Typically various data arrays of particular types (e.g., `vtkFloatArray`) are used to represent contiguous pieces of information. For example, a list of three XYZ points would be represented with a `vtkFloatArray` of nine entries (x,y,z, x,y,z, etc.) There is the notion of a tuple in these arrays, so a 3D point is a 3-tuple, whereas a symmetric $3{\times}3$ tensor matrix is represented by a 6-tuple (where symmetry space savings are possible). This design was adopted purposely because in scientific computing it is common to interface with systems manipulating arrays (e.g., Fortran) and it is much more efficient to allocate and deallocate memory in large contiguous chunks. Further, communication, serializing and performing IO is generally much more efficient with contiguous data. These core data arrays (of various types) represent much of the data in VTK and have a variety of convenience methods for inserting and accessing information, including methods for fast access, and methods that automatically allocate memory as needed when adding more data. Data arrays are subclasses of the `vtkDataArray` abstract class meaning that generic virtual methods can be used to simplify coding. However, for higher performance static, templated functions are used which switch based on type, with subsequent, direct access into the contiguous data arrays.
@@ -46,21 +48,23 @@ In general C++ templates are not visible in the public class API; although templ
 
 Some users wonder why VTK uses reference counting for memory management versus a more user-friendly approach such as garbage collection. The basic answer is that VTK needs complete control over when data is deleted, because the data sizes can be huge. For example, a volume of byte data $1000{\times}1000{\times}1000$ in size is a gigabyte in size. It is not a good idea to leave such data lying around while the garbage collector decides whether or not it is time to release it. In VTK most classes (subclasses of `vtkObject`) have the built-in capability for reference counting. Every object contains a reference count that it initialized to one when the object is instantiated. Every time a use of the object is registered, the reference count is increased by one. Similarly, when a use of the object is unregistered (or equivalently the object is deleted) the reference count is reduced by one. Eventually the object's reference count is reduced to zero, at which point it self destructs. A typical example looks like the following:
 
-    vtkCamera *camera = vtkCamera::New();   //reference count is 1
-    camera->Register(this);                 //reference count is 2
-    camera->Unregister(this);               //reference count is 1
-    renderer->SetActiveCamera(camera);      //reference count is 2
-    renderer->Delete();                     //ref count is 1 when renderer is deleted
-    camera->Delete();                       //camera self destructs
-
+```
+vtkCamera *camera = vtkCamera::New();   //reference count is 1
+camera->Register(this);                 //reference count is 2
+camera->Unregister(this);               //reference count is 1
+renderer->SetActiveCamera(camera);      //reference count is 2
+renderer->Delete();                     //ref count is 1 when renderer is deleted
+camera->Delete();                       //camera self destructs
+```
 There is another important reason why reference counting is important to VTK---it provides the ability to efficiently copy data. For example, imagine a data object D1 that consists of a number of data arrays: points, polygons, colors, scalars and texture coordinates. Now imagine processing this data to generate a new data object D2 which is the same as the first plus the addition of vector data (located on the points). One wasteful approach is to completely (deep) copy D1 to create D2, and then add the new vector data array to D2. Alternatively, we create an empty D2 and then pass the arrays from D1 to D2 (shallow copy), using reference counting to keep track of data ownership, finally adding the new vector array to D2. The latter approach avoids copying data which, as we have argued previously, is essential to a good visualization system. As we will see later in this chapter, the data processing pipeline performs this type of operation routinely, i.e., copying data from the input of an algorithm to the output, hence reference counting is essential to VTK.
 
 Of course there are some notorious problems with reference counting. Occasionally reference cycles can exist, with objects in the cycle referring to each other in a mutually supportive configuration. In this case, intelligent intervention is required, or in the case of VTK, the special facility implemented in `vtkGarbageCollector` is used to manage objects which are involved in cycles. When such a class is identified (this is anticipated during development), the class registers itself with the garbage collector and overloads its own `Register` and `UnRegister` methods. Then a subsequent object deletion (or unregister) method performs a topological analysis on the local reference counting network, searching for detached islands of mutually referencing objects. These are then deleted by the garbage collector.
 
 Most instantiation in VTK is performed through an object factory implemented as a static class member. The typical syntax appears as follows:
 
-    vtkLight *a = vtkLight::New();
-
+```
+vtkLight *a = vtkLight::New();
+```
 What is important to recognize here is what is actually instantiated may not be a `vtkLight`, it could be a subclass of `vtkLight` (e.g., `vtkOpenGLLight`). There are a variety of motivations for the object factory, the most important being application portability and device independence. For example, in the above we are creating a light in a rendered scene. In a particular application on a particular platform, `vtkLight::New` may result in an OpenGL light, however on different platforms there is potential for other rendering libraries or methods for creating a light in the graphics system. Exactly what derived class to instantiate is a function of run-time system information. In the early days of VTK there were a myriad of options including gl, PHIGS, Starbase, XGL, and OpenGL. While most of these have now vanished, new approaches have appeared including DirectX and GPU-based approaches. Over time, an application written with VTK has not had to change as developers have derived new device specific subclasses to `vtkLight` and other rendering classes to support evolving technology. Another important use of the object factory is to enable the run-time replacement of performance-enhanced variations. For example, a `vtkImageFFT` may be replaced with a class that accesses special-purpose hardware or a numerics library.
 
 ### Representing Data
@@ -87,59 +91,63 @@ Finally the executive can be complicated depending on the particulars of the exe
 
 To demonstrate some of these concepts and further explain the pipeline architecture, consider the following C++ example:
 
-    vtkPExodusIIReader *reader = vtkPExodusIIReader::New();
-    reader->SetFileName("exampleFile.exo");
+```
+vtkPExodusIIReader *reader = vtkPExodusIIReader::New();
+reader->SetFileName("exampleFile.exo");
 
-    vtkContourFilter *cont = vtkContourFilter::New();
-    cont->SetInputConnection(reader->GetOutputPort());
-    cont->SetNumberOfContours(1);
-    cont->SetValue(0, 200);
+vtkContourFilter *cont = vtkContourFilter::New();
+cont->SetInputConnection(reader->GetOutputPort());
+cont->SetNumberOfContours(1);
+cont->SetValue(0, 200);
 
-    vtkQuadricDecimation *deci = vtkQuadricDecimation::New();
-    deci->SetInputConnection(cont->GetOutputPort());
-    deci->SetTargetReduction( 0.75 );
+vtkQuadricDecimation *deci = vtkQuadricDecimation::New();
+deci->SetInputConnection(cont->GetOutputPort());
+deci->SetTargetReduction( 0.75 );
 
-    vtkXMLPolyDataWriter *writer = vtkXMLPolyDataWriter::New();
-    writer->SetInputConnection(deci->GetOuputPort());
-    writer->SetFileName("outputFile.vtp");
-    writer->Write();
-
+vtkXMLPolyDataWriter *writer = vtkXMLPolyDataWriter::New();
+writer->SetInputConnection(deci->GetOuputPort());
+writer->SetFileName("outputFile.vtp");
+writer->Write();
+```
 In this example, a reader object reads a large unstructured grid (or mesh) data file. The next filter generates an isosurface from the mesh. The `vtkQuadricDecimation` filter reduces the size of the isosurface, which is a polygonal dataset, by decimating it (i.e., reducing the number of triangles representing the isocontour). Finally after decimation the new, reduced data file is written back to disk. The actual pipeline execution occurs when the `Write` method is invoked by the writer (i.e., upon demand for the data).
 
 As this example demonstrates, VTK's pipeline execution mechanism is demand driven. When a sink such as a writer or a mapper (a data rendering object) needs data, it asks its input. If the input filter already has the appropriate data, it simply returns the execution control to the sink. However, if the input does not have the appropriate data, it needs to compute it. Consequently, it must first ask its input for data. This process will continue upstream along the pipeline until a filter or source that has \"appropriate data\" or the beginning of the pipeline is reached, at which point the filters will execute in correct order and the data will flow to the point in the pipeline at which it was requested.
 
 Here we should expand on what \"appropriate data\" means. By default, after a VTK source or filter executes, its output is cached by the pipeline in order to avoid unnecessary executions in the future. This is done to minimize computation and/or I/O at the cost of memory, and is configurable behavior. The pipeline caches not only the data objects but also the metadata about the conditions under which these data objects were generated. This metadata includes a time stamp (i.e., ComputeTime) that captures when the data object was computed. So in the simplest case, the \"appropriate data\" is one that was computed after all of the pipeline objects upstream from it were modified. It is easier to demonstrate this behavior by considering the following examples. Let's add the following to the end of the previous VTK program:
 
-    vtkXMLPolyDataWriter *writer2 = vtkXMLPolyDataWriter::New();
-    writer2->SetInputConnection(deci->GetOuputPort());
-    writer2->SetFileName("outputFile2.vtp");
-    writer2->Write();
-
+```
+vtkXMLPolyDataWriter *writer2 = vtkXMLPolyDataWriter::New();
+writer2->SetInputConnection(deci->GetOuputPort());
+writer2->SetFileName("outputFile2.vtp");
+writer2->Write();
+```
 As explained previously, the first `writer-``>``Write` call causes the execution of the entire pipeline. When `writer2-``>``Write()` is called, the pipeline will realize that the cached output of the decimation filter is up to date when it compares the time stamp of the cache with the modification time of the decimation filter, the contour filter and the reader. Therefore, the data request does not have to propagate past `writer2`. Now, let's consider the following change.
 
-    cont->SetValue(0, 400);
+```
+cont->SetValue(0, 400);
 
-    vtkXMLPolyDataWriter *writer2 = vtkXMLPolyDataWriter::New();
-    writer2->SetInputConnection(deci->GetOuputPort());
-    writer2->SetFileName("outputFile2.vtp");
-    writer2->Write();
-
+vtkXMLPolyDataWriter *writer2 = vtkXMLPolyDataWriter::New();
+writer2->SetInputConnection(deci->GetOuputPort());
+writer2->SetFileName("outputFile2.vtp");
+writer2->Write();
+```
 Now the pipeline executive will realize that the contour filter was modified after the outputs of the contour and decimation filters were last executed. Thus, the cache for these two filters are stale and they have to be re-executed. However, since the reader was not modified prior to the contour filter its cache is valid and hence the reader does not have to re-execute.
 
 The scenario described here is the simplest example of a demand-driven pipeline. VTK's pipeline is much more sophisticated. When a filter or a sink requires data, it can provide additional information to request specific data subsets. For example, a filter can perform out-of-core analysis by streaming pieces of data. Let's change our previous example to demonstrate.
 
-    vtkXMLPolyDataWriter *writer = vtkXMLPolyDataWriter::New();
-    writer->SetInputConnection(deci->GetOuputPort());
-    writer->SetNumberOfPieces(2);
+```
+vtkXMLPolyDataWriter *writer = vtkXMLPolyDataWriter::New();
+writer->SetInputConnection(deci->GetOuputPort());
+writer->SetNumberOfPieces(2);
 
-    writer->SetWritePiece(0);
-    writer->SetFileName("outputFile0.vtp");
-    writer->Write();
+writer->SetWritePiece(0);
+writer->SetFileName("outputFile0.vtp");
+writer->Write();
 
-    writer->SetWritePiece(1);
-    writer->SetFileName("outputFile1.vtp");
-    writer->Write();
-
+writer->SetWritePiece(1);
+writer->SetFileName("outputFile1.vtp");
+writer->Write();
+```
 Here the writer asks the upstream pipeline to load and process data in two pieces each of which are streamed independently. You may have noticed that the simple execution logic described previously will not work here. By this logic when the `Write` function is called for the second time, the pipeline should not re-execute because nothing upstream changed. Thus to address this more complex case, the executives have additional logic to handle piece requests such as this. VTK's pipeline execution actually consists of multiple passes. The computation of the data objects is actually the last pass. The pass before then is a request pass. This is where sinks and filters can tell upstream what they want from the forthcoming computation. In the example above, the writer will notify its input that it wants piece 0 of 2. This request will actually propagate all the way to the reader. When the pipeline executes, the reader will then know that it needs to read a subset of the data. Furthermore, information about which piece the cached data corresponds to is stored in the metadata for the object. The next time a filter asks for data from its input, this metadata will be compared with the current request. Thus in this example the pipeline will re-execute in order to process a different piece request.
 
 There are several more types of request that a filter can make. These include requests for a particular time step, a particular structured extent or the number of ghost layers (i.e., boundary layers for computing neighborhood information). Furthermore, during the request pass, each filter is allowed to modify requests from downstream. For example, a filter that is not able to stream (e.g., the streamline filter) can ignore the piece request and ask for the whole data.
@@ -148,33 +156,34 @@ There are several more types of request that a filter can make. These include re
 
 At first glance VTK has a simple object-oriented rendering model with classes corresponding to the components that make up a 3D scene. For example, `vtkActor`s are objects that are rendered by a `vtkRenderer` in conjunction with a `vtkCamera`, with possibly multiple `vtkRenderer`s existing in a `vtkRenderWindow`. The scene is illuminated by one or more `vtkLight`s. The position of each `vtkActor` is controlled by a `vtkTransform`, and the appearance of an actor is specified through a `vtkProperty`. Finally, the geometric representation of an actor is defined by a `vtkMapper`. Mappers play an important role in VTK, they serve to terminate the data processing pipeline, as well as interface to the rendering system. Consider this example where we decimate data and write the result to a file, and then visualize and interact with the result by using a mapper:
 
-    vtkOBJReader *reader = vtkOBJReader::New();
-    reader->SetFileName("exampleFile.obj");
+```
+vtkOBJReader *reader = vtkOBJReader::New();
+reader->SetFileName("exampleFile.obj");
 
-    vtkTriangleFilter *tri = vtkTriangleFilter::New();
-    tri->SetInputConnection(reader->GetOutputPort());
+vtkTriangleFilter *tri = vtkTriangleFilter::New();
+tri->SetInputConnection(reader->GetOutputPort());
 
-    vtkQuadricDecimation *deci = vtkQuadricDecimation::New();
-    deci->SetInputConnection(tri->GetOutputPort());
-    deci->SetTargetReduction( 0.75 );
+vtkQuadricDecimation *deci = vtkQuadricDecimation::New();
+deci->SetInputConnection(tri->GetOutputPort());
+deci->SetTargetReduction( 0.75 );
 
-    vtkPolyDataMapper *mapper = vtkPolyDataMapper::New();
-    mapper->SetInputConnection(deci->GetOutputPort());
+vtkPolyDataMapper *mapper = vtkPolyDataMapper::New();
+mapper->SetInputConnection(deci->GetOutputPort());
 
-    vtkActor *actor = vtkActor::New();
-    actor->SetMapper(mapper);
+vtkActor *actor = vtkActor::New();
+actor->SetMapper(mapper);
 
-    vtkRenderer *renderer = vtkRenderer::New();
-    renderer->AddActor(actor);
+vtkRenderer *renderer = vtkRenderer::New();
+renderer->AddActor(actor);
 
-    vtkRenderWindow *renWin = vtkRenderWindow::New();
-    renWin->AddRenderer(renderer);
+vtkRenderWindow *renWin = vtkRenderWindow::New();
+renWin->AddRenderer(renderer);
 
-    vtkRenderWindowInteractor *interactor = vtkRenderWindowInteractor::New();
-    interactor->SetRenderWindow(renWin);
+vtkRenderWindowInteractor *interactor = vtkRenderWindowInteractor::New();
+interactor->SetRenderWindow(renWin);
 
-    renWin->Render();
-
+renWin->Render();
+```
 Here a single actor, renderer and render window are created with the addition of a mapper that connects the pipeline to the rendering system. Also note the addition of a `vtkRenderWindowInteractor`, instances of which capture mouse and keyboard events and translate them into camera manipulations or other actions. This translation process is defined via a `vtkInteractorStyle` (more on this below). By default many instances and data values are set behind the scenes. For example, an identity transform is constructed, as well as a single default (head) light and property.
 
 Over time this object model has become more sophisticated. Much of the complexity has come from developing derived classes that specialize on an aspect of the rendering process. `vtkActor`s are now specializations of `vtkProp` (like a prop found on stage), and there are a whole slew of these props for rendering 2D overlay graphics and text, specialized 3D objects, and even for supporting advanced rendering techniques such as volume rendering or GPU implementations (see Figure 4).
@@ -191,39 +200,41 @@ Another important aspect of a visualization system is the selection subsystem. I
 
 Interacting with data is an essential part of visualization. In VTK this occurs in a variety of ways. At its simplest level, users can observe events and respond appropriately through commands (the command/observer design pattern). All subclasses of `vtkObject` maintain a list of observers which register themselves with the object. During registration, the observers indicate which particular event(s) they are interested in, with the addition of an associated command that is invoked if and when the event occurs. To see how this works, consider the following example in which a filter (here a polygon decimation filter) has an observer which watches for the three events `StartEvent`, `ProgressEvent`, and `EndEvent`. These events are invoked when the filter begins to execute, periodically during execution, and then on completion of execution. In the following the `vtkCommand` class has an `Execute` method that prints out the appropriate information relative to the time it take to execute the algorithm:
 
-    class vtkProgressCommand : public vtkCommand
+```python
+class vtkProgressCommand : public vtkCommand
+{
+  public:
+    static vtkProgressCommand *New() { return new vtkProgressCommand; }
+    virtual void Execute(vtkObject *caller, unsigned long, void *callData)
     {
-      public:
-        static vtkProgressCommand *New() { return new vtkProgressCommand; }
-        virtual void Execute(vtkObject *caller, unsigned long, void *callData)
-        {
-          double progress = *(static_cast<double*>(callData));
-          std::cout << "Progress at " << progress<< std::endl;
-        }
-    };
+      double progress = *(static_cast<double*>(callData));
+      std::cout << "Progress at " << progress<< std::endl;
+    }
+};
 
-    vtkCommand* pobserver = vtkProgressCommand::New();
+vtkCommand* pobserver = vtkProgressCommand::New();
 
-    vtkDecimatePro *deci = vtkDecimatePro::New();
-    deci->SetInputConnection( byu->GetOutputPort() );
-    deci->SetTargetReduction( 0.75 );
-    deci->AddObserver( vtkCommand::ProgressEvent, pobserver );
-
+vtkDecimatePro *deci = vtkDecimatePro::New();
+deci->SetInputConnection( byu->GetOutputPort() );
+deci->SetTargetReduction( 0.75 );
+deci->AddObserver( vtkCommand::ProgressEvent, pobserver );
+```
 While this is a primitive form of interaction, it is a foundational element to many applications that use VTK. For example, the simple code above can be easily converted to display and manage a GUI progress bar. This Command/Observer subsystem is also central to the 3D widgets in VTK, which are sophisticated interaction objects for querying, manipulating and editing data and are described below.
 
 Referring to the example above, it is important to note that events in VTK are predefined, but there is a back door for user-defined events. The class `vtkCommand` defines the set of enumerated events (e.g., `vtkCommand::ProgressEvent` in the above example) as well as a user event. The `UserEvent`, which is simply an integral value, is typically used as a starting offset value into a set of application user-defined events. So for example `vtkCommand::UserEvent+100` may refer to a specific event outside the set of VTK defined events.
 
 From the user's perspective, a VTK widget appears as an actor in a scene except that the user can interact with it by manipulating handles or other geometric features (the handle manipulation and geometric feature manipulation is based on the picking functionality described earlier.) The interaction with this widget is fairly intuitive: a user grabs the spherical handles and moves them, or grabs the line and moves it. Behind the scenes, however, events are emitted (e.g., `InteractionEvent`) and a properly programmed application can observe these events, and then take the appropriate action. For example they often trigger on the `vtkCommand::InteractionEvent` as follows:
 
-    vtkLW2Callback *myCallback = vtkLW2Callback::New();
-      myCallback->PolyData = seeds;    // streamlines seed points, updated on interaction
-      myCallback->Actor = streamline;  // streamline actor, made visible on interaction
+```
+vtkLW2Callback *myCallback = vtkLW2Callback::New();
+  myCallback->PolyData = seeds;    // streamlines seed points, updated on interaction
+  myCallback->Actor = streamline;  // streamline actor, made visible on interaction
 
-    vtkLineWidget2 *lineWidget = vtkLineWidget2::New();
-      lineWidget->SetInteractor(iren);
-      lineWidget->SetRepresentation(rep);
-      lineWidget->AddObserver(vtkCommand::InteractionEvent,myCallback);
-
+vtkLineWidget2 *lineWidget = vtkLineWidget2::New();
+  lineWidget->SetInteractor(iren);
+  lineWidget->SetRepresentation(rep);
+  lineWidget->AddObserver(vtkCommand::InteractionEvent,myCallback);
+```
 VTK widgets are actually constructed using two objects: a subclass of `vtkInterac­torObserver` and a subclass of `vtkProp`. The `vtkInteractorObserver` simply observes user interaction in the render window (i.e., mouse and keyboard events) and processes them. The subclasses of `vtkProp` (i.e., actors) are simply manipulated by the `vtkInteractorObserver`. Typically such manipulation consists of modifying the `vtkProp`'s geometry including highlighting handles, changing cursor appearance, and/or transforming data. Of course, the particulars of the widgets require that subclasses are written to control the nuances of widget behavior, and there are more than 50 different widgets currently in the system.
 
 ### Summary of Libraries

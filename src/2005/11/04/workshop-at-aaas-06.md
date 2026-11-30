@@ -1,5 +1,5 @@
 ---
-title: "Workshop at AAAS '06"
+title: "Workshop at AAAS'06"
 date: 2005-11-04
 categories: [software-carpentry]
 ---

@@ -52,39 +52,41 @@ There are multiple reasons why pieces of GCC cannot be reused as libraries, incl
 
 With the historical background and context out of the way, let's dive into LLVM: The most important aspect of its design is the LLVM Intermediate Representation (IR), which is the form it uses to represent code in the compiler. LLVM IR is designed to host mid-level analyses and transformations that you find in the optimizer section of a compiler. It was designed with many specific goals in mind, including supporting lightweight runtime optimizations, cross-function/interprocedural optimizations, whole program analysis, and aggressive restructuring transformations, etc. The most important aspect of it, though, is that it is itself defined as a first class language with well-defined semantics. To make this concrete, here is a simple example of a `.ll` file:
 
-    define i32 @add1(i32 %a, i32 %b) {
-    entry:
-      %tmp1 = add i32 %a, %b
-      ret i32 %tmp1
-    }
+```
+define i32 @add1(i32 %a, i32 %b) {
+entry:
+  %tmp1 = add i32 %a, %b
+  ret i32 %tmp1
+}
 
-    define i32 @add2(i32 %a, i32 %b) {
-    entry:
-      %tmp1 = icmp eq i32 %a, 0
-      br i1 %tmp1, label %done, label %recurse
+define i32 @add2(i32 %a, i32 %b) {
+entry:
+  %tmp1 = icmp eq i32 %a, 0
+  br i1 %tmp1, label %done, label %recurse
 
-    recurse:
-      %tmp2 = sub i32 %a, 1
-      %tmp3 = add i32 %b, 1
-      %tmp4 = call i32 @add2(i32 %tmp2, i32 %tmp3)
-      ret i32 %tmp4
+recurse:
+  %tmp2 = sub i32 %a, 1
+  %tmp3 = add i32 %b, 1
+  %tmp4 = call i32 @add2(i32 %tmp2, i32 %tmp3)
+  ret i32 %tmp4
 
-    done:
-      ret i32 %b
-    }
-
+done:
+  ret i32 %b
+}
+```
 This LLVM IR corresponds to this C code, which provides two different ways to add integers:
 
-    unsigned add1(unsigned a, unsigned b) {
-      return a+b;
-    }
+```
+unsigned add1(unsigned a, unsigned b) {
+  return a+b;
+}
 
-    // Perhaps not the most efficient way to add two numbers.
-    unsigned add2(unsigned a, unsigned b) {
-      if (a == 0) return b;
-      return add2(a-1, b+1);
-    }
-
+// Perhaps not the most efficient way to add two numbers.
+unsigned add2(unsigned a, unsigned b) {
+  if (a == 0) return b;
+  return add2(a-1, b+1);
+}
+```
 As you can see from this example, LLVM IR is a low-level RISC-like virtual instruction set. Like a real RISC instruction set, it supports linear sequences of simple instructions like add, subtract, compare, and branch. These instructions are in three address form, which means that they take some number of inputs and produce a result in a different register.[^5] LLVM IR supports labels and generally looks like a weird form of assembly language.
 
 Unlike most RISC instruction sets, LLVM is strongly typed with a simple type system (e.g., `i32` is a 32-bit integer, `i32**` is a pointer to pointer to 32-bit integer) and some details of the machine are abstracted away. For example, the calling convention is abstracted through `call` and `ret` instructions and explicit arguments. Another significant difference from machine code is that the LLVM IR doesn't use a fixed set of named registers, it uses an infinite set of temporaries named with a % character.
@@ -105,41 +107,44 @@ To give some intuition for how optimizations work, it is useful to walk through 
 
 The most trivial optimization is pattern matching on arithmetic identities, such as: for any integer `X`, `X-X` is 0, `X-0` is `X`, `(X*2)-X` is `X`. The first question is what these look like in LLVM IR. Some examples are:
 
-    ...
-    %example1 = sub i32 %a, %a
-    ...
-    %example2 = sub i32 %b, 0
-    ...
-    %tmp = mul i32 %c, 2
-    %example3 = sub i32 %tmp, %c
-    ...
-
+```
+...
+%example1 = sub i32 %a, %a
+...
+%example2 = sub i32 %b, 0
+...
+%tmp = mul i32 %c, 2
+%example3 = sub i32 %tmp, %c
+...
+```
 For these sorts of "peephole" transformations, LLVM provides an instruction simplification interface that is used as utilities by various other higher level transformations. These particular transformations are in the `SimplifySubInst` function and look like this:
 
-    // X - 0 -> X
-    if (match(Op1, m_Zero()))
-      return Op0;
+```xml
+// X - 0 -> X
+if (match(Op1, m_Zero()))
+  return Op0;
 
-    // X - X -> 0
-    if (Op0 == Op1)
-      return Constant::getNullValue(Op0->getType());
+// X - X -> 0
+if (Op0 == Op1)
+  return Constant::getNullValue(Op0->getType());
 
-    // (X*2) - X -> X
-    if (match(Op0, m_Mul(m_Specific(Op1), m_ConstantInt<2>())))
-      return Op1;
+// (X*2) - X -> X
+if (match(Op0, m_Mul(m_Specific(Op1), m_ConstantInt<2>())))
+  return Op1;
 
-    ...
+...
 
-    return 0;  // Nothing matched, return null to indicate no transformation.
-
+return 0;  // Nothing matched, return null to indicate no transformation.
+```
 In this code, Op0 and Op1 are bound to the left and right operands of an integer subtract instruction (importantly, these identities don't necessarily hold for IEEE floating point!). LLVM is implemented in C++, which isn't well known for its pattern matching capabilities (compared to functional languages like Objective Caml), but it does offer a very general template system that allows us to implement something similar. The `match` function and the `m_` functions allow us to perform declarative pattern matching operations on LLVM IR code. For example, the `m_Specific` predicate only matches if the left hand side of the multiplication is the same as Op1.
 
 Together, these three cases are all pattern matched and the function returns the replacement if it can, or a null pointer if no replacement is possible. The caller of this function (`SimplifyInstruction`) is a dispatcher that does a switch on the instruction opcode, dispatching to the per-opcode helper functions. It is called from various optimizations. A simple driver looks like this:
 
-    for (BasicBlock::iterator I = BB->begin(), E = BB->end(); I != E; ++I)
-      if (Value *V = SimplifyInstruction(I))
-        I->replaceAllUsesWith(V);
-
+```
+for (BasicBlock::iterator I = BB->begin(), E = BB->end(); I != E; ++I)
+  if (Value *V = SimplifyInstruction(I))
+    I->replaceAllUsesWith(V);
+```
 This code simply loops over each instruction in a block, checking to see if any of them simplify. If so (because `SimplifyInstruction` returns non-null), it uses the `replaceAllUsesWith` method to update anything in the code using the simplifiable operation with the simpler form.
 
 ## LLVM's Implementation of Three-Phase Design
@@ -164,19 +169,20 @@ Let's look at the design of the optimizer as an example: it reads LLVM IR in, ch
 
 Each LLVM pass is written as a C++ class that derives (indirectly) from the `Pass` class. Most passes are written in a single `.cpp` file, and their subclass of the `Pass` class is defined in an anonymous namespace (which makes it completely private to the defining file). In order for the pass to be useful, code outside the file has to be able to get it, so a single function (to create the pass) is exported from the file. Here is a slightly simplified example of a pass to make things concrete.[^6]
 
-    namespace {
-      class Hello : public FunctionPass {
-      public:
-        // Print out the names of functions in the LLVM IR being optimized.
-        virtual bool runOnFunction(Function &F) {
-          cerr << "Hello: " << F.getName() << "\n";
-          return false;
-        }
-      };
+```python
+namespace {
+  class Hello : public FunctionPass {
+  public:
+    // Print out the names of functions in the LLVM IR being optimized.
+    virtual bool runOnFunction(Function &F) {
+      cerr << "Hello: " << F.getName() << "\n";
+      return false;
     }
+  };
+}
 
-    FunctionPass *createHelloPass() { return new Hello(); }
-
+FunctionPass *createHelloPass() { return new Hello(); }
+```
 As mentioned, the LLVM optimizer provides dozens of different passes, each of which are written in a similar style. These passes are compiled into one or more `.o` files, which are then built into a series of archive libraries (`.a` files on Unix systems). These libraries provide all sorts of analysis and transformation capabilities, and the passes are as loosely coupled as possible: they are expected to stand on their own, or explicitly declare their dependencies among other passes if they depend on some other analysis to do their job. When given a series of passes to run, the LLVM PassManager uses the explicit dependency information to satisfy these dependencies and optimize the execution of passes.
 
 Libraries and abstract capabilities are great, but they don't actually solve problems. The interesting bit comes when someone wants to build a new tool that can benefit from compiler technology, perhaps a JIT compiler for an image processing language. The implementer of this JIT compiler has a set of constraints in mind: for example, perhaps the image processing language is highly sensitive to compile-time latency and has some idiomatic language properties that are important to optimize away for performance reasons.
@@ -205,18 +211,20 @@ The "mix and match" approach allows target authors to choose what makes sense fo
 
 The different subsystems supported by the `.td` files allow target authors to build up the different pieces of their target. For example, the x86 back end defines a register class that holds all of its 32-bit registers named "GR32" (in the `.td` files, target specific definitions are all caps) like this:
 
-    def GR32 : RegisterClass<[i32], 32,
-      [EAX, ECX, EDX, ESI, EDI, EBX, EBP, ESP,
-       R8D, R9D, R10D, R11D, R14D, R15D, R12D, R13D]> { ... }
-
+```
+def GR32 : RegisterClass<[i32], 32,
+  [EAX, ECX, EDX, ESI, EDI, EBX, EBP, ESP,
+   R8D, R9D, R10D, R11D, R14D, R15D, R12D, R13D]> { ... }
+```
 This definition says that registers in this class can hold 32-bit integer values ("i32"), prefer to be 32-bit aligned, have the specified 16 registers (which are defined elsewhere in the `.td` files) and have some more information to specify preferred allocation order and other things. Given this definition, specific instructions can refer to this, using it as an operand. For example, the "complement a 32-bit register" instruction is defined as:
 
-    let Constraints = "$src = $dst" in
-    def NOT32r : I<0xF7, MRM2r,
-                   (outs GR32:$dst), (ins GR32:$src),
-                   "not{l}\t$dst",
-                   [(set GR32:$dst, (not GR32:$src))]>;
-
+```xml
+let Constraints = "$src = $dst" in
+def NOT32r : I<0xF7, MRM2r,
+               (outs GR32:$dst), (ins GR32:$src),
+               "not{l}\t$dst",
+               [(set GR32:$dst, (not GR32:$src))]>;
+```
 This definition says that NOT32r is an instruction (it uses the `I` tblgen class), specifies encoding information (`0xF7, MRM2r`), specifies that it defines an "output" 32-bit register `$dst` and has a 32-bit register "input" named `$src` (the `GR32` register class defined above defines which registers are valid for the operand), specifies the assembly syntax for the instruction (using the `{}` syntax to handle both AT&T and Intel syntax), specifies the effect of the instruction and provides the pattern that it should match on the last line. The "let" constraint on the first line tells the register allocator that the input and output register must be allocated to the same physical register.
 
 This definition is a very dense description of the instruction, and the common LLVM code can do a lot with information derived from it (by the `tblgen` tool). This one definition is enough for instruction selection to form this instruction by pattern matching on the input IR code for the compiler. It also tells the register allocator how to process it, is enough to encode and decode the instruction to machine code bytes, and is enough to parse and print the instruction in a textual form. These capabilities allow the x86 target to support generating a stand-alone x86 assembler (which is a drop-in replacement for the "gas" GNU assembler) and disassemblers from the target description as well as handle encoding the instruction for the JIT.
@@ -251,14 +259,15 @@ The problem with this approach is that the compiler consists of many different s
 
 By using the textual form of LLVM IR with the modular optimizer, the LLVM test suite has highly focused regression tests that can load LLVM IR from disk, run it through exactly one optimization pass, and verify the expected behavior. Beyond crashing, a more complicated behavioral test wants to verify that an optimization is actually performed. Here is a simple test case that checks to see that the constant propagation pass is working with add instructions:
 
-    ; RUN: opt < %s -constprop -S | FileCheck %s
-    define i32 @test() {
-      %A = add i32 4, 5
-      ret i32 %A
-      ; CHECK: @test()
-      ; CHECK: ret i32 9
-    }
-
+```
+; RUN: opt < %s -constprop -S | FileCheck %s
+define i32 @test() {
+  %A = add i32 4, 5
+  ret i32 %A
+  ; CHECK: @test()
+  ; CHECK: ret i32 9
+}
+```
 The `RUN` line specifies the command to execute: in this case, the `opt` and `FileCheck` command line tools. The `opt` program is a simple wrapper around the LLVM pass manager, which links in all the standard passes (and can dynamically load plugins containing other passes) and exposes them through to the command line. The `FileCheck` tool verifies that its standard input matches a series of `CHECK` directives. In this case, this simple test is verifying that the `constprop` pass is folding the `add` of 4 and 5 into 9.
 
 While this might seem like a really trivial example, this is very difficult to test by writing .c files: front ends often do constant folding as they parse, so it is very difficult and fragile to write code that makes its way downstream to a constant folding optimization pass. Because we can load LLVM IR as text and send it through the specific optimization pass we're interested in, then dump out the result as another text file, it is really straightforward to test exactly what we want, both for regression and feature tests.

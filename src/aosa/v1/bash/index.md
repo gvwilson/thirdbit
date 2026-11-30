@@ -62,18 +62,20 @@ As you read further, keep in mind that the shell implements its features using o
 
 The basic data structure the shell uses to pass information from one stage to the next, and to operate on data units within each processing stage, is the `WORD_DESC`:
 
-    typedef struct word_desc {
-      char *word;           /* Zero terminated string. */
-      int flags;            /* Flags associated with this word. */
-    } WORD_DESC;
-
+```c
+typedef struct word_desc {
+  char *word;           /* Zero terminated string. */
+  int flags;            /* Flags associated with this word. */
+} WORD_DESC;
+```
 Words are combined into, for example, argument lists, using simple linked lists:
 
-    typedef struct word_list {
-      struct word_list *next;
-      WORD_DESC *word;
-    } WORD_LIST;
-
+```c
+typedef struct word_list {
+  struct word_list *next;
+  WORD_DESC *word;
+} WORD_LIST;
+```
 `WORD_LIST`s are pervasive throughout the shell. A simple command is a word list, the result of expansion is a word list, and the built-in commands each take a word list of arguments.
 
 ## Input Processing
@@ -128,8 +130,9 @@ The bash parser is derived from an early version of the Posix grammar, and is, a
 
 In any event, the lexical analyzer takes lines of input from readline or another source, breaks them into tokens at metacharacters, identifies the tokens based on context, and passes them on to the parser to be assembled into statements and commands. There is a lot of context involved---for instance, the word `for` can be a reserved word, an identifier, part of an assignment statement, or other word, and the following is a perfectly valid command:
 
-    for for in for; do for=for; done; echo $for
-
+```sh
+for for in for; do for=for; done; echo $for
+```
 that displays `for`.
 
 At this point, a short digression about aliasing is in order. Bash allows the first word of a simple command to be replaced with arbitrary text using aliases. Since they're completely lexical, aliases can even be used (or abused) to change the shell grammar: it's possible to write an alias that implements a compound command that bash doesn't provide. The bash parser implements aliasing completely in the lexical phase, though the parser has to inform the analyzer when alias expansion is permitted.
@@ -164,12 +167,14 @@ In addition, there are expansions that depend on the state of a variable: differ
 
 Bash does many other kinds of expansion, each of which has its own quirky rules. The first in processing order is brace expansion, which turns:
 
-    pre{one,two,three}post
-
+```
+pre{one,two,three}post
+```
 into:
 
-    preonepost pretwopost prethreepost
-
+```
+preonepost pretwopost prethreepost
+```
 There is also command substitution, which is a nice marriage of the shell's ability to run commands and manipulate variables. The shell runs a command, collects the output, and uses that output as the value of the expansion.
 
 One of the problems with command substitution is that it runs the enclosed command immediately and waits for it to complete: there's no easy way for the shell to send input to it. Bash uses a feature named process substitution, a sort of combination of command substitution and shell pipelines, to compensate for these shortcomings. Like command substitution, bash runs a command, but lets it run in the background and doesn't wait for it to complete. The key is that bash opens a pipe to the command for reading or writing and exposes it as a filename, which becomes the result of the expansion.

@@ -160,29 +160,33 @@ Recalling that we are working with sequences composed of an alphabet of four let
 
 Prior to performance tuning the code was insensitive to case right up to the points where it validated the DNA string and where it generated the hash codes. At these points, it would make redundant calls to the C library's `toupper` function to normalize the sequences to uppercase, using macros such as the following:
 
-    #define is_valid_dna(ch) \
-        ((toupper(ch)) == 'A' || (toupper(ch)) == 'C' || \
-         (toupper(ch)) == 'G' || (toupper(ch)) == 'T')
-
+```
+#define is_valid_dna(ch) \
+    ((toupper(ch)) == 'A' || (toupper(ch)) == 'C' || \
+     (toupper(ch)) == 'G' || (toupper(ch)) == 'T')
+```
 and:
 
-    #define twobit_repr(ch) \
-        ((toupper(ch)) == 'A' ? 0LL : \
-         (toupper(ch)) == 'T' ? 1LL : \
-         (toupper(ch)) == 'C' ? 2LL : 3LL)
-
+```
+#define twobit_repr(ch) \
+    ((toupper(ch)) == 'A' ? 0LL : \
+     (toupper(ch)) == 'T' ? 1LL : \
+     (toupper(ch)) == 'C' ? 2LL : 3LL)
+```
 If you read the manual page for the `toupper` function or inspect the headers for the GNU C library, you might find that it is actually a locale-aware function and not simply a macro. So, this means that there is the overhead of calling a potentially non-trivial function involved---at least when the GNU C library is being used. But, we are working with an alphabet of four ASCII characters. A locale-aware function is overkill for our purposes. So, not only do we want to eliminate the redundancy but we want to use something more efficient.
 
 We decided to normalize the sequences to uppercase letters prior to validating them. (And, of course, validation happens before attempting to convert them into hash codes.) While it might be ideal to perform this normalization in the parser, it turns out that sequences can be introduced to the Bloom filter via other routes. So, for the time being, we chose to normalize the sequences immediately prior to validating them. This allows us to drop all calls to `toupper` in both the sequence validator and in the hash encoders.
 
 Considering that terabytes of genomic data may be passing through the sequence normalizer, it is in our interests to optimize it as much as we can. One approach is:
 
-    #define quick_toupper( c ) (0x60 < (c) ? (c) - 0x20 : (c))
-
+```
+#define quick_toupper( c ) (0x60 < (c) ? (c) - 0x20 : (c))
+```
 For each and every byte, the above should execute one compare, one branch, and possibly one addition. Can we do better than this? As it turns out, yes. Note that every lowercase letter has an ASCII code which is 32 (hexadecimal 20) greater than its uppercase counterpart and that 32 is a power of 2. This means that the ASCII uppercase and lowercase characters differ by a single bit only. This observation screams "bitmask!"
 
-    c &= 0xdf; // quicker toupper
-
+```
+c &= 0xdf; // quicker toupper
+```
 The above has one bitwise operation, no compares, and no branches. Uppercase letters pass through unmolested; lowercase letters become uppercase. Perfect, just we wanted. For our trouble, we gained about a 13% speedup in the runtime of the entire process (!)
 
 Our Bloom filter's hash tables are... "expansive". To increment the counts for the hash code of a particular k-mer means hitting almost $N$ different memory pages, where $N$ is the number of hash tables allocated to the filter. In many cases, the memory pages which need to be updated for the next k-mer are entirely different than those for the current one. This can lead the much cycling of memory pages from main memory without being able to utilize the benefits of caching. If we have a genomic read with a 79-character long sequence and are scanning k-mers of length 20, and if we have 4 hash tables, then up to 236 (59 \* 4) different memory pages are potentially being touched. If we are processing 50 million reads, then it is easy to see how costly this is. What to do about it?

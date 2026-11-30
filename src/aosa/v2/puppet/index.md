@@ -16,19 +16,20 @@ Puppet comes from multiple traditions of other tools. In the open source world, 
 
 For a simple example of how to use Puppet, here is a snippet of code that will make sure the secure shell service (SSH) is installed and configured properly:
 
-    class ssh {
-        package { ssh: ensure => installed }
-        file { "/etc/ssh/sshd_config":
-            source => 'puppet:///modules/ssh/sshd_config',
-            ensure => present,
-            require => Package[ssh]
-        }
-        service { sshd:
-            ensure => running,
-            require => [File["/etc/ssh/sshd_config"], Package[ssh]]
-        }
+```javascript
+class ssh {
+    package { ssh: ensure => installed }
+    file { "/etc/ssh/sshd_config":
+        source => 'puppet:///modules/ssh/sshd_config',
+        ensure => present,
+        require => Package[ssh]
     }
-
+    service { sshd:
+        ensure => running,
+        require => [File["/etc/ssh/sshd_config"], Package[ssh]]
+    }
+}
+```
 This makes sure the package is installed, the file is in place, and the service is running. Note that we've specified dependencies between the resources, so that we always perform any work in the right order. This class could then be associated with any host to apply this configuration to it. Notice that the building blocks of a Puppet configuration are structured objects, in this case `package`, `file`, and `service`. We call these objects *resources* in Puppet, and everything in a Puppet configuration comes down to these resources and the dependencies between them.
 
 A normal Puppet site will have tens or even hundreds of these code snippets, which we call *classes*; we store these classes on disk in files called `manifests`, and collect them in related groups called *modules*. For instance, you might have an `ssh` module with this `ssh` class plus any other related classes, along with modules for `mysql`, `apache`, and `sudo`.
@@ -119,10 +120,11 @@ Because we use an AST in Puppet, every statement in the Puppet grammar evaluates
 
 Very few approachable AST examples were available when Puppet was begun, so there has been a lot of evolution in it, and we've arrived at what seems a relatively unique formulation. Rather than creating a single AST for the entire configuration, we create many small ASTs, keyed off their name. For instance, this code:
 
-    class ssh {
-        package { ssh: ensure => present }
-    }
-
+```javascript
+class ssh {
+    package { ssh: ensure => present }
+}
+```
 creates a new AST containing a single `Puppet::Parser::AST::Resource` instance, and stores that AST by the name "ssh" in the hash of all classes for this particular environment. (I've left out details about other constructs akin to classes, but they are unnecessary for this discussion.)
 
 Given the AST and a Node object (from the ENC), the compiler takes the classes specified in the node object (if there are any), looks them up and evaluates them. In the course of this evaluation, the compiler is building up a tree of variable scopes; every class gets its own scope which is attached to the creating scope. This amounts to dynamic scoping in Puppet: if one class includes another class, then the included class can look up variables directly in the including class. This has always been a nightmare, and we have been on the path to getting rid of this capability.
@@ -143,12 +145,13 @@ The transaction performs a relatively straightforward task: walk the graph in th
 
 For a given resource, we perform a simple three-step process: retrieve the current state of that resource, compare it to the desired state, and make any changes necessary to fix discrepancies. For instance, given this code:
 
-    file { "/etc/motd":
-        ensure => file,
-        content => "Welcome to the machine",
-        mode => 644
-    }
-
+```javascript
+file { "/etc/motd":
+    ensure => file,
+    content => "Welcome to the machine",
+    mode => 644
+}
+```
 the transaction checks the content and mode of /etc/motd, and if they don't match the specified state, it will fix either or both of them. If /etc/motd is somehow a directory, then it will back up all of the files in that directory, remove it, and replace it with a file that has the appropriate content and mode.
 
 This process of making changes is actually handled by a simple ResourceHarness class that defines the entire interface between Transaction and Resource. This reduces the number of connections between the classes, and makes it easier to make changes to either independently.
@@ -167,34 +170,36 @@ This mix of behaviors makes `Puppet::Type` quite difficult to maintain. The whol
 
 Beyond `Puppet::Type`, there are two major kinds of classes in the RAL, the most interesting of which are what we call Providers. When the RAL was first developed, each resource type mixed the definition of a parameter with code that knew how to manage it. For instance, we would define the "content" parameter, and then provide a method that could read the content of a file, and another method that could change the content:
 
-    Puppet::Type.newtype(:file) do
-        ...
-        newproperty(:content) do
-            def retrieve
-                File.read(@resource[:name])
-            end
-            def sync
-                File.open(@resource[:name], "w") { |f| f.print @resource[:content] }
-            end
+```
+Puppet::Type.newtype(:file) do
+    ...
+    newproperty(:content) do
+        def retrieve
+            File.read(@resource[:name])
+        end
+        def sync
+            File.open(@resource[:name], "w") { |f| f.print @resource[:content] }
         end
     end
-
+end
+```
 This example is simplified considerably (e.g., we use checksums internally, rather than the full content strings), but you get the idea.
 
 This became impossible to manage as we needed to support multiple varieties of a given resource type. Puppet now supports more than 30 kinds of package management, and it would have been impossible to support all of those within a single Package resource type. Instead, we provide a clean interface between the definition of the resource type---essentially, what the name of the resource type is and what properties it supports---from how you manage that type of resource. Providers define getter and setter methods for all of a resource type's properties, named in obvious ways. For example, this is how a provider of the above property would look:
 
-    Puppet::Type.newtype(:file) do
-        newproperty(:content)
+```
+Puppet::Type.newtype(:file) do
+    newproperty(:content)
+end
+Puppet::Type.type(:file).provide(:posix) do
+    def content
+        File.read(@resource[:name])
     end
-    Puppet::Type.type(:file).provide(:posix) do
-        def content
-            File.read(@resource[:name])
-        end
-        def content=(str)
-            File.open(@resource[:name], "w") { |f| f.print(str) }
-        end
+    def content=(str)
+        File.open(@resource[:name], "w") { |f| f.print(str) }
     end
-
+end
+```
 This is a touch more code in the simplest cases, but is much easier to understand and maintain, especially as either the number of properties or number of providers increases.
 
 I said at the beginning of this section that the Transaction doesn't actually affect the system directly, and it instead relies on the RAL for that. Now it's clear that it's the providers that do the actual work. In fact, in general the providers are the only part of Puppet that actually touch the system. The transaction asks for a file's content, and the provider collects it; the transaction specifies that a file's content should be changed, and the provider changes it. Note, however, that the provider never decides to affect the system---the Transaction owns the decisions, and the provider does the work. This gives the Transaction complete control without requiring that it understand anything about files, users, or packages, and this separation is what enables Puppet to have a full simulation mode where we can largely guarantee the system won't be affected.

@@ -88,7 +88,7 @@ will be run:</p>
       Code is done when it's all typed in; code is done when it
       works, and "working" means "working for everyone, everywhere,
       every time".  (Yes, this means that most software is never
-      done…)  When your tests turn up bugs, file 'em and fix 'em
+      done…)  When your tests turn up bugs, file \'em and fix \'em
       before implementing more features.  Experience shows that this
       will make your work faster, since you won't constantly be
       doubling back to shore up the foundations.

@@ -28,14 +28,15 @@ Further, to what extent does the choice of architecture seem to make certain fea
 
 The core functionality of a continuous integration system is simple: build software, run tests, and report the results. The build, test, and reporting can be performed by a script running from a scheduled task or cron job: such a script would just check out a new copy of the source code from the VCS, do a build, and then run the tests. Output would be logged to a file, and either stored in a canonical location or sent out via e-mail in case of a build failure. This is simple to implement: in UNIX, for example, this entire process can be implemented for most Python packages in a seven line script:
 
-    cd /tmp && \
-    svn checkout http://some.project.url && \
-    cd project_directory && \
-    python setup.py build && \
-    python setup.py test || \
-    echo build failed | sendmail notification@project.domain
-    cd /tmp && rm -fr project_directory
-
+```sh
+cd /tmp && \
+svn checkout http://some.project.url && \
+cd project_directory && \
+python setup.py build && \
+python setup.py test || \
+echo build failed | sendmail notification@project.domain
+cd /tmp && rm -fr project_directory
+```
 In Figure 1, the unshaded rectangles represent discrete subsystems and functionality within the system. Arrows show information flow between the various components. The cloud represents potential remote execution of build processes. The shaded rectangles represent potential coupling between the subsystems; for example, build monitoring may include monitoring of the build process itself and aspects of system health (CPU load, I/O load, memory usage, etc.)
 
 ![Figure 1: Internals of a Continuous Integration System](ci-internal.png)

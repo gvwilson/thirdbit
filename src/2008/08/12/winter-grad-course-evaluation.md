@@ -117,7 +117,7 @@ I finally got a summary of graduate students feedback on the consulting course I
 Advice to people who are considering the course in the future:
 <ul>
   <li>If there's a project you're interested in or something you want to learn, this is a great way to spend time doing it and getting a course credit at the same time.</li>
-  <li>Great course. Find a good project and give 'er.</li>
+  <li>Great course. Find a good project and give \'er.</li>
   <li>This course is what you make of it. You can mold the course in order to get out more of what you are interested in. I found this freedom great!</li>
   <li>Lots of projects to choose from.</li>
   <li>Good if you want some public speaking experience.</li>

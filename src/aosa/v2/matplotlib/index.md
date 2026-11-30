@@ -38,25 +38,26 @@ One of the design decisions that has worked quite well for matplotlib is support
 
 The matplotlib `Event` framework maps underlying UI events like `key-press-event` or `mouse-motion-event` to the matplotlib classes `KeyEvent` or `MouseEvent`. Users can connect to these events to callback functions and interact with their figure and data; for example, to `pick` a data point or group of points, or manipulate some aspect of the figure or its constituents. The following code sample illustrates how to toggle all of the lines in an `Axes` window when the user types 't'.
 
-    import numpy as np
-    import matplotlib.pyplot as plt
+```python
+import numpy as np
+import matplotlib.pyplot as plt
 
-    def on_press(event):
-        if event.inaxes is None: return
-        for line in event.inaxes.lines:
-            if event.key=='t':
-                visible = line.get_visible()
-                line.set_visible(not visible)
-        event.inaxes.figure.canvas.draw()
+def on_press(event):
+    if event.inaxes is None: return
+    for line in event.inaxes.lines:
+        if event.key=='t':
+            visible = line.get_visible()
+            line.set_visible(not visible)
+    event.inaxes.figure.canvas.draw()
 
-    fig, ax = plt.subplots(1)
+fig, ax = plt.subplots(1)
 
-    fig.canvas.mpl_connect('key_press_event', on_press)
+fig.canvas.mpl_connect('key_press_event', on_press)
 
-    ax.plot(np.random.rand(2, 20))
+ax.plot(np.random.rand(2, 20))
 
-    plt.show()
-
+plt.show()
+```
 The abstraction of the underlying UI toolkit's event framework allows both matplotlib developers and end-users to write UI event-handling code in a "write once run everywhere" fashion. For example, the interactive panning and zooming of matplotlib figures that works across all user interface toolkits is implemented in the matplotlib event framework.
 
 ### Artist Layer
@@ -69,16 +70,17 @@ The `Artist` hierarchy is the middle layer of the matplotlib stack, and is the p
 
 The coupling between the `Artist` hierarchy and the backend happens in the `draw` method. For example, in the mockup class below where we create `SomeArtist` which subclasses `Artist`, the essential method that `SomeArtist` must implement is `draw`, which is passed a renderer from the backend. The `Artist` doesn't know what kind of backend the renderer is going to draw onto (PDF, SVG, GTK+ DrawingArea, etc.) but it does know the `Renderer` API and will call the appropriate method (`draw_text` or `draw_path`). Since the `Renderer` has a pointer to its canvas and knows how to paint onto it, the `draw` method transforms the abstract representation of the `Artist` to colors in a pixel buffer, paths in an SVG file, or any other concrete representation.
 
-    class SomeArtist(Artist):
-        'An example Artist that implements the draw method'
+```python
+class SomeArtist(Artist):
+    'An example Artist that implements the draw method'
 
-        def draw(self, renderer):
-            """Call the appropriate renderer methods to paint self onto canvas"""
-            if not self.get_visible():  return
+    def draw(self, renderer):
+        """Call the appropriate renderer methods to paint self onto canvas"""
+        if not self.get_visible():  return
 
-            # create some objects and use renderer to draw self here
-            renderer.draw_path(graphics_context, path, transform)
-
+        # create some objects and use renderer to draw self here
+        renderer.draw_path(graphics_context, path, transform)
+```
 There are two types of `Artist`s in the hierarchy. *Primitive* artists represent the kinds of objects you see in a plot: `Line2D`, `Rectangle`, `Circle`, and `Text`. *Composite* artists are collections of `Artist`s such as the `Axis`, `Tick`, `Axes`, and `Figure`. Each composite artist may contain other composite artists as well as primitive artists. For example, the `Figure` contains one or more composite `Axes` and the background of the `Figure` is a primitive `Rectangle`.
 
 The most important composite artist is the `Axes`, which is where most of the matplotlib API plotting methods are defined. Not only does the `Axes` contain most of the graphical elements that make up the background of the plot---the ticks, the axis lines, the grid, the patch of color which is the plot background---it contains numerous helper methods that create primitive artists and add them to the `Axes` instance. For example, Table tbl.matplotlib.axmethods shows a small sampling of `Axes` methods that create plot objects and store them in the `Axes` instance.
@@ -95,46 +97,48 @@ The most important composite artist is the `Axes`, which is where most of the ma
 
 Below is a simple Python script illustrating the architecture above. It defines the backend, connects a `Figure` to it, uses the array library `numpy` to create 10,000 normally distributed random numbers, and plots a histogram of these.
 
-    # Import the FigureCanvas from the backend of your choice
-    #  and attach the Figure artist to it.
-    from matplotlib.backends.backend_agg import FigureCanvasAgg as FigureCanvas
-    from matplotlib.figure import Figure
-    fig = Figure()
-    canvas = FigureCanvas(fig)
+```python
+# Import the FigureCanvas from the backend of your choice
+#  and attach the Figure artist to it.
+from matplotlib.backends.backend_agg import FigureCanvasAgg as FigureCanvas
+from matplotlib.figure import Figure
+fig = Figure()
+canvas = FigureCanvas(fig)
 
-    # Import the numpy library to generate the random numbers.
-    import numpy as np
-    x = np.random.randn(10000)
+# Import the numpy library to generate the random numbers.
+import numpy as np
+x = np.random.randn(10000)
 
-    # Now use a figure method to create an Axes artist; the Axes artist is
-    #  added automatically to the figure container fig.axes.
-    # Here "111" is from the MATLAB convention: create a grid with 1 row and 1
-    #  column, and use the first cell in that grid for the location of the new
-    #  Axes.
-    ax = fig.add_subplot(111)
+# Now use a figure method to create an Axes artist; the Axes artist is
+#  added automatically to the figure container fig.axes.
+# Here "111" is from the MATLAB convention: create a grid with 1 row and 1
+#  column, and use the first cell in that grid for the location of the new
+#  Axes.
+ax = fig.add_subplot(111)
 
-    # Call the Axes method hist to generate the histogram; hist creates a
-    #  sequence of Rectangle artists for each histogram bar and adds them
-    #  to the Axes container.  Here "100" means create 100 bins.
-    ax.hist(x, 100)
+# Call the Axes method hist to generate the histogram; hist creates a
+#  sequence of Rectangle artists for each histogram bar and adds them
+#  to the Axes container.  Here "100" means create 100 bins.
+ax.hist(x, 100)
 
-    # Decorate the figure with a title and save it.
-    ax.set_title('Normal distribution with $\mu=0,\ \sigma=1$')
-    fig.savefig('matplotlib_histogram.png')
-
+# Decorate the figure with a title and save it.
+ax.set_title('Normal distribution with $\mu=0,\ \sigma=1$')
+fig.savefig('matplotlib_histogram.png')
+```
 ### Scripting Layer (pyplot)
 
 The script using the API above works very well, especially for programmers, and is usually the appropriate programming paradigm when writing a web application server, a UI application, or perhaps a script to be shared with other developers. For everyday purposes, particularly for interactive exploratory work by bench scientists who are not professional programmers, it is a bit syntactically heavy. Most special-purpose languages for data analysis and visualization provide a lighter scripting interface to simplify common tasks, and matplotlib does so as well in its `matplotlib.pyplot` interface. The same code above, using `pyplot`, reads
 
-    import matplotlib.pyplot as plt
-    import numpy as np
+```python
+import matplotlib.pyplot as plt
+import numpy as np
 
-    x = np.random.randn(10000)
-    plt.hist(x, 100)
-    plt.title(r'Normal distribution with $\mu=0, \sigma=1$')
-    plt.savefig('matplotlib_histogram.png')
-    plt.show()
-
+x = np.random.randn(10000)
+plt.hist(x, 100)
+plt.title(r'Normal distribution with $\mu=0, \sigma=1$')
+plt.savefig('matplotlib_histogram.png')
+plt.show()
+```
 ![Figure 4: A histogram created using pyplot](histogram_demo.pdf)
 
 `pyplot` is a stateful interface that handles much of the boilerplate for creating figures and axes and connecting them to the backend of your choice, and maintains module-level internal data structures representing the current figure and axes to which to direct plotting commands.
@@ -151,25 +155,27 @@ Let's dissect the important lines in the script to see how this internal state i
 
 A somewhat stripped-down and simplified version of `pyplot`'s frequently used line plotting function `matplotlib.pyplot.plot` is shown below to illustrate how a pyplot function wraps functionality in matplotlib's object-oriented core. All other `pyplot` scripting interface functions follow the same design.
 
-    @autogen_docstring(Axes.plot)
-    def plot(*args, **kwargs):
-        ax = gca()
+```python
+@autogen_docstring(Axes.plot)
+def plot(*args, **kwargs):
+    ax = gca()
 
-        ret = ax.plot(*args, **kwargs)
-        draw_if_interactive()
+    ret = ax.plot(*args, **kwargs)
+    draw_if_interactive()
 
-        return ret
-
+    return ret
+```
 The Python decorator `@autogen_docstring(Axes.plot)` extracts the documentation string from the corresponding API method and attaches a properly formatted version to the `pyplot.plot` method; we have a dedicated module `matplotlib.docstring` to handle this docstring magic. The `*args` and `**kwargs` in the documentation signature are special conventions in Python to mean all the arguments and keyword arguments that are passed to the method. This allows us to forward them on to the corresponding API method. The call `ax = gca()` invokes the stateful machinery to "get current Axes" (each Python interpreter can have only one "current axes"), and will create the `Figure` and `Axes` if necessary. The call to `ret = ax.plot(*args, **kwargs)` forwards the function call and its arguments to the appropriate `Axes` method, and stores the return value to be returned later. Thus the `pyplot` interface is a fairly thin wrapper around the core `Artist` API which tries to avoid as much code duplication as possible by exposing the API function, call signature and docstring in the scripting interface with a minimal amount of boilerplate code.
 
 ## Backend Refactoring
 
 Over time, the drawing API of the output backends grew a large number of methods, including:
 
-    draw_arc, draw_image, draw_line_collection, draw_line, draw_lines, draw_point,
-    draw_quad_mesh, draw_polygon_collection, draw_polygon, draw_rectangle,
-    draw_regpoly_collection
-
+```
+draw_arc, draw_image, draw_line_collection, draw_line, draw_lines, draw_point,
+draw_quad_mesh, draw_polygon_collection, draw_polygon, draw_rectangle,
+draw_regpoly_collection
+```
 Unfortunately, having more backend methods meant it took much longer to write a new backend, and as new features were added to the core, updating the existing backends took considerable work. Since each of the backends was implemented by a single developer who was expert in a particular output file format, it sometimes took a long time for a new feature to arrive in all of the backends, causing confusion for the user about which features were available where.
 
 For matplotlib version 0.98, the backends were refactored to require only the minimum necessary functionality in the backends themselves, with everything else moved into the core. The number of required methods in the backend API was reduced considerably, to only:
@@ -242,8 +248,9 @@ When plotting line plots, there are a number of steps that are performed to get 
 
 Since the users of matplotlib are often scientists, it is useful to put richly formatted math expressions directly on the plot. Perhaps the most widely used syntax for math expressions is from Donald Knuth's TeX typesetting system. It's a way to turn input in a plain-text language like this:
 
-    \sqrt{\frac{\delta x}{\delta y}}
-
+```
+\sqrt{\frac{\delta x}{\delta y}}
+```
 into a properly formatted math expression like this:
 
 $\sqrt{\frac{\delta x}{\delta y}}$

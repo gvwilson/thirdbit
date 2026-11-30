@@ -119,26 +119,27 @@ We adopted a minimal class-based object system with simple composition/delegatio
 
 Each update on the sheet goes through the `ScheduleSheetCommands` method, which takes a command string representing the edit. (Some common commands are show in Table: SocialCalc Commands.) The application embedding SocialCalc may define extra commands on their own, by adding named callbacks into the `SocialCalc.SheetCommandInfo.CmdExtensionCallbacks` object, and use the `startcmdextension` command to invoke them.
 
-        set     sheet defaultcolor blue
-        set     A width 100
-        set     A1 value n 42
-        set     A2 text t Hello
-        set     A3 formula A1*2
-        set     A4 empty
-        set     A5 bgcolor green
-        merge   A1:B2
-        unmerge A1
+```
+    set     sheet defaultcolor blue
+    set     A width 100
+    set     A1 value n 42
+    set     A2 text t Hello
+    set     A3 formula A1*2
+    set     A4 empty
+    set     A5 bgcolor green
+    merge   A1:B2
+    unmerge A1
 
-        erase   A2
-        cut     A3
-        paste   A4
-        copy    A5
-        sort    A1:B9 A up B down
-        name    define Foo A1:A5
-        name    desc   Foo Used in formulas like SUM(Foo)
-        name    delete Foo
-        startcmdextension UserDefined args
-
+    erase   A2
+    cut     A3
+    paste   A4
+    copy    A5
+    sort    A1:B9 A up B down
+    name    define Foo A1:A5
+    name    desc   Foo Used in formulas like SUM(Foo)
+    name    delete Foo
+    startcmdextension UserDefined args
+```
 ## Command Run-loop
 
 To improve responsiveness, SocialCalc performs all recalculation and DOM updates in the background, so the user can keep making changes to several cells while the engine catches up on earlier changes in the command queue.
@@ -203,43 +204,44 @@ For example, Figure 11 shows a spreadsheet with three cells, with `1874` in A1 a
 
 The serialized save format for the spreadsheet looks like this:
 
-        socialcalc:version:1.0
-        MIME-Version: 1.0
-        Content-Type: multipart/mixed; boundary=SocialCalcSpreadsheetControlSave
-        --SocialCalcSpreadsheetControlSave
-        Content-type: text/plain; charset=UTF-8
+```
+    socialcalc:version:1.0
+    MIME-Version: 1.0
+    Content-Type: multipart/mixed; boundary=SocialCalcSpreadsheetControlSave
+    --SocialCalcSpreadsheetControlSave
+    Content-type: text/plain; charset=UTF-8
 
-        # SocialCalc Spreadsheet Control Save
-        version:1.0
-        part:sheet
-        part:edit
-        part:audit
-        --SocialCalcSpreadsheetControlSave
-        Content-type: text/plain; charset=UTF-8
+    # SocialCalc Spreadsheet Control Save
+    version:1.0
+    part:sheet
+    part:edit
+    part:audit
+    --SocialCalcSpreadsheetControlSave
+    Content-type: text/plain; charset=UTF-8
 
-        version:1.5
-        cell:A1:v:1874
-        cell:A2:vtf:n:172:2^2*43
-        cell:A3:vtf:n:2046:SUM(Foo):f:1
-        sheet:c:1:r:3
-        font:1:normal bold * *
-        name:FOO::A1\cA2
-        --SocialCalcSpreadsheetControlSave
-        Content-type: text/plain; charset=UTF-8
+    version:1.5
+    cell:A1:v:1874
+    cell:A2:vtf:n:172:2^2*43
+    cell:A3:vtf:n:2046:SUM(Foo):f:1
+    sheet:c:1:r:3
+    font:1:normal bold * *
+    name:FOO::A1\cA2
+    --SocialCalcSpreadsheetControlSave
+    Content-type: text/plain; charset=UTF-8
 
-        version:1.0
-        rowpane:0:1:14
-        colpane:0:1:16
-        ecell:A1
-        --SocialCalcSpreadsheetControlSave
-        Content-type: text/plain; charset=UTF-8
+    version:1.0
+    rowpane:0:1:14
+    colpane:0:1:16
+    ecell:A1
+    --SocialCalcSpreadsheetControlSave
+    Content-type: text/plain; charset=UTF-8
 
-        set A1 value n 1874
-        set A2 formula 2^2*43
-        name define Foo A1:A2
-        set A3 formula SUM(Foo)
-        --SocialCalcSpreadsheetControlSave--
-
+    set A1 value n 1874
+    set A2 formula 2^2*43
+    name define Foo A1:A2
+    set A3 formula SUM(Foo)
+    --SocialCalcSpreadsheetControlSave--
+```
 This format is designed to be human-readable, as well as being relatively easy to generate programmatically. This makes it possible for Drupal's Sheetnode plugin to use PHP to convert between this format and other popular spreadsheet formats, such as Excel (`.xls`) and OpenDocument (`.ods`).
 
 Now that we have a good idea about how the pieces in SocialCalc fit together, let's look at two real-world examples of extending SocialCalc.
@@ -268,13 +270,14 @@ However, if the cell's `textvalueformat` or `nontextvalueformat` attribute is no
 
 Support for the `text-wiki` value format is coded in `SocialCalc.format_text_for_display`:
 
-    if (SocialCalc.Callbacks.expand_wiki && /^text-wiki/.test(valueformat)) {
-        // do general wiki markup
-        displayvalue = SocialCalc.Callbacks.expand_wiki(
-            displayvalue, sheetobj, linkstyle, valueformat
-        );
-    }
-
+```
+if (SocialCalc.Callbacks.expand_wiki && /^text-wiki/.test(valueformat)) {
+    // do general wiki markup
+    displayvalue = SocialCalc.Callbacks.expand_wiki(
+        displayvalue, sheetobj, linkstyle, valueformat
+    );
+}
+```
 Instead of inlining the wiki-to-HTML expander in `format_text_for_display`, we will define a new hook in `SocialCalc.Callbacks`. This is the recommended style throughout the SocialCalc codebase; it improves modularity by making it possible to plug in different ways of expanding wikitext, as well as keeping compatibility with embedders that do not desire this feature.
 
 ### Rendering Wikitext
@@ -283,33 +286,36 @@ Next, we'll make use of Wikiwyg[^1], a Javascript library offering two-way conve
 
 We define the `expand_wiki` function by taking the cell's text, running it through Wikiwyg's wikitext parser and its HTML emitter:
 
-    var parser = new Document.Parser.Wikitext();
-    var emitter = new Document.Emitter.HTML();
-    SocialCalc.Callbacks.expand_wiki = function(val) {
-        // Convert val from Wikitext to HTML
-        return parser.parse(val, emitter);
-    }
-
+```javascript
+var parser = new Document.Parser.Wikitext();
+var emitter = new Document.Emitter.HTML();
+SocialCalc.Callbacks.expand_wiki = function(val) {
+    // Convert val from Wikitext to HTML
+    return parser.parse(val, emitter);
+}
+```
 The final step involves scheduling the `set sheet defaulttextvalueformat text-wiki` command right after the spreadsheet initializes:
 
-    // We assume there's a <div id="tableeditor"/> in the DOM already
-    var spreadsheet = new SocialCalc.SpreadsheetControl();
-    spreadsheet.InitializeSpreadsheetControl("tableeditor", 0, 0, 0);
-    spreadsheet.ExecuteCommand('set sheet defaulttextvalueformat text-wiki');
-
+```xml
+// We assume there's a <div id="tableeditor"/> in the DOM already
+var spreadsheet = new SocialCalc.SpreadsheetControl();
+spreadsheet.InitializeSpreadsheetControl("tableeditor", 0, 0, 0);
+spreadsheet.ExecuteCommand('set sheet defaulttextvalueformat text-wiki');
+```
 Taken together, the Render step now works as shown in Figure 14.
 
 ![Figure 14: Render Step](richtext-flow.png)
 
 That's all! The enhanced SocialCalc now supports a rich set of wiki markup syntax:
 
-    *bold* _italic_ `monospace` {{unformatted}}
-    > indented text
-    * unordered list
-    # ordered list
-    "Hyperlink with label"<http://softwaregarden.com/>
-    {image: http://www.socialtext.com/images/logo.png}
-
+```xml
+*bold* _italic_ `monospace` {{unformatted}}
+> indented text
+* unordered list
+# ordered list
+"Hyperlink with label"<http://softwaregarden.com/>
+{image: http://www.socialtext.com/images/logo.png}
+```
 Try entering `*bold* _italic_ ‘monospace‘` in A1, and you'll see it rendered as rich text (Figure 15).
 
 ![Figure 15: Wikywyg Example](richtext-example.png)
@@ -320,15 +326,16 @@ The next example we'll explore is multi-user, real-time editing on a shared spre
 
 To distinguish between locally-issued commands and remote commands, we add an `isRemote` parameter to the `ScheduleSheetCommands` method:
 
-    SocialCalc.ScheduleSheetCommands = function(sheet, cmdstr, saveundo, isRemote) {
-       if (SocialCalc.Callbacks.broadcast && !isRemote) {
-           SocialCalc.Callbacks.broadcast('execute', {
-               cmdstr: cmdstr, saveundo: saveundo
-           });
-       }
-       // ...original ScheduleSheetCommands code here...
-    }
-
+```javascript
+SocialCalc.ScheduleSheetCommands = function(sheet, cmdstr, saveundo, isRemote) {
+   if (SocialCalc.Callbacks.broadcast && !isRemote) {
+       SocialCalc.Callbacks.broadcast('execute', {
+           cmdstr: cmdstr, saveundo: saveundo
+       });
+   }
+   // ...original ScheduleSheetCommands code here...
+}
+```
 Now all we need to do is to define a suitable `SocialCalc.Callbacks.broadcast` callback function. Once it's in place, the same commands will be executed on all users connected to the same spreadsheet.
 
 When this feature was first implemented for OLPC (One Laptop Per Child[^2]) by SEETA's Sugar Labs[^3] in 2009, the `broadcast` function was built with XPCOM calls into D-Bus/Telepathy, the standard transport for OLPC/Sugar networks (see Figure 16).
@@ -347,20 +354,21 @@ For browsers with Adobe Flash plugin installed but without native WebSocket supp
 
 The client-side `SocialCalc.Callbacks.broadcast` function is defined as:
 
-    var hpipe = new Hippie.Pipe();
+```sh
+var hpipe = new Hippie.Pipe();
 
-    SocialCalc.Callbacks.broadcast = function(type, data) {
-        hpipe.send({ type: type, data: data });
-    };
+SocialCalc.Callbacks.broadcast = function(type, data) {
+    hpipe.send({ type: type, data: data });
+};
 
-    $(hpipe).bind("message.execute", function (e, d) {
-        var sheet = SocialCalc.CurrentSpreadsheetControlObject.context.sheetobj;
-        sheet.ScheduleSheetCommands(
-            d.data.cmdstr, d.data.saveundo, true // isRemote = true
-        );
-        break;
-    });
-
+$(hpipe).bind("message.execute", function (e, d) {
+    var sheet = SocialCalc.CurrentSpreadsheetControlObject.context.sheetobj;
+    sheet.ScheduleSheetCommands(
+        d.data.cmdstr, d.data.saveundo, true // isRemote = true
+    );
+    break;
+});
+```
 Although this works quite well, there are still two remaining issues to resolve.
 
 ### Conflict Resolution
@@ -387,26 +395,28 @@ Even with race conditions resolved, it is still suboptimal to accidentally overw
 
 To implement this idea, we add another `broadcast` handler to the `MoveECellCallback` event:
 
-    editor.MoveECellCallback.broadcast = function(e) {
-        hpipe.send({
-            type: 'ecell',
-            data: e.ecell.coord
-        });
-    };
-
-    $(hpipe).bind("message.ecell", function (e, d) {
-        var cr = SocialCalc.coordToCr(d.data);
-        var cell = SocialCalc.GetEditorCellElement(editor, cr.row, cr.col);
-        // ...decorate cell with styles specific to the remote user(s) on it...
+```sh
+editor.MoveECellCallback.broadcast = function(e) {
+    hpipe.send({
+        type: 'ecell',
+        data: e.ecell.coord
     });
+};
 
+$(hpipe).bind("message.ecell", function (e, d) {
+    var cr = SocialCalc.coordToCr(d.data);
+    var cell = SocialCalc.GetEditorCellElement(editor, cr.row, cr.col);
+    // ...decorate cell with styles specific to the remote user(s) on it...
+});
+```
 To mark cell focus in spreadsheets, it's common to use colored borders. However, a cell may already define its own `border` property, and since `border` is mono-colored, it can only represent one cursor on the same cell.
 
 Therefore, on browsers with support for CSS3, we use the `box-shadow` property to represent multiple peer cursors in the same cell:
 
-    /* Two cursors on the same cell */
-    box-shadow: inset 0 0 0 4px red, inset 0 0 0 2px green;
-
+```
+/* Two cursors on the same cell */
+box-shadow: inset 0 0 0 4px red, inset 0 0 0 2px green;
+```
 Figure 20 shows how the screen would look with four people editing on the same spreadsheet.
 
 ![Figure 20: Four Users Editing One Spreadsheet](collab-borders.png)

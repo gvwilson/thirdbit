@@ -20,8 +20,9 @@ Fortunately, all the browsers being tested supported Javascript. It made sense t
 
 The table format of Selenium is structured similarly to the ActionFixture from FIT. Each row of the table is split into three columns. The first column gives the name of the command to execute, the second column typically contains an element identifier and the third column contains an optional value. For example, this is how to type the string "Selenium WebDriver" into an element identified with the name "q":
 
-    type       name=q       Selenium WebDriver
-
+```
+type       name=q       Selenium WebDriver
+```
 Because Selenium was written in pure Javascript, its initial design required developers to host Core and their tests on the same server as the application under test (AUT) in order to avoid falling foul of the browser's security policies and the Javascript sandbox. This was not always practical or possible. Worse, although a developer's IDE gives them the ability to swiftly manipulate code and navigate a large codebase, there is no such tool for HTML. It rapidly became clear that maintaining even a medium-sized suite of tests was an unwieldy and painful proposition.[^2]
 
 To resolve this and other issues, an HTTP proxy was written so that every HTTP request could be intercepted by Selenium. Using this proxy made it possible to side-step many of the constraints of the "same host origin" policy, where a browser won't allow Javascript to make calls to anything other than the server from which the current page has been served, allowing the first weakness to be mitigated. The design opened up the possibility of writing Selenium bindings in multiple languages: they just needed to be able to send HTTP requests to a particular URL. The wire format was closely modeled on the table-based syntax of Selenium Core and it, along with the table-based syntax, became known as "Selenese". Because the language bindings were controlling the browser at a distance, the tool was called "Selenium Remote Control", or "Selenium RC".
@@ -144,17 +145,20 @@ As discussed earlier, this highlights one of the major philosophical differences
 
 The team refers to WebDriver's API as being "object-based". The interfaces are clearly defined and try to adhere to having only a single role or responsibility, but rather than modeling every single possible HTML tag as its own class we only have a single `WebElement` interface. By following this approach developers who are using an IDE which supports auto-completion can be led towards the next step to take. The result is that coding sessions may look like this (in Java):
 
-    WebDriver driver = new FirefoxDriver();
-    driver.<user hits space>
-
+```xml
+WebDriver driver = new FirefoxDriver();
+driver.<user hits space>
+```
 At this point, a relatively short list of 13 methods to pick from appears. The user selects one:
 
-    driver.findElement(<user hits space>)
-
+```xml
+driver.findElement(<user hits space>)
+```
 Most IDEs will now drop a hint about the type of the argument expected, in this case a "By". There are a number of preconfigured factory methods for "By" objects declared as static methods on the By itself. Our user will quickly end up with a line of code that looks like:
 
-    driver.findElement(By.id("some_id"));
-
+```
+driver.findElement(By.id("some_id"));
+```
 > **Role-based Interfaces**
 >
 > Think of a simplified `Shop` class. Every day, it needs to be restocked, and it collaborates with a `Stockist` to deliver this new stock. Every month, it needs to pay staff and taxes. For the sake of argument, let's assume that it does this using an `Accountant`. One way of modeling this looks like:
@@ -231,16 +235,17 @@ Because the atoms are used pervasively it's possible to ensure consistent behavi
 
 Originally Core and WebDriver had many areas of congruent code---code that performed the same function in slightly different ways. When we started work on the atoms, this code was combed through to try and find the "best of breed" functionality. After all, both projects had been used extensively and their code was very robust so throwing away everything and starting from scratch would not only have been wasteful but foolish. As each atom was extracted, the sites at which it would be used were identified and switched to using the atom. For example, the Firefox driver's `getAttribute` method shrunk from approximately 50 lines of code to 6 lines long, including blank lines:
 
-    FirefoxDriver.prototype.getElementAttribute =
-      function(respond, parameters) {
-      var element = Utils.getElementAt(parameters.id,
-                                       respond.session.getDocument());
-      var attributeName = parameters.name;
+```javascript
+FirefoxDriver.prototype.getElementAttribute =
+  function(respond, parameters) {
+  var element = Utils.getElementAt(parameters.id,
+                                   respond.session.getDocument());
+  var attributeName = parameters.name;
 
-      respond.value = webdriver.element.getAttribute(element, attributeName);
-      respond.send();
-    };
-
+  respond.value = webdriver.element.getAttribute(element, attributeName);
+  respond.send();
+};
+```
 That second-to-last line, where `respond.value` is assigned to, is using the atomic WebDriver library.
 
 The atoms are a practical demonstration of several of the architectural themes of the project. Naturally they enforce the requirement that an implementation of an API be sympathetic to a Javascript implementation. What's even better is that the same library is shared throughout the codebase; where once a bug had to be verified and fixed across multiple implementations, it is now enough to fix the bug in one place, which reduces the cost of change while improving stability and effectiveness. The atoms also make the bus factor of the project more favorable. Since a normal Javascript unit test can be used to check that a fix works the barrier to joining the Open Source project is considerably lower than it was when knowledge of how each driver was implemented was required.
@@ -251,8 +256,9 @@ It goes without saying that there are downsides to the approach taken. Most impo
 
 Because the atoms normalize return values between browsers, there can also be unexpected return values. For example, consider this HTML:
 
-    <input name="example" checked>
-
+```xml
+<input name="example" checked>
+```
 The value of the `checked` attribute will depend on the browser being used. The atoms normalize this, and other Boolean attributes defined in the HTML5 spec, to be "true" or "false". When this atom was introduced to the code base, we discovered many places where people were making browser-dependent assumptions about what the return value should be. While the value was now consistent there was an extended period where we explained to the community what had happened and why.
 
 ## The Remote Driver, and the Firefox Driver in Particular
@@ -294,30 +300,34 @@ When a response containing data is sent from the server, it takes the form of a 
  \
 An example response would be:
 
-    {
-      sessionId: 'BD204170-1A52-49C2-A6F8-872D127E7AE8',
-      status: 7,
-      value: 'Unable to locate element with id: foo'
-    }
-
+```
+{
+  sessionId: 'BD204170-1A52-49C2-A6F8-872D127E7AE8',
+  status: 7,
+  value: 'Unable to locate element with id: foo'
+}
+```
 As can be seen, we encode status codes in the response, with a non-zero value indicating that something has gone horribly awry. The IE driver was the first to use status codes, and the values used in the wire protocol mirror these. Because all error codes are consistent between drivers, it is possible to share error handling code between all the drivers written in a particular language, making the job of the client-side implementors easier.
 
 The Remote WebDriver Server is simply a Java servlet that acts as a multiplexer, routing any commands it receives to an appropriate WebDriver instance. It's the sort of thing that a second year graduate student could write. The Firefox driver also implements the remote WebDriver protocol, and its architecture is far more interesting, so let's follow a request through from the call in the language bindings to that back-end until it returns to the user.
 
 Assuming that we're using Java, and that "element" is an instance of WebElement, it all starts here:
 
-    element.getAttribute("row");
-
+```
+element.getAttribute("row");
+```
 Internally, the element has an opaque "id" that the server-side uses to identify which element we're talking about. For the sake of this discussion, we'll imagine it has the value "some_opaque_id". This is encoded into a Java `Command` object with a `Map` holding the (now named) parameters `id` for the element ID and `name` for the name of the attribute being queried.
 
 A quick look up in a table indicates that the correct URL is:
 
-    /session/:sessionId/element/:id/attribute/:name
-
+```
+/session/:sessionId/element/:id/attribute/:name
+```
 Any section of the URL that begins with a colon is assumed to be a variable that requires substitution. We've been given the `id` and `name` parameters already, and the `sessionId` is another opaque handle that is used for routing when a server can handle more than one session at a time (which the Firefox driver cannot). This URL therefore typically expands to something like:
 
-    http://localhost:7055/hub/session/XXX/element/some_opaque_id/attribute/row
-
+```
+http://localhost:7055/hub/session/XXX/element/some_opaque_id/attribute/row
+```
 As an aside, WebDriver's remote wire protocol was originally developed at the same time as URL Templates were proposed as a draft RFC. Both our scheme for specifying URLs and URL Templates allow variables to be expanded (and therefore derived) within a URL. Sadly, although URL Templates were proposed at the same time, we only became aware of them relatively late in the day, and therefore they are not used to describe the wire protocol.
 
 Because the method we're executing is idempotent[^4], the correct HTTP method to use is a GET. We delegate down to a Java library that can handle HTTP (the Apache HTTP Client) to call the server.
@@ -328,60 +338,64 @@ The Firefox driver is implemented as a Firefox extension, the basic design of wh
 
 The dispatcher takes the request and iterates over a known list of supported URLs, attempting to find one that matches the request. This matching is done with knowledge of the variable interpolation that went on in the client side. Once an exact match is found, including the verb being used, a JSON object, representing the command to execute, is constructed. In our case it looks like:
 
-    {
-      'name': 'getElementAttribute',
-      'sessionId': { 'value': 'XXX' },
-      'parameters': {
-        'id': 'some_opaque_key',
-        'name': 'rows'
-      }
-    }
-
+```
+{
+  'name': 'getElementAttribute',
+  'sessionId': { 'value': 'XXX' },
+  'parameters': {
+    'id': 'some_opaque_key',
+    'name': 'rows'
+  }
+}
+```
 This is then passed as a JSON string to a custom XPCOM component we've written called the CommandProcessor. Here's the code:
 
-    var jsonResponseString = JSON.stringify(json);
-    var callback = function(jsonResponseString) {
-      var jsonResponse = JSON.parse(jsonResponseString);
+```javascript
+var jsonResponseString = JSON.stringify(json);
+var callback = function(jsonResponseString) {
+  var jsonResponse = JSON.parse(jsonResponseString);
 
-      if (jsonResponse.status != ErrorCode.SUCCESS) {
-        response.setStatus(Response.INTERNAL_ERROR);
-      }
+  if (jsonResponse.status != ErrorCode.SUCCESS) {
+    response.setStatus(Response.INTERNAL_ERROR);
+  }
 
-      response.setContentType('application/json');
-      response.setBody(jsonResponseString);
-      response.commit();
-    };
+  response.setContentType('application/json');
+  response.setBody(jsonResponseString);
+  response.commit();
+};
 
-    // Dispatch the command.
-    Components.classes['@googlecode.com/webdriver/command-processor;1'].
-        getService(Components.interfaces.nsICommandProcessor).
-        execute(jsonString, callback);
-
+// Dispatch the command.
+Components.classes['@googlecode.com/webdriver/command-processor;1'].
+    getService(Components.interfaces.nsICommandProcessor).
+    execute(jsonString, callback);
+```
 There's quite a lot of code here, but there are two key points. First, we converted the object above to a JSON string. Secondly, we pass a callback to the execute method that causes the HTTP response to be sent.
 
 The execute method of the command processor looks up the "name" to determine which function to call, which it then does. The first parameter given to this implementing function is a `respond`" object (so called because it was originally just the function used to send the response back to the user), which encapsulates not only the possible values that might be sent, but also has a method that allows the response to be dispatched back to the user and mechanisms to find out information about the DOM. The second parameter is the value of the `parameters` object seen above (in this case, `id` and `name`). The advantage of this scheme is that each function has a uniform interface that mirrors the structure used on the client side. This means that the mental models used for thinking about the code on each side are similar. Here's the underlying implementation of `getAttribute`, which you've seen before in Section: Layers and Javascript:
 
-    FirefoxDriver.prototype.getElementAttribute = function(respond, parameters) {
-      var element = Utils.getElementAt(parameters.id,
-                                      respond.session.getDocument());
-      var attributeName = parameters.name;
+```javascript
+FirefoxDriver.prototype.getElementAttribute = function(respond, parameters) {
+  var element = Utils.getElementAt(parameters.id,
+                                  respond.session.getDocument());
+  var attributeName = parameters.name;
 
-      respond.value = webdriver.element.getAttribute(element, attributeName);
-      respond.send();
-    };
-
+  respond.value = webdriver.element.getAttribute(element, attributeName);
+  respond.send();
+};
+```
 In order to make element references consistent, the first line simply looks up the element referred to by the opaque ID in a cache. In the Firefox driver, that opaque ID is a UUID and the "cache" is simply a map. The `getElementAt` method also checks to see if the referred to element is both known and attached to the DOM. If either check fails, the ID is removed from the cache (if necessary) and an exception is thrown and returned to the user.
 
 The second line from the end makes use of the browser automation atoms discussed earlier, this time compiled as a monolithic script and loaded as part of the extension.
 
 In the final line, the `send` method is called. This does a simple check to ensure that we only send a response once before it calls the callback given to the execute method. The response is sent back to the user in the form of a JSON string, which is decanted into an object that looks like (assuming that `getAttribute` returned "7", meaning the element wasn't found):
 
-    {
-      'value': '7',
-      'status': 0,
-      'sessionId': 'XXX'
-    }
-
+```
+{
+  'value': '7',
+  'status': 0,
+  'sessionId': 'XXX'
+}
+```
 The Java client then checks the value of the status field. If that value is non-zero, it converts the numeric status code into an exception of the correct type and throws that, using the "value" field to help set the message sent to the user. If the status is zero the value of the "value" field is returned to to the user.
 
 Most of this makes a certain amount of sense, but there was one piece that an astute reader will raise questions about: why did the dispatcher convert the object it had into a string before calling the `execute` method?
@@ -418,22 +432,24 @@ This approach worked reasonably well while Java was the only client language, bu
 
 What was the correct level of abstraction? Every language that we wanted to support had a mechanism for calling down to straight C code. In C#, this takes the form of PInvoke. In Ruby there is FFI, and Python has ctypes. In the Java world, there is an excellent library called JNA (Java Native Architecture). We needed to expose our API using this lowest common denominator. This was done by taking our object model and flattening it, using a simple two or three letter prefix to indicate the "home interface" of the method: "wd" for "WebDriver" and "wde" for WebDriver Element. Thus `WebDriver.get` became `wdGet`, and `WebElement.getText` became `wdeGetText`. Each method returns an integer representing a status code, with "out" parameters being used to allow functions to return more meaningful data. Thus we ended up with method signatures such as:
 
-    int wdeGetAttribute(WebDriver*, WebElement*, const wchar_t*, StringWrapper**)
-
+```
+int wdeGetAttribute(WebDriver*, WebElement*, const wchar_t*, StringWrapper**)
+```
 To calling code, the `WebDriver`, `WebElement` and `StringWrapper` are opaque types: we expressed the difference in the API to make it clear what value should be used as that parameter, though could just as easily have been "void \*". You can also see that we were using wide characters for text, since we wanted to deal with internationalized text properly.
 
 On the Java side, we exposed this library of functions via an interface, which we then adapted to make it look like the normal object-oriented interface presented by WebDriver. For example, the Java definition of the `getAttribute` method looks like:
 
-    public String getAttribute(String name) {
-      PointerByReference wrapper = new PointerByReference();
-      int result = lib.wdeGetAttribute(
-          parent.getDriverPointer(), element, new WString(name), wrapper);
+```
+public String getAttribute(String name) {
+  PointerByReference wrapper = new PointerByReference();
+  int result = lib.wdeGetAttribute(
+      parent.getDriverPointer(), element, new WString(name), wrapper);
 
-      errors.verifyErrorCode(result, "get attribute of");
+  errors.verifyErrorCode(result, "get attribute of");
 
-      return wrapper.getValue() == null ? null : new StringWrapper(lib, wrapper).toString();
-    }
-
+  return wrapper.getValue() == null ? null : new StringWrapper(lib, wrapper).toString();
+}
+```
 This lead to the design shown in Figure 6.
 
 ![Figure 6: Modified IE Driver](ie-stack-no-threads.png)

@@ -3192,7 +3192,7 @@ A heavy boot nudged her side a minute later.
 "Wake up," a hard voice said.
 She opened bleary eyes and looked up at a scowling policeman.
 
-"Go 'way," she mumbled.
+"Go \'way," she mumbled.
 Newspapers rustled as she turned over.
 
 The boot nudged her again, not as gently.

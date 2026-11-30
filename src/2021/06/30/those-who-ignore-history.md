@@ -17,7 +17,7 @@ PF: Huh. Those both seem much simpler to me than programming. I don't think I ne
 
 GD &amp; MA: So, how did your startup do?
 
-PF: It tanked. People kept saying the site was ugly and confusing. I guess I should have hired you back in '97 after all.
+PF: It tanked. People kept saying the site was ugly and confusing. I guess I should have hired you back in \'97 after all.
 
 ## 2012
 

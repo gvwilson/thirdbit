@@ -165,53 +165,53 @@ is the one that a user of this program would likely need to know the most
 about, while the last is something they should have very little interaction
 with.
 
-* ``tool.py`` defines
+* `tool.py` defines
     a command-line tool
     for exploring a database
     from a terminal window.
 
-* ``interface.py`` defines
-    a class (``DBDB``)
+* `interface.py` defines
+    a class (`DBDB`)
     which implements the Python dictionary API
-    using the concrete ``BinaryTree`` implementation.
+    using the concrete `BinaryTree` implementation.
     This is how you'd use DBDB inside a Python program.
 
-* ``logical.py`` defines
+* `logical.py` defines
     the logical layer.
     It's an abstract interface to a key/value store.
 
-    - ``LogicalBase`` provides the API for logical updates
+    - `LogicalBase` provides the API for logical updates
         (like get, set, and commit)
         and defers to a concrete subclass
         to implement the updates themselves.
         It also manages storage locking
         and dereferencing internal nodes.
 
-    - ``ValueRef`` is a Python object that refers to
+    - `ValueRef` is a Python object that refers to
         a binary blob stored in the database.
         The indirection lets us avoid loading
         the entire data store into memory all at once.
 
-* ``binary_tree.py`` defines
+* `binary_tree.py` defines
     a concrete binary tree algorithm
     underneath the logical interface.
 
-    - ``BinaryTree`` provides a concrete implementation
+    - `BinaryTree` provides a concrete implementation
         of a binary tree, with methods for
         getting, inserting, and deleting key/value pairs.
-        ``BinaryTree`` represents an immutable tree;
+        `BinaryTree` represents an immutable tree;
         updates are performed by returning a new tree
         which shares common structure with the old one.
 
-    - ``BinaryNode`` implements a node in the binary tree.
+    - `BinaryNode` implements a node in the binary tree.
 
-    - ``BinaryNodeRef`` is a specialised ``ValueRef``
+    - `BinaryNodeRef` is a specialised `ValueRef`
         which knows how to serialise and deserialise
-        a ``BinaryNode``.
+        a `BinaryNode`.
 
-* ``physical.py`` defines
+* `physical.py` defines
     the physical layer.
-    The ``Storage`` class
+    The `Storage` class
     provides persistent, (mostly) append-only record storage.
 
 These modules grew from attempting
@@ -223,13 +223,13 @@ each class should have only one reason to change.
 ### Reading a Value
 
 We'll start with the simplest case: reading a value from the database. Let's see what happens
-when we try to get the value associated with key ``foo`` in ``example.db``:
+when we try to get the value associated with key `foo` in `example.db`:
 
 ```bash
 $ python -m dbdb.tool example.db get foo
 ```
 
-This runs the ``main()`` function from module ``dbdb.tool``:
+This runs the `main()` function from module `dbdb.tool`:
 ```python
 # dbdb/tool.py
 def main(argv):
@@ -256,11 +256,12 @@ def main(argv):
     return OK
 ```
 
-The ``connect()`` function
+The `connect()` function
 opens the database file
 (possibly creating it,
 but never overwriting it)
-and returns an instance of ``DBDB``:
+and returns an instance of `DBDB`:
+
 ```python
 # dbdb/__init__.py
 def connect(dbname):
@@ -289,9 +290,10 @@ The question of which objects "own" a resource is often an important one in a
 design, because it gives us hints about what changes might be unsafe. Let's
 keep that question in mind as we move on.
 
-Once we have a DBDB instance, getting the value at ``key`` is done via a
-dictionary lookup (``db[key]``), which causes the Python interpreter to call
-``DBDB.__getitem__()``.
+Once we have a DBDB instance, getting the value at `key` is done via a
+dictionary lookup (`db[key]`), which causes the Python interpreter to call
+`DBDB.__getitem__()`.
+
 ```python
 # dbdb/interface.py
 class DBDB(object):
@@ -305,14 +307,14 @@ class DBDB(object):
             raise ValueError('Database closed.')
 ```
 
-``__getitem__()`` ensures that the database is still open by calling
+`__getitem__()` ensures that the database is still open by calling
 `_assert_not_closed`. Aha! Here we see at least one reason why `DBDB` needs
 direct access to our `Storage` instance: so it can enforce preconditions.
 (Do you agree with this design? Can you think of a different way that we could
 do this?)
 
-DBDB then retrieves the value associated with ``key`` on the internal ``_tree``
-by calling ``_tree.get()``, which is provided by ``LogicalBase``:
+DBDB then retrieves the value associated with `key` on the internal `_tree`
+by calling `_tree.get()`, which is provided by `LogicalBase`:
 
 ```python
 # dbdb/logical.py
@@ -324,7 +326,7 @@ class LogicalBase(object):
         return self._get(self._follow(self._tree_ref), key)
 ```
 
-``get()`` checks if we have the storage locked. We're not 100% sure _why_
+`get()` checks if we have the storage locked. We're not 100% sure _why_
 there might be a lock here, but we can guess that it probably exists to allow
 writers to serialize access to the data. What happens if the storage isn't locked?
 
@@ -348,6 +350,7 @@ data without ever worrying about blocking, at the expense of being slightly
 out-of-date.
 
 For now, let's take a look at how we actually retrieve the data:
+
 ```python
 # dbdb/binary_tree.py
 class BinaryTree(LogicalBase):
@@ -362,34 +365,37 @@ class BinaryTree(LogicalBase):
                 return self._follow(node.value_ref)
         raise KeyError
 ```
+
 This is a standard binary tree search, following refs to their nodes. We know
-from reading the ``BinaryTree`` documentation that 
-``Node``s and ``NodeRef``s are value objects:
+from reading the `BinaryTree` documentation that 
+`Node`s and `NodeRef`s are value objects:
 they are immutable and their contents never change.
-``Node``s are created
+`Node`s are created
 with an associated key and value,
 and left and right children.
 Those associations also never change.
-The content of the whole ``BinaryTree`` only visibly changes
+The content of the whole `BinaryTree` only visibly changes
 when the root node is replaced.
 This means that we don't need to worry about the contents of our tree being
 changed while we are performing the search. 
 
 Once the associated value is found, 
-it is written to ``stdout`` by ``main()``
+it is written to `stdout` by `main()`
 without adding any extra newlines,
 to preserve the user's data exactly.
 
 
 #### Inserting and Updating
 
-Now we'll set key ``foo`` to value ``bar`` in ``example.db``:
+Now we'll set key `foo` to value `bar` in `example.db`:
+
 ```bash
 $ python -m dbdb.tool example.db set foo bar
 ```
 
-Again, this runs the ``main()`` function from module ``dbdb.tool``. Since we've
+Again, this runs the `main()` function from module `dbdb.tool`. Since we've
 seen this code before, we'll just highlight the important parts:
+
 ```python
 # dbdb/tool.py
 def main(argv):
@@ -405,8 +411,9 @@ def main(argv):
         ...
 ```
 
-This time we set the value with ``db[key] = value``
-which calls ``DBDB.__setitem__()``.
+This time we set the value with `db[key] = value`
+which calls `DBDB.__setitem__()`.
+
 ```python
 # dbdb/interface.py
 class DBDB(object):
@@ -416,11 +423,12 @@ class DBDB(object):
         return self._tree.set(key, value)
 ```
 
-``__setitem__`` ensures that the database is still open
-and then stores the association from ``key`` to ``value``
-on the internal ``_tree`` by calling ``_tree.set()``.
+`__setitem__` ensures that the database is still open
+and then stores the association from `key` to `value`
+on the internal `_tree` by calling `_tree.set()`.
 
-``_tree.set()`` is provided by ``LogicalBase``:
+`_tree.set()` is provided by `LogicalBase`:
+
 ```python
 # dbdb/logical.py
 class LogicalBase(object):
@@ -432,7 +440,7 @@ class LogicalBase(object):
             self._follow(self._tree_ref), key, self.value_ref_class(value))
 ```
 
-``set()`` first checks the storage lock:
+`set()` first checks the storage lock:
 
 ```python
 # dbdb/storage.py
@@ -463,10 +471,11 @@ Then it replaces the root tree node
 with a new tree containing the inserted (or updated) key/value.
 
 Inserting or updating the tree doesn't mutate any nodes,
-because ``_insert()`` returns a new tree.
+because `_insert()` returns a new tree.
 The new tree shares unchanged parts with the previous tree
 to save on memory and execution time.
 It's natural to implement this recursively:
+
 ```python
 # dbdb/binary_tree.py
 class BinaryTree(LogicalBase):
@@ -491,7 +500,7 @@ class BinaryTree(LogicalBase):
 ```
 
 Notice how we always return a new node
-(wrapped in a ``NodeRef``).
+(wrapped in a `NodeRef`).
 Instead of updating a node to point to a new subtree,
 we make a new node which shares the unchanged subtree.
 This is what makes this binary tree an immutable data structure.
@@ -508,6 +517,7 @@ Committing involves writing out all of the dirty state in memory,
 and then saving the disk address of the tree's new root node. 
 
 Starting from the API:
+
 ```python
 # dbdb/interface.py
 class DBDB(object):
@@ -517,7 +527,8 @@ class DBDB(object):
         self._tree.commit()
 ```
 
-The implementation of ``_tree.commit()`` comes from ``LogicalBase``:
+The implementation of `_tree.commit()` comes from `LogicalBase`:
+
 ```python
 # dbdb/logical.py
 class LogicalBase(object)
@@ -527,8 +538,9 @@ class LogicalBase(object)
         self._storage.commit_root_address(self._tree_ref.address)
 ```
 
-All ``NodeRef``s know how to serialise themselves to disk
-by first asking their children to serialise via ``prepare_to_store()``:
+All `NodeRef`s know how to serialise themselves to disk
+by first asking their children to serialise via `prepare_to_store()`:
+
 ```python
 # dbdb/logical.py
 class ValueRef(object):
@@ -539,9 +551,10 @@ class ValueRef(object):
             self._address = storage.write(self.referent_to_string(self._referent))
 ```
 
-``self._tree_ref`` in ``LogicalBase`` is actually a ``BinaryNodeRef``
-(a subclass of ``ValueRef``) in this case,
-so the concrete implementation of ``prepare_to_store()`` is:
+`self._tree_ref` in `LogicalBase` is actually a `BinaryNodeRef`
+(a subclass of `ValueRef`) in this case,
+so the concrete implementation of `prepare_to_store()` is:
+
 ```python
 # dbdb/binary_tree.py
 class BinaryNodeRef(ValueRef):
@@ -550,8 +563,9 @@ class BinaryNodeRef(ValueRef):
             self._referent.store_refs(storage)
 ```
 
-The ``BinaryNode`` in question, ``_referent``,
+The `BinaryNode` in question, `_referent`,
 asks its refs to store themselves:
+
 ```python
 # dbdb/binary_tree.py
 class BinaryNode(object):
@@ -562,12 +576,13 @@ class BinaryNode(object):
         self.right_ref.store(storage)
 ```
 
-This recurses all the way down for any ``NodeRef``
-which has unwritten changes (i.e., no ``_address``).
+This recurses all the way down for any `NodeRef`
+which has unwritten changes (i.e., no `_address`).
 
 Now we're back up the stack in `ValueRef`'s `store` method again. 
-The last step of ``store()`` is to serialise this node
+The last step of `store()` is to serialise this node
 and save its storage address:
+
 ```python
 # dbdb/logical.py
 class ValueRef(object):
@@ -579,8 +594,9 @@ class ValueRef(object):
 ```
 
 At this point
-the ``NodeRef``'s ``_referent`` is guaranteed to have addresses available for all of its own refs,
+the `NodeRef`'s `_referent` is guaranteed to have addresses available for all of its own refs,
 so we serialise it by creating a bytestring representing this node:
+
 ```python
 # dbdb/binary_tree.py
 class BinaryNodeRef(ValueRef):
@@ -596,15 +612,16 @@ class BinaryNodeRef(ValueRef):
         })
 ```
 
-Updating the address in the ``store()`` method
-is technically a mutation of the ``ValueRef``.
+Updating the address in the `store()` method
+is technically a mutation of the `ValueRef`.
 Because it has no effect on the user-visible value,
 we can consider it to be immutable.
 
-Once ``store()`` on the root ``_tree_ref`` is complete
-(in ``LogicalBase.commit()``),
+Once `store()` on the root `_tree_ref` is complete
+(in `LogicalBase.commit()`),
 we know that all of the data are written to disk.
 We can now commit the root address by calling:
+
 ```python
 # dbdb/physical.py
 class Storage(object):
@@ -633,14 +650,14 @@ An external process might see the old or the new tree,
 but never a mix of the two.
 In this way, commits are atomic.
 
-Because we write the new data to disk and call the ``fsync`` syscall[^fsync]
+Because we write the new data to disk and call the `fsync` syscall[^fsync]
 before we write the root node address,
 uncommitted data are unreachable.
 Conversely, once the root node address has been updated,
 we know that all the data it references are also on disk.
 In this way, commits are also durable.
 
-[^fsync]: Calling ``fsync`` on a file descriptor
+[^fsync]: Calling `fsync` on a file descriptor
    asks the operating system and hard drive (or SSD)
    to write all buffered data immediately.
    Operating systems and drives don't usually write everything immediately
@@ -657,32 +674,36 @@ the disk address of its left and right children
 (as well as its value)
 are loaded into memory.
 Accessing children and their values
-requires one extra function call to ``NodeRef.get()``
+requires one extra function call to `NodeRef.get()`
 to dereference ("really get") the data.
 
-All we need to construct a ``NodeRef`` is an address:
+All we need to construct a `NodeRef` is an address:
 
-    +---------+
-    | NodeRef |
-    | ------- |
-    | addr=3  |
-    | get()   |
-    +---------+
+```
++---------+
+| NodeRef |
+| ------- |
+| addr=3  |
+| get()   |
++---------+
+```
 
-Calling ``get()`` on it will return the concrete node,
-along with that node's references as ``NodeRef``s:
+Calling `get()` on it will return the concrete node,
+along with that node's references as `NodeRef`s:
 
-    +---------+     +---------+     +---------+
-    | NodeRef |     | Node    |     | NodeRef |
-    | ------- |     | ------- | +-> | ------- |
-    | addr=3  |     | key=A   | |   | addr=1  |
-    | get() ------> | value=B | |   +---------+
-    +---------+     | left  ----+
-                    | right ----+   +---------+
-                    +---------+ |   | NodeRef |
-                                +-> | ------- |
-                                    | addr=2  |
-                                    +---------+
+```
++---------+     +---------+     +---------+
+| NodeRef |     | Node    |     | NodeRef |
+| ------- |     | ------- | +-> | ------- |
+| addr=3  |     | key=A   | |   | addr=1  |
+| get() ------> | value=B | |   +---------+
++---------+     | left  ----+
+                | right ----+   +---------+
+                +---------+ |   | NodeRef |
+                            +-> | ------- |
+                                | addr=2  |
+                                +---------+
+```
 
 When changes to the tree are not committed,
 they exist in memory
@@ -692,7 +713,7 @@ so the changed nodes contain concrete keys and values
 and no disk addresses.
 The process doing the writing can see uncommitted changes
 and can make more changes before issuing a commit,
-because ``NodeRef.get()`` will return the uncommitted value if it has one;
+because `NodeRef.get()` will return the uncommitted value if it has one;
 there is no difference between committed and uncommitted data
 when accessed through the API.
 All the updates will appear atomically to other readers
@@ -713,7 +734,7 @@ provide this functionality?
 
 The algorithm used to update the data store
 can be completely changed out
-by replacing the string ``BinaryTree`` in ``interface.py``.
+by replacing the string `BinaryTree` in `interface.py`.
 Data stores tend to use more complex types of search trees
 such as B-trees, B+ trees, and others
 to improve the performance.

@@ -180,8 +180,9 @@ Along comes VERP, which exploits a requirement of the fundamental SMTP protocol[
 
 If the Mailman server is `mylist@example.org`, then the VERP-encoded envelope sender for a mailing list posting sent to `anne@example.com` will be:
 
-    mylist-bounce+anne=example.com@example.org
-
+```
+mylist-bounce+anne=example.com@example.org
+```
 Here, the `+` is a local address separator, which is a format supported by most modern mail servers. So when the bounce comes back, it will actually be delivered to `mylist-bounce@example.com` but with the `To:` header still set to VERP-encoded recipient address. Mailman can then parse this `To:` header to decode the original recipient as `anne@example.com`.
 
 While VERP is an extremely powerful tool for culling bad addresses from the mailing list, it does have one potentially important disadvantage. Using VERP requires that Mailman send out exactly one copy of the message per recipient. Without VERP, Mailman can bundle up identical copies of an outgoing message for multiple recipients, thus reducing overall bandwidth and processing time. But VERP requires a unique `MAIL FROM` for each recipient, and the only way to do that is to send a unique copy of the message. Generally this is an acceptable trade-off, and in fact, once these individualized messages are being sent for VERP anyway, there are a lot of useful things Mailman can also do. For example, it can embed a URL in the footer of the message customized for each recipient which gives them a direct link to unsubscribe from the list. You could even imagine various types of mail-merge operations for customizing the body of the message for each individual recipient.

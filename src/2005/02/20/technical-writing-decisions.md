@@ -13,7 +13,7 @@ its format.  The course will include:
 -   point-form lecture notes that:
     -   lecturers can use in class
     -   students can skim through when they already know something about a topic
--   full-text explanations for people who ''don't'' know the topic, and won't be able to figure it out from point-form notes
+-   full-text explanations for people who "don't" know the topic, and won't be able to figure it out from point-form notes
 -   images
     -   line drawings
     -   screen shots

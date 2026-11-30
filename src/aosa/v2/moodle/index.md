@@ -93,45 +93,48 @@ This plugin does not really fit naturally into any of the standard Moodle plugin
 
 Each plugin must contain a file called `version.php` which defines some basic metadata about the plugin. This is used by the Moodle's plugin installer system to install and upgrade the plugin. For example, `local/greet/version.php` contains:
 
-    <?php
-    $plugin->component    = 'local_greet';
-    $plugin->version      = 2011102900;
-    $plugin->requires     = 2011102700;
-    $plugin->maturity     = MATURITY_STABLE;
-
+```sh
+<?php
+$plugin->component    = 'local_greet';
+$plugin->version      = 2011102900;
+$plugin->requires     = 2011102700;
+$plugin->maturity     = MATURITY_STABLE;
+```
 It may seem redundant to include the component name, since this can be deduced from the path, but the installer uses this to verify that the plugin has been installed in the right place. The version field is the version of this plugin. Maturity is ALPHA, BETA, RC (release candidate), or STABLE. Requires is the minimum version of Moodle that this plugin is compatible with. If necessary, one can also document other plugins that this one depends on.
 
 Here is the main script for this simple plugin (stored in `local/greet/index.php`):
 
-    <?php
-    require_once(dirname(__FILE__) . '/../../config.php');        // 1
+```sh
+<?php
+require_once(dirname(__FILE__) . '/../../config.php');        // 1
 
-    require_login();                                              // 2
-    $context = context_system::instance();                        // 3
-    require_capability('local/greet:begreeted', $context);        // 4
+require_login();                                              // 2
+$context = context_system::instance();                        // 3
+require_capability('local/greet:begreeted', $context);        // 4
 
-    $name = optional_param('name', '', PARAM_TEXT);               // 5
-    if (!$name) {
-        $name = fullname($USER);                                  // 6
-    }
+$name = optional_param('name', '', PARAM_TEXT);               // 5
+if (!$name) {
+    $name = fullname($USER);                                  // 6
+}
 
-    add_to_log(SITEID, 'local_greet', 'begreeted',
-            'local/greet/index.php?name=' . urlencode($name));    // 7
+add_to_log(SITEID, 'local_greet', 'begreeted',
+        'local/greet/index.php?name=' . urlencode($name));    // 7
 
-    $PAGE->set_context($context);                                 // 8
-    $PAGE->set_url(new moodle_url('/local/greet/index.php'),
-            array('name' => $name));                              // 9
-    $PAGE->set_title(get_string('welcome', 'local_greet'));       // 10
+$PAGE->set_context($context);                                 // 8
+$PAGE->set_url(new moodle_url('/local/greet/index.php'),
+        array('name' => $name));                              // 9
+$PAGE->set_title(get_string('welcome', 'local_greet'));       // 10
 
-    echo $OUTPUT->header();                                       // 11
-    echo $OUTPUT->box(get_string('greet', 'local_greet',
-            format_string($name)));                               // 12
-    echo $OUTPUT->footer();                                       // 13
-
+echo $OUTPUT->header();                                       // 11
+echo $OUTPUT->box(get_string('greet', 'local_greet',
+        format_string($name)));                               // 12
+echo $OUTPUT->footer();                                       // 13
+```
 ### Line 1: Bootstrapping Moodle
 
-    require_once(dirname(__FILE__) . '/../../config.php');        // 1
-
+```
+require_once(dirname(__FILE__) . '/../../config.php');        // 1
+```
 The single line of this script that does the most work is the first. I said above that `config.php` contains the details Moodle needs to connect to the database and find the moodledata folder. It ends, however, with the line `require_once(’lib/setup.php’)`. This:
 
 1.  loads all the standard Moodle libraries using `require_once`;
@@ -144,8 +147,9 @@ The single line of this script that does the most work is the first. I said abov
 
 ### Line 2: Checking the User Is Logged In
 
-    require_login();                                              // 2
-
+```
+require_login();                                              // 2
+```
 This line causes Moodle to check that the current user is logged in, using whatever authentication plugin the administrator has configured. If not, the user will be redirected to the log-in form, and this function will never return.
 
 A script that was more integrated into Moodle would pass more arguments here, to say which course or activity this page is part of, and then `require_login` would also verify that the user is enrolled in, or otherwise allowed to access this course, and is allowed to see this activity. If not, an appropriate error would be displayed.
@@ -156,8 +160,9 @@ The next two lines of code show how to check that the user has permission to do 
 
 ### Line 3: Getting the Context
 
-    $context = context_system::instance();                        // 3
-
+```sh
+$context = context_system::instance();                        // 3
+```
 In Moodle, users can have different permissions in different places. For example, a user might be a Teacher in one course, and a Student in another, and so have different permissions in each place. These places are called *contexts*. Contexts in Moodle form a hierarchy rather like a folder hierarchy in a file-system. At the top level is the System context (and, since this script is not very well integrated into Moodle, it uses that context).
 
 Within the System context are a number of contexts for the different categories that have been created to organise courses. These can be nested, with one category containing other categories. Category contexts can also contain Course contexts. Finally, each activity in a course will have its own Module context.
@@ -166,8 +171,9 @@ Within the System context are a number of contexts for the different categories 
 
 ### Line 4: Checking the User Has Permission to Use This Script
 
-    require_capability('local/greet:begreeted', $context);        // 4
-
+```
+require_capability('local/greet:begreeted', $context);        // 4
+```
 Having got the context---the relevant area of Moodle---the permission can be checked. Each bit of functionality that a user may or may not have is called a *capability*. Checking a capability provides more fine-grained access control than the basic checks performed by `require_login`. Our simple example plugin has just one capability: `local/greet:begreeted`.
 
 The check is done using the `require_capability` function, which takes the capability name and the context. Like other `require_``…` functions, it will not return if the user does not have the capability. It will display an error instead. In other places the non-fatal `has_capability` function, which returns a Boolean would be used, for example, to determine whether to display a link to this script from another page.
@@ -186,13 +192,14 @@ How does the administrator configure which user has which permission? Here is th
 
 As the example shows, a plugin can define new capabilities relating to the particular functionality it provides. Inside each Moodle plugin there is a sub-folder of the code called `db`. This contains all the information required to install or upgrade the plugin. One of those bits of information is a file called `access.php` that defines the capabilities. Here is the `access.php` file for our plugin, which lives in `local/greet/db/access.php`:
 
-    <?php
-    $capabilities = array('local/greet:begreeted' => array(
-        'captype' => 'read',
-        'contextlevel' => CONTEXT_SYSTEM,
-        'archetypes' => array('guest' => CAP_ALLOW, 'user' => CAP_ALLOW)
-    ));
-
+```sh
+<?php
+$capabilities = array('local/greet:begreeted' => array(
+    'captype' => 'read',
+    'contextlevel' => CONTEXT_SYSTEM,
+    'archetypes' => array('guest' => CAP_ALLOW, 'user' => CAP_ALLOW)
+));
+```
 This gives some metadata about each capability which are used when constructing the permissions management user interface. It also give default permissions for common types of role.
 
 ### Roles
@@ -239,8 +246,9 @@ The next part of the script illustrates some miscellaneous points:
 
 ### Line 5: Get Data From the Request
 
-    $name = optional_param('name', '', PARAM_TEXT);               // 5
-
+```sh
+$name = optional_param('name', '', PARAM_TEXT);               // 5
+```
 Something that every web application has to do is get data from a request (GET or POST variables) without being susceptible to SQL injection or cross-site scripting attacks. Moodle provides two ways to do this.
 
 The simple method is the one shown here. It gets a single variable given the parameter name (here `name`) a default value, and the expected type. The expected type is used to clean the input of all unexpected characters. There are numerous types like `PARAM_INT`, `PARAM_ALPHANUM`, `PARAM_EMAIL`, and so on.
@@ -251,10 +259,11 @@ The other mechanism Moodle has for getting data from the request is a fully fled
 
 ### Line 6: Global Variables
 
-    if (!$name) {
-        $name = fullname($USER);                                  // 6
-    }
-
+```sh
+if (!$name) {
+    $name = fullname($USER);                                  // 6
+}
+```
 This snippet shows the first of the global variables Moodle provides. `$USER` makes accessible the information about the user accessing this script. Other globals include:
 
 - `$CFG`: holds the commonly used configuration settings.
@@ -277,9 +286,10 @@ Dates are a similar problem. Different users may be in different time-zones. Moo
 
 ### Line 7: Logging
 
-    add_to_log(SITEID, 'local_greet', 'begreeted',
-            'local/greet/index.php?name=' . urlencode($name));    // 7
-
+```
+add_to_log(SITEID, 'local_greet', 'begreeted',
+        'local/greet/index.php?name=' . urlencode($name));    // 7
+```
 All significant actions in Moodle are logged. Logs are written to a table in the database. This is a trade-off. It makes sophisticated analysis quite easy, and indeed various reports based on the logs are included with Moodle. On a large and busy site, however, it is a performance problem. The log table gets huge, which makes backing up the database more difficult, and makes queries on the log table slow. There can also be write contention on the log table. These problems can be mitigated in various ways, for example by batching writes, or archiving or deleting old records to remove them from the main database.
 
 ## Generating Output
@@ -288,31 +298,35 @@ Output is mainly handled via two global objects.
 
 ### Line 8: The `$PAGE` Global
 
-    $PAGE->set_context($context);                                 // 8
-
+```sh
+$PAGE->set_context($context);                                 // 8
+```
 `$PAGE` stores the information about the page to be output. This information is then readily available to the code that generates the HTML. This script needs to explicitly specify the current context. (In other situations, this might have been set automatically by `require_login`.) The URL for this page must also be set explicitly. This may seem redundant, but the rationale for requiring it is that you might get to a particular page using any number of different URLs, but the URL passed to `set_url` should be the canonical URL for the page---a good permalink, if you like. The page title is also set. This will end up in the `head` element of the HTML.
 
 ### Line 9: Moodle URL
 
-    $PAGE->set_url(new moodle_url('/local/greet/index.php'),
-            array('name' => $name));                              // 9
-
+```sh
+$PAGE->set_url(new moodle_url('/local/greet/index.php'),
+        array('name' => $name));                              // 9
+```
 I just wanted to flag this nice little helper class which makes manipulating URLs much easier. As an aside, recall that the `add_to_log` function call above did not use this helper class. Indeed, the log API cannot accept `moodle_url` objects. This sort of inconsistency is a typical sign of a code-base as old as Moodle's.
 
 ### Line 10: Internationalisation
 
-    $PAGE->set_title(get_string('welcome', 'local_greet'));       // 10
-
+```sh
+$PAGE->set_title(get_string('welcome', 'local_greet'));       // 10
+```
 Moodle uses its own system to allow the interface to be translated into any language. There may now be good PHP internationalisation libraries, but in 2002 when it was first implemented there was not one available that was adequate. The system is based around the `get_string` function. Strings are identified by a key and the plugin Frankenstyle name. As can be seen on line 12, it is possible to interpolate values into the string. (Multiple values are handled using PHP arrays or objects.)
 
 The strings are looked up in language files that are just plain PHP arrays. Here is the language file `local/greet/lang/en/local_greet.php` for our plugin:
 
-    <?php
-    $string['greet:begreeted'] = 'Be greeted by the hello world example';
-    $string['welcome'] = 'Welcome';
-    $string['greet'] = 'Hello, {$a}!';
-    $string['pluginname'] = 'Hello world example';
-
+```sh
+<?php
+$string['greet:begreeted'] = 'Be greeted by the hello world example';
+$string['welcome'] = 'Welcome';
+$string['greet'] = 'Hello, {$a}!';
+$string['pluginname'] = 'Hello world example';
+```
 Note that, as well as the two string used in our script, there are also strings to give a name to the capability, and the name of the plugin as it appears in the user interface.
 
 The different languages are identified by the two-letter country code (`en` here). Languages packs may derive from other language packs. For example the `fr_ca` (French Canadian) language pack declares `fr` (French) as the parent language, and thus only has to define those strings that differ from the French. Since Moodle originated in Australia, `en` means British English, and `en_us` (American English) is derived from it.
@@ -323,8 +337,9 @@ Producing the language pack files, and co-ordinating the translation effort is m
 
 ### Line 11: Starting Output
 
-    echo $OUTPUT->header();                                       // 11
-
+```sh
+echo $OUTPUT->header();                                       // 11
+```
 This is another innocuous-looking line that does much more than it seems. The point is that before any output can be done, the applicable theme (skin) must be worked out. This may depend on a combination of the page context and the user's preferences. `$PAGE-``>``context` was, however, only set on line 8, so the `$OUTPUT` global could not have been initialised at the start of the script. In order to solve this problem, some PHP magic is used to create the proper `$OUTPUT` object based on the information in `$PAGE` the first time any output method is called.
 
 Another thing to consider is that every page in Moodle may contain *blocks*. These are extra configurable bits of content that are normally displayed to the left or right of the main content. (They are a type of plugin.) Again, the exact collection of blocks to display depends, in a flexible way (that the administrator can control) on the page context and some other aspects of the page identity. Therefore, another part of preparing for output is a call to `$PAGE-``>``blocks-``>``load_blocks()`.
@@ -333,17 +348,19 @@ Once all the necessary information has been worked out, the theme plugin (that c
 
 ### Line 12: Outputting the Body of the Page
 
-    echo $OUTPUT->box(get_string('greet', 'local_greet',
-            format_string($name)));                               // 12
-
+```sh
+echo $OUTPUT->box(get_string('greet', 'local_greet',
+        format_string($name)));                               // 12
+```
 This line outputs the body of the page. Here it simply displays the greeting in a box. The greeting is, again, a localised string, this time with a value substituted into a placeholder. The core renderer `$OUTPUT` provides many convenience methods like `box` to describe the required output in quite high-level terms. Different themes can control what HTML is actually output to make the box.
 
 The content that originally came from the user (`$name`) is output though the `format_string` function. This is the other part of providing XSS protection. It also enables the user of text filters (another plugin type). An example filter would be the LaTeX filter, which replaces input like `$$x + 1$$` with an image of the equation. I will mention, but not explain, that there are actually three different functions (`s`, `format_string`, and `format_text`) depending on the particular type of content being output.
 
 ### Line 13: Finishing Output
 
-    echo $OUTPUT->footer();                                       // 13
-
+```sh
+echo $OUTPUT->footer();                                       // 13
+```
 Finally, the footer of the page is output. This example does not show it, but Moodle tracks all the JavaScript that is required by the page, and outputs all the necessary script tags in the footer. This is standard good practice. It allows users to see the page without waiting for all the JavaScript to load. A developer would include JavaScript using API calls like `$PAGE-``>``requires-``>``js(’/local/greet/cooleffect.js’)`.
 
 ### Should This Script Mix Logic and Output?
@@ -352,22 +369,24 @@ Obviously, putting the output code directly in `index.php`, even if at a high le
 
 A small refactoring can move all the output code out of our `index.php` and into a renderer. The end of `index.php` (lines 11 to 13) would change to:
 
-    $output = $PAGE->get_renderer('local_greet');
-    echo $output->greeting_page($name);
-
+```sh
+$output = $PAGE->get_renderer('local_greet');
+echo $output->greeting_page($name);
+```
 and there would be a new file `local/greet/renderer.php`:
 
-    <?php
-    class local_greet_renderer extends plugin_renderer_base {
-        public function greeting_page($name) {
-            $output = '';
-            $output .= $this->header();
-            $output .= $this->box(get_string('greet', 'local_greet', $name));
-            $output .= $this->footer();
-            return $output;
-        }
+```sh
+<?php
+class local_greet_renderer extends plugin_renderer_base {
+    public function greeting_page($name) {
+        $output = '';
+        $output .= $this->header();
+        $output .= $this->box(get_string('greet', 'local_greet', $name));
+        $output .= $this->footer();
+        return $output;
     }
-
+}
+```
 If the theme wished to completely change this output, it would define a subclass of this renderer that overrides the `greeting_page` method. `$PAGE-``>``get_renderer()` determines the appropriate renderer class to instantiate depending on the current theme. Thus, the output (view) code is fully separated from the controller code in `index.php`, and the plugin has been refactored from typical legacy Moodle code to a clean MVC architecture.
 
 ## Database Abstraction
@@ -380,25 +399,28 @@ Moodle used to use the ADOdb library as the basis of its database abstraction la
 
 The heart of the library is the `moodle_database` class. This defines the interface provided by the `$DB` global variable, which gives access to the database connection. A typical usage might be:
 
-    $course = $DB->get_record('course', array('id' => $courseid));
-
+```sh
+$course = $DB->get_record('course', array('id' => $courseid));
+```
 That translates into the SQL:
 
-    SELECT * FROM mdl_course WHERE id = $courseid;
-
+```sql
+SELECT * FROM mdl_course WHERE id = $courseid;
+```
 and returns the data as a plain PHP object with public fields, so you could access `$course-``>``id`, `$course-``>``fullname`, etc.
 
 Simple methods like this deal with basic queries, and simple updates and inserts. Sometimes it is necessary to do more complex SQL, for example to run reports. In that case, there are methods to execute arbitrary SQL:
 
-    $courseswithactivitycounts = $DB->get_records_sql(
-       'SELECT c.id, ' . $DB->sql_concat('shortname', "' '", 'fullname') . ' AS coursename,
-            COUNT(1) AS activitycount
-       FROM {course} c
-       JOIN {course_modules} cm ON cm.course = c.id
-       WHERE c.category = :categoryid
-       GROUP BY c.id, c.shortname, c.fullname ORDER BY c.shortname, c.fullname',
-       array('categoryid' => $category));
-
+```sh
+$courseswithactivitycounts = $DB->get_records_sql(
+   'SELECT c.id, ' . $DB->sql_concat('shortname', "' '", 'fullname') . ' AS coursename,
+        COUNT(1) AS activitycount
+   FROM {course} c
+   JOIN {course_modules} cm ON cm.course = c.id
+   WHERE c.category = :categoryid
+   GROUP BY c.id, c.shortname, c.fullname ORDER BY c.shortname, c.fullname',
+   array('categoryid' => $category));
+```
 Some things to note there:
 
 - The table names are wrapped in `{}` so that the library can find them and prepend the table name prefix.

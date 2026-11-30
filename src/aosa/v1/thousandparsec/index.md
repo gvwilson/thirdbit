@@ -185,7 +185,8 @@ All of a design's properties are communicated via `Property` frames. Each rulese
 The rank of a property is used to distinguish a hierarchy of dependencies. In TPCL, a function may not depend on any property which has a rank less than or equal to this property. This means that if one had an Armor property of rank 1 and an Invisibility property of rank 0, then the Invisibility property could not directly depend on the Armor property. This ranking was implemented as a method of curtailing circular dependencies. The `Calculate` function is used to define how a property is displayed, differentiating the methods of measurement. `Missile and Torpedo Wars` uses XML to import game properties from a game data file. Figure 1 shows an example property from that game data.
 
 
-<pre><code>&lt;prop&gt;
+```xml
+<code>&lt;prop&gt;
 &lt;CategoryIDName&gt;Ships&lt;/CategoryIDName&gt;
 &lt;rank value=&quot;0&quot;/&gt;
 &lt;name&gt;Colonise&lt;/name&gt;
@@ -197,7 +198,8 @@ The rank of a property is used to distinguish a hierarchy of dependencies. In TP
 &lt;tpclRequirementsFunction&gt;
     (lambda (design) (cons #t &quot;&quot;))
 &lt;/tpclRequirementsFunction&gt;
-&lt;/prop&gt;</code></pre>
+&lt;/prop&gt;</code>
+```
 <figcaption>Figure 1: Example Property</figcaption>
 
 
@@ -251,16 +253,17 @@ TPCL is a subset of Scheme, with a few minor changes, though close enough to the
 
 Consider the following example of a `Requirements` function in TPCL, used by components and properties, which would be included with a ruleset on the server side and communicated to the client over the game protocol:
 
-    (lambda (design)
-      (if (> (designType.MaxSize design) (designType.Size design))
-          (if (= (designType.num-hulls design) 1)
-              (cons #t "")
-              (cons #f "Ship can only have one hull")
-          )
-          (cons #f "This many components can't fit into this Hull")
+```
+(lambda (design)
+  (if (> (designType.MaxSize design) (designType.Size design))
+      (if (= (designType.num-hulls design) 1)
+          (cons #t "")
+          (cons #f "Ship can only have one hull")
       )
-    )
-
+      (cons #f "This many components can't fit into this Hull")
+  )
+)
+```
 Readers familiar with Scheme will no doubt find this code easy to understand. The game (both client and server) uses it to check other component properties (`MaxSize`, `Size`, and `Num-Hulls`) to verify that this component can be added to a design. It first verifies that the `Size` of the component is within the maximum size of the design, then ensures that there are no other hulls in the design (the latter test tips us off that this is the `Requirements` function from a ship hull).
 
 ### BattleXML

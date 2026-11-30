@@ -4,7 +4,7 @@ date: 2018-03-16
 categories: [education]
 ---
 
-> To people who use 'em, a wheelchair is a chariot of independence.
+> To people who use \'em, a wheelchair is a chariot of independence.
 > Like a bicycle. Or a skateboard. No one is trapped, tied down, or imprisoned.
 > Quite the opposite. They are the way some folks go to school,
 > work & hang out with friends.

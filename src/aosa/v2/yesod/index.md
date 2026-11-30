@@ -42,8 +42,9 @@ WAI is not intended to be a high-level interface. It has two specific goals: gen
 
 One of the biggest advantages of Haskell---and one of the things we make the most use of in Yesod---is strong static typing. Before we begin to write the code for how to solve something, we need to think about what the data will look like. WAI is a perfect example of this paradigm. The core concept we want to express is that of an application. An application's most basic expression is a function that takes a request and returns a response. In Haskell lingo:
 
-    type Application = Request -> Response
-
+```
+type Application = Request -> Response
+```
 This just raises the question: what do `Request` and `Response` look like? A request has a number of pieces of information, but the most basic are the requested path, query string, request headers, and request body. And a response has just three components: a status code, response headers and response body.
 
 How do we represent something like a query string? Haskell keeps a strict separation between binary and textual data. The former is represented by `ByteString`, the latter by `Text`. Both are highly optimized datatypes that provide a high-level, safe API. In the case of a query string we store the raw bytes transferred over the wire as a `ByteString` and the parsed, decoded values as `Text`.
@@ -54,8 +55,9 @@ A `ByteString` represents a single memory buffer. If we were to naively use a pl
 
 We now need to slightly revise our definition of an `Application`. An `Application` will take a `Request` value, containing headers, query string, etc., and will consume a stream of `ByteString`s, producing a `Response`. So the revised definition of an `Application` is:
 
-    type Application = Request -> Iteratee ByteString IO Response
-
+```
+type Application = Request -> Iteratee ByteString IO Response
+```
 The `IO` simply explains what types of side effects an application can perform. In the case of `IO`, it can perform any kind of interaction with the outside world, an obvious necessity for the vast majority of web applications.
 
 ### Builder
@@ -96,8 +98,9 @@ Under the surface, GHC uses whatever system is provided by the host operating sy
 
 In between handlers and applications, we have `middleware`. Technically, middleware is an *application transformer*: it takes one `Application`, and returns a new one. This is defined as:
 
-    type Middleware = Application -> Application
-
+```
+type Middleware = Application -> Application
+```
 The best way to understand the purpose of middleware is to look at some common examples:
 
 - `gzip` automatically compresses the response from an application.
@@ -154,31 +157,35 @@ So in the case of untrusted input from a possibly nefarious user, `toHtml` would
 
 By default, Hamlet will use the `toHtml` function on any content you try to interpolate. Therefore, you only need to explicitly perform a conversion if you want to avoid escaping. This follows the dictum of erring on the side of caution.
 
-    name <- runInputPost $ ireq textField "name"
-    snippet <- readFile "mysnippet.html"
-    return [hamlet|
-        <p>Welcome #{name}, you are on my site!
-        <div .copyright>#{preEscapedText snippet}
-    |]
-
+```xml
+name <- runInputPost $ ireq textField "name"
+snippet <- readFile "mysnippet.html"
+return [hamlet|
+    <p>Welcome #{name}, you are on my site!
+    <div .copyright>#{preEscapedText snippet}
+|]
+```
 The first step in type-safe URLs is creating a datatype that represents all the routes in your site. Let us say you have a site for displaying Fibonacci numbers. The site will have a separate page for each number in the sequence, plus the homepage. This could be modeled with the Haskell datatype:
 
-    data FibRoute = Home | Fib Int
-
+```
+data FibRoute = Home | Fib Int
+```
 We could then create a page like so:
 
-    <p>You are currently viewing number #{show index} in the sequence. Its value is #{fib index}.
-    <p>
-        <a href=@{Fib (index + 1)}>Next number
-    <p>
-        <a href=@{Home}>Homepage
-
+```xml
+<p>You are currently viewing number #{show index} in the sequence. Its value is #{fib index}.
+<p>
+    <a href=@{Fib (index + 1)}>Next number
+<p>
+    <a href=@{Home}>Homepage
+```
 Then all we need is some function to convert a type-safe URL into a string representation. In our case, that could look something like this:
 
-    render :: FibRoute -> Text
-    render Home = "/home"
-    render (Fib i) = "/fib/" ++ show i
-
+```
+render :: FibRoute -> Text
+render Home = "/home"
+render (Fib i) = "/fib/" ++ show i
+```
 Fortunately, all of the boilerplate of defining and rendering type-safe URL datatypes is handled for the developer automatically by Yesod. We will cover that in more depth later.
 
 ### The Other Languages
@@ -268,12 +275,13 @@ Assume we want to now store a list of skills with each user. If we were writing 
 
 The idea is to store a reference to the *one* entity (person) with each *many* entity (skill). Then if we want to find all the skills a person has, we simply find all skills that reference that person. For this reference, every entity has an ID. And as you might expect by now, these IDs are completely type-safe. The datatype for a Person ID is `PersonId`. So to add our new skill, we would just add the following to our entity definition:
 
-    Skill
-        person PersonId
-        name Text
-        description Text
-        UniqueSkill person name
-
+```
+Skill
+    person PersonId
+    name Text
+    description Text
+    UniqueSkill person name
+```
 This ID datatype concept comes up throughout Persistent and Yesod. You can dispatch based on an ID. In such a case, Yesod will automatically marshal the textual representation of the ID to the internal one, catching any parse errors along the way. These IDs are used for lookup and deletion with the `get` and `delete` functions, and are returned by the insertion and query functions `insert` and `selectList`.
 
 ## Yesod {#yesod}
@@ -290,10 +298,11 @@ On the other hand, many users *will* want to integrate all of these features. An
 
 Given that routing is really the main function of Yesod, let's start there. The routing syntax is very simple: a *resource pattern*, a name, and request methods. For example, a simple blog site might look like:
 
-    / HomepageR GET
-    /add-entry AddEntryR GET POST
-    /entry/#EntryId EntryR GET
-
+```
+/ HomepageR GET
+/add-entry AddEntryR GET POST
+/entry/#EntryId EntryR GET
+```
 The first line defines the homepage. This says "I respond to the root path of the domain, I'm called HomepageR, and I answer GET requests." (The trailing "R" on the resource names is simply a convention, it doesn't hold any special meaning besides giving a cue to the developer that something is a route.)
 
 The second line defines the add-entry page. This time, we answer both GET and POST requests. You might be wondering why Yesod, as opposed to most frameworks, requires you to explicitly state your request methods. The reason is that Yesod tries to adhere to RESTful principles as much as possible, and GET and POST requests really have very different meanings. Not only do you state these two methods separately, but later you will define their handler functions separately. (This is actually an optional feature in Yesod. If you want, you can leave off the list of methods and your handler function will deal with all methods.)
@@ -316,19 +325,22 @@ This approach to routing gives birth to one of Yesod's most powerful features: t
 
 So how does this magic work? Each site has a route datatype, and each resource pattern gets its own constructor. In our previous example, we would get something that looks like:
 
-    data MySiteRoute = HomepageR
-                     | AddEntryR
-                     | EntryR EntryId
-
+```
+data MySiteRoute = HomepageR
+                 | AddEntryR
+                 | EntryR EntryId
+```
 If you want to link to the homepage, you use `HomepageR`. To link to a specific entry, you would use the `EntryR` constructor with an `EntryId` parameter. For example, to create a new entry and redirect to it, you could write:
 
-    entryId <- insert (Entry "My Entry" "Some content")
-    redirect RedirectTemporary (EntryR entryId)
-
+```sql
+entryId <- insert (Entry "My Entry" "Some content")
+redirect RedirectTemporary (EntryR entryId)
+```
 Hamlet, Lucius and Julius all include built-in support for these type-safe URLs. Inside a Hamlet template you can easily create a link to the add-entry page:
 
-    <a href=@{AddEntryR}>Create a new entry.
-
+```xml
+<a href=@{AddEntryR}>Create a new entry.
+```
 The best part? Just like Persistent entities, the compiler will keep you honest. If you change any of your routes (e.g., you want to include the year and month in your entry routes), Yesod will force you to update every single reference throughout your codebase.
 
 ### Handlers
@@ -339,9 +351,10 @@ All of the parameters collected from the route are passed in as arguments to the
 
 The handler functions live in a `Handler` monad, which provides a great deal of functionality, such as redirecting, accessing sessions, and running database queries. For the last one, a typical way to start off the `getEntryR` function would be:
 
-    getEntryR entryId = do
-        entry <- runDB $ get404 entryId
-
+```
+getEntryR entryId = do
+    entry <- runDB $ get404 entryId
+```
 This will run a database action that will get the entry associated with the given ID from the database. If there is no such entry, it will return a 404 response.
 
 Each handler function will return some value, which must be an instance of `HasReps`. This is another RESTful feature at play: instead of just returning some HTML or some JSON, you can return a value that will return either one, depending on the HTTP Accept request header. In other words, in Yesod, a resource is a specific piece of data, and it can be returned in one of many *representations*.
@@ -354,16 +367,17 @@ Without a higher-level interface to tie these components together, this could be
 
 In Yesod, we have a very simple solution: widgets. A widget is a piece of code that ties together HTML, CSS and Javascript, allowing you to add content to both the head and body, and can run any arbitrary code that belongs in a handler. For example, to implement our navbar:
 
-    -- Get last five blog posts. The "lift" says to run this code like we're in the handler.
-    entries <- lift $ runDB $ selectList [] [LimitTo 5, Desc EntryPosted]
-    toWidget [hamlet|
-    <ul .navbar>
-        $forall entry <- entries
-            <li>#{entryTitle entry}
-    |]
-    toWidget [lucius| .navbar { color: red } |]
-    toWidget [julius|alert("Some special Javascript to play with my navbar");|]
-
+```sh
+-- Get last five blog posts. The "lift" says to run this code like we're in the handler.
+entries <- lift $ runDB $ selectList [] [LimitTo 5, Desc EntryPosted]
+toWidget [hamlet|
+<ul .navbar>
+    $forall entry <- entries
+        <li>#{entryTitle entry}
+|]
+toWidget [lucius| .navbar { color: red } |]
+toWidget [julius|alert("Some special Javascript to play with my navbar");|]
+```
 But there is even more power at work here. When you produce a page in Yesod, the standard approach is to combine a number of widgets together into a single widget containing all your page content, and then apply `defaultLayout`. This function is defined per site, and applies the standard site layout.
 
 There are two out-of-the-box approaches to handling where the CSS and Javascript go:
@@ -386,8 +400,9 @@ In other words, widgets allow you to create modular, composable code that will r
 
 Many websites share common areas of functionality. Perhaps the two most common examples of this are serving static files and authentication. In Yesod, you can easily drop in this code using a *subsite*. All you need to do is add an extra line to your routes. For example, to add the static subsite, you would write:
 
-    /static StaticR Static getStatic
-
+```
+/static StaticR Static getStatic
+```
 The first argument tells where in the site the subsite starts. The static subsite is usually used at `/static`, but you could use whatever you want. `StaticR` is the name of the route; this is also entirely up to you, but convention is to use `StaticR`. `Static` is the name of the static subsite; this is one you do not have control over. `getStatic` is a function that returns the settings for the static site, such as where the static files are located.
 
 Like all of your handlers, the subsite handlers also have access to the `defaultLayout` function. This means that a well-designed subsite will automatically use your site skin without any extra intervention on your part.

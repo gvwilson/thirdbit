@@ -80,67 +80,71 @@ As an extensible game engine, Wesnoth uses a simple data language to store and l
 
 WML shares the same basic attributes as XML: elements and attributes, though it doesn't support text within elements. WML attributes are represented simply as a dictionary mapping strings to strings, with the program logic responsible for interpretation of attributes. A simple example of WML is a trimmed definition for the Elvish Fighter unit within the game:
 
-    [unit_type]
-        id=Elvish Fighter
-        name= _ "Elvish Fighter"
-        race=elf
-        image="units/elves-wood/fighter.png"
-        profile="portraits/elves/fighter.png"
-        hitpoints=33
-        movement_type=woodland
-        movement=5
-        experience=40
-        level=1
-        alignment=neutral
-        advances_to=Elvish Captain,Elvish Hero
-        cost=14
-        usage=fighter
-        {LESS_NIMBLE_ELF}
-        [attack]
-            name=sword
-            description=_"sword"
-            icon=attacks/sword-elven.png
-            type=blade
-            range=melee
-            damage=5
-            number=4
-        [/attack]
-    [/unit_type]
-
+```
+[unit_type]
+    id=Elvish Fighter
+    name= _ "Elvish Fighter"
+    race=elf
+    image="units/elves-wood/fighter.png"
+    profile="portraits/elves/fighter.png"
+    hitpoints=33
+    movement_type=woodland
+    movement=5
+    experience=40
+    level=1
+    alignment=neutral
+    advances_to=Elvish Captain,Elvish Hero
+    cost=14
+    usage=fighter
+    {LESS_NIMBLE_ELF}
+    [attack]
+        name=sword
+        description=_"sword"
+        icon=attacks/sword-elven.png
+        type=blade
+        range=melee
+        damage=5
+        number=4
+    [/attack]
+[/unit_type]
+```
 Since internationalization is important in Wesnoth, WML does have direct support for it: attribute values which have an underscore prefix are translatable. Any translatable string is converted using GNU `gettext` to the translated version of the string when the WML is parsed.
 
 Rather than have many different WML documents, Wesnoth opts for the approach of all main game data being presented to the game engine in just a single document. This allows for a single global variable to hold the document, and when the game is loaded all unit definitions, for instance, are loaded by looking for elements with the name `unit_type` within a `units` element.
 
 Though all data is stored in a single conceptual WML document, it would be unwieldy to have it all in a single file. Wesnoth therefore supports a preprocessor that is run over all WML before parsing. This preprocessor allows one file to include the contents of another file, or an entire directory. For instance:
 
-    {gui/default/window/}
-
+```
+{gui/default/window/}
+```
 will include all the `.cfg` files within `gui/default/window/`.
 
 Since WML can become very verbose, the preprocessor also allows macros to be defined to condense things. For instance, the `{LESS_NIMBLE_ELF}` invocation in the definition of the Elvish Fighter is a call to a macro that makes certain elf units less nimble under certain conditions, such as when they are stationed in a forest:
 
-    #define LESS_NIMBLE_ELF
-        [defense]
-            forest=40
-        [/defense]
-    #enddef
-
+```
+#define LESS_NIMBLE_ELF
+    [defense]
+        forest=40
+    [/defense]
+#enddef
+```
 This design has the advantage of making the engine agnostic to how the WML document is broken up into files. It is the responsibility of WML authors to decide how to structure and divide all game data into different files and directories.
 
 When the game engine loads the WML document, it also defines some preprocessor symbols according to various game settings. For instance, a Wesnoth campaign can define different difficulty settings, with each difficulty setting resulting in a different preprocessor symbol being defined. As an example, a common way to vary difficulty is by varying the amount of resources given to an opponent (represented by gold). To facilitate this, there is a WML macro defined like this:
 
-    #define GOLD EASY_AMOUNT NORMAL_AMOUNT HARD_AMOUNT
-      #ifdef EASY
-        gold={EASY_AMOUNT}
-      #endif
-      #ifdef NORMAL
-        gold={NORMAL_AMOUNT}
-      #endif
-      #ifdef HARD
-        gold={HARD_AMOUNT}
-      #endif
-    #enddef
-
+```
+#define GOLD EASY_AMOUNT NORMAL_AMOUNT HARD_AMOUNT
+  #ifdef EASY
+    gold={EASY_AMOUNT}
+  #endif
+  #ifdef NORMAL
+    gold={NORMAL_AMOUNT}
+  #endif
+  #ifdef HARD
+    gold={HARD_AMOUNT}
+  #endif
+#enddef
+```
 This macro can be invoked using, for instance, `{GOLD 50 100 200}` within the definition of an opponent to define how much gold the opponent has based on the difficulty level.
 
 Since the WML is processed conditionally, if any of the symbols provided to the WML document change during execution of the Wesnoth engine, the entire WML document must be re-loaded and processed. For instance, when the user starts the game, the WML document is loaded and available campaigns among other things are loaded. But then, if the user chooses to start a campaign and chooses a certain difficulty level---easy for instance---then the entire document will have to be re-loaded with EASY defined.
@@ -173,11 +177,12 @@ Additionally, the Wesnoth AI, which is developed in C++, recognizes the abilitie
 
 The Wesnoth multiplayer implementation uses a simple-as-possible approach to implementing multiplayer in Wesnoth. It attempts to mitigate the possibility of malicious attacks on the server, but doesn't make a serious attempt to prevent cheating. Any movement that is made in a Wesnoth game---moving of a unit, attacking an enemy, recruiting a unit, and so forth---can be saved as a WML node. For instance, a command to move a unit might be saved into WML like this:
 
-    [move]
-        x="11,11,10,9,8,7"
-        y="6,7,7,8,8,9"
-    [/move]
-
+```
+[move]
+    x="11,11,10,9,8,7"
+    y="6,7,7,8,8,9"
+[/move]
+```
 This shows the path that a unit follows as a result of a player's commands. The game then has a facility to execute any such WML command given to it. This is very useful because it means that a complete replay can be saved, by storing the initial state of the game and then all subsequent commands. Being able to replay games is useful both for players to observe each other playing, as well as to help in certain kinds of bug reports.
 
 We decided that the community would try to focus on friendly, casual games for the network multiplayer implementation of Wesnoth. Rather than fight a technical battle against anti-social crackers trying to compromise cheat prevention systems, the project would simply not try hard to prevent cheating. An analysis of other multiplayer games indicated that competitive ranking systems were a key source of anti-social behavior. Deliberately preventing such functions on the server greatly reduced the motivation for individuals to cheat. Moreover the moderators try to encourage a positive gaming community where individuals develop personal rapport with other players and play with them. This placed a greater emphasis on relationships rather than competition. The outcome of these efforts has been deemed successful, as thus far efforts to maliciously hack the game have been largely isolated.

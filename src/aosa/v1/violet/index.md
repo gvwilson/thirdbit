@@ -42,25 +42,26 @@ Violet is based on a general graph editing framework that can render and edit no
 
 In order to illustrate the framework, let us consider an editor for very simple graphs, with black and white circular nodes and straight edges (Figure 2). The `SimpleGraph` class specifies prototype objects for the node and edge types, illustrating the prototype pattern:
 
-    public class SimpleGraph extends AbstractGraph
+```
+public class SimpleGraph extends AbstractGraph
+{
+  public Node[] getNodePrototypes()
+  {
+    return new Node[] 
     {
-      public Node[] getNodePrototypes()
-      {
-        return new Node[] 
-        {
-          new CircleNode(Color.BLACK),
-          new CircleNode(Color.WHITE)
-        };
-      }
-      public Edge[] getEdgePrototypes()
-      {
-        return new Edge[] 
-        {
-          new LineEdge()
-        };
-      }
-    }
-
+      new CircleNode(Color.BLACK),
+      new CircleNode(Color.WHITE)
+    };
+  }
+  public Edge[] getEdgePrototypes()
+  {
+    return new Edge[] 
+    {
+      new LineEdge()
+    };
+  }
+}
+```
 Prototype objects are used to draw the node and edge buttons at the top of Figure 2. They are cloned whenever the user adds a new node or edge instance to the graph. `Node` and `Edge` are interfaces with the following key methods:
 
 - Both interfaces have a `getShape` method that returns a Java2D `Shape` object of the node or edge shape.
@@ -79,61 +80,62 @@ Convenience classes `AbstractNode` and `AbstractEdge` implement a number of thes
 
 In the case of our simple graph editor, we would need to supply subclasses `CircleNode` and `LineEdge` that provide a `draw` method, a `contains` method, and the `getConnectionPoint` method that describes the shape of the node boundary. The code is given below, and Figure 4 shows a class diagram of these classes (drawn, of course, with Violet).
 
-    public class CircleNode extends AbstractNode
-    {
-      public CircleNode(Color aColor)
-      {
-        size = DEFAULT_SIZE;
-        x = 0;
-        y = 0;
-        color = aColor;
-      }
+```
+public class CircleNode extends AbstractNode
+{
+  public CircleNode(Color aColor)
+  {
+    size = DEFAULT_SIZE;
+    x = 0;
+    y = 0;
+    color = aColor;
+  }
 
-      public void draw(Graphics2D g2)
-      {
-        Ellipse2D circle = new Ellipse2D.Double(x, y, size, size);
-        Color oldColor = g2.getColor();
-        g2.setColor(color);
-        g2.fill(circle);
-        g2.setColor(oldColor);
-        g2.draw(circle);
-      }
+  public void draw(Graphics2D g2)
+  {
+    Ellipse2D circle = new Ellipse2D.Double(x, y, size, size);
+    Color oldColor = g2.getColor();
+    g2.setColor(color);
+    g2.fill(circle);
+    g2.setColor(oldColor);
+    g2.draw(circle);
+  }
 
-      public boolean contains(Point2D p)
-      {
-        Ellipse2D circle = new Ellipse2D.Double(x, y, size, size);
-        return circle.contains(p);
-      }
+  public boolean contains(Point2D p)
+  {
+    Ellipse2D circle = new Ellipse2D.Double(x, y, size, size);
+    return circle.contains(p);
+  }
 
-      public Point2D getConnectionPoint(Point2D other)
-      {
-        double centerX = x + size / 2;
-        double centerY = y + size / 2;
-        double dx = other.getX() - centerX;
-        double dy = other.getY() - centerY;
-        double distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance == 0) return other;
-        else return new Point2D.Double(
-          centerX + dx * (size / 2) / distance,
-          centerY + dy * (size / 2) / distance);
-      }
+  public Point2D getConnectionPoint(Point2D other)
+  {
+    double centerX = x + size / 2;
+    double centerY = y + size / 2;
+    double dx = other.getX() - centerX;
+    double dy = other.getY() - centerY;
+    double distance = Math.sqrt(dx * dx + dy * dy);
+    if (distance == 0) return other;
+    else return new Point2D.Double(
+      centerX + dx * (size / 2) / distance,
+      centerY + dy * (size / 2) / distance);
+  }
 
-      private double x, y, size, color;
-      private static final int DEFAULT_SIZE = 20;
-    }
+  private double x, y, size, color;
+  private static final int DEFAULT_SIZE = 20;
+}
 
-    public class LineEdge extends AbstractEdge
-    {
-      public void draw(Graphics2D g2)
-      { g2.draw(getConnectionPoints()); }
+public class LineEdge extends AbstractEdge
+{
+  public void draw(Graphics2D g2)
+  { g2.draw(getConnectionPoints()); }
 
-      public boolean contains(Point2D aPoint)
-      {
-        final double MAX_DIST = 2;
-        return getConnectionPoints().ptSegDist(aPoint) < MAX_DIST;
-      }
-    }
-
+  public boolean contains(Point2D aPoint)
+  {
+    final double MAX_DIST = 2;
+    return getConnectionPoints().ptSegDist(aPoint) < MAX_DIST;
+  }
+}
+```
 ![Figure 4: Class Diagram for a Simple Graph](SimpleGraph-in-Violet.png)
 
 In summary, Violet provides a simple framework for producing graph editors. To obtain an editor instance, define node and edge classes and provide methods in a graph class that yield prototype node and edge objects.
@@ -148,9 +150,10 @@ Java does not have native properties. Instead, JavaBeans properties can be disco
 
 The Violet framework makes full use of the JavaBeans specification. For example, the `CircleNode` class can expose a color property simply by providing two methods:
 
-    public void setColor(Color newValue)
-    public Color getColor()
-
+```
+public void setColor(Color newValue)
+public Color getColor()
+```
 No further work is necessary. The graph editor can now edit node colors of circle nodes (Figure 5).
 
 ![Figure 5: Editing Circle Colors with the default JavaBeans Color Editor](Ch8-11.png)
@@ -161,85 +164,90 @@ Just like any editor program, Violet must save the user's creations in a file an
 
 I considered simply using Java serialization, but it is difficult to read old versions of a serialized object whose implementation has changed over time. This problem was also anticipated by the JavaBeans architects, who developed a standard XML format for long-term persistence[^4]. A Java object---in the case of Violet, the UML diagram---is serialized as a sequence of statements for constructing and modifying it. Here is an example:
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <java version="1.0" class="java.beans.XMLDecoder">
-     <object class="com.horstmann.violet.ClassDiagramGraph"> 
-      <void method="addNode"> 
-       <object id="ClassNode0" class="com.horstmann.violet.ClassNode"> 
-        <void property="name">...</void> 
-       </object> 
-       <object class="java.awt.geom.Point2D$Double"> 
-        <double>200.0</double> 
-        <double>60.0</double> 
-       </object> 
-      </void> 
-      <void method="addNode"> 
-       <object id="ClassNode1" class="com.horstmann.violet.ClassNode"> 
-        <void property="name">...</void> 
-       </object> 
-       <object class="java.awt.geom.Point2D$Double"> 
-        <double>200.0</double> 
-        <double>210.0</double> 
-       </object> 
-      </void> 
-      <void method="connect"> 
-       <object class="com.horstmann.violet.ClassRelationshipEdge"> 
-        <void property="endArrowHead"> 
-         <object class="com.horstmann.violet.ArrowHead" field="TRIANGLE"/> 
-        </void> 
-       </object> 
-       <object idref="ClassNode0"/> 
-       <object idref="ClassNode1"/> 
-      </void> 
-     </object> 
-    </java>
-
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<java version="1.0" class="java.beans.XMLDecoder">
+ <object class="com.horstmann.violet.ClassDiagramGraph"> 
+  <void method="addNode"> 
+   <object id="ClassNode0" class="com.horstmann.violet.ClassNode"> 
+    <void property="name">...</void> 
+   </object> 
+   <object class="java.awt.geom.Point2D$Double"> 
+    <double>200.0</double> 
+    <double>60.0</double> 
+   </object> 
+  </void> 
+  <void method="addNode"> 
+   <object id="ClassNode1" class="com.horstmann.violet.ClassNode"> 
+    <void property="name">...</void> 
+   </object> 
+   <object class="java.awt.geom.Point2D$Double"> 
+    <double>200.0</double> 
+    <double>210.0</double> 
+   </object> 
+  </void> 
+  <void method="connect"> 
+   <object class="com.horstmann.violet.ClassRelationshipEdge"> 
+    <void property="endArrowHead"> 
+     <object class="com.horstmann.violet.ArrowHead" field="TRIANGLE"/> 
+    </void> 
+   </object> 
+   <object idref="ClassNode0"/> 
+   <object idref="ClassNode1"/> 
+  </void> 
+ </object> 
+</java>
+```
 When the `XMLDecoder` class reads this file, it executes these statements (package names are omitted for simplicity).
 
-    ClassDiagramGraph obj1 = new ClassDiagramGraph();
-    ClassNode ClassNode0 = new ClassNode();
-    ClassNode0.setName(...);
-    obj1.addNode(ClassNode0, new Point2D.Double(200, 60));
-    ClassNode ClassNode1 = new ClassNode();
-    ClassNode1.setName(...);
-    obj1.addNode(ClassNode1, new Point2D.Double(200, 60));
-    ClassRelationShipEdge obj2 = new ClassRelationShipEdge();
-    obj2.setEndArrowHead(ArrowHead.TRIANGLE);
-    obj1.connect(obj2, ClassNode0, ClassNode1);
-
+```
+ClassDiagramGraph obj1 = new ClassDiagramGraph();
+ClassNode ClassNode0 = new ClassNode();
+ClassNode0.setName(...);
+obj1.addNode(ClassNode0, new Point2D.Double(200, 60));
+ClassNode ClassNode1 = new ClassNode();
+ClassNode1.setName(...);
+obj1.addNode(ClassNode1, new Point2D.Double(200, 60));
+ClassRelationShipEdge obj2 = new ClassRelationShipEdge();
+obj2.setEndArrowHead(ArrowHead.TRIANGLE);
+obj1.connect(obj2, ClassNode0, ClassNode1);
+```
 As long as the semantics of the constructors, properties, and methods has not changed, a newer version of the program can read a file that has been produced by an older version.
 
 Producing such files is quite straightforward. The encoder automatically enumerates the properties of each object and writes setter statements for those property values that differ from the default. Most basic datatypes are handled by the Java platform; however, I had to supply special handlers for `Point2D`, `Line2D`, and `Rectangle2D`. Most importantly, the encoder must know that a graph can be serialized as a sequence of `addNode` and `connect` method calls:
 
-    encoder.setPersistenceDelegate(Graph.class, new DefaultPersistenceDelegate()
-    {
-      protected void initialize(Class<?> type, Object oldInstance, 
-        Object newInstance, Encoder out)
+```
+encoder.setPersistenceDelegate(Graph.class, new DefaultPersistenceDelegate()
+{
+  protected void initialize(Class<?> type, Object oldInstance, 
+    Object newInstance, Encoder out)
+  {
+    super.initialize(type, oldInstance, newInstance, out);
+    AbstractGraph g = (AbstractGraph) oldInstance;
+    for (Node n : g.getNodes())
+      out.writeStatement(new Statement(oldInstance, "addNode", new Object[]
       {
-        super.initialize(type, oldInstance, newInstance, out);
-        AbstractGraph g = (AbstractGraph) oldInstance;
-        for (Node n : g.getNodes())
-          out.writeStatement(new Statement(oldInstance, "addNode", new Object[]
-          {
-            n, 
-            n.getLocation()
-          }));
-        for (Edge e : g.getEdges())
-          out.writeStatement(new Statement(oldInstance, "connect", new Object[]
-          {
-            e, e.getStart(), e.getEnd()
-          }));
-       } 
-     });
-
+        n, 
+        n.getLocation()
+      }));
+    for (Edge e : g.getEdges())
+      out.writeStatement(new Statement(oldInstance, "connect", new Object[]
+      {
+        e, e.getStart(), e.getEnd()
+      }));
+   } 
+ });
+```
 Once the encoder has been configured, saving a graph is as simple as:
 
-    encoder.writeObject(graph);
-
+```
+encoder.writeObject(graph);
+```
 Since the decoder simply executes statements, it requires no configuration. Graphs are simply read with:
 
-    Graph graph = (Graph) decoder.readObject();
-
+```
+Graph graph = (Graph) decoder.readObject();
+```
 This approach has worked exceedingly well over numerous versions of Violet, with one exception. A recent refactoring changed some package names and thereby broke backwards compatibility. One option would have been to keep the classes in the original packages, even though they no longer matched the new package structure. Instead, the maintainer provided an XML transformer for rewriting the package names when reading a legacy file.
 
 ## Java WebStart
@@ -256,13 +264,14 @@ Similarly, saving user preferences must be implemented in two ways: using the Ja
 
 Violet provides simple abstraction layers over these services to simplify the lot of the application programmer. For example, here is how to open a file:
 
-    FileService service = FileService.getInstance(initialDirectory);
-      // detects whether we run under WebStart
-    FileService.Open open = fileService.open(defaultDirectory, defaultName, 
-      extensionFilter);
-    InputStream in = open.getInputStream();
-    String title = open.getName();
-
+```
+FileService service = FileService.getInstance(initialDirectory);
+  // detects whether we run under WebStart
+FileService.Open open = fileService.open(defaultDirectory, defaultName, 
+  extensionFilter);
+InputStream in = open.getInputStream();
+String title = open.getName();
+```
 The `FileService.Open` interface is implemented by two classes: a wrapper over `JFileChooser` or the JNLP `FileOpenService`.
 
 No such convenience is a part of the JNLP API itself, but that API has received little love over its lifetime and has been widely ignored. Most projects simply use a self-signed certificate for their WebStart application, which gives users no security. This is a shame---open source developers should embrace the JNLP sandbox as a risk-free way to try out a project.
@@ -273,46 +282,48 @@ Violet makes intensive use of the Java2D library, one of the lesser known gems i
 
 To appreciate the flexibility of the Java2D API, consider the following code for drawing a shadow in the `AbstractNode.draw` method:
 
-    Shape shape = getShape();
-    if (shape == null) return;
-    g2.translate(SHADOW_GAP, SHADOW_GAP);
-    g2.setColor(SHADOW_COLOR);
-    g2.fill(shape);
-    g2.translate(-SHADOW_GAP, -SHADOW_GAP);
-    g2.setColor(BACKGROUND_COLOR);
-    g2.fill(shape);
-
+```
+Shape shape = getShape();
+if (shape == null) return;
+g2.translate(SHADOW_GAP, SHADOW_GAP);
+g2.setColor(SHADOW_COLOR);
+g2.fill(shape);
+g2.translate(-SHADOW_GAP, -SHADOW_GAP);
+g2.setColor(BACKGROUND_COLOR);
+g2.fill(shape);
+```
 A few lines of code produce a shadow for any shape, even shapes that a developer may add at a later point.
 
 Of course, Violet saves bitmap images in any format that the `javax.imageio` package supports; that is, GIF, PNG, JPEG, and so on. When my publisher asked me for vector images, I noted another advantage of the Java 2D library. When you print to a PostScript printer, the Java2D operations are translated into PostScript vector drawing operations. If you print to a file, the result can be consumed by a program such as `ps2eps` and then imported into Adobe Illustrator or Inkscape. Here is the code, where `comp` is the Swing component whose `paintComponent` method paints the graph:
 
-    DocFlavor flavor = DocFlavor.SERVICE_FORMATTED.PRINTABLE;
-    String mimeType = "application/postscript";
-    StreamPrintServiceFactory[] factories;
-    StreamPrintServiceFactory.lookupStreamPrintServiceFactories(flavor, mimeType);
-    FileOutputStream out = new FileOutputStream(fileName);
-    PrintService service = factories[0].getPrintService(out);            
-    SimpleDoc doc = new SimpleDoc(new Printable() {
-      public int print(Graphics g, PageFormat pf, int page) {
-          if (page >= 1) return Printable.NO_SUCH_PAGE;
-          else {
-            double sf1 = pf.getImageableWidth() / (comp.getWidth() + 1);
-            double sf2 = pf.getImageableHeight() / (comp.getHeight() + 1);
-            double s = Math.min(sf1, sf2);
-            Graphics2D g2 = (Graphics2D) g;
-            g2.translate((pf.getWidth() - pf.getImageableWidth()) / 2, 
-                (pf.getHeight() - pf.getImageableHeight()) / 2);
-            g2.scale(s, s);
-                            
-            comp.paint(g);
-            return Printable.PAGE_EXISTS;
-          }
+```
+DocFlavor flavor = DocFlavor.SERVICE_FORMATTED.PRINTABLE;
+String mimeType = "application/postscript";
+StreamPrintServiceFactory[] factories;
+StreamPrintServiceFactory.lookupStreamPrintServiceFactories(flavor, mimeType);
+FileOutputStream out = new FileOutputStream(fileName);
+PrintService service = factories[0].getPrintService(out);            
+SimpleDoc doc = new SimpleDoc(new Printable() {
+  public int print(Graphics g, PageFormat pf, int page) {
+      if (page >= 1) return Printable.NO_SUCH_PAGE;
+      else {
+        double sf1 = pf.getImageableWidth() / (comp.getWidth() + 1);
+        double sf2 = pf.getImageableHeight() / (comp.getHeight() + 1);
+        double s = Math.min(sf1, sf2);
+        Graphics2D g2 = (Graphics2D) g;
+        g2.translate((pf.getWidth() - pf.getImageableWidth()) / 2, 
+            (pf.getHeight() - pf.getImageableHeight()) / 2);
+        g2.scale(s, s);
+                        
+        comp.paint(g);
+        return Printable.PAGE_EXISTS;
       }
-    }, flavor, null);
-    DocPrintJob job = service.createPrintJob();
-    PrintRequestAttributeSet attributes = new HashPrintRequestAttributeSet();
-    job.print(doc, attributes);
-
+  }
+}, flavor, null);
+DocPrintJob job = service.createPrintJob();
+PrintRequestAttributeSet attributes = new HashPrintRequestAttributeSet();
+job.print(doc, attributes);
+```
 At the beginning, I was concerned that there might be a performance penalty when using general shapes, but that has proven not to be the case. Clipping works well enough that only those shape operations that are required for updating the current viewport are actually executed.
 
 ## No Swing Application Framework
@@ -321,11 +332,12 @@ Most GUI frameworks have some notion of an application that manages a set of doc
 
 In Violet, you specify menu items in property files, like this:
 
-    file.save.text=Save
-    file.save.mnemonic=S
-    file.save.accelerator=ctrl S
-    file.save.icon=/icons/16x16/save.png
-
+```
+file.save.text=Save
+file.save.mnemonic=S
+file.save.accelerator=ctrl S
+file.save.icon=/icons/16x16/save.png
+```
 A utility method creates the menu item from the prefix (here `file.save`). The suffixes `.text`, `.mnemonic`, and so on, are what nowadays would be called "convention over configuration". Using resource files for describing these settings is obviously far superior to setting up menus with API calls because it allows for easy localization. I reused that mechanism in another open source project, the GridWorld environment for high school computer science education[^7].
 
 An application such as Violet allows users to open multiple "documents", each containing a graph. When Violet was first written, the multiple document interface (MDI) was still commonly used. With MDI, the main frame has a menu bar, and each view of a document is displayed in an internal frame with a title but no menu bar. Each internal frame is contained in the main frame and can be resized or minimized by the user. There are operations for cascading and tiling windows.
@@ -356,24 +368,26 @@ Each of these operations has an obvious undo. For example the undo of adding a n
 
 Note that these atomic operations are *not* the same as the actions in the user interface or the methods of the `Graph` interface that the user interface actions invoke. For example, consider the sequence diagram in Figure 6, and suppose the user drags the mouse from the activation bar to the lifeline on the right. When the mouse button is released, the method:
 
-    public boolean addEdgeAtPoints(Edge e, Point2D p1, Point2D p2)
-
+```
+public boolean addEdgeAtPoints(Edge e, Point2D p1, Point2D p2)
+```
 is invoked. That method adds an edge, but it may also carry out other operations, as specified by the participating `Edge` and `Node` subclasses. In this case, an activation bar will be added to the lifeline on the right. Undoing the operation needs to remove that activation bar as well. Thus, the *model* (in our case, the graph) needs to record the structural changes that need to be undone. It is not enough to collect controller operations.
 
 As envisioned by the Swing undo package, the graph, node, and edge classes should send `UndoableEditEvent` notifications to an `UndoManager` whenever a structural edit occurs. Violet has a more general design where the graph itself manages listeners for the following interface:
 
-    public interface GraphModificationListener
-    {
-      void nodeAdded(Graph g, Node n);
-      void nodeRemoved(Graph g, Node n);
-      void nodeMoved(Graph g, Node n, double dx, double dy);
-      void childAttached(Graph g, int index, Node p, Node c);
-      void childDetached(Graph g, int index, Node p, Node c);
-      void edgeAdded(Graph g, Edge e);
-      void edgeRemoved(Graph g, Edge e);
-      void propertyChangedOnNodeOrEdge(Graph g, PropertyChangeEvent event);
-    }
-
+```
+public interface GraphModificationListener
+{
+  void nodeAdded(Graph g, Node n);
+  void nodeRemoved(Graph g, Node n);
+  void nodeMoved(Graph g, Node n, double dx, double dy);
+  void childAttached(Graph g, int index, Node p, Node c);
+  void childDetached(Graph g, int index, Node p, Node c);
+  void edgeAdded(Graph g, Edge e);
+  void edgeRemoved(Graph g, Edge e);
+  void propertyChangedOnNodeOrEdge(Graph g, PropertyChangeEvent event);
+}
+```
 The framework installs a listener into each graph that is a bridge to the undo manager. For supporting undo, adding generic listener support to the model is overdesigned---the graph operations could directly interact with the undo manager. However, I also wanted to support an experimental collaborative editing feature.
 
 If you want to support undo/redo in your application, think carefully about the atomic operations in your model (and not your user interface). In the model, fire events when a structural change happens, and allow the Swing undo manager to collect and group these events.
@@ -390,10 +404,11 @@ Contributors simply produce a JAR file with their graph, node, and edge implemen
 
 Each JAR file must have a subdirectory `META-INF/services` containing a file whose name is the fully qualified classname of the interface (such as `com.horstmann.violet.Graph`), and that contains the names of all implementing classes, one per line. The `ServiceLoader` constructs a class loader for the plugin directory, and loads all plugins:
 
-    ServiceLoader<Graph> graphLoader = ServiceLoader.load(Graph.class, classLoader);
-    for (Graph g : graphLoader) // ServiceLoader<Graph> implements Iterable<Graph>
-      registerGraph(g); 
-
+```xml
+ServiceLoader<Graph> graphLoader = ServiceLoader.load(Graph.class, classLoader);
+for (Graph g : graphLoader) // ServiceLoader<Graph> implements Iterable<Graph>
+  registerGraph(g); 
+```
 This is a simple but useful facility of standard Java that you might find valuable for your own projects.
 
 ## Conclusion

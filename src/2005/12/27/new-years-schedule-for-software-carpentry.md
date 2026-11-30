@@ -128,7 +128,7 @@ My plan is:
 <td valign="top">Based on <a href="http://projects.edgewall.com/trac">Trac</a>.</td>
 </tr>
 </table>
-Client-side and CGI web programming, security, and databases have disappeared completely; the three lectures on process have been folded into one; and there's no end-of-course summary.  I'm comfortable with those changes; what I don't like is the amount of time spent teaching Python-the-language.  I'd rather spend those hours showing them how to use Python to automate development activities, but you can't cut trees 'til you have an ax.
+Client-side and CGI web programming, security, and databases have disappeared completely; the three lectures on process have been folded into one; and there's no end-of-course summary.  I'm comfortable with those changes; what I don't like is the amount of time spent teaching Python-the-language.  I'd rather spend those hours showing them how to use Python to automate development activities, but you can't cut trees \'til you have an ax.
 
 Second, there's no place in this new scheme for a lecture based on Paul Dubois's CiSE article on maintaining correctness.  There really ought to be: it shows the jigsaw puzzle of which many good practices are pieces.
 

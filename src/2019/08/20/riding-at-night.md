@@ -12,4 +12,4 @@ but the cars are still and the road is yours.
 My dad used to go for long walks on evenings like this.
 I don't know if I'll ever take that up,
 but when three o'clock arrives and it's time for me to head home,
-I think I'll go the long way 'round.
+I think I'll go the long way \'round.

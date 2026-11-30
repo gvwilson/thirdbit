@@ -2,13 +2,17 @@ project:
   type: website
   output-dir: ../_site
   render:
-    - "**/*.qmd"
     - "**/*.md"
 
-from: markdown-smart
+website:
+  title: "The Third Bit"
+  description: "Greg Wilson's blog and writing."
+  site-url: https://third-bit.com
+  repo-url: https://github.com/gvwilson/thirdbit
 
 format:
   html:
+    from: markdown-smart
     minimal: true
     template: mccole/theme.html
     css:
@@ -17,9 +21,3 @@ format:
       - mccole/tango.css
     highlight-style: tango
     html-math-method: mathjax
-
-website:
-  title: "The Third Bit"
-  description: "Greg Wilson's blog and writing."
-  site-url: https://third-bit.com
-  repo-url: https://github.com/gvwilson/thirdbit

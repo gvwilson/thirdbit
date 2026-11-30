@@ -54,22 +54,25 @@ A human needs to debug the files when the build rules are wrong, so `.ninja` bui
 
 The first abstraction is the "rule", which represents a single tool's command-line invocation. A rule is then shared between different build steps. Here is an example of the Ninja syntax for declaring a rule named "compile" that runs the gcc compiler along with two `build` statements that make use of it for specific files.
 
-    rule compile
-      command = gcc -Wall -c $in -o $out
-    build out/foo.o: compile src/foo.c
-    build out/bar.o: compile src/bar.c
-
+```
+rule compile
+  command = gcc -Wall -c $in -o $out
+build out/foo.o: compile src/foo.c
+build out/bar.o: compile src/bar.c
+```
 The second abstraction is the variable. In the example above, these are the dollar-sign-prefixed identifiers (`$in` and `$out`). Variables can represent both the inputs and outputs of a command and can be used to make short names for long strings. Here is an extended compile definition that makes use of a variable for compiler flags:
 
-    cflags = -Wall
-    rule compile
-      command = gcc $cflags -c $in -o $out
-
+```
+cflags = -Wall
+rule compile
+  command = gcc $cflags -c $in -o $out
+```
 Variable values used in a rule can be shadowed in the scope of a single `build` block by indenting their new definition. Continuing the above example, the value of `cflags` can be adjusted for a single file:
 
-    build out/file_with_extra_flags.o: compile src/baz.c
-      cflags = -Wall -Wextra
-
+```
+build out/file_with_extra_flags.o: compile src/baz.c
+  cflags = -Wall -Wextra
+```
 Rules behave almost like functions and variables behave like arguments. These two simple features are dangerously close to a programming language---the opposite of the "do no work" goal. But they have the important benefit of reducing repeated strings which is not only useful for humans but also for computers, reducing the quantity of text to be parsed.
 
 The build file, once parsed, describes a graph of dependencies: the final output binary depends on linking a number of objects, each of which is the result of compiling sources. Specifically it is a bipartite graph, where "nodes" (input files) point to "edges" (build commands) which point to nodes (output files)[^6]. The build process then traverses this graph.
@@ -90,28 +93,31 @@ Initially Ninja used a hand-written lexer and a recursive descent parser. The sy
 
 The original function to analyze a single character soon appeared in profiles:
 
-    static bool IsIdentifierCharacter(char c) {
-      return
-        ('a' <= c && c <= 'z') ||
-        ('A' <= c && c <= 'Z') ||
-        // and so on...
-    }
-
+```
+static bool IsIdentifierCharacter(char c) {
+  return
+    ('a' <= c && c <= 'z') ||
+    ('A' <= c && c <= 'Z') ||
+    // and so on...
+}
+```
 A simple fix---at the time saving 200 ms---was to replace the function with a 256-entry lookup table that could be indexed by the input character. Such a thing is trivial to generate using Python code like:
 
-    cs = set()
-    for c in string.ascii_letters + string.digits + r'+,-./\_$':
-        cs.add(ord(c))
-    for i in range(256):
-        print '%d,' % (i in cs),
-
+```
+cs = set()
+for c in string.ascii_letters + string.digits + r'+,-./\_$':
+    cs.add(ord(c))
+for i in range(256):
+    print '%d,' % (i in cs),
+```
 This trick kept Ninja fast for quite a while. Eventually we moved to something more principled: `re2c`, the lexer generator used by PHP. It can generate more complex lookup tables and trees of unintelligible code. For example:
 
-    if (yych <= 'b') {
-        if (yych == '`') goto yy24;
-        if (yych <= 'a') goto yy21;
-        // and so on...
-
+```
+if (yych <= 'b') {
+    if (yych == '`') goto yy24;
+    if (yych <= 'a') goto yy21;
+    // and so on...
+```
 It remains an open question as to whether treating the input as text in the first place is a good idea. Perhaps we will eventually require Ninja's input to be generated in some machine-friendly format that would let us avoid parsing for the most part.
 
 ### Canonicalization

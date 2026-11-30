@@ -22,39 +22,41 @@ Rewriting Processing source code into JavaScript source code means that you can 
 
 Here is the code for a Processing sketch:
 
-        void setup() {
-          size(200,200);
-          noCursor();
-          noStroke();
-          smooth(); }
+```
+    void setup() {
+      size(200,200);
+      noCursor();
+      noStroke();
+      smooth(); }
 
-        void draw() {
-          fill(255,10);
-          rect(-1,-1,width+1,height+1);
-          float f = frameCount*PI/frameRate;
-          float d = 10+abs(60*sin(f));
-          fill(0,100,0,50);
-          ellipse(mouseX, mouseY, d,d); }
-
+    void draw() {
+      fill(255,10);
+      rect(-1,-1,width+1,height+1);
+      float f = frameCount*PI/frameRate;
+      float d = 10+abs(60*sin(f));
+      fill(0,100,0,50);
+      ellipse(mouseX, mouseY, d,d); }
+```
 And here is its Processing.js conversion:
 
-        function($p) {
-            function setup() {
-                $p.size(200, 200);
-                $p.noCursor();
-                $p.noStroke();
-                $p.smooth(); }
-            $p.setup = setup;
+```sh
+    function($p) {
+        function setup() {
+            $p.size(200, 200);
+            $p.noCursor();
+            $p.noStroke();
+            $p.smooth(); }
+        $p.setup = setup;
 
-            function draw() {
-                $p.fill(255, 10);
-                $p.rect(-1, -1, $p.width + 1, $p.height + 1);
-                var f = $p.frameCount * $p.PI / $p.__frameRate;
-                var d = 10 + $p.abs(60 * $p.sin(f));
-                $p.fill(0, 100, 0, 50);
-                $p.ellipse($p.mouseX, $p.mouseY, d, d); }
-            $p.draw = draw; }
-
+        function draw() {
+            $p.fill(255, 10);
+            $p.rect(-1, -1, $p.width + 1, $p.height + 1);
+            var f = $p.frameCount * $p.PI / $p.__frameRate;
+            var d = 10 + $p.abs(60 * $p.sin(f));
+            $p.fill(0, 100, 0, 50);
+            $p.ellipse($p.mouseX, $p.mouseY, d, d); }
+        $p.draw = draw; }
+```
 This sounds like a great thing, but there are a few problems when converting Java syntax to JavaScript syntax:
 
 1.  Java programs are isolated entities. JavaScript programs share the world with a web page.
@@ -85,18 +87,19 @@ To make matters easier when you already know which images you are loading, we ad
 
 Here is an example of preload directives:
 
-        /* @pjs preload="./worldmap.jpg"; */
+```
+    /* @pjs preload="./worldmap.jpg"; */
 
-        PImage img;
+    PImage img;
 
-        void setup() {
-          size(640,480);
-          noLoop();
-          img = loadImage("worldmap.jpg"); }
+    void setup() {
+      size(640,480);
+      noLoop();
+      img = loadImage("worldmap.jpg"); }
 
-        void draw() {
-          image(img,0,0); }
-
+    void draw() {
+      image(img,0,0); }
+```
 For other things, we've had to build more complicated "wait for me" systems. Fonts, unlike images, do not have built-in browser loading (or at least not a system as functional as image loading). While it is possible to load a font using a CSS `@font-face` rule and rely on the browser to make it all happen, there are no JavaScript events that can be used to determine that a font finished loading. We are slowly seeing events getting added to browsers to generate JavaScript events for font download completion, but these events come "too early", as the browser may need anywhere from a few to a few hundred more milliseconds to actually parse the font for use on the page after download. Thus, acting on these events will still lead to either no font being applied, or the wrong font being applied if there is a known fallback font. Rather than relying on these events, we embed a tiny TrueType font that only contains the letter "A" with impossibly small metrics, and instruct the browser to load this font via an `@font-face` rule with a data URI that contains the font's bytecode as a BASE64 string. This font is so small that we can rely on it being immediately available. For any other font load instruction we compare text metrics between the desired font and this tiny font. A hidden `<``div``>` is set up with text styled using the desired font, with our tiny font as fallback. As long as the text in that `<``div``>` is impossibly small, we know the desired font is not available yet, and we simply poll at set intervals until the text has sensible metrics.
 
 #### Java is strongly typed; JavaScript is not. {#java-is-strongly-typed-javascript-is-not. .unnumbered}
@@ -133,31 +136,32 @@ In fact, during a meeting between the Processing.js and Processing people at Boc
 
 The following example shows how JavaScript and Processing work together.
 
-        // JavaScript (would throw an error in native Processing)
-        var cs = { x: 50,
-                   y: 0,
-                   label: "my label",
-                   rotate: function(theta) {
-                             var nx = this.x*cos(theta) - this.y*sin(theta);
-                             var ny = this.x*sin(theta) + this.y*cos(theta);
-                             this.x = nx; this.y = ny; }};
+```javascript
+    // JavaScript (would throw an error in native Processing)
+    var cs = { x: 50,
+               y: 0,
+               label: "my label",
+               rotate: function(theta) {
+                         var nx = this.x*cos(theta) - this.y*sin(theta);
+                         var ny = this.x*sin(theta) + this.y*cos(theta);
+                         this.x = nx; this.y = ny; }};
 
-        // Processing
-        float angle = 0;
+    // Processing
+    float angle = 0;
 
-        void setup() {
-          size(200,200);
-          strokeWeight(15); }
+    void setup() {
+      size(200,200);
+      strokeWeight(15); }
 
-        void draw() {
-          translate(width/2,height/2);
-          angle += PI/frameRate;
-          while(angle>2*PI) { angle-=2*PI; }
-          jQuery('#log').text(angle); // JavaScript (error in native Processing)
-          cs.rotate(angle);           // legal JavaScript as well as Processing
-          stroke(random(255));
-          point(cs.x, cs.y); }
-
+    void draw() {
+      translate(width/2,height/2);
+      angle += PI/frameRate;
+      while(angle>2*PI) { angle-=2*PI; }
+      jQuery('#log').text(angle); // JavaScript (error in native Processing)
+      cs.rotate(angle);           // legal JavaScript as well as Processing
+      stroke(random(255));
+      point(cs.x, cs.y); }
+```
 A lot of things in Java are promises: strong typing is a content promise to the compiler, visibility is a promise on who will call methods and reference variables, interfaces are promises that instances contain the methods the interface describes, etc. Break those promises and the compiler complains. But, if you don't---and this is a one of the most important thoughts for Processing.js---then you don't need the additional code for those promises in order for a program to work. If you stick a number in a variable, and your code treats that variable as if it has a number in it, then at the end of the day `var varname` is just as good as `int varname`. Do you need typing? In Java, you do; in JavaScript, you don't, so why force it in? The same goes for other code promises. If the Processing compiler doesn't complain about your code, then we can strip all the explicit syntax for your promises and it'll still work the same.
 
 This has made Processing.js a ridiculously useful library for data visualisation, media presentation and even entertainment. Sketches in native Processing work, but sketches that mix Java and JavaScript also work just fine, as do sketches that use pure JavaScript by treating Processing.js as a glorified canvas drawing framework. In an effort to reach parity with native Processing, without forcing Java-only syntax, the project has been taken in by an audience as wide as the web itself. We've seen activity all over the web using Processing.js. Everyone from IBM to Google has built visualisations, presentations and even games with Processing.js---Processing.js is making a difference.
@@ -260,23 +264,24 @@ Before any code is accepted and merged into our stable development branch, the m
 
 The following is an example of a unit test verifying inline object creation.
 
-        interface I {
-          int getX();
-          void test(); }
+```
+    interface I {
+      int getX();
+      void test(); }
 
-        I i = new I() {
-          int x = 5;
-          public int getX() {
-            return x; }
-          public void test() {
-            x++; }};
+    I i = new I() {
+      int x = 5;
+      public int getX() {
+        return x; }
+      public void test() {
+        x++; }};
 
-        i.test();
+    i.test();
 
-        _checkEqual(i.getX(), 6);
-        _checkEqual(i instanceof I, true);
-        _checkEqual(i instanceof Object, true);
-
+    _checkEqual(i.getX(), 6);
+    _checkEqual(i instanceof I, true);
+    _checkEqual(i instanceof Object, true);
+```
 In addition to regular code unit tests, we also have visual reference (or "ref") tests. As Processing.js is a port of a visual programming language, some tests cannot be performed using just unit tests. Testing to see whether an ellipse gets drawn on the correct pixels, or whether a single-pixel-wide vertical line is drawn crisp or smoothed cannot be determined without a visual reference. Because all mainstream browsers implement the `<``canvas``>` element and Canvas2D API with subtle differences, these things can only be tested by running code in a browser and verifying that the resulting sketch looks the same as what native Processing generates. To make life easier for developers, we use an automated test suite for this, where new test cases are run through Processing, generating "what it should look like" data to be used for pixel comparison. This data is then stored as a comment inside the sketch that generated it, forming a test, and these tests are then run by Processing.js on a visual reference test page which executes each test and performs pixel comparisons between "what it should look like" and "what it looks like". If the pixels are off, the test fails, and the developer is presented with three images: what it should look like, how Processing.js rendered it, and the difference between the two, marking problem areas as red pixels, and correct areas as white. Much like unit tests, these tests must pass before any code contribution can be accepted.
 
 ### Make It Fast
@@ -289,20 +294,23 @@ Another way in which we try to make Processing.js fast is by looking at what run
 
 There are two ways to make code small. First, write compact code. If you're manipulating a variable multiple times, compact it to a single manipulation (if possible). If you access an object variable multiple times, cache it. If you call a function multiple times, cache the result. Return once you have all the information you need, and generally apply all the tricks a code optimiser would apply yourself. JavaScript is a particularly nice language for this, since it comes with an incredible amount of flexibility. For example, rather than using:
 
-    if ((result = functionresult)!==null) {
-      var = result;
-    } else {
-      var = default;
-    }
-
+```
+if ((result = functionresult)!==null) {
+  var = result;
+} else {
+  var = default;
+}
+```
 in JavaScript this becomes:
 
-    var = functionresult || default
-
+```
+var = functionresult || default
+```
 There is also another form of small code, and that's in terms of runtime code. Because JavaScript lets you change function bindings on the fly, running code becomes much smaller if you can say "bind the function for line2D to the function call for `line`" once you know that a program runs in 2D rather than 3D mode, so that you don't have to perform:
 
-    if(mode==2D) { line2D() } else { line3D() }
-
+```
+if(mode==2D) { line2D() } else { line3D() }
+```
 for every function call that might be either in 2D or 3D mode.
 
 Finally, there is the process of minification. There are a number of good systems that let you compress your JavaScript code by renaming variables, stripping whitespace, and applying certain code optimisations that are hard to do by hand while still keeping the code readable. Examples of these are the YUI minifier and Google's closure compiler. We use these technologies in Processing.js to offer end users bandwidth convenience---minification after stripping comments can shrink the library by as much as 50%, and taking advantage of modern browser/server interaction for gzipped content, we can offer the entire Processing.js library in gzipped form in 65 KB.

@@ -56,8 +56,9 @@ This lets people avoid repeatedly repeating information repeatedly.
 Our lesson pages and workshop website pages have to refer to the CSS and Javascript we use to style them.
 The simplest way to do this is to use *absolute references from the root* like this:
 
-    <link rel="stylesheet" type="text/css" href="/css/pretty.css" />
-
+```xml
+<link rel="stylesheet" type="text/css" href="/css/pretty.css" />
+```
 The only part of this that matters for present purposes is the `href` URL.
 It looks like an absolute path (i.e., it starts with a slash),
 so web browsers will automatically put the name of the website's domain in front of it.
@@ -116,8 +117,9 @@ In our running example,
 the value of `site.github.url` is `http://gloom.github.io/despair`.
 Our layout can then use:
 
-    <link rel="stylesheet" type="text/css" href="{{site.github.url}}/css/pretty.css" />
-
+```xml
+<link rel="stylesheet" type="text/css" href="{{site.github.url}}/css/pretty.css" />
+```
 to refer to things.
 The double curly braces tell Jekyll to insert the variable's value,
 so the link here becomes what we want.
@@ -165,8 +167,9 @@ But hang on:
 there's nothing wrong per se with loading files from another domain.
 Why don't we do something like this for our CSS:
 
-    <link rel="stylesheet" type="text/css" href="https://content.org/css/pretty.css" />
-
+```xml
+<link rel="stylesheet" type="text/css" href="https://content.org/css/pretty.css" />
+```
 The difference here is that the URL always refers to a *fixed site*
 (in this case, `content.org`)
 and *always uses HTTPS*.
@@ -197,12 +200,14 @@ Suppose each of our websites defines a variable called `site.baseurl` in its con
 to be the name of the project with a leading `/`.
 All of our web pages can then refer to things using:
 
-    <link rel="stylesheet" type="text/css" href="{{site.github.url}}/css/pretty.css" />
-
+```xml
+<link rel="stylesheet" type="text/css" href="{{site.github.url}}/css/pretty.css" />
+```
 which Jekyll expands to something like:
 
-    <link rel="stylesheet" type="text/css" href="/despair/css/pretty.css" />
-
+```xml
+<link rel="stylesheet" type="text/css" href="/despair/css/pretty.css" />
+```
 If we access the page using HTTPS (secure),
 everything is fine,
 because this now looks like an absolute path below the name of the domain.
@@ -286,13 +291,15 @@ What if we use *relative URLs* everywhere?
 If a page is in the root directory of our website,
 it can refer to the CSS files using:
 
-    <link rel="stylesheet" type="text/css" href="./css/pretty.css" />
-
+```xml
+<link rel="stylesheet" type="text/css" href="./css/pretty.css" />
+```
 If a page is in a sub-directory,
 it can use:
 
-    <link rel="stylesheet" type="text/css" href="../css/pretty.css" />
-
+```xml
+<link rel="stylesheet" type="text/css" href="../css/pretty.css" />
+```
 i.e., use `..` instead of `.` as the first part of the path to the CSS file.
 That will always work;
 the trick is to get the path to the root directory of the website into each page.
@@ -306,8 +313,9 @@ if it's a level down, `page.root` is `..`,
 and so on.
 The layout pages can then link to the CSS using:
 
-    <link rel="stylesheet" type="text/css" href="{{page.root}}/css/pretty.css" />
-
+```xml
+<link rel="stylesheet" type="text/css" href="{{page.root}}/css/pretty.css" />
+```
 Requiring every single page to define a particular variable
 when almost all of those pages will give it the same value
 feels like sloppy programming practice.
@@ -315,10 +323,11 @@ Luckily for us,
 Jekyll provides a way to set a default.
 If we add this:
 
-    defaults:
-      - values:
-          root: ..
-
+```
+defaults:
+  - values:
+      root: ..
+```
 to `_config.yml`,
 then every page gets a variable called `root` with the value `..`.
 This *almost* does what we want:

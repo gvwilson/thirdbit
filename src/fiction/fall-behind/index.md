@@ -781,7 +781,7 @@ and Leigh Brackett and Jack Vance and---
 "You've got it wrong,"
 George said unsteadily when whatever they'd given her wore off.
 Her tongue felt like a slab of meat again.
-"He only ever played fantasy games 'cause I wanted to.
+"He only ever played fantasy games \'cause I wanted to.
 He was never really into it."
 
 "He certainly seems to be into it now,"

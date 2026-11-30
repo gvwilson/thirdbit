@@ -160,29 +160,30 @@ Having templated component symbols both guarantees that there will be no name co
 
 The base component struct contains some logistical information, such as the component's formal name, version, framework version adherence, etc. This data is used for debugging purposes, inventory listing, and run-time compliance and compatibility checking.
 
-    struct mca_base_component_2_0_0_t {
-        /* Component struct version number */
-        int mca_major_version, mca_minor_version, mca_release_version;
+```c
+struct mca_base_component_2_0_0_t {
+    /* Component struct version number */
+    int mca_major_version, mca_minor_version, mca_release_version;
 
-        /* The string name of the framework that this component belongs to,
-           and the framework's API version that this component adheres to */
-        char mca_type_name[MCA_BASE_MAX_TYPE_NAME_LEN + 1];
-        int mca_type_major_version, mca_type_minor_version,  
-            mca_type_release_version;
+    /* The string name of the framework that this component belongs to,
+       and the framework's API version that this component adheres to */
+    char mca_type_name[MCA_BASE_MAX_TYPE_NAME_LEN + 1];
+    int mca_type_major_version, mca_type_minor_version,  
+        mca_type_release_version;
 
-        /* This component's name and version number */
-        char mca_component_name[MCA_BASE_MAX_COMPONENT_NAME_LEN + 1];
-        int mca_component_major_version, mca_component_minor_version,
-            mca_component_release_version;
+    /* This component's name and version number */
+    char mca_component_name[MCA_BASE_MAX_COMPONENT_NAME_LEN + 1];
+    int mca_component_major_version, mca_component_minor_version,
+        mca_component_release_version;
 
-        /* Function pointers */  
-        mca_base_open_component_1_0_0_fn_t mca_open_component;
-        mca_base_close_component_1_0_0_fn_t mca_close_component;
-        mca_base_query_component_2_0_0_fn_t mca_query_component;
-        mca_base_register_component_params_2_0_0_fn_t 
-            mca_register_component_params;
-    };
-
+    /* Function pointers */  
+    mca_base_open_component_1_0_0_fn_t mca_open_component;
+    mca_base_close_component_1_0_0_fn_t mca_close_component;
+    mca_base_query_component_2_0_0_fn_t mca_query_component;
+    mca_base_register_component_params_2_0_0_fn_t 
+        mca_register_component_params;
+};
+```
 The base component struct is the core of the TCP BTL component; it contains the following function pointers:
 
 - *Open.* The *open* call is the initial query function invoked on a component. It allows a component to initialize itself, look around the system where it is running, and determine whether it wants to run. If a component can always be run, it can provide a `NULL` open function pointer.
@@ -205,17 +206,18 @@ The component structure can also be extended on a per-framework and/or per-compo
 
 The MPI `btl` framework, which provides point-to-point MPI messaging functionality, uses this technique.
 
-    struct mca_btl_base_component_2_0_0_t {
-        /* Base component struct */
-        mca_base_component_t btl_version;
-        /* Base component data block */
-        mca_base_component_data_t btl_data;
+```c
+struct mca_btl_base_component_2_0_0_t {
+    /* Base component struct */
+    mca_base_component_t btl_version;
+    /* Base component data block */
+    mca_base_component_data_t btl_data;
 
-        /* btl-framework specific query functions */
-        mca_btl_base_component_init_fn_t btl_init;
-        mca_btl_base_component_progress_fn_t btl_progress;
-    };
-
+    /* btl-framework specific query functions */
+    mca_btl_base_component_init_fn_t btl_init;
+    mca_btl_base_component_progress_fn_t btl_progress;
+};
+```
 As an example of the TCP BTL framework query functions, the TCP BTL component `btl_­init` function does several things:
 
 - Creates a listening socket for each "up" IPv4 and IPv6 interface
@@ -226,20 +228,21 @@ As an example of the TCP BTL framework query functions, the TCP BTL component `b
 
 Similarly, plugins can extend the framework-specific component struct with their own members. The `tcp` component in the `btl` framework does this; it caches many data members in its component struct.
 
-    struct mca_btl_tcp_component_t {
-        /* btl framework-specific component struct */ 
-        mca_btl_base_component_2_0_0_t super;
+```c
+struct mca_btl_tcp_component_t {
+    /* btl framework-specific component struct */ 
+    mca_btl_base_component_2_0_0_t super;
 
-        /* Some of the TCP BTL component's specific data members */
-        /* Number of TCP interfaces on this server */
-        uint32_t tcp_addr_count;
-        
-        /* IPv4 listening socket descriptor */
-        int tcp_listen_sd;
+    /* Some of the TCP BTL component's specific data members */
+    /* Number of TCP interfaces on this server */
+    uint32_t tcp_addr_count;
+    
+    /* IPv4 listening socket descriptor */
+    int tcp_listen_sd;
 
-        /* ...and many more not shown here */
-    };
-
+    /* ...and many more not shown here */
+};
+```
 This struct-nesting technique is effectively a simple emulation of C++ single inheritance: a pointer to an instance of a `struct mca_­btl_­tcp_­component_­t` can be cast to any of the three types such that it can be used by an abstraction layer than does not understand the "derived" types.
 
 That being said, casting is generally frowned upon in Open MPI because it can lead to incredibly subtle, difficult-to-find bugs. An exception was made for this C++-emulation technique because it has well-defined behaviors and helps enforce abstraction barriers.

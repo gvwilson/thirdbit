@@ -48,30 +48,33 @@ The DBAPI presents two challenges. The first is to provide an easy-to-use yet fu
 
 The interface described by the DBAPI is extremely simple. Its core components are the DBAPI module itself, the connection object, and the cursor object---a "cursor" in database parlance represents the context of a particular statement and its associated results. A simple interaction with these objects to connect and retrieve data from a database is as follows:
 
-    connection = dbapi.connect(user="user", pw="pw", host="host")
-    cursor = connection.cursor()
-    cursor.execute("select * from user_table where name=?", ("jack",))
-    print "Columns in result:", [desc[0] for desc in cursor.description]
-    for row in cursor.fetchall():
-        print "Row:", row
-    cursor.close()
-    connection.close()
-
+```sql
+connection = dbapi.connect(user="user", pw="pw", host="host")
+cursor = connection.cursor()
+cursor.execute("select * from user_table where name=?", ("jack",))
+print "Columns in result:", [desc[0] for desc in cursor.description]
+for row in cursor.fetchall():
+    print "Row:", row
+cursor.close()
+connection.close()
+```
 SQLAlchemy creates a facade around the classical DBAPI conversation. The point of entry to this facade is the `create_engine` call, from which connection and configuration information is assembled. An instance of `Engine` is produced as the result. This object then represents the gateway to the DBAPI, which itself is never exposed directly.
 
 For simple statement executions, `Engine` offers what's known as an *implicit execution* interface. The work of acquiring and closing both a DBAPI connection and cursor are handled behind the scenes:
 
-    engine = create_engine("postgresql://user:pw&#64;host/dbname")
-    result = engine.execute("select * from table")
-    print result.fetchall()
-
+```sql
+engine = create_engine("postgresql://user:pw&#64;host/dbname")
+result = engine.execute("select * from table")
+print result.fetchall()
+```
 When SQLAlchemy 0.2 was introduced the `Connection` object was added, providing the ability to explicitly maintain the scope of the DBAPI connection:
 
-    conn = engine.connect()
-    result = conn.execute("select * from table")
-    print result.fetchall()
-    conn.close()
-
+```sql
+conn = engine.connect()
+result = conn.execute("select * from table")
+print result.fetchall()
+conn.close()
+```
 The result returned by the `execute` method of `Engine` or `Connection` is called a `ResultProxy`, which offers an interface similar to the DBAPI cursor but with richer behavior. The `Engine`, `Connection`, and `ResultProxy` correspond to the DBAPI module, an instance of a specific DBAPI connection, and an instance of a specific DBAPI cursor, respectively.
 
 Behind the scenes, the `Engine` references an object called a `Dialect`. The `Dialect` is an abstract class for which many implementations exist, each one targeted at a specific DBAPI/database combination. A `Connection` created on behalf of the `Engine` will refer to this `Dialect` for all decisions, which may have varied behaviors depending on the target DBAPI and database in use.
@@ -130,14 +133,16 @@ A SQLAlchemy SQL expression construct is very much the kind of structure you'd c
 
 Through the use of constructor functions, methods, and overloaded Python operator functions, a structure for a statement like:
 
-    SELECT id FROM user WHERE name = ?
-
+```sql
+SELECT id FROM user WHERE name = ?
+```
 might be constructed in Python like:
 
-    from sqlalchemy.sql import table, column, select
-    user = table('user', column('id'), column('name'))
-    stmt = select([user.c.id]).where(user.c.name=='ed')
-
+```python
+from sqlalchemy.sql import table, column, select
+user = table('user', column('id'), column('name'))
+stmt = select([user.c.id]).where(user.c.name=='ed')
+```
 The structure of the above `select` construct is shown in Figure 8. Note the representation of the literal value `’ed’` is contained within the `_BindParam` construct, thus causing it to be rendered as a bound parameter marker in the SQL string using a question mark.
 
 ![Figure 8: Example expression tree](example-expression.pdf)
@@ -148,20 +153,22 @@ From the tree diagram, one can see that a simple descending traversal through th
 
 In SQLAlchemy, an expression like this:
 
-    column('a') == 2
-
+```
+column('a') == 2
+```
 produces neither `True` nor `False`, but instead a SQL expression construct. The key to this is to overload operators using the Python special operator functions: e.g., methods like `__eq__`, `__ne__`, `__le__`, `__lt__`, `__add__`, `__mul__`. Column-oriented expression nodes provide overloaded Python operator behavior through the usage of a mixin called `ColumnOperators`. Using operator overloading, an expression `column(’a’) == 2` is equivalent to:
 
-    from sqlalchemy.sql.expression import _BinaryExpression
-    from sqlalchemy.sql import column, bindparam
-    from sqlalchemy.operators import eq
+```python
+from sqlalchemy.sql.expression import _BinaryExpression
+from sqlalchemy.sql import column, bindparam
+from sqlalchemy.operators import eq
 
-    _BinaryExpression(
-        left=column('a'),
-        right=bindparam('a', value=2, unique=True),
-        operator=eq
-    )
-
+_BinaryExpression(
+    left=column('a'),
+    right=bindparam('a', value=2, unique=True),
+    operator=eq
+)
+```
 The `eq` construct is actually a function originating from the Python `operator` built-in. Representing operators as an object (i.e., `operator.eq`) rather than a string (i.e., `=`) allows the string representation to be defined at statement compilation time, when database dialect information is known.
 
 ### Compilation
@@ -186,51 +193,56 @@ SQLAlchemy refers to this as "mapping", following the well known Data Mapper pat
 
 We use the term *classical mapping* to refer to SQLAlchemy's system of applying an object-relational data mapping to an existing user class. This form considers the `Table` object and the user-defined class to be two individually defined entities which are joined together via a function called `mapper`. Once `mapper` has been applied to a user-defined class, the class takes on new attributes that correspond to columns in the table:
 
-    class User(object):
-        pass
+```python
+class User(object):
+    pass
 
-    mapper(User, user_table)
+mapper(User, user_table)
 
-    # now User has an ".id" attribute
-    User.id
-
+# now User has an ".id" attribute
+User.id
+```
 `mapper` can also affix other kinds of attributes to the class, including attributes which correspond to references to other kinds of objects, as well as arbitrary SQL expressions. The process of affixing arbitrary attributes to a class is known in the Python world as "monkeypatching"; however, since we are doing it in a data-driven and non-arbitrary way, the spirit of the operation is better expressed with the term *class instrumentation*.
 
 Modern usage of SQLAlchemy centers around the Declarative extension, which is a configurational system that resembles the common active-record-like class declaration system used by many other object-relational tools. In this system, the end user explicitly defines attributes inline with the class definition, each representing an attribute on the class that is to be mapped. The `Table` object, in most cases, is not mentioned explicitly, nor is the `mapper` function; only the class, the `Column` objects, and other ORM-related attributes are named:
 
-    class User(Base):
-        __tablename__ = 'user'
-        id = Column(Integer, primary_key=True)
-
+```python
+class User(Base):
+    __tablename__ = 'user'
+    id = Column(Integer, primary_key=True)
+```
 It may appear, above, that the class instrumentation is being achieved directly by our placement of `id = Column()`, but this is not the case. The Declarative extension uses a Python metaclass, which is a handy way to run a series of operations each time a new class is first declared, to generate a new `Table` object from what's been declared, and to pass it to the `mapper` function along with the class. The `mapper` function then does its job in exactly the same way, patching its own attributes onto the class, in this case towards the `id` attribute, and replacing what was there previously. By the time the metaclass initialization is complete (that is, when the flow of execution leaves the block delineated by `User`), the `Column` object marked by `id` has been moved into a new `Table`, and `User.id` has been replaced by a new attribute specific to the mapping.
 
 It was always intended that SQLAlchemy would have a shorthand, declarative form of configuration. However, the creation of Declarative was delayed in favor of continued work solidifying the mechanics of classical mapping. An interim extension called ActiveMapper, which later became the Elixir project, existed early on. It redefines mapping constructs in a higher-level declaration system. Declarative's goal was to reverse the direction of Elixir's heavily abstracted approach by establishing a system that preserved SQLAlchemy classical mapping concepts almost exactly, only reorganizing how they are used to be less verbose and more amenable to class-level extensions than a classical mapping would be.
 
 Whether classical or declarative mapping is used, a mapped class takes on new behaviors that allow it to express SQL constructs in terms of its attributes. SQLAlchemy originally followed SQLObject's behavior of using a special attribute as the source of SQL column expressions, referred to by SQLAlchemy as `.c`, as in this example:
 
-    result = session.query(User).filter(User.c.username == 'ed').all()
-
+```
+result = session.query(User).filter(User.c.username == 'ed').all()
+```
 In version 0.4, however, SQLAlchemy moved the functionality into the mapped attributes themselves:
 
-    result = session.query(User).filter(User.username == 'ed').all()
-
+```
+result = session.query(User).filter(User.username == 'ed').all()
+```
 This change in attribute access proved to be a great improvement, as it allowed the column-like objects present on the class to gain additional class-specific capabilities not present on those originating directly from the underlying `Table` object. It also allowed usage integration between different kinds of class attributes, such as attributes which refer to table columns directly, attributes that refer to SQL expressions derived from those columns, and attributes that refer to a related class. Finally, it provided a symmetry between a mapped class, and an instance of that mapped class, in that the same attribute could take on different behavior depending on the type of parent. Class-bound attributes return SQL expressions while instance-bound attributes return actual data.
 
 ### Anatomy of a Mapping
 
 The `id` attribute that's been attached to our `User` class is a type of object known in Python as a *descriptor*, an object that has `__get__`, `__set__`, and `__del__` methods, which the Python runtime defers to for all class and instance operations involving this attribute. SQLAlchemy's implementation is known as an `InstrumentedAttribute`, and we'll illustrate the world behind this facade with another example. Starting with a `Table` and a user defined class, we set up a mapping that has just one mapped column, as well as a `relationship`, which defines a reference to a related class:
 
-    user_table = Table("user", metadata,
-        Column('id', Integer, primary_key=True),
-    )
+```python
+user_table = Table("user", metadata,
+    Column('id', Integer, primary_key=True),
+)
 
-    class User(object):
-        pass
+class User(object):
+    pass
 
-    mapper(User, user_table, properties={
-        'related':relationship(Address)
-    })
-
+mapper(User, user_table, properties={
+    'related':relationship(Address)
+})
+```
 When the mapping is complete, the structure of objects related to the class is detailed in Figure 11.
 
 ![Figure 11: Anatomy of a mapping](mapper-components.pdf)
@@ -249,10 +261,11 @@ The `Mapper`/`RelationshipProperty` structure forms a graph, where `Mapper` obje
 
 SQLAlchemy initiates all object loading behavior via an object called `Query`. The basic state `Query` starts with includes the *entities*, which is the list of mapped classes and/or individual SQL expressions to be queried. It also has a reference to the `Session`, which represents connectivity to one or more databases, as well as a cache of data that's been accumulated with respect to transactions on those connections. Below is a rudimentary usage example:
 
-    from sqlalchemy.orm import Session
-    session = Session(engine)
-    query = session.query(User)
-
+```python
+from sqlalchemy.orm import Session
+session = Session(engine)
+query = session.query(User)
+```
 We create a `Query` that will yield instances of `User`, relative to a new `Session` we've created. `Query` provides a generative builder pattern in the same way as the `select` construct discussed previously, where additional criteria and modifiers are associated with a statement construct one method call at a time. When an iterative operation is called on the `Query`, it constructs a SQL expression construct representing a SELECT, emits it to the database, and then interprets the result set rows as ORM-oriented results corresponding to the initial set of entities being requested.
 
 `Query` makes a hard distinction between the *SQL rendering* and the *data loading* portions of the operation. The former refers to the construction of a SELECT statement, the latter to the interpretation of SQL result rows into ORM-mapped constructs. Data loading can, in fact, proceed without a SQL rendering step, as the `Query` may be asked to interpret results from a textual query hand-composed by the user.

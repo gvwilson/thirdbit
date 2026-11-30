@@ -24,12 +24,13 @@ Since RPython is a strict subset of Python, the PyPy Python interpreter can be r
 
 For the most part, the details of the PyPy Python interpreter are quite similiar to that of CPython; PyPy and CPython use nearly identical bytecode and data structures during interpretation. The primary difference between the two is PyPy has a clever abstraction called *object spaces* (or objspaces for short). An objspace encapsulates all the knowledge needed to represent and manipulate Python data types. For example, performing a binary operation on two Python objects or fetching an attribute of an object is handled completely by the objspace. This frees the interpreter from having to know anything about the implementation details of Python objects. The bytecode interpreter treats Python objects as black boxes and calls objspace methods whenever it needs to manipulate them. For example, here is a rough implementation of the `BINARY_ADD` opcode, which is called when two objects are combined with the + operator. Notice how the operands are not inspected by the interpreter; all handling is delegated immediately to the objspace.
 
-    def BINARY_ADD(space, frame):
-        object1 = frame.pop() # pop left operand off stack
-        object2 = frame.pop() # pop right operand off stack
-        result = space.add(object1, object2) # perform operation
-        frame.push(result) # record result on stack
-
+```python
+def BINARY_ADD(space, frame):
+    object1 = frame.pop() # pop left operand off stack
+    object2 = frame.pop() # pop right operand off stack
+    result = space.add(object1, object2) # perform operation
+    frame.push(result) # record result on stack
+```
 The objspace abstraction has numerous advantages. It allows new data type implementations to be swapped in and out without modifying the interpreter. Also, since the sole way to manipulate objects is through the objspace, the objspace can intercept, proxy, or record operations on objects. Using the powerful abstraction of objspaces, PyPy has experimented with *thunking*, where results can be lazily but completely transparently computed on demand, and *tainting*, where any operation on an object will raise an exception (useful for passing sensitive data through untrusted code). The most important application of objspaces, however, will be discussed in Section: The RPython Translator.
 
 The objspace used in a vanilla PyPy interpreter is called the *standard objspace* (std objspace for short). In addition to the abstraction provided by the objspace system, the standard objspace provides another level of indirection; a single data type may have multiple implementations. Operations on data types are then dispatched using multimethods. This allows picking the most efficient representation for a given piece of data. For example, the Python long type (ostensibly a bigint data type) can be represented as a standard machine-word-sized integer when it is small enough. The memory and computationally more expensive arbitrary-precision long implementation need only be used when necessary. There's even an implementation of Python integers available using tagged pointers. Container types can also be specialized to certain data types. For example, PyPy has a dictionary (Python's hash table data type) implementation specialized for string keys. The fact that the same data type can be represented by different implementations is completely transparent to application-level code; a dictionary specialized to strings is identical to a generic dictionary and will degenerate gracefully if non-string keys are put into it.
@@ -48,11 +49,12 @@ The translator builds flow graphs of the RPython program through a process calle
 
 An example of the flow-graph generating process is in order. Consider a simple factorial function:
 
-    def factorial(n):
-        if n == 1:
-            return 1
-        return n * factorial(n - 1)
-
+```python
+def factorial(n):
+    if n == 1:
+        return 1
+    return n * factorial(n - 1)
+```
 The flow-graph for the function looks like Figure 2.
 
 ![Figure 2: Flow-graph of factorial](flowgraph.png)
@@ -71,39 +73,42 @@ Python code typically has frequent dynamic memory allocations. RPython, being a 
 
 To see how malloc removals works, consider the following function that computes the Euclidean distance between two points on the plane in a roundabout fashion:
 
-    def distance(x1, y1, x2, y2):
-        p1 = (x1, y1)
-        p2 = (x2, y2)
-        return math.hypot(p1[0] - p2[0], p1[1] - p2[1])
-
+```python
+def distance(x1, y1, x2, y2):
+    p1 = (x1, y1)
+    p2 = (x2, y2)
+    return math.hypot(p1[0] - p2[0], p1[1] - p2[1])
+```
 When initially RTyped, the body of the function has the following operations:
 
-    v60 = malloc((GcStruct tuple2))
-    v61 = setfield(v60, ('item0'), x1_1)
-    v62 = setfield(v60, ('item1'), y1_1)
-    v63 = malloc((GcStruct tuple2))
-    v64 = setfield(v63, ('item0'), x2_1)
-    v65 = setfield(v63, ('item1'), y2_1)
-    v66 = getfield(v60, ('item0'))
-    v67 = getfield(v63, ('item0'))
-    v68 = int_sub(v66, v67)
-    v69 = getfield(v60, ('item1'))
-    v70 = getfield(v63, ('item1'))
-    v71 = int_sub(v69, v70)
-    v72 = cast_int_to_float(v68)
-    v73 = cast_int_to_float(v71)
-    v74 = direct_call(math_hypot, v72, v73)
-
+```
+v60 = malloc((GcStruct tuple2))
+v61 = setfield(v60, ('item0'), x1_1)
+v62 = setfield(v60, ('item1'), y1_1)
+v63 = malloc((GcStruct tuple2))
+v64 = setfield(v63, ('item0'), x2_1)
+v65 = setfield(v63, ('item1'), y2_1)
+v66 = getfield(v60, ('item0'))
+v67 = getfield(v63, ('item0'))
+v68 = int_sub(v66, v67)
+v69 = getfield(v60, ('item1'))
+v70 = getfield(v63, ('item1'))
+v71 = int_sub(v69, v70)
+v72 = cast_int_to_float(v68)
+v73 = cast_int_to_float(v71)
+v74 = direct_call(math_hypot, v72, v73)
+```
 This code is suboptimal in several ways. Two tuples that never escape the function are allocated. Additionally, there is unnecessary indirection accessing the tuple fields.
 
 Running malloc removal produces the following concise code:
 
-    v53 = int_sub(x1_0, x2_0)
-    v56 = int_sub(y1_0, y2_0)
-    v57 = cast_int_to_float(v53)
-    v58 = cast_int_to_float(v56)
-    v59 = direct_call(math_hypot, v57, v58)
-
+```
+v53 = int_sub(x1_0, x2_0)
+v56 = int_sub(y1_0, y2_0)
+v57 = cast_int_to_float(v53)
+v58 = cast_int_to_float(v56)
+v59 = direct_call(math_hypot, v57, v58)
+```
 The tuple allocations have been completely removed and the indirections flattened out. Later, we will see how a technique similar to malloc removal is used on application-level Python in the PyPy JIT (Section: The PyPy JIT).
 
 PyPy also does function inlining. As in lower-level languages, inlining improves performance in RPython. Somewhat surprisingly, it also reduces the size of the final binary. This is because it allows more constant folding and malloc removal to take place, which reduces overall code size.

@@ -86,17 +86,18 @@ The key enabling technology for our work is [jsdom](https://github.com/tmpvar/js
 
 Using jsdom, it's trivial to create any number of server-side SocialCalc spreadsheets, each taking about 30 KB of RAM, running in its own sandbox:
 
-    require! <[ vm jsdom ]>
-    create-spreadsheet = ->
-      document = jsdom.jsdom \<html><body/></html>
-      sandbox  = vm.createContext window: document.createWindow! <<< {
-        setTimeout, clearTimeout, alert: console.log
-      }
-      vm.runInContext """
-        #packed-SocialCalc-js-code
-        window.ss = new SocialCalc.SpreadsheetControl
-      """ sandbox
-
+```xml
+require! <[ vm jsdom ]>
+create-spreadsheet = ->
+  document = jsdom.jsdom \<html><body/></html>
+  sandbox  = vm.createContext window: document.createWindow! <<< {
+    setTimeout, clearTimeout, alert: console.log
+  }
+  vm.runInContext """
+    #packed-SocialCalc-js-code
+    window.ss = new SocialCalc.SpreadsheetControl
+  """ sandbox
+```
 Each collaboration session corresponds to a sandboxed SocialCalc controller, executing commands as they arrive. The server then transmits this up-to-date controller state to newly joined clients, removing the need for backlogs altogether.
 
 Satisfied with benchmarking results, we coded a [Redis](http://redis.io/)-based persistence layer and launched EtherCalc.org for public beta testing. For the next six months, it scaled remarkably well, performing millions of spreadsheet operations without a single incident.
@@ -119,14 +120,15 @@ In contrast, Node.js's profiling tools leave much to be desired. As of this writ
 
 A typical profiling session looks like this:
 
-    # "lsc" is the LiveScript compiler
-    # Load WebKit agent, then run app.js:
-    lsc -r webkit-devtools-agent -er ./app.js
-    # In another terminal tab, launch the profiler:
-    killall -USR2 node
-    # Open this URL in a WebKit browser to start profiling:
-    open http://tinyurl.com/node0-8-agent
-
+```
+# "lsc" is the LiveScript compiler
+# Load WebKit agent, then run app.js:
+lsc -r webkit-devtools-agent -er ./app.js
+# In another terminal tab, launch the profiler:
+killall -USR2 node
+# Open this URL in a WebKit browser to start profiling:
+open http://tinyurl.com/node0-8-agent
+```
 To recreate the heavy background load, we performed high-concurrency REST API calls with the Apache benchmarking tool [`ab`.](http://httpd.apache.org/docs/trunk/programs/ab.html) For simulating browser-side operations, such as moving cursors and updating formulas, we used [Zombie.js](http://zombie.labnotes.org/), a headless browser also built with jsdom and Node.js.
 
 Ironically, the bottleneck turned out to be in jsdom itself.
@@ -177,11 +179,12 @@ So we created [webworker-threads](https://github.com/audreyt/node-webworker-thre
 
 Using webworker-threads, it's very straightforward to create a new SocialCalc thread and communicate with it:
 
-    { Worker } = require \webworker-threads
-    w = new Worker \packed-SocialCalc.js
-    w.onmessage = (event) -> ...
-    w.postMessage command
-
+```
+{ Worker } = require \webworker-threads
+w = new Worker \packed-SocialCalc.js
+w.onmessage = (event) -> ...
+w.postMessage command
+```
 This solution offers the best of both worlds: It gives us the freedom to allocate more CPUs to EtherCalc whenever needed, and the overhead of background thread creation remains negligible on single-CPU environments.
 
 ## Lessons Learned

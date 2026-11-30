@@ -28,121 +28,125 @@ Early versions of the Eclipse SDK architecture had three major elements, which c
 
 The Eclipse platform is written using Java and a Java VM is required to run it. It is built from small units of functionality called plugins. Plugins are the basis of the Eclipse component model. A plugin is essentially a JAR file with a manifest which describes itself, its dependencies, and how it can be utilized, or extended. This manifest information was initially stored in a `plug-in.xml` file which resides in the root of the plugin directory. The Java development tools provided plugins for developing in Java. The Plug-in Development Environment (PDE) provides tooling for developing plugins to extend Eclipse. Eclipse plugins are written in Java but could also contain non-code contributions such as HTML files for online documentation. Each plugin has its own class loader. Plugins can express dependencies on other plugins by the use of `requires` statements in the `plugin.xml`. Looking at the `plugin.xml` for the `org.eclipse.ui` plugin you can see its name and version specified, as well as the dependencies it needs to import from other plugins.
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <plugin
-       id="org.eclipse.ui"
-       name="%Plugin.name"
-       version="2.1.1"
-       provider-name="%Plugin.providerName"
-       class="org.eclipse.ui.internal.UIPlugin">
+```python
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin
+   id="org.eclipse.ui"
+   name="%Plugin.name"
+   version="2.1.1"
+   provider-name="%Plugin.providerName"
+   class="org.eclipse.ui.internal.UIPlugin">
 
-       <runtime>
-          <library name="ui.jar">
-             <export name="*"/>
-             <packages prefixes="org.eclipse.ui"/>
-          </library>
-       </runtime>
-       <requires>
-          <import plugin="org.apache.xerces"/>
-          <import plugin="org.eclipse.core.resources"/>
-          <import plugin="org.eclipse.update.core"/>
-          :       :        :
-          <import plugin="org.eclipse.text" export="true"/>
-          <import plugin="org.eclipse.ui.workbench.texteditor" export="true"/>
-          <import plugin="org.eclipse.ui.editors" export="true"/>
-       </requires>
-    </plugin>
-
+   <runtime>
+      <library name="ui.jar">
+         <export name="*"/>
+         <packages prefixes="org.eclipse.ui"/>
+      </library>
+   </runtime>
+   <requires>
+      <import plugin="org.apache.xerces"/>
+      <import plugin="org.eclipse.core.resources"/>
+      <import plugin="org.eclipse.update.core"/>
+      :       :        :
+      <import plugin="org.eclipse.text" export="true"/>
+      <import plugin="org.eclipse.ui.workbench.texteditor" export="true"/>
+      <import plugin="org.eclipse.ui.editors" export="true"/>
+   </requires>
+</plugin>
+```
 In order to encourage people to build upon the Eclipse platform, there needs to be a mechanism to make a contribution to the platform, and for the platform to accept this contribution. This is achieved through the use of extensions and extension points, another element of the Eclipse component model. The export identifies the interfaces that you expect others to use when writing their extensions, which limits the classes that are available outside your plugin to the ones that are exported. It also provides additional limitations on the resources that are available outside the plugin, as opposed to making all public methods or classes available to consumers. Exported plugins are considered public API. All others are considered private implementation details. To write a plugin that would contribute a menu item to the Eclipse toolbar, you can use the `actionSets` extension point in the `org.eclipse.ui` plugin.
 
-    <extension-point id="actionSets" name="%ExtPoint.actionSets"
-                     schema="schema/actionSets.exsd"/>
-    <extension-point id="commands" name="%ExtPoint.commands"
-                     schema="schema/commands.exsd"/>
-    <extension-point id="contexts" name="%ExtPoint.contexts"
-                     schema="schema/contexts.exsd"/>
-    <extension-point id="decorators" name="%ExtPoint.decorators"
-                     schema="schema/decorators.exsd"/>
-    <extension-point id="dropActions" name="%ExtPoint.dropActions"
-                     schema="schema/dropActions.exsd"/> =
-
+```xml
+<extension-point id="actionSets" name="%ExtPoint.actionSets"
+                 schema="schema/actionSets.exsd"/>
+<extension-point id="commands" name="%ExtPoint.commands"
+                 schema="schema/commands.exsd"/>
+<extension-point id="contexts" name="%ExtPoint.contexts"
+                 schema="schema/contexts.exsd"/>
+<extension-point id="decorators" name="%ExtPoint.decorators"
+                 schema="schema/decorators.exsd"/>
+<extension-point id="dropActions" name="%ExtPoint.dropActions"
+                 schema="schema/dropActions.exsd"/> =
+```
 Your plugin's extension to contribute a menu item to the `org.eclipse.ui.actionSet` extension point would look like:
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <plugin
-       id="com.example.helloworld"
-       name="com.example.helloworld"
-       version="1.0.0">
-       <runtime>
-          <library name="helloworld.jar"/>
-       </runtime>
-       <requires>
-          <import plugin="org.eclipse.ui"/>
-       </requires>
-       <extension
-             point="org.eclipse.ui.actionSets">
-          <actionSet
-                label="Example Action Set"
-                visible="true"
-                id="org.eclipse.helloworld.actionSet">
-             <menu
-                   label="Example &Menu"
-                   id="exampleMenu">
-                <separator
-                      name="exampleGroup">
-                </separator>
-             </menu>
-             <action
-                   label="&Example Action"
-                   icon="icons/example.gif"
-                   tooltip="Hello, Eclipse world"
-                   class="com.example.helloworld.actions.ExampleAction"
-                   menubarPath="exampleMenu/exampleGroup"
-                   toolbarPath="exampleGroup"
-                   id="org.eclipse.helloworld.actions.ExampleAction">
-             </action>
-          </actionSet>
-       </extension>
-    </plugin>
-
+```python
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin
+   id="com.example.helloworld"
+   name="com.example.helloworld"
+   version="1.0.0">
+   <runtime>
+      <library name="helloworld.jar"/>
+   </runtime>
+   <requires>
+      <import plugin="org.eclipse.ui"/>
+   </requires>
+   <extension
+         point="org.eclipse.ui.actionSets">
+      <actionSet
+            label="Example Action Set"
+            visible="true"
+            id="org.eclipse.helloworld.actionSet">
+         <menu
+               label="Example &Menu"
+               id="exampleMenu">
+            <separator
+                  name="exampleGroup">
+            </separator>
+         </menu>
+         <action
+               label="&Example Action"
+               icon="icons/example.gif"
+               tooltip="Hello, Eclipse world"
+               class="com.example.helloworld.actions.ExampleAction"
+               menubarPath="exampleMenu/exampleGroup"
+               toolbarPath="exampleGroup"
+               id="org.eclipse.helloworld.actions.ExampleAction">
+         </action>
+      </actionSet>
+   </extension>
+</plugin>
+```
 When Eclipse is started, the runtime platform scans the manifests of the plugins in your install, and builds a plugin registry that is stored in memory. Extension points and the corresponding extensions are mapped by name. The resulting plugin registry can be referenced from the API provided by the Eclipse platform. The registry is cached to disk so that this information can be reloaded the next time Eclipse is restarted. All plugins are discovered upon startup to populate the registry but they are not activated (classes loaded) until the code is actually used. This approach is called lazy activation. The performance impact of adding additional bundles into your install is reduced by not actually loading the classes associated with the plugins until they are needed. For instance, the plugin that contributes to the org.eclipse.ui.actionSet extension point wouldn't be activated until the user selected the new menu item in the toolbar.
 
 ![Figure 2: Example Menu](examplemenu.png)
 
 The code that generates this menu item looks like this:
 
-    package com.example.helloworld.actions;
+```python
+package com.example.helloworld.actions;
 
-    import org.eclipse.jface.action.IAction;
-    import org.eclipse.jface.viewers.ISelection;
-    import org.eclipse.ui.IWorkbenchWindow;
-    import org.eclipse.ui.IWorkbenchWindowActionDelegate;
-    import org.eclipse.jface.dialogs.MessageDialog;
+import org.eclipse.jface.action.IAction;
+import org.eclipse.jface.viewers.ISelection;
+import org.eclipse.ui.IWorkbenchWindow;
+import org.eclipse.ui.IWorkbenchWindowActionDelegate;
+import org.eclipse.jface.dialogs.MessageDialog;
 
-    public class ExampleAction implements IWorkbenchWindowActionDelegate {
-        private IWorkbenchWindow window;
+public class ExampleAction implements IWorkbenchWindowActionDelegate {
+    private IWorkbenchWindow window;
 
-        public ExampleAction() {
-        }
-
-        public void run(IAction action) {
-            MessageDialog.openInformation(
-                window.getShell(),
-                "org.eclipse.helloworld",
-                "Hello, Eclipse architecture world");
-        }
-
-        public void selectionChanged(IAction action, ISelection selection) {
-        }
-
-        public void dispose() {
-        }
-
-        public void init(IWorkbenchWindow window) {
-            this.window = window;
-        }
+    public ExampleAction() {
     }
 
+    public void run(IAction action) {
+        MessageDialog.openInformation(
+            window.getShell(),
+            "org.eclipse.helloworld",
+            "Hello, Eclipse architecture world");
+    }
+
+    public void selectionChanged(IAction action, ISelection selection) {
+    }
+
+    public void dispose() {
+    }
+
+    public void init(IWorkbenchWindow window) {
+        this.window = window;
+    }
+}
+```
 Once the user selects the new item in the toolbar, the extension registry is queried by the plugin implementing the extension point. The plugin supplying the extension instantiates the contribution, and loads the plugin. Once the plugin is activated, the `ExampleAction` constructor in our example is run, and then initializes a `Workbench` action delegate. Since the selection in the workbench has changed and the delegate has been created, the action can change. The message dialog opens with the message "Hello, Eclipse architecture world".
 
 This extensible architecture was one of the keys to the successful growth of the Eclipse ecosystem. Companies or individuals could develop new plugins, and either release them as open source or sell them commercially.
@@ -169,43 +173,44 @@ JFace is a layer on top of SWT that provides tools for common UI programming tas
 
 The platform also provided an integrated help system based upon small units of information called topics. A topic consists of a label and a reference to its location. The location can be an HTML documentation file, or an XML document describing additional links. Topics are grouped together in table of contents (TOCs). Consider the topics as the leaves, and TOCs as the branches of organization. To add help content to your application, you can contribute to the `org.eclipse.help.toc` extension point, as the `org.eclipse.platform.doc.isv` `plugin.xml` does below.
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <?eclipse version="3.0"?>
-    <plugin>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+<plugin>
 
-    <!-- ===================================================================== -->
-    <!-- Define primary TOC                                                    -->
-    <!-- ===================================================================== -->
-       <extension
-             point="org.eclipse.help.toc">
-          <toc
-                file="toc.xml"
-                primary="true">
-          </toc>
-          <index path="index"/>
-       </extension>
-    <!-- ===================================================================== -->
-    <!-- Define TOCs                                                           -->
-    <!-- ===================================================================== -->
-       <extension
-             point="org.eclipse.help.toc">
-          <toc
-                file="topics_Guide.xml">
-          </toc>
-          <toc
-                file="topics_Reference.xml">
-          </toc>
-          <toc
-                file="topics_Porting.xml">
-          </toc>
-          <toc
-                file="topics_Questions.xml">
-          </toc>
-          <toc
-                file="topics_Samples.xml">
-          </toc>
-       </extension>
-
+<!-- ===================================================================== -->
+<!-- Define primary TOC                                                    -->
+<!-- ===================================================================== -->
+   <extension
+         point="org.eclipse.help.toc">
+      <toc
+            file="toc.xml"
+            primary="true">
+      </toc>
+      <index path="index"/>
+   </extension>
+<!-- ===================================================================== -->
+<!-- Define TOCs                                                           -->
+<!-- ===================================================================== -->
+   <extension
+         point="org.eclipse.help.toc">
+      <toc
+            file="topics_Guide.xml">
+      </toc>
+      <toc
+            file="topics_Reference.xml">
+      </toc>
+      <toc
+            file="topics_Porting.xml">
+      </toc>
+      <toc
+            file="topics_Questions.xml">
+      </toc>
+      <toc
+            file="topics_Samples.xml">
+      </toc>
+   </extension>
+```
 Apache Lucene is used to index and search the online help content. In early versions of Eclipse, online help was served as a Tomcat web application. Additionally, by providing help within Eclipse itself, you can also use the subset of help plugins to provide a standalone help server.[^3]
 
 Eclipse also provides team support to interact with a source code repository, create patches and other common tasks. The workspace provided collection of files and metadata that stored your work on the filesystem. There was also a debugger to trace problems in the Java code, as well as a framework for building language specific debuggers.
@@ -238,24 +243,25 @@ A compatibility layer was also provided so that existing plugins would still wor
 
 With the switch to OSGi, Eclipse plugins became known as bundles. A plugin and a bundle are the same thing: They both provide a modular subset of functionality that describes itself with metadata in a manifest. Previously, dependencies, exported packages and the extensions and extension points were described in `plugin.xml`. With the move to OSGi bundles, the extensions and extension points continued to be described in `plugin.xml` since they are Eclipse concepts. The remaining information was described in the `META-INF/MANIFEST.MF`, OSGi's version of the bundle manifest. To support this change, PDE provided a new manifest editor within Eclipse. Each bundle has a name and version. The manifest for `the org.eclipse.ui` bundle looks like this:
 
-    Manifest-Version: 1.0
-    Bundle-ManifestVersion: 2
-    Bundle-Name: %Plugin.name
-    Bundle-SymbolicName: org.eclipse.ui; singleton:=true
-    Bundle-Version: 3.3.0.qualifier
-    Bundle-ClassPath: .
-    Bundle-Activator: org.eclipse.ui.internal.UIPlugin
-    Bundle-Vendor: %Plugin.providerName
-    Bundle-Localization: plugin
-    Export-Package: org.eclipse.ui.internal;x-internal:=true
-    Require-Bundle: org.eclipse.core.runtime;bundle-version="[3.2.0,4.0.0)",
-     org.eclipse.swt;bundle-version="[3.3.0,4.0.0)";visibility:=reexport,
-     org.eclipse.jface;bundle-version="[3.3.0,4.0.0)";visibility:=reexport,
-     org.eclipse.ui.workbench;bundle-version="[3.3.0,4.0.0)";visibility:=reexport,
-     org.eclipse.core.expressions;bundle-version="[3.3.0,4.0.0)"
-    Eclipse-LazyStart: true
-    Bundle-RequiredExecutionEnvironment: CDC-1.0/Foundation-1.0, J2SE-1.3
-
+```
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: %Plugin.name
+Bundle-SymbolicName: org.eclipse.ui; singleton:=true
+Bundle-Version: 3.3.0.qualifier
+Bundle-ClassPath: .
+Bundle-Activator: org.eclipse.ui.internal.UIPlugin
+Bundle-Vendor: %Plugin.providerName
+Bundle-Localization: plugin
+Export-Package: org.eclipse.ui.internal;x-internal:=true
+Require-Bundle: org.eclipse.core.runtime;bundle-version="[3.2.0,4.0.0)",
+ org.eclipse.swt;bundle-version="[3.3.0,4.0.0)";visibility:=reexport,
+ org.eclipse.jface;bundle-version="[3.3.0,4.0.0)";visibility:=reexport,
+ org.eclipse.ui.workbench;bundle-version="[3.3.0,4.0.0)";visibility:=reexport,
+ org.eclipse.core.expressions;bundle-version="[3.3.0,4.0.0)"
+Eclipse-LazyStart: true
+Bundle-RequiredExecutionEnvironment: CDC-1.0/Foundation-1.0, J2SE-1.3
+```
 As of Eclipse 3.1, the manifest can also specify a bundle required execution environment (BREE). Execution environments specify the minimum Java environment required for the bundle to run. The Java compiler does not understand bundles and OSGi manifests. PDE provides tooling for developing OSGi bundles. Thus, PDE parses the bundle's manifest, and generates the classpath for that bundle. If you specified an execution environment of J2SE-1.4 in your manifest, and then wrote some code that included generics, you would be advised of compile errors in your code. This ensures that your code adheres to the contract you have specified in the manifest.
 
 OSGi provides a modularity framework for Java. The OSGi framework manages collections of self-describing bundles and manages their classloading. Each bundle has its own classloader. The classpath available to a bundle is constructed by examining the dependencies of the manifest and generating a classpath available to the bundle. OSGi applications are collections of bundles. In order to fully embrace modularity, you must be able to express your dependencies in a reliable format for consumers. Thus the manifest describes exported packages that are available to clients of this bundle which corresponds to the public API that was available for consumption. The bundle that is consuming that API must have a corresponding import of the package they are consuming. The manifest also allows you to express version ranges for your dependencies. Looking at the `Require-Bundle` heading in the above manifest, you will note that the `org.eclipse.core.runtime` bundle that `org.eclipse.ui` depends on must be at least 3.2.0 and less than 4.0.0.
@@ -274,18 +280,19 @@ In addition to expressing the fixed dependencies between bundles, there is also 
 
 Like a main method in a Java class file, there is a specific application defined to start Eclipse. Eclipse applications are defined using extensions. For instance, the application to start the Eclipse IDE itself is `org.eclipse.ui.ide.workbench` which is defined in the `org.eclipse.ui.ide.application` bundle.
 
-    <plugin>
-        <extension
-             id="org.eclipse.ui.ide.workbench"
-             point="org.eclipse.core.runtime.applications">
-          <application>
-             <run
-                   class="org.eclipse.ui.internal.ide.application.IDEApplication">
-             </run>
-          </application>
-      </extension>
-    </plugin>
-
+```xml
+<plugin>
+    <extension
+         id="org.eclipse.ui.ide.workbench"
+         point="org.eclipse.core.runtime.applications">
+      <application>
+         <run
+               class="org.eclipse.ui.internal.ide.application.IDEApplication">
+         </run>
+      </application>
+  </extension>
+</plugin>
+```
 There are many applications provided by Eclipse such as those to run standalone help servers, Ant tasks, and JUnit tests.
 
 ### Rich Client Platform (RCP)
@@ -310,64 +317,66 @@ If you wished to update your Eclipse install to a new build that only incorporat
 
 There are PDE wizards to create features, and build them in your workspace. The `feature.xml` file defines the bundles included in the feature, and some simple properties of the bundles. A feature, like a bundle, has a name and a version. Features can include other features, and specify version ranges for the features they include. The bundles that are included in a feature are listed, along with specific properties. For instance, you can see that the `org.eclipse.launcher.gtk.linux.x86_64` fragment specifies the operating system (`os`), windowing system (`ws`) and architecture (`arch`) where it should be used. Thus upgrading to a new release, this fragment would only be installed on this platform. These platform filters are included in the OSGi manifest of this bundle.
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <feature
-          id="org.eclipse.rcp"
-          label="%featureName"
-          version="3.7.0.qualifier"
-          provider-name="%providerName"
-          plugin="org.eclipse.rcp"
-          image="eclipse_update_120.jpg">
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="org.eclipse.rcp"
+      label="%featureName"
+      version="3.7.0.qualifier"
+      provider-name="%providerName"
+      plugin="org.eclipse.rcp"
+      image="eclipse_update_120.jpg">
 
-       <description>
-          %description
-       </description>
+   <description>
+      %description
+   </description>
 
-       <copyright>
-          %copyright
-       </copyright>
+   <copyright>
+      %copyright
+   </copyright>
 
-       <license url="%licenseURL">
-          %license
-       </license>
-     
-       <plugin
-             id="org.eclipse.equinox.launcher"
-             download-size="0"
-             install-size="0"
-             version="0.0.0"
-             unpack="false"/>
+   <license url="%licenseURL">
+      %license
+   </license>
+ 
+   <plugin
+         id="org.eclipse.equinox.launcher"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
 
-       <plugin
-             id="org.eclipse.equinox.launcher.gtk.linux.x86_64"
-             os="linux"
-             ws="gtk"
-             arch="x86_64"
-             download-size="0"
-             install-size="0"
-             version="0.0.0"
-             fragment="true"/>
-
+   <plugin
+         id="org.eclipse.equinox.launcher.gtk.linux.x86_64"
+         os="linux"
+         ws="gtk"
+         arch="x86_64"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         fragment="true"/>
+```
 An Eclipse application consists of more than just features and bundles. There are platform specific executables to start Eclipse itself, license files, and platform specific libraries, as shown in this list of files included in the Eclipse application.
 
-    com.ibm.icu
-    org.eclipse.core.commands
-    org.eclipse.core.conttenttype
-    org.eclipse.core.databinding
-    org.eclipse.core.databinding.beans
-    org.eclipse.core.expressions
-    org.eclipse.core.jobs
-    org.eclipse.core.runtime
-    org.eclipse.core.runtime.compatibility.auth
-    org.eclipse.equinox.common
-    org.eclipse.equinox.launcher
-    org.eclipse.equinox.launcher.carbon.macosx
-    org.eclipse.equinox.launcher.gtk.linux.ppc
-    org.eclipse.equinox.launcher.gtk.linux.s390
-    org.eclipse.equinox.launcher.gtk.linux.s390x
-    org.eclipse.equinox.launcher.gtk.linux.x86
-    org.eclipse.equinox.launcher.gtk.linux.x86_64
-
+```
+com.ibm.icu
+org.eclipse.core.commands
+org.eclipse.core.conttenttype
+org.eclipse.core.databinding
+org.eclipse.core.databinding.beans
+org.eclipse.core.expressions
+org.eclipse.core.jobs
+org.eclipse.core.runtime
+org.eclipse.core.runtime.compatibility.auth
+org.eclipse.equinox.common
+org.eclipse.equinox.launcher
+org.eclipse.equinox.launcher.carbon.macosx
+org.eclipse.equinox.launcher.gtk.linux.ppc
+org.eclipse.equinox.launcher.gtk.linux.s390
+org.eclipse.equinox.launcher.gtk.linux.s390x
+org.eclipse.equinox.launcher.gtk.linux.x86
+org.eclipse.equinox.launcher.gtk.linux.x86_64
+```
 These files couldn't be updated via update manager, because again, it only dealt with features. Since many of these files were updated every major release, this meant that users had to download a new zip each time there was a new release instead of updating their existing install. This wasn't acceptable to the Eclipse community. PDE provided support for product files, which specified all the files needed to build an Eclipse RCP application. However, update manager didn't have a mechanism to provision these files into your install which was very frustrating for users and product developers alike. In March 2008, p2 was released into the SDK as the new provisioning solution. In the interest of backward compatibility, Update Manager was still available for use, but p2 was enabled by default.
 
 ### p2 Concepts
@@ -408,8 +417,9 @@ Both the Eclipse extensions registry and OSGi services are examples of service p
 
 Traditionally, in Eclipse 3.4.x applications, the consumer needed to know the location of the implementation, and to understand inheritance within the framework to consume services. The consumer code was therefore less reusable because people couldn't override which implementation the consumer receives. For example, if you wanted to update the message on the status line in Eclipse 3.x, the code would look like:
 
-    getViewSite().getActionBars().getStatusLineManager().setMessage(msg);
-
+```
+getViewSite().getActionBars().getStatusLineManager().setMessage(msg);
+```
 Eclipse 3.6 is built from components, but many of these components are too tightly coupled. To assemble applications of more loosely coupled components, Eclipse 4.0 uses dependency injection to provide services to clients. Dependency injection in Eclipse 4.x is through the use of a custom framework that uses the the concept of a context that serves as a generic mechanism to locate services for consumers. The context exists between the application and the framework. Contexts are hierarchical. If a context has a request that cannot be satisfied, it will delegate the request to the parent context. The Eclipse context, called `IEclipseContext`, stores the available services and provides OSGi services lookup. Basically, the context is similar to a Java map in that it provides a mapping of a name or class to an object. The context handles model elements and services. Every element of the model, will have a context. Services are published in 4.x by means of the OSGi service mechanism.
 
 ![Figure 12: Service Broker Context](context.png)
@@ -418,11 +428,12 @@ Producers add services and objects to the context which stores them. Services ar
 
 This separation of concerns between context and application allows for better reuse of components, and absolves the consumer from understanding the implementation. In 4.x, the code to update the status line would look like this:
 
-    @Inject
-    IStatusLineManager statusLine;
-    ...
-    statusLine.setMessage(msg);
-
+```
+@Inject
+IStatusLineManager statusLine;
+...
+statusLine.setMessage(msg);
+```
 ### Application Services
 
 One of the main goals in Eclipse 4.0 was to simplify the API for consumers so that it was easy to implement common services. The list of simple services came to be known as "the twenty things" and are known as the Eclipse Application services. The goal is to offer standalone APIs that clients can use without having to have a deep understanding of all the APIs available. They are structured as individual services so that they can also be used in other languages other than Java, such as Javascript. For example, there is an API to access the application model, to read and modify preferences and report errors and warnings.

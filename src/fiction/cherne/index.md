@@ -2341,7 +2341,7 @@ one of the PR turns into a homicidal maniac the next time the moon rises.  Their
 human assassins know this, so killing a PR (which you can do by burning the
 head) is a suicide mission that is taken on only by the truly committed.
 
-The problem is that this "kill 'em and you go crazy" feature is all too
+The problem is that this "kill \'em and you go crazy" feature is all too
 obviously tacked on.  I still want the patient assassin-martyrs, but I need
 another reason why acing a PR is a one-way trip—something that flows much more
 naturally from their stitched-together nature.

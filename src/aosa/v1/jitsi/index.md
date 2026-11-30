@@ -34,76 +34,80 @@ Most bundles also have activators. Activators are simple interfaces that define 
 
 So let's see how this actually works. Imagine a service that persistently stores and retrieves properties. In Jitsi this is what we call the ConfigurationService and it looks like this:
 
-    package net.java.sip.communicator.service.configuration;
+```
+package net.java.sip.communicator.service.configuration;
 
-    public interface ConfigurationService
-    {
-      public void setProperty(String propertyName, Object property);
-      public Object getProperty(String propertyName);
-    }
-
+public interface ConfigurationService
+{
+  public void setProperty(String propertyName, Object property);
+  public Object getProperty(String propertyName);
+}
+```
 A very simple implementation of the `ConfigurationService` looks like this:
 
-    package net.java.sip.communicator.impl.configuration;
+```python
+package net.java.sip.communicator.impl.configuration;
 
-    import java.util.*;
-    import net.java.sip.communicator.service.configuration.*;
+import java.util.*;
+import net.java.sip.communicator.service.configuration.*;
 
-    public class ConfigurationServiceImpl implements ConfigurationService
-    {
-      private final Properties properties = new Properties();
+public class ConfigurationServiceImpl implements ConfigurationService
+{
+  private final Properties properties = new Properties();
 
-      public Object getProperty(String name)
-      {
-        return properties.get(name);
-      }
+  public Object getProperty(String name)
+  {
+    return properties.get(name);
+  }
 
-      public void setProperty(String name, Object value)
-      {
-        properties.setProperty(name, value.toString());
-      }
-    }
-
+  public void setProperty(String name, Object value)
+  {
+    properties.setProperty(name, value.toString());
+  }
+}
+```
 Notice how the service is defined in the `net.java.sip.communicator.`*`service`* package, while the implementation is in `net.java.sip.communicator.`*`impl`*. All services and implementations in Jitsi are separated under these two packages. OSGi allows bundles to only make some packages visible outside their own JAR, so the separation makes it easier for bundles to only *export* their service packages and keep their implementations hidden.
 
 The last thing we need to do so that people can start using our implementation is to register it in the `BundleContext` and indicate that it provides an implementation of the `ConfigurationService`. Here's how this happens:
 
-    package net.java.sip.communicator.impl.configuration;
+```python
+package net.java.sip.communicator.impl.configuration;
 
-    import org.osgi.framework.*;
-    import net.java.sip.communicator.service.configuration;
+import org.osgi.framework.*;
+import net.java.sip.communicator.service.configuration;
 
-    public class ConfigActivator implements BundleActivator
-    {
-      public void start(BundleContext bc) throws Exception
-      {
-        bc.registerService(ConfigurationService.class.getName(), // service name
-             new ConfigurationServiceImpl(), // service implementation
-             null);
-      }
-    }
-
+public class ConfigActivator implements BundleActivator
+{
+  public void start(BundleContext bc) throws Exception
+  {
+    bc.registerService(ConfigurationService.class.getName(), // service name
+         new ConfigurationServiceImpl(), // service implementation
+         null);
+  }
+}
+```
 Once the `ConfigurationServiceImpl` class is registered in the `BundleContext`, other bundles can start using it. Here's an example showing how some random bundle can use our configuration service:
 
-    package net.java.sip.communicator.plugin.randombundle;
+```python
+package net.java.sip.communicator.plugin.randombundle;
 
-    import org.osgi.framework.*;
-    import net.java.sip.communicator.service.configuration.*;
+import org.osgi.framework.*;
+import net.java.sip.communicator.service.configuration.*;
 
-    public class RandomBundleActivator implements BundleActivator
-    {
-      public void start(BundleContext bc) throws Exception
-      {
-        ServiceReference cRef = bc.getServiceReference(
-                                  ConfigurationService.class.getName());
-        configService = (ConfigurationService) bc.getService(cRef);
+public class RandomBundleActivator implements BundleActivator
+{
+  public void start(BundleContext bc) throws Exception
+  {
+    ServiceReference cRef = bc.getServiceReference(
+                              ConfigurationService.class.getName());
+    configService = (ConfigurationService) bc.getService(cRef);
 
-        // And that's all! We have a reference to the service implementation
-        // and we are ready to start saving properties:
-        configService.setProperty("propertyName", "propertyValue");
-      }
-    }
-
+    // And that's all! We have a reference to the service implementation
+    // and we are ready to start saving properties:
+    configService.setProperty("propertyName", "propertyValue");
+  }
+}
+```
 Once again, notice the package. In `net.java.sip.communicator.plugin` we keep bundles that use services defined by others but that neither export nor implement any themselves. Configuration forms are a good example of such plugins: They are additions to the Jitsi user interface that allow users to configure certain aspects of the application. When users change preferences, configuration forms interact with the `ConfigurationService` or directly with the bundles responsible for a feature. However, none of the other bundles ever need to interact with them in any way (Figure 2).
 
 ![Figure 2: Service Structure](PKGs.png)
@@ -114,51 +118,55 @@ Now that we've seen how to write the code in a bundle, it's time to talk about p
 
 For the `ConfigurationService` that we defined above, the manifest file could look like this:
 
-    Bundle-Activator: net.java.sip.communicator.impl.configuration.ConfigActivator
-    Bundle-Name: Configuration Service Implementation
-    Bundle-Description: A bundle that offers configuration utilities
-    Bundle-Vendor: jitsi.org
-    Bundle-Version: 0.0.1
-    System-Bundle: yes
-    Import-Package: org.osgi.framework,
-    Export-Package: net.java.sip.communicator.service.configuration
-
+```
+Bundle-Activator: net.java.sip.communicator.impl.configuration.ConfigActivator
+Bundle-Name: Configuration Service Implementation
+Bundle-Description: A bundle that offers configuration utilities
+Bundle-Vendor: jitsi.org
+Bundle-Version: 0.0.1
+System-Bundle: yes
+Import-Package: org.osgi.framework,
+Export-Package: net.java.sip.communicator.service.configuration
+```
 After creating the JAR manifest, we are ready to create the bundle itself. In Jitsi we use Apache Ant to handle all build-related tasks. In order to add a bundle to the Jitsi build process, you need to edit the `build.xml` file in the root directory of the project. Bundle JARs are created at the bottom of the `build.xml` file, with `bundle-xxx` targets. In order to build our configuration service we need the following:
 
-    <target name="bundle-configuration">
-      <jar destfile="${bundles.dest}/configuration.jar" manifest=
-        "${src}/net/java/sip/communicator/impl/configuration/conf.manifest.mf" >
+```xml
+<target name="bundle-configuration">
+  <jar destfile="${bundles.dest}/configuration.jar" manifest=
+    "${src}/net/java/sip/communicator/impl/configuration/conf.manifest.mf" >
 
-        <zipfileset dir="${dest}/net/java/sip/communicator/service/configuration"
-            prefix="net/java/sip/communicator/service/configuration"/>
-        <zipfileset dir="${dest}/net/java/sip/communicator/impl/configuration"
-            prefix="net/java/sip/communicator/impl/configuration" />
-      </jar>
-    </target>
-
+    <zipfileset dir="${dest}/net/java/sip/communicator/service/configuration"
+        prefix="net/java/sip/communicator/service/configuration"/>
+    <zipfileset dir="${dest}/net/java/sip/communicator/impl/configuration"
+        prefix="net/java/sip/communicator/impl/configuration" />
+  </jar>
+</target>
+```
 As you can see, the Ant target simply creates a JAR file using our configuration manifest, and adds to it the configuration packages from the `service` and `impl` hierarchies. Now the only thing that we need to do is to make Felix load it.
 
 We already mentioned that Jitsi is merely a collection of OSGi bundles. When a user executes the application, they actually start Felix with a list of bundles that it needs to load. You can find that list in our `lib` directory, inside a file called `felix.client.run.properties`. Felix starts bundles in the order defined by start levels: All those within a particular level are guaranteed to complete before bundles in subsequent levels start loading. Although you can't see this in the example code above, our configuration service stores properties in files so it needs to use our *FileAccessService*, shipped within the `fileaccess.jar` file. We'll therefore make sure that the ConfigurationService starts after the FileAccessService:
 
-    ...
-    felix.auto.start.30= \
-      reference:file:sc-bundles/fileaccess.jar
+```
+...
+felix.auto.start.30= \
+  reference:file:sc-bundles/fileaccess.jar
 
-    felix.auto.start.40= \
-      reference:file:sc-bundles/configuration.jar \
-      reference:file:sc-bundles/jmdnslib.jar \
-      reference:file:sc-bundles/provdisc.jar \
-    ...
-
+felix.auto.start.40= \
+  reference:file:sc-bundles/configuration.jar \
+  reference:file:sc-bundles/jmdnslib.jar \
+  reference:file:sc-bundles/provdisc.jar \
+...
+```
 If you look at the `felix.client.run.properties` file, you'll see a list of packages at the beginning:
 
-    org.osgi.framework.system.packages.extra= \
-      apple.awt; \
-      com.apple.cocoa.application; \
-      com.apple.cocoa.foundation; \
-      com.apple.eawt; \
-    ...
-
+```
+org.osgi.framework.system.packages.extra= \
+  apple.awt; \
+  com.apple.cocoa.application; \
+  com.apple.cocoa.foundation; \
+  com.apple.eawt; \
+...
+```
 The list tells Felix what packages it needs to make available to bundles from the system classpath. This means that packages that are on this list can be imported by bundles (i.e. added to their *Import-Package* manifest header) without any being exported by any other bundle. The list mostly contains packages that come from OS-specific JRE parts, and Jitsi developers rarely need to add new ones to it; in most cases packages are made available by bundles.
 
 ## Protocol Provider Service
@@ -177,9 +185,10 @@ The bottom line is our `ProtocolProviderService` needs to have a way of handling
 
 OperationSets to the rescue (Figure 3). Unsurprisingly, they are sets of operations, and provide the interface that Jitsi bundles use to control the protocol implementations. The methods that you find in an operation set interface are all related to a particular feature. *OperationSetBasicInstantMessaging*, for instance, contains methods for creating and sending instant messages, and registering listeners that allow Jitsi to retrieve messages it receives. Another example, *OperationSetPresence*, has methods for querying the status of the contacts on your list and setting a status for yourself. So when the GUI updates the status it shows for a contact, or sends a message to a contact, it is first able to ask the corresponding provider whether they support presence and messaging. The methods that `ProtocolProviderService` defines for that purpose are:
 
-    public Map<String, OperationSet> getSupportedOperationSets();
-    public <T extends OperationSet> T getOperationSet(Class<T> opsetClass);
-
+```xml
+public Map<String, OperationSet> getSupportedOperationSets();
+public <T extends OperationSet> T getOperationSet(Class<T> opsetClass);
+```
 OperationSets have to be designed so that it is unlikely that a new protocol we add has support for only some of the operations defined in an OperationSet. For example, some protocols do not support server-stored contact lists even though they allow users to query each other's status. Therefore, rather than combining the presence management and buddy list retrieval features in `OperationSetPresence`, we also defined an `OperationSetPersistentPresence` which is only used with protocols that can store contacts online. On the other hand, we have yet to come across a protocol that only allows sending messages without receiving any, which is why things like sending and receiving messages can be safely combined.
 
 ![Figure 3: Operation Sets](OperationSets.png)
@@ -226,41 +235,44 @@ All this is an oversimplification, but the idea is that codec choice is all abou
 
 Protocols in Jitsi that currently have audio/video support all use our MediaServices exactly the same way. First they ask the MediaService about the devices that are available on the system:
 
-    public List<MediaDevice> getDevices(MediaType mediaType, MediaUseCase useCase);
-
+```xml
+public List<MediaDevice> getDevices(MediaType mediaType, MediaUseCase useCase);
+```
 The MediaType indicates whether we are interested in audio or video devices. The MediaUseCase parameter is currently only considered in the case of video devices. It tells the media service whether we'd like to get devices that could be used in a regular call (MediaUseCase.CALL), in which case it returns a list of available webcams, or a desktop sharing session (MediaUseCase.DESKTOP), in which case it returns references to the user desktops.
 
 The next step is to obtain the list of formats that are available for a specific device. We do this through the `MediaDevice.getSupportedFormats` method:
 
-    public List<MediaFormat> getSupportedFormats();
-
+```xml
+public List<MediaFormat> getSupportedFormats();
+```
 Once it has this list, the protocol implementation sends it to the remote party, which responds with a subset of them to indicate which ones it supports. This exchange is also known as the Offer/Answer Model and it often uses the Session Description Protocol or some form of it.
 
 After exchanging formats and some port numbers and IP addresses, VoIP protocols create, configure and start the MediaStreams. Roughly speaking, this initialization is along the following lines:
 
-    // first create a stream connector telling the media service what sockets
-    // to use when transport media with RTP and flow control and statistics
-    // messages with RTCP
-    StreamConnector connector =  new DefaultStreamConnector(rtpSocket, rtcpSocket);
-    MediaStream stream = mediaService.createMediaStream(connector, device, control);
+```sql
+// first create a stream connector telling the media service what sockets
+// to use when transport media with RTP and flow control and statistics
+// messages with RTCP
+StreamConnector connector =  new DefaultStreamConnector(rtpSocket, rtcpSocket);
+MediaStream stream = mediaService.createMediaStream(connector, device, control);
 
-    // A MediaStreamTarget indicates the address and ports where our
-    // interlocutor is expecting media. Different VoIP protocols have their
-    // own ways of exchanging this information
-    stream.setTarget(target);
+// A MediaStreamTarget indicates the address and ports where our
+// interlocutor is expecting media. Different VoIP protocols have their
+// own ways of exchanging this information
+stream.setTarget(target);
 
-    // The MediaDirection parameter tells the stream whether it is going to be
-    // incoming, outgoing or both
-    stream.setDirection(direction);
+// The MediaDirection parameter tells the stream whether it is going to be
+// incoming, outgoing or both
+stream.setDirection(direction);
 
-    // Then we set the stream format. We use the one that came
-    // first in the list returned in the session negotiation answer.
-    stream.setFormat(format);
+// Then we set the stream format. We use the one that came
+// first in the list returned in the session negotiation answer.
+stream.setFormat(format);
 
-    // Finally, we are ready to actually start grabbing media from our
-    // media device and streaming it over the Internet
-    stream.start();
-
+// Finally, we are ready to actually start grabbing media from our
+// media device and streaming it over the Internet
+stream.start();
+```
 Now you can wave at your webcam, grab the mic and say, "Hello world!"
 
 ## UI Service
@@ -273,52 +285,54 @@ In addition to simply playing with the contact list, plugins can also extend it.
 
 The good news is that it can do all this with just a few method calls. The OSGi activator for the OTR bundle, OtrActivator, contains the following lines:
 
-    Hashtable<String, String> filter = new Hashtable<String, String>();
+```xml
+Hashtable<String, String> filter = new Hashtable<String, String>();
 
-    // Register the right-click menu item.
-    filter(Container.CONTAINER_ID,
-        Container.CONTAINER_CONTACT_RIGHT_BUTTON_MENU.getID());
+// Register the right-click menu item.
+filter(Container.CONTAINER_ID,
+    Container.CONTAINER_CONTACT_RIGHT_BUTTON_MENU.getID());
 
-    bundleContext.registerService(PluginComponent.class.getName(),
-        new OtrMetaContactMenu(Container.CONTAINER_CONTACT_RIGHT_BUTTON_MENU),
-        filter);
+bundleContext.registerService(PluginComponent.class.getName(),
+    new OtrMetaContactMenu(Container.CONTAINER_CONTACT_RIGHT_BUTTON_MENU),
+    filter);
 
-    // Register the chat window menu bar item.
-    filter.put(Container.CONTAINER_ID,
-               Container.CONTAINER_CHAT_MENU_BAR.getID());
+// Register the chat window menu bar item.
+filter.put(Container.CONTAINER_ID,
+           Container.CONTAINER_CHAT_MENU_BAR.getID());
 
-    bundleContext.registerService(PluginComponent.class.getName(),
-               new OtrMetaContactMenu(Container.CONTAINER_CHAT_MENU_BAR),
-               filter);
-
+bundleContext.registerService(PluginComponent.class.getName(),
+           new OtrMetaContactMenu(Container.CONTAINER_CHAT_MENU_BAR),
+           filter);
+```
 As you can see, adding components to our graphical user interface simply comes down to registering OSGi services. On the other side of the fence, our UIService implementation is looking for implementations of its PluginComponent interface. Whenever it detects that a new implementation has been registered, it obtains a reference to it and adds it to the container indicated in the OSGi service filter.
 
 Here's how this happens in the case of the right-click menu item. Within the UI bundle, the class that represents the right click menu, MetaContactRightButtonMenu, contains the following lines:
 
-    // Search for plugin components registered through the OSGI bundle context.
-    ServiceReference[] serRefs = null;
+```
+// Search for plugin components registered through the OSGI bundle context.
+ServiceReference[] serRefs = null;
 
-    String osgiFilter = "("
-        + Container.CONTAINER_ID
-        + "="+Container.CONTAINER_CONTACT_RIGHT_BUTTON_MENU.getID()+")";
+String osgiFilter = "("
+    + Container.CONTAINER_ID
+    + "="+Container.CONTAINER_CONTACT_RIGHT_BUTTON_MENU.getID()+")";
 
-    serRefs = GuiActivator.bundleContext.getServiceReferences(
-            PluginComponent.class.getName(),
-            osgiFilter);
-    // Go through all the plugins we found and add them to the menu.
-    for (int i = 0; i < serRefs.length; i ++)
-    {
-        PluginComponent component = (PluginComponent) GuiActivator
-            .bundleContext.getService(serRefs[i]);
+serRefs = GuiActivator.bundleContext.getServiceReferences(
+        PluginComponent.class.getName(),
+        osgiFilter);
+// Go through all the plugins we found and add them to the menu.
+for (int i = 0; i < serRefs.length; i ++)
+{
+    PluginComponent component = (PluginComponent) GuiActivator
+        .bundleContext.getService(serRefs[i]);
 
-        component.setCurrentContact(metaContact);
+    component.setCurrentContact(metaContact);
 
-        if (component.getComponent() == null)
-            continue;
+    if (component.getComponent() == null)
+        continue;
 
-        this.add((Component)component.getComponent());
-    }
-
+    this.add((Component)component.getComponent());
+}
+```
 And that's all there is to it. Most of the windows that you see within Jitsi do exactly the same thing: They look through the bundle context for services implementing the PluginComponent interface that have a filter indicating that they want to be added to the corresponding container. Plugins are like hitch-hikers holding up signs with the names of their destinations, making Jitsi windows the drivers who pick them up.
 
 ## Lessons Learned

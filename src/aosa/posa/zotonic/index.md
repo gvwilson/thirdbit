@@ -166,17 +166,19 @@ Zotonic improves client-side performance in two ways:
 
 The first is done by adding the appropriate HTTP headers to the request[^2]:
 
-    Last-Modified: Tue, 18 Dec 2012 20:32:56 GMT
-    Expires: Sun, 01 Jan 2023 14:55:37 GMT
-    Date: Thu, 03 Jan 2013 14:55:37 GMT
-    Cache-Control: public, max-age=315360000
-
+```
+Last-Modified: Tue, 18 Dec 2012 20:32:56 GMT
+Expires: Sun, 01 Jan 2023 14:55:37 GMT
+Date: Thu, 03 Jan 2013 14:55:37 GMT
+Cache-Control: public, max-age=315360000
+```
 Multiple CSS or JavaScript files are concatenated into a single file, separating individual files by a tilde and only mentioning paths if they change between files:
 
-    http://example.org/lib/bootstrap/css/bootstrap
-      ~bootstrap-responsive~bootstrap-base-site~
-      /css/jquery.loadmask~z.growl~z.modal~site~63523081976.css
-
+```
+http://example.org/lib/bootstrap/css/bootstrap
+  ~bootstrap-responsive~bootstrap-base-site~
+  /css/jquery.loadmask~z.growl~z.modal~site~63523081976.css
+```
 The number at the end is a timestamp of the newest file in the list. The necessary CSS link or JavaScript script tag is generated using the `{% lib %}` template tag.
 
 ### Server-Side Caching
@@ -323,12 +325,14 @@ An io-list can be sent as-is to a "port" (a file descriptor), which flattens the
 
 Example of an io-list:
 
-     [ <<"Hello">>, 32, [ <<"Wo">>, [114, 108], <<"d">>].
-
+```
+ [ <<"Hello">>, 32, [ <<"Wo">>, [114, 108], <<"d">>].
+```
 which flattens to the byte array:
 
-     <<"Hello World">>.
-
+```
+ <<"Hello World">>.
+```
 Interestingly, most string processing in a web application consists of:
 
 1.  Concatenating data (dynamic and static) into the resulting page.
@@ -515,8 +519,9 @@ The authors would like to thank Michiel Klønhammer (Maximonster Interactive Thi
 [^3]: A byte array, or binary, is a native Erlang data type. If it is smaller than 64 bytes it is copied between processes, larger ones are shared between processes. Erlang also shares parts of byte arrays between processes with references to those parts and not copying the data itself, thus making these byte arrays an efficient and easy to use data type.
 
 [^4]: See "Latency Numbers Every Programmer Should Know" at\
-    `http://www.eecs.berkeley.edu/~rcs/research/interactive_latency.html`.
-
+```
+`http://www.eecs.berkeley.edu/~rcs/research/interactive_latency.html`.
+```
 [^5]: In addition to these mechanisms, the database server performs some in-memory caching, but that is not within the scope of this chapter.
 
 [^6]: See `http://www.erlang.org/doc/efficiency_guide/advanced.html#id68921`

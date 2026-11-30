@@ -82,12 +82,14 @@ Whether running through the interpreter or compiled to IL, the language's operat
 
 In a static .NET language, all of the decisions about what code should be called are made at compile time. For example, consider the following line of C#:
 
-    var z = x + y;
-
+```javascript
+var z = x + y;
+```
 The compiler knows what the types of 'x' and 'y' are and whether or not they can be added. The compiler can emit the proper code for handling overloaded operators, type conversions, or whatever else might be needed to make the code run properly, based solely on the static information it knows about the types involved. Now, consider the following line of Python code:
 
-    z = x + y
-
+```
+z = x + y
+```
 The IronPython compiler has *no idea* what this might do when it encounters it, because it doesn't know what the types of `x` and `y` are[^11], and even if it did know, the ability of `x` and `y` to be added could change at runtime anyway. Instead of emitting the IL code for adding numbers, the IronPython emits a *call site* that will be resolved at runtime.
 
 A call site is a placeholder for an operation to be determined at runtime; they are implemented as instances of the `System.Runtime.CompilerServices.CallSite` class. In a dynamic language like Ruby or Python, just about every operation has a dynamic component; these dynamic operations are represented in the expression trees as `DynamicExpression` nodes, which the expression tree compiler knows to convert to a call site. When a call site is created, it does not yet know how to perform the desired operation; however, it is created with an instance of the proper *call site binder* that is specific to the language in use, and contains all of the necessary information about how to perform the operation.
@@ -108,12 +110,13 @@ If the L2 cache misses, the binder is asked to create an *implementation* for th
 
 If the expression trees were expressed in C#, the code would be similar to:
 
-    if(x is double && y is double) {      // check for doubles
-         return (double)x + (double)y;    // execute if doubles
-    }
-    return site.Update(site, x, y);       // not doubles, so find/create another rule
-                                          // for these types
-
+```sql
+if(x is double && y is double) {      // check for doubles
+     return (double)x + (double)y;    // execute if doubles
+}
+return site.Update(site, x, y);       // not doubles, so find/create another rule
+                                      // for these types
+```
 The binder then produces a *delegate* from the expression trees, which means the rule is compiled to IL and then to machine code. In the case of adding two numbers, this will likely become a quick type check and then a machine instruction to add the numbers. Even with all of the machinery involved, the ultimate end result is only marginally slower than static code. IronPython and IronRuby also include a set of precompiled rules for common operations like addition of primitive types, which saves time because they don't have to be created at runtime, but does cost some extra space on disk.
 
 ## Meta-Object Protocol

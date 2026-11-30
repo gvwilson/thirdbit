@@ -46,16 +46,18 @@ Code generators provide added complexity to a build system. From the start, VTK 
 
 When developing flexible cross-platform C/C++ software, it is important to program to the features of the system, and not to the specific system. Autotools has a model for doing system introspection which involves compiling small snippets of code, inspecting and storing the results of that compile. Since CMake was meant to be cross-platform it adopted a similar system introspection technique. This allows developers to program to the canonical system instead of to specific systems. This is important to make future portability possible, as compilers and operating systems change over time. For example, code like this:
 
-    #ifdef linux
-    // do some linux stuff
-    #endif
-
+```
+#ifdef linux
+// do some linux stuff
+#endif
+```
 Is more brittle than code like this:
 
-    #ifdef HAS_FEATURE
-    // do something with a feature
-    #endif
-
+```
+#ifdef HAS_FEATURE
+// do something with a feature
+#endif
+```
 Another early CMake requirement also came from autotools: the ability to create build trees that are separate from the source tree. This allows for multiple build types to be performed on the same source tree. It also prevents the source tree from being cluttered with build files, which often confuses version control systems.
 
 One of the most important features of a build system is the ability to manage dependencies. If a source file is changed, then all products using that source file must be rebuilt. For C/C++ code, the header files included by a `.c` or `.cpp` file must also be checked as part of the dependencies. Tracking down issues where only some of the code that should be compiled actually gets compiled as a result of incorrect dependency information can be time consuming.
@@ -102,28 +104,29 @@ The results of parsing each `CMakeLists.txt` file are stored in the `cmMakefile`
 
 Another important class in CMake is `cmCommand`. This is the base class for the implementation of all commands in the CMake language. Each subclass not only provides the implementation for the command, but also its documentation. As an example, see the documentation methods on the `cmUnsetCommand` class:
 
-    virtual const char* GetTerseDocumentation()
-    {
-        return "Unset a variable, cache variable, or environment variable.";
-    }
+```xml
+virtual const char* GetTerseDocumentation()
+{
+    return "Unset a variable, cache variable, or environment variable.";
+}
 
-    /**
-     * More documentation.
-     */
+/**
+ * More documentation.
+ */
 
-    virtual const char* GetFullDocumentation()
-    {
-        return
-          "  unset(<variable> [CACHE])\n"
-          "Removes the specified variable causing it to become undefined.  "
-          "If CACHE is present then the variable is removed from the cache "
-          "instead of the current scope.\n"
-          "<variable> can be an environment variable such as:\n"
-          "  unset(ENV{LD_LIBRARY_PATH})\n"
-          "in which case the variable will be removed from the current "
-          "environment.";
-    }
-
+virtual const char* GetFullDocumentation()
+{
+    return
+      "  unset(<variable> [CACHE])\n"
+      "Removes the specified variable causing it to become undefined.  "
+      "If CACHE is present then the variable is removed from the cache "
+      "instead of the current scope.\n"
+      "<variable> can be an environment variable such as:\n"
+      "  unset(ENV{LD_LIBRARY_PATH})\n"
+      "in which case the variable will be removed from the current "
+      "environment.";
+}
+```
 #### Dependency Analysis {#dependency-analysis .unnumbered}
 
 CMake has powerful built-in dependency analysis capabilities for individual Fortran, C and C++ source code files. Since Integrated Development Environments (IDEs) support and maintain file dependency information, CMake skips this step for those build systems. For IDE builds, CMake creates a native IDE input file, and lets the IDE handle the file level dependency information. The target level dependency information is translated to the IDE's format for specifying dependency information.

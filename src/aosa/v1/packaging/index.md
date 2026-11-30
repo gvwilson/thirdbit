@@ -62,18 +62,21 @@ We therefore decided to freeze `Distutils` and start the development of `Distuti
 
 To use `Distutils`, a developer adds a single Python module to a project, conventionally called `setup.py`. This module contains a call to `Distutils`' main entry point: the `setup` function. This function can take many options, which are held by a `Distribution` instance and used by commands. Here's an example that defines a few standard options like the name and version of the project, and a list of modules it contains:
 
-    from distutils.core import setup
+```python
+from distutils.core import setup
 
-    setup(name='MyProject', version='1.0', py_modules=['mycode.py'])
-
+setup(name='MyProject', version='1.0', py_modules=['mycode.py'])
+```
 This module can then be used to run `Distutils` commands like `sdist`, which creates a source distribution in an archive and places it in a `dist` directory:
 
-    $ python setup.py sdist
-
+```sh
+$ python setup.py sdist
+```
 Using the same script, you can install the project using the `install` command:
 
-    $ python setup.py install
-
+```sh
+$ python setup.py install
+```
 `Distutils` provides other commands such as:
 
 - `upload` to upload a distribution into an online repository.
@@ -88,22 +91,24 @@ It will also let you get information about the project via other command line op
 
 So installing a project or getting information about it is always done by invoking `Distutils` through this file. For example, to find out the name of the project:
 
-    $ python setup.py --name
-    MyProject
-
+```sh
+$ python setup.py --name
+MyProject
+```
 `setup.py` is therefore how everyone interacts with the project, whether to build, package, publish, or install it. The developer describes the content of his project through options passed to a function, and uses that file for all his packaging tasks. The file is also used by installers to install the project on a target system.
 
 ![Figure 1: Setup](setup-py.png)
 
 Having a single Python module used for packaging, releasing, *and* installing a project is one of `Distutils`' main flaws. For example, if you want to get the `name` from the `lxml` project, `setup.py` will do a lot of things besides returning a simple string as expected:
 
-    $ python setup.py --name
-    Building lxml version 2.2.
-    NOTE: Trying to build without Cython, pre-generated 'src/lxml/lxml.etree.c'
-    needs to be available.
-    Using build configuration of libxslt 1.1.26
-    Building against libxml2/libxslt in the following directory: /usr/lib/lxml
-
+```sh
+$ python setup.py --name
+Building lxml version 2.2.
+NOTE: Trying to build without Cython, pre-generated 'src/lxml/lxml.etree.c'
+needs to be available.
+Using build configuration of libxslt 1.1.26
+Building against libxml2/libxslt in the following directory: /usr/lib/lxml
+```
 It might even fail to work on some projects, since developers make the assumption that `setup.py` is used only to install, and that other `Distutils` features are only used by them during development. The multiple roles of the `setup.py` script can easily cause confusion.
 
 ### Metadata and PyPI
@@ -134,28 +139,31 @@ The Python Package Index (PyPI)[^2], a central repository of packages like CPAN,
 
 You can browse projects by `Classifiers`, and get the author name and project URL. Meanwhile, `Requires` can be used to define dependencies on Python modules. The `requires` option can be used to add a `Requires` metadata element to the project:
 
-    from distutils.core import setup
+```python
+from distutils.core import setup
 
-    setup(name='foo', version='1.0', requires=['ldap'])
-
+setup(name='foo', version='1.0', requires=['ldap'])
+```
 Defining a dependency on the `ldap` module is purely declarative: no tools or installers ensure that such a module exists. This would be satisfactory if Python defined requirements at the module level through a `require` keyword like Perl does. Then it would just be a matter of the installers browsing the dependencies at PyPI and installing them; that's basically what CPAN does. But that's not possible in Python since a module named `ldap` can exist in any Python project. Since `Distutils` allows people to release projects that can contain several packages and modules, this metadata field is not useful at all.
 
 Another flaw of `Metadata` files is that they are created by a Python script, so they are specific to the platform they are executed in. For example, a project that provides features specific to Windows could define its `setup.py` as:
 
-    from distutils.core import setup
+```python
+from distutils.core import setup
 
-    setup(name='foo', version='1.0', requires=['win32com'])
-
+setup(name='foo', version='1.0', requires=['win32com'])
+```
 But this assumes that the project only works under Windows, even if it provides portable features. One way to solve this is to make the `requires` option specific to Windows:
 
-    from distutils.core import setup
-    import sys
+```python
+from distutils.core import setup
+import sys
 
-    if sys.platform == 'win32':
-        setup(name='foo', version='1.0', requires=['win32com'])
-    else:
-        setup(name='foo', version='1.0')
-
+if sys.platform == 'win32':
+    setup(name='foo', version='1.0', requires=['win32com'])
+else:
+    setup(name='foo', version='1.0')
+```
 This actually makes the issue worse. Remember, the script is used to build source archives that are then released to the world via PyPI. This means that the static `Metadata` file sent to PyPI is dependent on the platform that was used to compile it. In other words, there is no way to indicate statically in the metadata field that it is platform-specific.
 
 ### Architecture of PyPI
@@ -168,20 +176,22 @@ As indicated earlier, PyPI is a central index of Python projects where people ca
 
 Registering a project to PyPI is done with the `Distutils` `register` command. It builds a POST request containing the metadata of the project, whatever its version is. The request requires an Authorization header, as PyPI uses Basic Authentication to make sure every registered project is associated with a user that has first registered with PyPI. Credentials are kept in the local `Distutils` configuration or typed in the prompt every time a `register` command is invoked. An example of its use is:
 
-    $ python setup.py register
-    running register
-    Registering MPTools to http://pypi.python.org/pypi
-    Server response (200): OK
-
+```sh
+$ python setup.py register
+running register
+Registering MPTools to http://pypi.python.org/pypi
+Server response (200): OK
+```
 Each registered project gets a web page with an HTML version of the metadata, and packagers can upload distributions to PyPI using `upload`:
 
-    $ python setup.py sdist upload
-    running sdist
-    ...
-    running upload
-    Submitting dist/mopytools-0.1.tar.gz to http://pypi.python.org/pypi
-    Server response (200): OK
-
+```sh
+$ python setup.py sdist upload
+running sdist
+...
+running upload
+Submitting dist/mopytools-0.1.tar.gz to http://pypi.python.org/pypi
+Server response (200): OK
+```
 It's also possible to point users to another location via the `Download-URL` metadata field rather than uploading files directly to PyPI.
 
 #### Querying PyPI {#querying-pypi .unnumbered}
@@ -190,20 +200,21 @@ Besides the HTML pages PyPI publishes for web users, it provides two services th
 
 The Simple Index protocol starts at <http://pypi.python.org/simple/>, a plain HTML page that contains relative links to every registered project:
 
-    <html><head><title>Simple Index</title></head><body>
-    ...
-    <a href='MontyLingua/'>MontyLingua</a><br/>
-    <a href='mootiro_web/'>mootiro_web</a><br/>
-    <a href='Mopidy/'>Mopidy</a><br/>
-    <a href='mopowg/'>mopowg</a><br/>
-    <a href='MOPPY/'>MOPPY</a><br/>
-    <a href='MPTools/'>MPTools</a><br/>
-    <a href='morbid/'>morbid</a><br/>
-    <a href='Morelia/'>Morelia</a><br/>
-    <a href='morse/'>morse</a><br/>
-    ...
-    </body></html>
-
+```xml
+<html><head><title>Simple Index</title></head><body>
+...
+<a href='MontyLingua/'>MontyLingua</a><br/>
+<a href='mootiro_web/'>mootiro_web</a><br/>
+<a href='Mopidy/'>Mopidy</a><br/>
+<a href='mopowg/'>mopowg</a><br/>
+<a href='MOPPY/'>MOPPY</a><br/>
+<a href='MPTools/'>MPTools</a><br/>
+<a href='morbid/'>morbid</a><br/>
+<a href='Morelia/'>Morelia</a><br/>
+<a href='morse/'>morse</a><br/>
+...
+</body></html>
+```
 For example, the MPTools project has a `MPTools/` link, which means that the project exists in the index. The site it points at contains a list of all the links related to the project:
 
 - links for every distribution stored at PyPI
@@ -214,12 +225,13 @@ For example, the MPTools project has a `MPTools/` link, which means that the pro
 
 The page for MPTools contains:
 
-    <html><head><title>Links for MPTools</title></head>
-    <body><h1>Links for MPTools</h1>
-    <a href="../../packages/source/M/MPTools/MPTools-0.1.tar.gz">MPTools-0.1.tar.gz</a><br/>
-    <a href="http://bitbucket.org/tarek/mopytools" rel="homepage">0.1 home_page</a><br/>
-    </body></html>
-
+```xml
+<html><head><title>Links for MPTools</title></head>
+<body><h1>Links for MPTools</h1>
+<a href="../../packages/source/M/MPTools/MPTools-0.1.tar.gz">MPTools-0.1.tar.gz</a><br/>
+<a href="http://bitbucket.org/tarek/mopytools" rel="homepage">0.1 home_page</a><br/>
+</body></html>
+```
 Tools like installers that want to find distributions of a project can look for it in the index page, or simply check if <http://pypi.python.org/simple/PROJECT_NAME/> exists.
 
 This protocol has two main limitations. First, PyPI is a single server right now, and while people usually have local copies of its content, we have experienced several downtimes in the past two years that have paralyzed developers that are constantly working with installers that browse PyPI to get all the dependencies a project requires when it is built. For instance, building a Plone application will generate several hundreds queries at PyPI to get all the required bits, so PyPI may act as a single point of failure.
@@ -228,42 +240,43 @@ Second, when the distributions are not stored at PyPI and a Download-URL link is
 
 The Simple Index protocol's goal is to give to installers a list of links they can use to install a project. The project metadata is not published there; instead, there are XML-RPC methods to get extra information about registered projects:
 
-    >>> import xmlrpclib
-    >>> import pprint
-    >>> client = xmlrpclib.ServerProxy('http://pypi.python.org/pypi')
-    >>> client.package_releases('MPTools')
-    ['0.1']
-    >>> pprint.pprint(client.release_urls('MPTools', '0.1'))
-    [{'comment_text': '',
-    'downloads': 28,
-    'filename': 'MPTools-0.1.tar.gz',
-    'has_sig': False,
-    'md5_digest': '6b06752d62c4bffe1fb65cd5c9b7111a',
-    'packagetype': 'sdist',
-    'python_version': 'source',
-    'size': 3684,
-    'upload_time': <DateTime '20110204T09:37:12' at f4da28>,
-    'url': 'http://pypi.python.org/packages/source/M/MPTools/MPTools-0.1.tar.gz'}]
-    >>> pprint.pprint(client.release_data('MPTools', '0.1'))
-    {'author': 'Tarek Ziade',
-    'author_email': 'tarek@mozilla.com',
-    'classifiers': [],
-    'description': 'UNKNOWN',
-    'download_url': 'UNKNOWN',
-    'home_page': 'http://bitbucket.org/tarek/mopytools',
-    'keywords': None,
-    'license': 'UNKNOWN',
-    'maintainer': None,
-    'maintainer_email': None,
-    'name': 'MPTools',
-    'package_url': 'http://pypi.python.org/pypi/MPTools',
-    'platform': 'UNKNOWN',
-    'release_url': 'http://pypi.python.org/pypi/MPTools/0.1',
-    'requires_python': None,
-    'stable_version': None,
-    'summary': 'Set of tools to build Mozilla Services apps',
-    'version': '0.1'}
-
+```python
+>>> import xmlrpclib
+>>> import pprint
+>>> client = xmlrpclib.ServerProxy('http://pypi.python.org/pypi')
+>>> client.package_releases('MPTools')
+['0.1']
+>>> pprint.pprint(client.release_urls('MPTools', '0.1'))
+[{'comment_text': '',
+'downloads': 28,
+'filename': 'MPTools-0.1.tar.gz',
+'has_sig': False,
+'md5_digest': '6b06752d62c4bffe1fb65cd5c9b7111a',
+'packagetype': 'sdist',
+'python_version': 'source',
+'size': 3684,
+'upload_time': <DateTime '20110204T09:37:12' at f4da28>,
+'url': 'http://pypi.python.org/packages/source/M/MPTools/MPTools-0.1.tar.gz'}]
+>>> pprint.pprint(client.release_data('MPTools', '0.1'))
+{'author': 'Tarek Ziade',
+'author_email': 'tarek@mozilla.com',
+'classifiers': [],
+'description': 'UNKNOWN',
+'download_url': 'UNKNOWN',
+'home_page': 'http://bitbucket.org/tarek/mopytools',
+'keywords': None,
+'license': 'UNKNOWN',
+'maintainer': None,
+'maintainer_email': None,
+'name': 'MPTools',
+'package_url': 'http://pypi.python.org/pypi/MPTools',
+'platform': 'UNKNOWN',
+'release_url': 'http://pypi.python.org/pypi/MPTools/0.1',
+'requires_python': None,
+'stable_version': None,
+'summary': 'Set of tools to build Mozilla Services apps',
+'version': '0.1'}
+```
 The issue with this approach is that some of the data that the XML-RPC APIs are publishing could have been stored as static files and published in the Simple Index page to simplify the work of client tools. That would also avoid the extra work PyPI has to do to handle those queries. It's fine to have non-static data like the number of downloads per distribution published in a specialized web service, but it does not make sense to have to use two different services to get all static data about a project.
 
 ### Architecture of a Python Installation
@@ -312,22 +325,24 @@ Even if the new metadata was accepted by PyPI and browsable online, `easy_instal
 
 In `Distutils`, data files can be installed anywhere on the system. If you define some package data files in `setup.py` script like this:
 
-    setup(...,
-      packages=['mypkg'],
-      package_dir={'mypkg': 'src/mypkg'},
-      package_data={'mypkg': ['data/*.dat']},
-      )
-
+```
+setup(...,
+  packages=['mypkg'],
+  package_dir={'mypkg': 'src/mypkg'},
+  package_data={'mypkg': ['data/*.dat']},
+  )
+```
 then all files with the `.dat` extension in the `mypkg` project will be included in the distribution and eventually installed along with the Python modules in the Python installation.
 
 For data files that need to be installed outside the Python distribution, there's another option that stores files in the archive but puts them in defined locations:
 
-    setup(...,
-        data_files=[('bitmaps', ['bm/b1.gif', 'bm/b2.gif']),
-                    ('config', ['cfg/data.cfg']),
-                    ('/etc/init.d', ['init-script'])]
-        )
-
+```
+setup(...,
+    data_files=[('bitmaps', ['bm/b1.gif', 'bm/b2.gif']),
+                ('config', ['cfg/data.cfg']),
+                ('/etc/init.d', ['init-script'])]
+    )
+```
 This is terrible news for OS packagers for several reasons:
 
 - Data files are not part of the metadata, so packagers need to read `setup.py` and sometimes dive into the project's code.
@@ -358,8 +373,9 @@ One goal of the metadata standard is to make sure that all tools that operate on
 
 The only way to ensure consistent versioning is to publish a standard that projects will have to follow. The scheme we chose is a classical sequence-based scheme. As defined in PEP 386, its format is:
 
-    N.N[.N]+[{a|b|c|rc}N[.N]+][.postN][.devN]
-
+```
+N.N[.N]+[{a|b|c|rc}N[.N]+][.postN][.devN]
+```
 where:
 
 - *N* is an integer. You can use as many Ns as you want and separate them by dots, as long as there are at least two (MAJOR.MINOR).
@@ -380,11 +396,12 @@ Following this scheme, PEP 386 defines a strict ordering:
 
 Here's a full ordering example:
 
-    1.0a1 < 1.0a2.dev456 < 1.0a2 < 1.0a2.1.dev456
-      < 1.0a2.1 < 1.0b1.dev456 < 1.0b2 < 1.0b2.post345
-        < 1.0c1.dev456 < 1.0c1 < 1.0.dev456 < 1.0
-          < 1.0.post456.dev34 < 1.0.post456
-
+```
+1.0a1 < 1.0a2.dev456 < 1.0a2 < 1.0a2.1.dev456
+  < 1.0a2.1 < 1.0b1.dev456 < 1.0b2 < 1.0b2.post345
+    < 1.0c1.dev456 < 1.0c1 < 1.0.dev456 < 1.0
+      < 1.0.post456.dev34 < 1.0.post456
+```
 The goal of this scheme is to make it easy for other packaging systems to translate Python projects' versions into their own schemes. PyPI now rejects any projects that upload PEP 345 metadata with version numbers that don't follow PEP 386.
 
 #### Dependencies {#dependencies .unnumbered}
@@ -393,28 +410,32 @@ PEP 345 defines three new fields that replace PEP 314 `Requires`, `Provides`, 
 
 For `Requires-Dist`, each entry contains a string naming some other `Distutils` project required by this distribution. The format of a requirement string is identical to that of a `Distutils` project name (e.g., as found in the `Name` field) optionally followed by a version declaration within parentheses. These `Distutils` project names should correspond to names as found at PyPI, and version declarations must follow the rules described in PEP 386. Some example are:
 
-    Requires-Dist: pkginfo
-    Requires-Dist: PasteDeploy
-    Requires-Dist: zope.interface (>3.5.0)
-
+```
+Requires-Dist: pkginfo
+Requires-Dist: PasteDeploy
+Requires-Dist: zope.interface (>3.5.0)
+```
 `Provides-Dist` is used to define extra names contained in the project. It's useful when a project wants to merge with another project. For example the ZODB project can include the `transaction` project and state:
 
-    Provides-Dist: transaction
-
+```
+Provides-Dist: transaction
+```
 `Obsoletes-Dist` is useful to mark another project as an obsolete version:
 
-    Obsoletes-Dist: OldName
-
+```
+Obsoletes-Dist: OldName
+```
 #### Environment Markers {#environment-markers .unnumbered}
 
 An environment marker is a marker that can be added at the end of a field after a semicolon to add a condition about the execution environment. Some examples are:
 
-    Requires-Dist: pywin32 (>1.0); sys.platform == 'win32'
-    Obsoletes-Dist: pywin31; sys.platform == 'win32'
-    Requires-Dist: foo (1,!=1.3); platform.machine == 'i386'
-    Requires-Dist: bar; python_version == '2.4' or python_version == '2.5'
-    Requires-External: libxslt; 'linux' in sys.platform
-
+```
+Requires-Dist: pywin32 (>1.0); sys.platform == 'win32'
+Obsoletes-Dist: pywin31; sys.platform == 'win32'
+Requires-Dist: foo (1,!=1.3); platform.machine == 'i386'
+Requires-Dist: bar; python_version == '2.4' or python_version == '2.5'
+Requires-External: libxslt; 'linux' in sys.platform
+```
 The micro-language for environment markers is deliberately kept simple enough for non-Python programmers to understand: it compares strings with the `==` and `in` operators (and their opposites), and allows the usual Boolean combinations. The fields in PEP 345 that can use this marker are:
 
 - `Requires-Python`
@@ -463,25 +484,28 @@ As described earlier, we need to let the packager decide where to put data files
 
 Suppose your `MPTools` application needs to work with a configuration file. The developer will put that file in a Python package and use `__file__` to reach it:
 
-    import os
+```python
+import os
 
-    here = os.path.dirname(__file__)
-    cfg = open(os.path.join(here, 'config', 'mopy.cfg'))
-
+here = os.path.dirname(__file__)
+cfg = open(os.path.join(here, 'config', 'mopy.cfg'))
+```
 This implies that configuration files are installed like code, and that the developer *must* place it alongside her code: in this example, in a subdirectory called `config`.
 
 The new architecture of data files we have designed uses the project tree as the root of all files, and allows access to any file in the tree, whether it is located in a Python package or a simple directory. This allowed developers to create a dedicated directory for data files and access them using `pkgutil.open`:
 
-    import os
-    import pkgutil
+```python
+import os
+import pkgutil
 
-    # Open the file located in config/mopy.cfg in the MPTools project
-    cfg = pkgutil.open('MPTools', 'config/mopy.cfg')
-
+# Open the file located in config/mopy.cfg in the MPTools project
+cfg = pkgutil.open('MPTools', 'config/mopy.cfg')
+```
 `pkgutil.open` looks for the project metadata and see if it contains a `RESOURCES` file. This is a simple map of files to locations that the system may contain:
 
-    config/mopy.cfg {confdir}/{distribution.name}
-
+```
+config/mopy.cfg {confdir}/{distribution.name}
+```
 Here the `confdir` variable points to the system's configuration directory, and `distribution.name` contains the name of the Python project as found in the metadata.
 
 ![Figure 4: Finding a File](find-file.png)
@@ -492,11 +516,12 @@ As long as this `RESOURCES` metadata file is created at installation time, the A
 
 In practice, a project can define where data files should land by defining a mapper in their `setup.cfg` file. A mapper is a list of `(glob-style pattern, target)` tuples. Each pattern points to one of several files in the project tree, while the target is an installation path that may contain variables in brackets. For example, `MPTools`'s `setup.cfg` could look like this:
 
-    [files]
-    resources =
-            config/mopy.cfg {confdir}/{application.name}/
-            images/*.jpg    {datadir}/{application.name}/
-
+```
+[files]
+resources =
+        config/mopy.cfg {confdir}/{application.name}/
+        images/*.jpg    {datadir}/{application.name}/
+```
 The `sysconfig` module will provide and document a specific list of variables that can be used, and default values for each platform. For example `confdir` is `/etc` on Linux. Installers can therefore use this mapper in conjunction with `sysconfig` at installation time to know where the files should be placed. Eventually, they will generate the `RESOURCES` file mentioned earlier in the installed metadata so `pkgutil` can find back the files.
 
 ![Figure 5: Installer](installer.png)
@@ -511,10 +536,11 @@ The mirror list is provided as a list of host names of the form `X.pypi.python.o
 
 For example, this call tells use that the last mirror is `h.pypi.python.org`, meaning that PyPI currently has 6 mirrors (b through h):
 
-    >>> import socket
-    >>> socket.gethostbyname_ex('last.pypi.python.org')[0]
-    'h.pypi.python.org'
-
+```python
+>>> import socket
+>>> socket.gethostbyname_ex('last.pypi.python.org')[0]
+'h.pypi.python.org'
+```
 Potentially, this protocol allows clients to redirect requests to the nearest mirror by localizing the mirrors by their IPs, and also fall back to the next mirror if a mirror or the master server is down. The mirroring protocol itself is more complex than a simple rsync because we wanted to keep downloads statistics accurate and provide minimal security.
 
 #### Synchronization {#synchronization .unnumbered}
@@ -563,32 +589,33 @@ About once a year, the key will be replaced with a new one. Mirrors will have to
 
 The implementation of most of the improvements described in the previous section are taking place in `Distutils2`. The `setup.py` file is not used anymore, and a project is completely described in `setup.cfg`, a static `.ini`-like file. By doing this, we make it easier for packagers to change the behavior of a project installation without having to deal with Python code. Here's an example of such a file:
 
-    [metadata]
-    name = MPTools
-    version = 0.1
-    author = Tarek Ziade
-    author-email = tarek@mozilla.com
-    summary = Set of tools to build Mozilla Services apps
-    description-file = README
-    home-page = http://bitbucket.org/tarek/pypi2rpm
-    project-url: Repository, http://hg.mozilla.org/services/server-devtools
-    classifier = Development Status :: 3 - Alpha
-        License :: OSI Approved :: Mozilla Public License 1.1 (MPL 1.1)
+```
+[metadata]
+name = MPTools
+version = 0.1
+author = Tarek Ziade
+author-email = tarek@mozilla.com
+summary = Set of tools to build Mozilla Services apps
+description-file = README
+home-page = http://bitbucket.org/tarek/pypi2rpm
+project-url: Repository, http://hg.mozilla.org/services/server-devtools
+classifier = Development Status :: 3 - Alpha
+    License :: OSI Approved :: Mozilla Public License 1.1 (MPL 1.1)
 
-    [files]
-    packages =
-            mopytools
-            mopytools.tests
+[files]
+packages =
+        mopytools
+        mopytools.tests
 
-    extra_files =
-            setup.py
-            README
-            build.py
-            _build.py
+extra_files =
+        setup.py
+        README
+        build.py
+        _build.py
 
-    resources =
-        etc/mopytools.cfg {confdir}/mopytools
-
+resources =
+    etc/mopytools.cfg {confdir}/mopytools
+```
 `Distutils2` use this configuration file to:
 
 - generate `META-1.2` metadata files that can be used for various actions, like registering at PyPI.
