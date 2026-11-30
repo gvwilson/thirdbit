@@ -336,7 +336,7 @@ customers discovered what they had actually bought when the stitching pulled apa
 
 JanSport continued to advertise a lifetime warranty,
 and the suggestion "just use the warranty" sounds entirely reasonable.
-In practice, using it required paying $12 to $25 in return shipping,
+In practice, using it required paying \$12 to \$25 in return shipping,
 waiting three to six weeks,
 and arguing that a failure qualified as a "defect in materials and workmanship"
 rather than "normal wear and tear."
@@ -345,7 +345,7 @@ it was written to exclude precisely the kind of failure
 that was now designed into the product.)
 One customer,
 when told their zipper failure was wear and tear,
-got quotes of $50 to $100 from local tailors,
+got quotes of \$50 to \$100 from local tailors,
 then bought a used bag at a thrift store for four dollars rather than a new one.
 
 </div>
@@ -623,7 +623,7 @@ Mosaic was not a startup product:
 It was a research project paid for by American taxpayers.
 
 The drug industry runs the same arrangement at enormous scale.
-The National Institutes of Health spends roughly $47 billion annually on biomedical research.
+The National Institutes of Health spends roughly \$47 billion annually on biomedical research.
 Much of this money funds the basic science
 that pharmaceutical companies would not fund themselves because the returns are too distant and uncertain.
 When that basic science produces a promising compound,
@@ -646,7 +646,7 @@ When COVID-19 hit,
 the US government funded the clinical trials and pre-purchased hundreds of millions of doses
 before any vaccine had received authorization.
 The government provided the science, the capital, and the guaranteed market.
-Moderna became a $200 billion company,
+Moderna became a \$200 billion company,
 and its executives became very rich.
 The NIH's claim to a share of the intellectual property—which
 would have given the government some leverage over pricing—was

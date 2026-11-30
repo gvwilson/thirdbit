@@ -22,8 +22,8 @@ Here's what I've learned along the way:
 
 2.  **Don't expect to make a profit.***
     Your publisher will give you anything from 12% to 50% of revenue in royalties;
-    assuming a US$50 price tag and sales of a thousand copies,
-    the most you can reasonably expect is US$25,000.
+    assuming a US\$50 price tag and sales of a thousand copies,
+    the most you can reasonably expect is US\$25,000.
     It's going to take at least a few hundred hours to write the book,
     so in almost every case you'd be better off doing some contract coding.
 

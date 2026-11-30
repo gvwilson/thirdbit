@@ -371,7 +371,7 @@ which requires apps to ask permission before tracking users across other platfor
 This is the hero narrative.
 Google, cast as the villain, harvests behavioral data at industrial scale.
 
-What the kayfabe obscures is that Apple earns approximately $20 billion a year
+What the kayfabe obscures is that Apple earns approximately \$20 billion a year
 from a deal that makes Google the default search engine on every iPhone sold.
 The two rivals are financially interdependent,
 and each needs the other to play its designated role.

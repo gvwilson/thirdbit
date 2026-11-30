@@ -28,7 +28,7 @@ That is, the applications using MPI are both parallel in nature and highly compu
 
 As such, MPI implementations are typically focused on providing extremely high performance, measured by metrics such as:
 
-- Extremely low latency for short message passing. As an example, a 1-byte message can be sent from a user-level Linux process on one server, through an InfiniBand switch, and received at the target user-level Linux process on a different server in a little over 1 microsecond (i.e., $0.000001$ second).
+- Extremely low latency for short message passing. As an example, a 1-byte message can be sent from a user-level Linux process on one server, through an InfiniBand switch, and received at the target user-level Linux process on a different server in a little over 1 microsecond (i.e., \$0.000001$ second).
 
 - Extremely high message network injection rate for short messages. Some vendors have MPI implementations (paired with specified hardware) that can inject up to 28 million messages per second into the network.
 

@@ -22,30 +22,30 @@ categories: [aosa, technical-writing]
 <tr>
 <td style="text-align: right;">You pay:</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;" align="right">$35.00</td>
+<td style="text-align: right;" align="right">\$35.00</td>
 <td></td>
-<td style="text-align: right;" align="right">$35.00</td>
+<td style="text-align: right;" align="right">\$35.00</td>
 </tr>
 <tr>
 <td>Lulu gets:</td>
 <td></td>
-<td style="text-align: right;" align="right">$3.74</td>
+<td style="text-align: right;" align="right">\$3.74</td>
 <td></td>
-<td style="text-align: right;" align="right">$0.94</td>
+<td style="text-align: right;" align="right">\$0.94</td>
 </tr>
 <tr>
 <td>Amazon gets:</td>
 <td></td>
-<td style="text-align: right;" align="right">$0.00</td>
+<td style="text-align: right;" align="right">\$0.00</td>
 <td></td>
-<td style="text-align: right;" align="right">$17.50</td>
+<td style="text-align: right;" align="right">\$17.50</td>
 </tr>
 <tr>
 <td>Amnesty gets:</td>
 <td></td>
-<td style="text-align: right;" align="right">$14.98</td>
+<td style="text-align: right;" align="right">\$14.98</td>
 <td></td>
-<td style="text-align: right;" align="right">$3.78</td>
+<td style="text-align: right;" align="right">\$3.78</td>
 </tr>
 </tbody>
 </table>

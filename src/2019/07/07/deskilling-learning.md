@@ -53,7 +53,7 @@ in which, like, *billions* would starve and do you *really* want to spend your l
 Similarly,
 those who hope to do well by deskilling the learning process
 would really rather you didn't ask what education would look like if (for example)
-Amazon paid taxes on its $11.2 billion in profits last year
+Amazon paid taxes on its \$11.2 billion in profits last year
 and that money was used to enable more interpersonal interaction in online teaching.
 
 This,

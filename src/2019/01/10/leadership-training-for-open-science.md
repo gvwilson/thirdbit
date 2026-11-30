@@ -57,20 +57,20 @@ So how much would this cost?
 
 <table class="centered">
 <tr> <th>Item</th> <th>Each</th> <th>Number</th> <th>Total</th> </tr>
-<tr> <td>Venue (per day)</td> <td>$1,500</td> <td>3</td> <td>$4,500</td> </tr>
-<tr> <td>Instructors</td> <td>$8,000</td> <td>6</td> <td>$48,000</td> </tr>
-<tr> <td>Lunch/snacks (per person per day)</td> <td>$30</td> <td>3 x 60</td> <td>$5,400</td> </tr>
-<tr> <td>Swag (per person)</td> <td>$20</td> <td>60</td> <td>$1,200</td> </tr>
-<tr> <td>Support staff (per day)</td> <td>$500</td> <td>20</td> <td>$10,000</td> </tr>
-<tr> <td>Travel scholarships</td> <td>$500</td> <td>20</td> <td>$10,000</td> </tr>
-<tr> <td>Registration fee (per person)</td> <td>- $300</td> <td>60</td> <td>- $18,000</td> </tr>
-<tr> <td></td> <td></td> <td><strong>Total</strong></td> <td><strong>$61,100</strong></td> </tr>
+<tr> <td>Venue (per day)</td> <td>\$1,500</td> <td>3</td> <td>\$4,500</td> </tr>
+<tr> <td>Instructors</td> <td>\$8,000</td> <td>6</td> <td>\$48,000</td> </tr>
+<tr> <td>Lunch/snacks (per person per day)</td> <td>\$30</td> <td>3 x 60</td> <td>\$5,400</td> </tr>
+<tr> <td>Swag (per person)</td> <td>\$20</td> <td>60</td> <td>\$1,200</td> </tr>
+<tr> <td>Support staff (per day)</td> <td>\$500</td> <td>20</td> <td>\$10,000</td> </tr>
+<tr> <td>Travel scholarships</td> <td>\$500</td> <td>20</td> <td>\$10,000</td> </tr>
+<tr> <td>Registration fee (per person)</td> <td>- \$300</td> <td>60</td> <td>- \$18,000</td> </tr>
+<tr> <td></td> <td></td> <td><strong>Total</strong></td> <td><strong>\$61,100</strong></td> </tr>
 </table>
 
-The budget per instructor assumes $6,000 for 3 days of training plus $2,000 in expenses.
+The budget per instructor assumes \$6,000 for 3 days of training plus \$2,000 in expenses.
 I expect that most organizing would be done by volunteers,
 but have included 20 days of paid support staff time as well.
-Participants would be charged $300 (mostly to reduce no-shows)
+Participants would be charged \$300 (mostly to reduce no-shows)
 and would be required to cover their own travel and accommodation costs
 as well as their own breakfasts and dinners.
 This budget assumes that a third of participants would need some support in order to be able to attend.

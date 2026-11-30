@@ -14,7 +14,8 @@ Once we eventually finished porting the view layer to Kid (a non-trivial process
 
 But Kid isn't perfect (what is?).  There are many problems and "gotcha's", which I have been documenting. Most of these issues are minor, and only ever catch the developer once. Rendering speed, however, is turning out to be a very significant problem. Simply put, Kid is slow.  In my tests, the rendering phase of a single web request is approximately 2-3 times longer than the processing phase, which includes many database seeks.  You can see the difference by running this simple test:
 <blockquote>
-<pre>#!/usr/bin/python
+```python
+#!/usr/bin/python
 #
 
 import timing
@@ -43,7 +44,8 @@ timing.start()
 template = kid.Template(source=source, data=data)
 content = template.serialize()
 timing.finish()
-print "Processing time: %d, Rendering time: %d" % (process_time, timing.milli())</pre>
+print "Processing time: %d, Rendering time: %d" % (process_time, timing.milli())
+```
 </blockquote>
 which results in: <em>Processing time: 0, Rendering time: 1759</em>
 

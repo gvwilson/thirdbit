@@ -31,7 +31,7 @@ Mosaic was not a startup product:
 It was a research project paid for by American taxpayers.
 
 The drug industry runs the same arrangement at enormous scale.
-The National Institutes of Health spends roughly $47 billion annually on biomedical research.
+The National Institutes of Health spends roughly \$47 billion annually on biomedical research.
 Much of this money funds the basic science
 that pharmaceutical companies would not fund themselves because the returns are too distant and uncertain.
 When that basic science produces a promising compound,
@@ -54,7 +54,7 @@ When COVID-19 hit,
 the US government funded the clinical trials and pre-purchased hundreds of millions of doses
 before any vaccine had received authorization.
 The government provided the science, the capital, and the guaranteed market.
-Moderna became a $200 billion company,
+Moderna became a \$200 billion company,
 and its executives became very rich.
 The NIH's claim to a share of the intellectual property—which
 would have given the government some leverage over pricing—was

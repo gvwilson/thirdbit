@@ -13,7 +13,8 @@ categories: [programming]
 <li>it's more likely to be future-proof and device-proof. If I record a video, I'm specifying a display mode as well as content; if I record what I've typed, and present that to you, you (or someone mediating between us) can decide how to style it, whether to use a one- or two-column display, and so on.</li>
 </ol>
 <p>Enter the Unix <code>script</code> command. As <a href="http://unixhelp.ed.ac.uk/CGI/man-cgi?script">its <code>man</code> page</a> says, it records everything printed to a terminal in a file for later inspection. Suppose, for example, that I run the following commands at a shell prompt (with italics showing output):</p>
-<pre>$ script ~/log.txt
+```sh
+$ script ~/log.txt
 <em>Script started, file is /home/gvw/log.txt</em>
 $ pwd
 <em>/home/gvw/swc</em>
@@ -23,9 +24,11 @@ $ cd papers
 $ svn st
 $ exit
 <em>Script done, file is /home/gvw/log.txt</em>
-$</pre>
+$
+```
 <p>When I'm done, the file <code>~/log.txt</code> contains:</p>
-<pre>Script started on Mon Jul 30 11:21:24 2012
+```sh
+Script started on Mon Jul 30 11:21:24 2012
 $ pwd^M
 /home/Owner/swc^M
 $ ls^M
@@ -34,20 +37,25 @@ $ cd pp^H^[[Kapet^H^[[Krs^M
 $ svn st^M
 $ exit^M
 
-Script done on Mon Jul 30 11:21:42 2012</pre>
+Script done on Mon Jul 30 11:21:42 2012
+```
 <p>The <code>^M</code> and <code>^H^[[K</code> text is a literal transcript of what happens when the Enter and Backspace keys are pressed. In theory, this can be replayed to show people later exactly how something was done, keystroke by keystroke. All we need is timing, and <code>script</code> can deliver that:</p>
-<pre>Options:
+```
+Options:
     …       …
     -t      Output timing data to standard error. This data contains two
             fields, separated by a space. The first field indicates how much
             time elapsed since the previous output. The second field indicates
             how many characters were output this time. This information can be
-            used to replay typescripts with realistic typing and output delays.</pre>
+            used to replay typescripts with realistic typing and output delays.
+```
 <p>So in theory, if we redirect <code>script</code>'s standard error to a file, we can use it to replay text at the correct speed. But if we actually do that, any error messages produced by the commands we're typing wind up in that file as well, instead of in our log file. That's a problem…</p>
 <p>There's another problem too. <code>script</code> is designed to capture line printer sessions, not interactive cursor-based work. Its <code>man</code> page even warns about this:</p>
-<pre>Certain interactive commands, such as vi(1), create garbage in the typescript
+```sql
+Certain interactive commands, such as vi(1), create garbage in the typescript
 file.  Script works best with commands that do not manipulate the screen, the
-results are meant to emulate a hardcopy terminal.</pre>
+results are meant to emulate a hardcopy terminal.
+```
 <p>This means that a recording of an interactive editing session, even one using something as simple as <a href="http://unixhelp.ed.ac.uk/CGI/man-cgi?nano">nano</a>, is much harder to replay. And we <em>do</em> want to replay this kind of work, because (a) our chances of typing in a 20-line function interactively without mistakes are low, and (b) we want people to see that we don't actually enter code in print order, but instead create placeholder lines that are later filled in, indent things under <code>if</code> or <code>else</code> statements when we realize there are extra cases to handle, and so on. (Remember, we're trying to teach the "how" as well as the "what".)</p>
 <p>This leaves us with a few options:</p>
 <ol>

@@ -70,7 +70,7 @@ looked like a way of keeping them poor.
 
 The Multilateral Fund changed the calculation.
 By 2023,
-the fund had disbursed over $4 billion
+the fund had disbursed over \$4 billion
 to help developing countries transition away from ozone-depleting substances.
 China became one of the largest recipients of technology transfer funding
 and one of the most consistent compliers with phase-out schedules.

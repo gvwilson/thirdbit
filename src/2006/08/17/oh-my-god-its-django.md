@@ -40,7 +40,7 @@ categories: [conferences, software-carpentry]
 <ul>
   <li>The Grand Unified Fly: a computational simulation of a fruit fly</li>
   <li>Use Python for high-level stuff, and real-time for sub-millisecond control of motors, etc.</li>
-  <li>Program $20 microcontrollers with Python
+  <li>Program \$20 microcontrollers with Python
 <ul>
   <li>E.g., Flydra is a multi-headed camera+FireWire system to track fly motion</li>
 </ul>

@@ -15,7 +15,7 @@ categories: [education, programming, student-projects]
 
 <p>At this point, my workspace looked like this:</p>
 
-<pre>
+```
 .project                        # Eclipse project file
 .classpath                      # Eclipse classpath file
 .svn/                           # Subversion metadata
@@ -29,16 +29,16 @@ lib/
 src/
     .svn/
     LoanRecord.java             # my one and only source file
-</pre>
+```
 
 <p>4.  I started up <a href="http://www.eclipse.org/">Eclipse</a> again, and rebuilt the project, then dropped back to the shell to check the project's status with <a href="http://subversion.tigris.org">Subversion</a>:</p>
 
-<pre>
+```sh
 $ svn status
 ?      bin/LoanRecord.class
     S  bin
 !      bin/LoanRecord.java
-</pre>
+```
 
 <p>Uh, what?  I understand that SVN doesn't know about the class files in the <code>bin</code> directory, but what's with the "S"?  And why does it think that there ought to be a file called <code>bin/LoanRecord.java</code>?</p>
 

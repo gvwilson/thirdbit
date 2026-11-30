@@ -144,14 +144,14 @@ categories: [software-carpentry]
 </ul>
 <p><strong>Notes:</strong></p>
 <ul>
-<li>Jason: SCF is starting to bring in workshop fees ($8200 for January?)
+<li>Jason: SCF is starting to bring in workshop fees (\$8200 for January?)
 <ul>
 <li>uncollected fees ~2x collected fees right now</li>
 <li>working on long-term followup &amp; articulation of expectations</li>
 </ul></li>
 <li>Karin/Matt: Following up on the discussion about workshops for commercial companies the steering committee has decided to run a pilot program
 <ul>
-<li>For profit companies charged $5000 for 1st workshop, $3000 for subsequent
+<li>For profit companies charged \$5000 for 1st workshop, \$3000 for subsequent
 <ul>
 <li>i.e., 4X what we charge non-profit orgs</li>
 </ul></li>

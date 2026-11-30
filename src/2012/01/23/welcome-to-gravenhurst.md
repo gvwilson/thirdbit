@@ -13,4 +13,4 @@ I think it makes sense from the town's point of view: students would be arriving
 
 So: is anyone already doing this? If so, I'd welcome pointers…
 
-[1] I actually think that invigilation–i.e., exam supervision–is the key to this whole plan. Once online learning really matters, we're going to see cheat-for-hire services appear ("Give me $50 and your login ID, I'll write the calculus exam for you."). Learning providers who want to maintain the value of their degrees or badges will need ways to prevent fraud, so there'll be a need for people like notary publics (notaries public?) to provide such assurances.
+[1] I actually think that invigilation–i.e., exam supervision–is the key to this whole plan. Once online learning really matters, we're going to see cheat-for-hire services appear ("Give me \$50 and your login ID, I'll write the calculus exam for you."). Learning providers who want to maintain the value of their degrees or badges will need ways to prevent fraud, so there'll be a need for people like notary publics (notaries public?) to provide such assurances.

@@ -15,7 +15,7 @@ everyone seems to think these kinds of things are someone else's job to fund…
 
 ### Executive Summary
 
-We will help Canada's IT sector become more competitive and strength ties between industry and academia by (a) pairing experienced software developers with software engineering instructors in higher education and (b) co-developing curricular materials to teach data analysis methods in software engineering courses so that the next generation of developers are able to generate, understand, and apply evidence-based decision making. We seek CAD $1.65 million over three years to fund this work.
+We will help Canada's IT sector become more competitive and strength ties between industry and academia by (a) pairing experienced software developers with software engineering instructors in higher education and (b) co-developing curricular materials to teach data analysis methods in software engineering courses so that the next generation of developers are able to generate, understand, and apply evidence-based decision making. We seek CAD \$1.65 million over three years to fund this work.
 
 ### The Problems We Want to Solve
 
@@ -50,29 +50,29 @@ We propose developing reusable curricular materials for these courses in which t
   </tr>
   <tr>
     <td>Instructor Recruitment and Pairing</td>
-    <td align="right">$75,000</td>
+    <td align="right">\$75,000</td>
     <td align="right">1</td>
-    <td align="right">$75,000</td>
+    <td align="right">\$75,000</td>
   </tr>
   <tr>
     <td>Curriculum Development</td>
-    <td align="right">$75,000</td>
+    <td align="right">\$75,000</td>
     <td align="right">1</td>
-    <td align="right">$75,000</td>
+    <td align="right">\$75,000</td>
   </tr>
   <tr>
     <td>Instructor Pay</td>
-    <td align="right">$20,000</td>
+    <td align="right">\$20,000</td>
     <td align="right">20</td>
-    <td align="right">$400,000</td>
+    <td align="right">\$400,000</td>
   </tr>
   <tr>
     <td colspan="3">Annual Total</td>
-    <td align="right">$550,000</td>
+    <td align="right">\$550,000</td>
   </tr>
   <tr>
     <td colspan="3">Program Total</td>
-    <td align="right">$1,650,000</td>
+    <td align="right">\$1,650,000</td>
   </tr>
 </table>
 
@@ -80,7 +80,7 @@ We propose developing reusable curricular materials for these courses in which t
 
 ### Executive Summary
 
-We will help Canada's IT sector become more competitive and strengthen ties between industry and academia by pairing experienced data scientists with data science instructors in higher education. We seek CAD $1.65 million over three years to fund this work.
+We will help Canada's IT sector become more competitive and strengthen ties between industry and academia by pairing experienced data scientists with data science instructors in higher education. We seek CAD \$1.65 million over three years to fund this work.
 
 ### The Problems We Want to Solve
 
@@ -103,28 +103,28 @@ Our model is build-operate-transfer: after being paired with a data scientist fo
   </tr>
   <tr>
     <td>Instructor Recruitment and Pairing</td>
-    <td align="right">$75,000</td>
+    <td align="right">\$75,000</td>
     <td align="right">1</td>
-    <td align="right">$75,000</td>
+    <td align="right">\$75,000</td>
   </tr>
   <tr>
     <td>Curriculum Development</td>
-    <td align="right">$75,000</td>
+    <td align="right">\$75,000</td>
     <td align="right">1</td>
-    <td align="right">$75,000</td>
+    <td align="right">\$75,000</td>
   </tr>
   <tr>
     <td>Instructor Pay</td>
-    <td align="right">$20,000</td>
+    <td align="right">\$20,000</td>
     <td align="right">20</td>
-    <td align="right">$400,000</td>
+    <td align="right">\$400,000</td>
   </tr>
   <tr>
     <td colspan="3">Annual Total</td>
-    <td align="right">$550,000</td>
+    <td align="right">\$550,000</td>
   </tr>
   <tr>
     <td colspan="3">Program Total</td>
-    <td align="right">$1,650,000</td>
+    <td align="right">\$1,650,000</td>
   </tr>
 </table>

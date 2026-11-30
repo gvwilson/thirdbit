@@ -44,9 +44,9 @@ here are some of the paths different people have taken.
         to get a sense of what the average community member actually knows.
 
 1.  **Charge the going rate.**
-    You would expect to pay between $300 and $1000 for a day-long conference workshop;
+    You would expect to pay between \$300 and \$1000 for a day-long conference workshop;
     assuming a 20-person class and a 50/50 split between the instructor and the venue,
-    that works out to $3K–$5K for you.
+    that works out to \$3K–\$5K for you.
     You should always add travel costs and accommodation on top of this,
     but none of my clients ever agreed to pay me for my travel time.
 
@@ -55,7 +55,7 @@ here are some of the paths different people have taken.
     the organizers probably won't pay for your prep:
     they'll assume you already have a course.
     If you're going on site to train a single client,
-    ask for $50–$100/hr to prepare custom material,
+    ask for \$50–\$100/hr to prepare custom material,
     but don't be surprised if they say "no".
 
 1.  **Never give away the rights to your material.**

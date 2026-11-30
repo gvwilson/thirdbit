@@ -71,7 +71,7 @@ categories: [software-carpentry]
               <li><em><span style="text-decoration: underline;">Try out team signup at upcoming workshops</span></em></li>
             </ul>
           </li>
-          <li>Try a registration charge (e.g., $20) which we keep, return after attendance, or give to charity
+          <li>Try a registration charge (e.g., \$20) which we keep, return after attendance, or give to charity
             <ul>
               <li>Institutions may start charging us for space if any money changes hands
                 <ul>
@@ -301,4 +301,3 @@ Note: GVW would <em>really</em> appreciate a volunteer to tackle #15-18.
     </tr>
   </tbody>
 </table>
-

@@ -26,7 +26,7 @@ because it wouldn't be hard to measure
 and the answer would be interesting.
 
 People do throw around questionable numbers about the cost of bugs and bug fixing,
-e.g., claim that companies [$2 trillion in 2020](https://www.it-cisq.org/cisq-files/pdf/CPSQ-2020-report.pdf).
+e.g., claim that companies [\$2 trillion in 2020](https://www.it-cisq.org/cisq-files/pdf/CPSQ-2020-report.pdf).
 Here are some other related resources my contacts were able to give me:
 
 -   [A Systematic Review on Software Robustness Assessment](https://dl.acm.org/doi/10.1145/3448977)

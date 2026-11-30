@@ -26,4 +26,3 @@ When you use Ant to build the project, Ant stores the compiled class files in tw
 Now when you go to run the tests in Eclipse, Eclipse looks for them in `build`, but they're really stored in `build/test` and `$WEBAPP_ROOT/WEB-INF/classes`.
 
 So what's the solution?  Configure Ant so that its build process is in sync with Eclipse.  Right now, this is being done redundantly and manually, but I'm sure with a little extra effort, Ant can be taught to read Eclipse's `.classpath` configuration automatically.
-

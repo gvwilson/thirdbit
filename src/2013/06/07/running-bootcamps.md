@@ -46,8 +46,8 @@ categories: [software-carpentry]
     <td valign="top">
       <ul>
         <li><strong>Free</strong>: learners were not charged.</li>
-        <li><strong>Deposit</strong>: learners gave us a refundable deposit (typically US$20).</li>
-        <li><strong>Charge</strong>: learners were charged for registration (typically US$20).</li>
+        <li><strong>Deposit</strong>: learners gave us a refundable deposit (typically US\$20).</li>
+        <li><strong>Charge</strong>: learners were charged for registration (typically US\$20).</li>
         <li><strong>Conference</strong>: a small charge was levied as part of conference registration.</li>
       </ul>
     </td>
@@ -131,13 +131,13 @@ categories: [software-carpentry]
 </p>
 <p>
   But being closer isn't the same as being there.
-  We're spending about $150K/year in grant money on salaries and overheads
+  We're spending about \$150K/year in grant money on salaries and overheads
   to keep this whole show going.
   At two bootcamps a week
   (which we think we can reach by this time next year),
-  we'd need about $1500 per bootcamp to cover those costs.
+  we'd need about \$1500 per bootcamp to cover those costs.
   If we stick to an average of 40 learners per bootcamp,
-  we'd have to charge a bit less than $40 per person.
+  we'd have to charge a bit less than \$40 per person.
   The problem is,
   we often can't do this:
   if we charge for training–even a refundable deposit–then
@@ -153,33 +153,33 @@ categories: [software-carpentry]
 </p>
 <ol>
   <li>
-    The average attendee is a graduate student who costs about $50,000/year in salary and overheads
+    The average attendee is a graduate student who costs about \$50,000/year in salary and overheads
     (mostly overheads).
-    If she works 40 hours a week, 48 weeks a year, that means her time is worth about $26/hr.
+    If she works 40 hours a week, 48 weeks a year, that means her time is worth about \$26/hr.
   </li>
   <li>
     Since January 2012, we've run about 75 bootcamps for about 2500 people.
     If each bootcamp is two eight-hour days,
-    that works out to $1,040,000 worth of people's time.
+    that works out to \$1,040,000 worth of people's time.
   </li>
   <li>
-    Instructors' travel costs have averaged about $2000 per bootcamp,
-    but we'll round up to $2500 to account for local organizers' time, coffee, etc.
-    That gives us another $187,500.
+    Instructors' travel costs have averaged about \$2000 per bootcamp,
+    but we'll round up to \$2500 to account for local organizers' time, coffee, etc.
+    That gives us another \$187,500.
   </li>
   <li>
-    The $150K/year burn rate quoted earlier for salaries and overheads
-    gives us another $225,000,
-    for a total of $1,452,500.
+    The \$150K/year burn rate quoted earlier for salaries and overheads
+    gives us another \$225,000,
+    for a total of \$1,452,500.
   </li>
   <li>
-    But that's only $580 per learner, so at $26/hr,
+    But that's only \$580 per learner, so at \$26/hr,
     we only have to save people about 22 hours each for this to be worthwhile.
   </li>
   <li>
     Looking at it another way,
     if instead we save them an hour a week over five years,
-    that's $6240 worth of their time,
+    that's \$6240 worth of their time,
     which is 11 times the up-front investment.
   </li>
 </ol>

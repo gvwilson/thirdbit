@@ -84,7 +84,7 @@ hiring private investigators to gather personal information on IRS staff,
 and conducting what the IRS's own documents describe as a covert intelligence operation against the agency.
 Google, Meta, and Amazon have not run intelligence operations against their regulators
 (that we know of).
-They *have* collectively spent over $100 million per year on lobbying in the United States alone,
+They *have* collectively spent over \$100 million per year on lobbying in the United States alone,
 employed virtually every major lobbying firm in Washington,
 and placed former executives in regulatory positions
 in a sustained campaign to shape the rules governing them.

@@ -23,7 +23,7 @@ With early merging:
 
 With late merging:
 
--   Cars distribute across two lanes, each of capacity $K$ (total $2K$).
+-   Cars distribute across two lanes, each of capacity $K$ (total \$2K$).
 -   The merge point receives supply from both lanes, reducing starvation.
 -   Blocking occurs only when *both* lanes are simultaneously full, a rarer event.
 
@@ -31,7 +31,7 @@ The key metric is the *blocking probability*: the fraction of arriving cars turn
 
 $$P_{\text{block}} = \frac{(1-\rho)\rho^K}{1 - \rho^{K+1}}$$
 
-Early merge has buffer $K$; late merge effectively has buffer $2K$ (spread across two lanes). Since $P_{\text{block}}$ decreases exponentially in $K$, doubling the available buffer dramatically reduces blocking.
+Early merge has buffer $K$; late merge effectively has buffer \$2K$ (spread across two lanes). Since $P_{\text{block}}$ decreases exponentially in $K$, doubling the available buffer dramatically reduces blocking.
 
 ## Understanding the Math
 
@@ -45,7 +45,7 @@ As usual, $\rho = \lambda/\mu$ is the utilization. Notice that the numerator con
 
 ### Early vs. late merge in terms of $K$
 
-Early merging creates a single queue with buffer $K$: one lane's worth of space. Late merging uses both lanes up to the merge point, creating an effective buffer of $2K$ cars total. Plugging $2K$ into the formula instead of $K$ replaces $\rho^K$ with $\rho^{2K} = (\rho^K)^2$. Since $\rho^K < 1$, squaring it makes it much smaller. This is the why doubling the buffer dramatically reduces blocking.
+Early merging creates a single queue with buffer $K$: one lane's worth of space. Late merging uses both lanes up to the merge point, creating an effective buffer of \$2K$ cars total. Plugging \$2K$ into the formula instead of $K$ replaces $\rho^K$ with $\rho^{2K} = (\rho^K)^2$. Since $\rho^K < 1$, squaring it makes it much smaller. This is the why doubling the buffer dramatically reduces blocking.
 
 ### Intuition about two lanes
 
@@ -57,7 +57,7 @@ Throughput is the rate at which cars successfully pass through the merge: $\text
 
 ### The broader lesson
 
-The key insight is that the *structure* of a waiting space matters, not just its total size. Two separate lanes of capacity $K$ each are far better than one lane of capacity $2K$ because blocking requires both lanes to fill simultaneously. This logic generalises widely: in computer networks, having multiple independent paths reduces the chance a single congested link stalls all traffic; in hospitals, pooling patients across several triage nurses reduces the chance one idle nurse sits beside an overwhelmed colleague. Wherever there is a finite buffer feeding a shared bottleneck, the late-merge principle applies: spread the waiting space across parallel channels and blocking probability falls dramatically.
+The key insight is that the *structure* of a waiting space matters, not just its total size. Two separate lanes of capacity $K$ each are far better than one lane of capacity \$2K$ because blocking requires both lanes to fill simultaneously. This logic generalises widely: in computer networks, having multiple independent paths reduces the chance a single congested link stalls all traffic; in hospitals, pooling patients across several triage nurses reduces the chance one idle nurse sits beside an overwhelmed colleague. Wherever there is a finite buffer feeding a shared bottleneck, the late-merge principle applies: spread the waiting space across parallel channels and blocking probability falls dramatically.
 
 *This article was originally written for [marimo.io][original].*
 

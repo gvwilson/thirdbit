@@ -1280,7 +1280,7 @@ Education</em> 29 (November). <a href="https://doi.org/10.1080/08993408.2018.154
 <p id="chen2026">
 Chen, Haozhe, Karthik Narasimhan, and Zhuang Liu. 2026. <em>CEO-Bench:
 Can Agents Play the Long Game?</em> <a href="https://arxiv.org/abs/2606.18543">https://arxiv.org/abs/2606.18543</a>.
- <em>CEO-Bench simulates operating a startup for 500 days; only Claude Opus 4.8 and GPT-5.5 finish above the $1M starting balance, showing current LLMs struggle with long-horizon adaptive decision-making.</em></p>
+ <em>CEO-Bench simulates operating a startup for 500 days; only Claude Opus 4.8 and GPT-5.5 finish above the \$1M starting balance, showing current LLMs struggle with long-horizon adaptive decision-making.</em></p>
 <p id="chen2021">
 Chen, Mei, Seth Poulsen, Ridha Alkhabaz, and Abdussalam Alawini. 2021.
 “A Quantitative Analysis of Student Solutions to Graph Database
@@ -1349,7 +1349,7 @@ Chetty, Raj, John N. Friedman, and Jonah E. Rockoff. 2014.
 “Measuring the Impacts of Teachers II: Teacher Value-Added and
 Student Outcomes in Adulthood.” <em>American Economic Review</em>
 104 (September). <a href="https://doi.org/10.1257/aer.104.9.2633">10.1257/aer.104.9.2633</a>.
- <em>High value-added teachers improve students' college attendance, earnings, and teen pregnancy rates; replacing bottom-5% teacher with average teacher adds ~$250K lifetime income per classroom.</em></p>
+ <em>High value-added teachers improve students' college attendance, earnings, and teen pregnancy rates; replacing bottom-5% teacher with average teacher adds ~\$250K lifetime income per classroom.</em></p>
 <p id="hubbardcheuoua2021">
 Cheuoua, Aleata Hubbard. 2021. “Confronting Inequities in Computer
 Science Education: A Case for Critical Theory.” <em>Proc. 52nd
@@ -3699,7 +3699,7 @@ Tool: Measuring for Fun and Profit</em>. <a href="https://arxiv.org/abs/2506.239
 Hoffmann, Manuel, Frank Nagle, and Yanuo Zhou. 2024. <em>The Value of
 Open Source Software</em>. Harvard Business School Strategy Unit Working
 Paper No. 24-038; Harvard Business School.
- <em>Estimates supply-side value of widely-used OSS at $4.15 billion and demand-side value at $8.8 trillion; firms would need to spend 3.5x more on software if OSS did not exist, with 96% of demand-side value created by 5% of developers.</em></p>
+ <em>Estimates supply-side value of widely-used OSS at \$4.15 billion and demand-side value at \$8.8 trillion; firms would need to spend 3.5x more on software if OSS did not exist, with 96% of demand-side value created by 5% of developers.</em></p>
 <p id="hofmeister2018">
 Hofmeister, Johannes C., Janet Siegmund, and Daniel V. Holt. 2018.
 “Shorter Identifier Names Take Longer to Comprehend.”

@@ -13,11 +13,15 @@ categories: [software-carpentry]
 </ul>
 <hr />
 <p>Write a command-line program called 'total' to add up the numbers in a data file. The input file's name is given to the program as its sole command-line argument; its only output is the sum of the numbers in the file (if the file does not contain any numbers, the output is 0.0). The file may contain any number of lines (including none at all); each line may contain at most one floating-point number, and may also contain leading or trailing whitespace. (Lines containing only whitespace, or nothing at all, are allowed, and should be ignored.) For example, if the file 'numbers.txt' contains:</p>
-<pre>22
+```
+22
    31.3
  +5.0e1
 
--1</pre>
+-1
+```
 <p>then invoking the program as:</p>
-<pre>$ total numbers.txt</pre>
+```sh
+$ total numbers.txt</pre>
 <p>should print 102.3 on a line by itself.</p>
+```

@@ -58,7 +58,7 @@ Unsurprisingly, this design depends on a fast connection between the browser and
 
 ![Figure 4: Loading Message](wikicalc-loading.png)
 
-Moreover, because the `<``table``>` element had the same dimensions as the spreadsheet, a $100{\times}100$ grid would create 10,000 `<``td``>` DOM objects, which strains the memory resource of browsers, further limiting the size of pages.
+Moreover, because the `<``table``>` element had the same dimensions as the spreadsheet, a \$100{\times}100$ grid would create 10,000 `<``td``>` DOM objects, which strains the memory resource of browsers, further limiting the size of pages.
 
 Due to these shortcomings, while WikiCalc was useful as a stand-alone server running on localhost, it was not very practical to embed as part of web-based content management systems.
 

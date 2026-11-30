@@ -34,22 +34,22 @@ categories: [opinion]
   the Python <code>cryptography</code> library
   that Scrapy depends on:
 </p>
-<pre>
+```
 DYLD_LIBRARY_PATH=$HOME/anaconda/lib
-</pre>
+```
 <p>
   This piece of information didn't appear anywhere on the Internet
   (at least not that we could find).
   The clue that set us on the right path
   was a fix recommended in issue #693 from the <code>cryptography</code> library:
 </p>
-<pre>
+```
 env DYLD_LIBRARY_PATH=/usr/local/opt/openssl/lib/ \
     ARCHFLAGS="-arch x86_64 -Wno-error=unused-command-line-argument-hard-error-in-future" \
     LDFLAGS="-L/usr/local/opt/openssl/lib" \
     CFLAGS="-I/usr/local/opt/openssl/include" \
     pip install cryptography
-</pre>
+```
 <p>
   When I started this post,
   I planned to enumerate all the bits of background knowledge someone would need

@@ -481,7 +481,7 @@ the output of a node is computed in Figure: An Artificial Neural Network. Suppos
 node and a single output node, our output formula would be $y = f(wx)$, where $y$
 is the output, $f()$ is the activation function, $w$ is the weight for the link
 between the nodes, and $x$ is the variable input for the node. The bias is
-essentially a node whose output is always $1$. This would change the output
+essentially a node whose output is always \$1$. This would change the output
 formula to $y = f(wx + b)$ where $b$ is the weight of the connection between the
 bias node and the next node. If we consider $w$ and $b$ as constants and $x$ as a
 variable, then adding a bias adds a constant to our linear function input to

@@ -34,7 +34,7 @@ The Bhopal plant operated under safety standards
 that would not have been permitted at comparable Union Carbide facilities in the United States;
 on top of that,
 cost-cutting measures had disabled safety systems.
-The parent company settled with the Indian government for $470 million in 1989,
+The parent company settled with the Indian government for \$470 million in 1989,
 an amount widely regarded as grossly inadequate.
 Warren Anderson, Union Carbide's CEO at the time of the disaster,
 was declared a fugitive by Indian courts after failing to appear for criminal proceedings.

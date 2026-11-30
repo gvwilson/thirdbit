@@ -109,7 +109,7 @@ replacement for a large fraction of the text tooling.
 | `group field` | group rows by a field | `awk` grouping |
 | `join right --on field` | relational join of two tables | `join`, `comm` |
 | `count` | count rows (or a field's values) | `wc -l`, `uniq -c` |
-| `sum`, `mean`, `min`, `max field` | aggregate a numeric field | `awk '{s+=$1}END{print s}'` |
+| `sum`, `mean`, `min`, `max field` | aggregate a numeric field | `awk '{s+=\$1}END{print s}'` |
 | `map expression` | compute a new field | `awk '{print ...}'` |
 | `head N`, `tail N` | take first or last N rows | `head`, `tail` |
 | `replace pattern replacement` | substitute text in a field | `sed 's///'`, `tr` |
@@ -197,7 +197,7 @@ and `true`.
 | `cat f | grep x | wc -l` | `search x f | count` |
 | `cut -d, -f1,3` | `select name, amount` |
 | `sort -t, -k3 -n` | `sort score --numeric` |
-| `awk '$3 > 100 {print $1}'` | `filter score > 100 | select name` |
+| `awk '\$3 > 100 {print \$1}'` | `filter score > 100 | select name` |
 | `grep -ri foo .` | `search foo --recursive --ignore-case` |
 | `find . -name '*.py'` | `find . --name '*.py'` |
 | `curl -s url` | `fetch url` |

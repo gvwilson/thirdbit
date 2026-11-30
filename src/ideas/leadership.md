@@ -66,10 +66,10 @@ the sooner that vision will be realized.
     for three consecutive days.
 2.  Each class would have 20 participants at a time,
     so the entire workshop would have 60 participants.
-3.  The budget assumes $6,000 for 3 days of training plus $2,000 in expenses per instructor.
+3.  The budget assumes \$6,000 for 3 days of training plus \$2,000 in expenses per instructor.
 4.  Most organizing will be done by volunteers,
     but the budget includes 20 days of paid support staff time as well.
-5.  Participants will be charged $500
+5.  Participants will be charged \$500
     and will be required to cover their own travel and accommodation costs
     as well as breakfast and dinner.
 6.  One third of participants will be offered partial financial support
@@ -84,43 +84,43 @@ the sooner that vision will be realized.
 </tr>
 <tr>
   <td>Venue (per day)</td>
-  <td align="right">$1,500</td>
+  <td align="right">\$1,500</td>
   <td align="right">4</td>
-  <td align="right">$6,000</td>
+  <td align="right">\$6,000</td>
 </tr>
 <tr>
   <td>Instructors</td>
-  <td align="right">$8,000</td>
+  <td align="right">\$8,000</td>
   <td align="right">6</td>
-  <td align="right">$48,000</td>
+  <td align="right">\$48,000</td>
 </tr>
 <tr>
   <td>Lunch/snacks (per person per day)</td>
-  <td align="right">$30</td>
+  <td align="right">\$30</td>
   <td align="right">4 &times; 60</td>
-  <td align="right">$7,200</td>
+  <td align="right">\$7,200</td>
 </tr>
 <tr>
   <td>Support/admin staff (per day)</td>
-  <td align="right">$500</td>
+  <td align="right">\$500</td>
   <td align="right">20</td>
-  <td align="right">$10,000</td>
+  <td align="right">\$10,000</td>
 </tr>
 <tr>
   <td>Travel scholarships</td>
-  <td align="right">$800</td>
+  <td align="right">\$800</td>
   <td align="right">20</td>
-  <td align="right">$16,000</td>
+  <td align="right">\$16,000</td>
 </tr>
 <tr>
   <td><em>Registration fee (per person)</em></td>
-  <td align="right"><em>- $500</em></td>
+  <td align="right"><em>- \$500</em></td>
   <td align="right">40</td>
-  <td align="right"><em>- $20,000</em></td>
+  <td align="right"><em>- \$20,000</em></td>
 </tr>
 <tr>
   <td colspan="3"><strong>Total</strong></td>
-  <td align="right"><strong>$67,200</strong></td>
+  <td align="right"><strong>\$67,200</strong></td>
 </tr>
 </table>
 

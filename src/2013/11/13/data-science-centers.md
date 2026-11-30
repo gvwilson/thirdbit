@@ -9,7 +9,7 @@ categories: [software-carpentry]
   and the
   <a href="http://www.sloan.org/">Alfred P. Sloan Foundation</a> (who are Software Carpentry's main backer)
   announced
-  <a href="http://www.nitrd.gov/nitrdgroups/index.php?title=Data_to_Knowledge_to_Action">$37.8M to support new data science centers</a>
+  <a href="http://www.nitrd.gov/nitrdgroups/index.php?title=Data_to_Knowledge_to_Action">\$37.8M to support new data science centers</a>
   at <a href="http://vcresearch.berkeley.edu/datascience/overview-data-science">UC Berkeley</a>,
   the <a href="http://escience.washington.edu/">University of Washington</a>,
   and <a href="http://datascience.nyu.edu/">New York University</a>.

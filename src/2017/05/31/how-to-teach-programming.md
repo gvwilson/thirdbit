@@ -12,7 +12,7 @@ for grassroots get-into-coding organizations in Toronto focused on a variety of 
 Some of the people involved have asked for a printed copy of the material,
 so I have cut down the training materials as they were in January to make a short booklet.
 It is now available at cost from the link above
-(or rather as close to "at cost" as Lulu will allow–it insists that I make a profit of $0.02 per copy,
+(or rather as close to "at cost" as Lulu will allow–it insists that I make a profit of \$0.02 per copy,
 which I will use to buy stickers every once in a while).
 If you find it useful,
 please give me a shout:

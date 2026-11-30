@@ -31,32 +31,41 @@ global_temp_1 = initial + &quot; more&quot;
 final = tens_func(global_temp_1)
 print(final)</code></pre>
 <p>Step 1: we assign <code>&quot;start&quot;</code> to <code>initial</code> at the global level:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>Step 2: we ask Python to call <code>tens_func(initial + &quot;more&quot;)</code>, so it creates a temporary variable to hold the result of the concatenation <em>before</em> calling <code>tens_func</code>:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
            | global_temp_1 ----&gt; value:&quot;start more&quot;
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>Step 3: Python creates a new stack frame to hold the call to <code>tens_func</code>:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
  tens_func | tens_arg      --+
            +--------         |
            | global_temp_1 --+-&gt; value:&quot;start more&quot;
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>Note that <code>tens_arg</code> points to the same thing in memory as <code>global_temp_1</code>, since Python passes everything by reference.</p>
 <p>Step 4: we ask Python to call <code>ones_func(tens_arg + &quot; tens&quot;)</code>, so it creates another temporary:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
            | tens_temp_1   ----&gt; value:&quot;start more tens&quot;
  tens_func | tens_arg      --+
            +--------         |
            | global_temp_1 --+-&gt; value:&quot;start more&quot;
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>Step 5: Python creates a new stack frame to hold the call to <code>ones_func</code>:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
  ones_func | ones_arg      --+
            +--------         |
            | tens_temp_1   --+-&gt; value:&quot;start more tens&quot;
@@ -64,9 +73,11 @@ print(final)</code></pre>
            +--------         |
            | global_temp_1 --+-&gt; value:&quot;start more&quot;
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>Step 6: Python creates a temporary to hold <code>ones_arg + 3</code>:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
            | ones_temp_1   ----&gt; value:&quot;start more tens ones&quot;
  ones_func | ones_arg      --+
            +--------         |
@@ -75,22 +86,27 @@ print(final)</code></pre>
            +--------         |
            | global_temp_1 --+-&gt; value:&quot;start more&quot;
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>Step 7: Python returns from <code>ones_func</code> and puts its result in yet another temporary variable in <code>tens_func</code>:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
            | tens_temp_2   ----&gt; value:&quot;start more tens ones&quot;
            | tens_temp_1   ----&gt; value:&quot;start more tens&quot;
  tens_func | tens_arg      --+
            +--------         |
            | global_temp_1 --+-&gt; value:&quot;start more&quot;
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>Step 8: Python returns from <code>tens_func</code> and puts its result in <code>final</code>:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
            | final         ----&gt; value:&quot;start more tens ones&quot;
            | global_temp_1 ----&gt; value:&quot;start more&quot;
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>The most important thing here is not that I'm using a million lines of code on a supercomputer to draw ASCII art, but rather the fact that Python evaluates expressions <em>before</em> it calls functions, and passes the results of those evaluations to the functions. This is called <strong>eager evaluation</strong>, and is what most modern programming languages do.</p>
 </div>
 <div id="once-more-in-r" class="section level2">
@@ -131,58 +147,73 @@ print(final)</code></pre>
 <p><strong>What's an Expression?</strong></p>
 <p>An expression is anything that has a value. The simplest expressions are literal values like the number 1, the string <code>&quot;stuff&quot;</code>, and the Boolean <code>TRUE</code>. A variable like <code>least</code> is also an expression: its value is whatever the variable currently refers to.</p>
 <p>Complex expressions are built out of simpler expressions: <code>1 + 2</code> is an expression that uses <code>+</code> to combine 1 and 2, while the expression <code>c(10, 20, 30)</code> uses the function <code>c</code> to create a vector out of the values 10, 20, 30. Expressions are often drawn as trees like this:</p>
-<pre><code>    +
+```xml
+<code>    +
    / \
-  1   2</code></pre>
+  1   2</code>
+```
 <p>When Python (or R, or any other language) reads a program, it parses the text and builds trees like the one shown above to represent what the program is supposed to do. Processing that data structure to find its value is called <strong>evaluating</strong> the expression.</p>
 <p>Most modern languages allow us to build trees ourselves, either by concatenating strings to create program text and then asking the language to parse the result:</p>
-<pre><code>left &lt;- '1'
+```xml
+<code>left &lt;- '1'
 right &lt;- '2'
 op &lt;- '+'
 combined &lt;- paste(left, op, right)
-tree &lt;- parse(text = combined)</code></pre>
+tree &lt;- parse(text = combined)</code>
+```
 <p>or by calling functions. The function-based approach is safer and more flexible, so once we introduce the way R handles regular function calls, we'll dive into that.</p>
 </blockquote>
 <p>Step 1: we assign "start" to <code>initial</code> in the global environment:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>Step 2: we ask R to call <code>tens_func(initial + &quot;more&quot;)</code>, so it creates a <strong>promise</strong> to hold:</p>
 <ul>
 <li>the environment we're in (which I'm surrounding with <code>@</code>),</li>
 <li>the expression we're passing to the function, and</li>
 <li>the value of that expression (which I'm showing as <code>____</code>, since it's initially empty).</li>
 </ul>
-<pre><code>           +--------
+```xml
+<code>           +--------
            | global_temp_1 ----&gt; PROMISE(@global@, paste(initial, &quot;more&quot;), ____)
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>and passes that into <code>tens_func</code>:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
  tens_func | tens_arg      --+
            +--------         |
            | global_temp_1 --+-&gt; PROMISE(@global@, paste(initial, &quot;more&quot;), ____)
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>Crucially, the promise in <code>tens_func</code> remembers that it was created in the global environment: it's eventually going to need a value for <code>initial</code>, so it needs to know where to look to find the right one.</p>
 <p>Step 3: since the very next thing we ask for is <code>paste(tens_arg, &quot;tens&quot;)</code>, R needs a value for <code>tens_arg</code>. To get it, R evaluates the promise that <code>tens_arg</code> refers to:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
  tens_func | tens_arg      --+
            +--------         |
            | global_temp_1 --+-&gt; PROMISE(@global@, paste(initial, &quot;more&quot;), &quot;start more&quot;)
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>This evaluation happens <em>after</em> <code>tens_func</code> has been called, not before as in Python, which is why this scheme is called "lazy" evaluation. Once a promise has been resolved, R uses its value, and that value never changes.</p>
 <p>Steps 4: <code>tens_func</code> wants to call <code>ones_func</code>, so R creates another promise to record what's being passed into <code>ones_func</code>:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
            | tens_temp_1   ----&gt; PROMISE(@tens_func@, paste(tens_arg, &quot;tens&quot;), ____)
  tens_func | tens_arg      --+
            +--------         |
            | global_temp_1 --+-&gt; PROMISE(@global@, paste(initial, &quot;more&quot;), &quot;start more&quot;)
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>Step 5: R calls <code>ones_func</code>, binding the newly-created promise to <code>ones_arg</code> as it does so:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
  ones_func | ones_arg      --+
            +--------         |
            | tens_temp_1   --+-&gt; PROMISE(@tens_func@, paste(tens_arg, &quot;tens&quot;), ____)
@@ -190,9 +221,11 @@ tree &lt;- parse(text = combined)</code></pre>
            +--------         |
            | global_temp_1 --+-&gt; PROMISE(@global@, paste(initial, &quot;more&quot;), &quot;start more&quot;)
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>Step 6: R needs a value for <code>ones_arg</code> to pass to <code>paste</code>, so it resolves the promise:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
  ones_func | ones_arg      --+
            +--------         |
            | tens_temp_1   --+-&gt; PROMISE(@tens_func@, paste(tens_arg, &quot;tens&quot;), &quot;start more tens&quot;)
@@ -200,9 +233,11 @@ tree &lt;- parse(text = combined)</code></pre>
            +--------         |
            | global_temp_1 --+-&gt; PROMISE(@global@, paste(initial, &quot;more&quot;), &quot;start more&quot;)
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>Step 7: <code>ones_func</code> uses <code>paste</code> to concatenate strings:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
            | ones_temp_1   ----&gt; value:&quot;start more tens ones&quot;
  ones_func | ones_arg      --+
            +--------         |
@@ -211,22 +246,27 @@ tree &lt;- parse(text = combined)</code></pre>
            +--------         |
            | global_temp_1 --+-&gt; PROMISE(@global@, paste(initial, &quot;more&quot;), &quot;start more&quot;)
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>Step 8: <code>ones_func</code> returns:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
            | tens_temp_2   ----&gt; &quot;start more tens ones&quot;
            | tens_temp_1   --+-&gt; PROMISE(@tens_func@, paste(tens_arg, &quot;tens&quot;), &quot;start more tens&quot;)
  tens_func | tens_arg      --+
            +--------         |
            | global_temp_1 --+-&gt; PROMISE(@global@, paste(initial, &quot;more&quot;), &quot;start more&quot;)
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>Step 9: <code>tens_func</code> returns:</p>
-<pre><code>           +--------
+```xml
+<code>           +--------
            | final         ----&gt; &quot;start more tens ones&quot;
            | global_temp_1 --+-&gt; PROMISE(@global@, paste(initial, &quot;more&quot;), &quot;start more&quot;)
     global | initial       ----&gt; value:&quot;start&quot;
-           +--------</code></pre>
+           +--------</code>
+```
 <p>We got the same answer, but in a significantly different way. Each time we passed something into a function, R created a promise to record what it was and where it came from, and then resolved the promise when the value was needed. R <em>always</em> does this: if we call:</p>
 <pre class="r"><code>sign(2)</code></pre>
 <p>then behind the scenes, R is creating a promise and passing it to <code>sign</code>, where it is automatically resolved to get the number 2 when its value is needed. (If I wanted to be thorough, I would have shown the promises passed into <code>paste</code> at each stage of execution above, but that's a lot of typing even for me.)</p>

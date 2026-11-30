@@ -43,7 +43,7 @@ The Graphite webapp allows users to request custom graphs with a simple URL-base
 http://graphite.example.com/render?target=servers.www01.cpuUsage&
 width=500&height=300&from=-24h
 ```
-requests a $500{\times}300$ graph for the metric `servers.www01.cpuUsage` and the past 24 hours of data. Actually, only the target parameter is required; all the others are optional and use your default values if omitted.
+requests a \$500{\times}300$ graph for the metric `servers.www01.cpuUsage` and the past 24 hours of data. Actually, only the target parameter is required; all the others are optional and use your default values if omitted.
 
 Graphite supports a wide variety of display options as well as data manipulation functions that follow a simple functional syntax. For example, we could graph a 10-point moving average of the metric in our previous example like this:
 

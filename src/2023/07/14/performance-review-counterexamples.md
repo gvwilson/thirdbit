@@ -253,7 +253,7 @@ How can your manager best support you?
   </tr>
   <tr>
     <td>
-      "Increase my learning budget to $3000/year so I can go to conference X and take workshop Y."
+      "Increase my learning budget to \$3000/year so I can go to conference X and take workshop Y."
       (or "Double my vacation allowance", or…)
     </td>
     <td>

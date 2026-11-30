@@ -18,7 +18,7 @@ categories: [software-carpentry]
   <dd>
     With the exception of our Australian double-header
     (where travel costs were clearly an outlier),
-    the answers were in the $700-3000 range.
+    the answers were in the \$700-3000 range.
   </dd>
   <dt>Would you like to host another one?</dt>
   <dd>
@@ -26,7 +26,7 @@ categories: [software-carpentry]
     3 said "no",
     and 6 can't decide yet.
   </dd>
-  <dt>How do you feel about asking bootcamps to contribute $1500 toward central overheads?</dt>
+  <dt>How do you feel about asking bootcamps to contribute \$1500 toward central overheads?</dt>
   <dd>
     <table>
       <tr><td>I support this approach</td><td align="right">12</td></tr>

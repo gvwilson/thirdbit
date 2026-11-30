@@ -11,4 +11,4 @@ Flip it open at random.  Page 414 dissects the sin of code duplication; the acco
 
 Like its predecessor, Code Quality is a bit dry—I've read half a chapter at a time for two weeks—and very Unix-centric. Those are minor—nay, miniscule—complaints, though: the book ought to be required reading in every undergraduate software engineering program, and everything it covers should be on every professional developer's check-list.
 
-<hr />Diomidis Spinellis: Code Quality: The Open Source Perspective.  Addison-Wesley, 2006, 608 pages, 0321166078, $54.99.
+<hr />Diomidis Spinellis: Code Quality: The Open Source Perspective.  Addison-Wesley, 2006, 608 pages, 0321166078, \$54.99.

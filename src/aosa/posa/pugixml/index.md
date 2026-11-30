@@ -406,11 +406,11 @@ The second approach is to store the offset of the allocated element relative to 
     (allocator_page*)((char*)(object) -
         object->offset - offsetof(allocator_page, data))
 
-If our page size is limited by $2^{16} = 65536$ bytes, this offset fits in 16 bits, so we can spend 2 bytes instead of 4 storing it. Pugixml uses this approach for heap-allocated strings.
+If our page size is limited by \$2^{16} = 65536$ bytes, this offset fits in 16 bits, so we can spend 2 bytes instead of 4 storing it. Pugixml uses this approach for heap-allocated strings.
 
 An interesting feature of the resulting algorithm is that it respects the locality of reference exhibited by the code that uses the allocator. Locality of allocation requests eventually leads to locality of allocated data in space. Locality of *deallocation* requests in space leads to successfully released memory. This means, in the case of tree storage, that deletion of a large subtree usually releases most of the memory that is used by the subtree.
 
-Of course, for certain usage patterns nothing is ever deleted until the entire document is destroyed. For example, if a page size is 32000 bytes, we can do one million 32-byte allocations, thus allocating 1000 pages. If we keep every 1000th object alive and delete the remaining objects, each page will have exactly one object left, which means that, although the cumulative size of live objects is now $1000 \cdot 32 = 32000$ bytes, we still keep all pages in memory (consuming 32 million bytes). This results in an extremely high memory overhead. However, such usage is extremely unlikely, and the benefits of the algorithm outweigh this problem for pugixml.
+Of course, for certain usage patterns nothing is ever deleted until the entire document is destroyed. For example, if a page size is 32000 bytes, we can do one million 32-byte allocations, thus allocating 1000 pages. If we keep every 1000th object alive and delete the remaining objects, each page will have exactly one object left, which means that, although the cumulative size of live objects is now \$1000 \cdot 32 = 32000$ bytes, we still keep all pages in memory (consuming 32 million bytes). This results in an extremely high memory overhead. However, such usage is extremely unlikely, and the benefits of the algorithm outweigh this problem for pugixml.
 
 ## Conclusion
 
@@ -450,7 +450,7 @@ Optimizing software is hard. In order to be successful, optimization efforts alm
 
     struct Node { Node\* children; size_t children_size; size_t children_capacity; };
 
-[^16]: This assumes a limit of $2^{32}$ child nodes.
+[^16]: This assumes a limit of \$2^{32}$ child nodes.
 
 [^17]: For performance reasons this implementation does not adjust the offset to be aligned. Instead it expects that all stored types need pointer type alignment, and that all allocation requests specify size aligned to a pointer size.
 

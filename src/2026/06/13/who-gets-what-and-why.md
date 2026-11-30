@@ -506,7 +506,7 @@ since implementation depended on each country passing domestic legislation.
 
 Gabriel Zucman's estimates suggest that
 roughly 40% of multinational profits are shifted to **tax havens** annually,
-costing governments approximately $200 billion per year in corporate tax revenue.
+costing governments approximately \$200 billion per year in corporate tax revenue.
 This is money that does not fund schools,
 infrastructure,
 or healthcare in the countries where the economic activity actually occurred.
@@ -561,7 +561,7 @@ while capturing the tax benefit upfront.
 **Donor-advised funds** extend this further:
 the donor takes an immediate deduction
 but retains the ability to direct distributions to any eligible recipient for decades.
-In 2022, donor-advised funds held over $230 billion in assets.
+In 2022, donor-advised funds held over \$230 billion in assets.
 
 In the 2000s,
 the Gates Foundation, working alongside the Walton Family Foundation and the Eli and Edythe Broad Foundation,

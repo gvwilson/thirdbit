@@ -35,7 +35,7 @@ categories: [software-carpentry]
 </li>
 <li>We can become self-sustaining
 <ul>
-<li>Have raised $25K in other funding</li>
+<li>Have raised \$25K in other funding</li>
 <li>Shifting to "host pays costs" model for workshops</li>
 <li>Will try to count Software Carpentry training toward NSF requirements for training in <a href="http://www.nsf.gov/bfa/dias/policy/rcr.jsp">Responsible Conduct of Research</a></li>
 <li>Working with the <a href="http://software.ac.uk/">Software Sustainability Institute</a> to create a driver's license for the <a href="http://www.stfc.ac.uk/Our+Research/24711.aspx">DiRAC</a> supercomputing facility</li>

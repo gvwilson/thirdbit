@@ -77,7 +77,7 @@ direct selling companies including Herbalife were banned from multi-level commis
 following widespread consumer harm,
 but adapted their operations to comply with local law
 while continuing to recruit through social networks.
-Herbalife paid $200 million to settle FTC charges in 2016 without admitting wrongdoing
+Herbalife paid \$200 million to settle FTC charges in 2016 without admitting wrongdoing
 and continued operating.
 
 Deliveroo, the UK food delivery platform,

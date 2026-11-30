@@ -39,7 +39,7 @@ So what would I use for #3?
     though I could be persuaded to stick to [Bootstrap][bootstrap].
 
 1.  [Pa11y][pa11y] for accessibility testing
-    (because [the standalone version of WebAIM WAVE][wave-standalone] costs US$4000/year).
+    (because [the standalone version of WebAIM WAVE][wave-standalone] costs US\$4000/year).
 
 1.  [Netlify][netlify] for deployment.
 

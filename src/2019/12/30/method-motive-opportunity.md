@@ -8,7 +8,7 @@ categories: [proposal, humanities-writing]
 > to teach programmers what they need to know about politics, economics, and justice
 > from a progressive point of view in order to succeed in tech.
 > The approach draws on the success of previous workshops
-> and needs $80K-$100K to implement.
+> and needs \$80K-\$100K to implement.
 
 I grew up on 70s detective shows:
 *The Rockford Files*, *Columbo*, and *Hawaii Five-Oh* were the highlights of my week.
@@ -177,8 +177,8 @@ I would therefore want to recruit half a dozen who understand the industry and t
 have worked with our prototypical learner and know what he'll actually listen to—and
 have them decide what stories are most likely to be effective.
 I would want to pay them for their time,
-so at $10K per lesson,
-getting this workshop into a runnable state will cost something like $80K-$100K.
+so at \$10K per lesson,
+getting this workshop into a runnable state will cost something like \$80K-\$100K.
 That may seem like a lot,
 but it's actually a bit less than it cost to get Software Carpentry up and running back in 2010,
 and if a dozen sponsors each get a workshop in return for their backing,

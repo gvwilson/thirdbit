@@ -67,7 +67,7 @@ I'm at SS&amp;C Technologies as a web developer/webmaster for the marketing team
 <h2>Lisa Ly</h2>
 I am now employed at Nurun Inc. as a web developer.  We are an agency specializing in digital strategies (including e-commerce) for our clients to advertise over the web. Our biggest clients include Home Depot Canada, Holt Renfrew and HBC. We do everything from design, back-end &amp; front-end development, database design &amp; management, and site hosting and management as well.
 <h2>Yimei Miao</h2>
-Yimei is working for The Jonah Group Ltd. in Toronto. She is a technical developer on a USD$12-million data warehouse project. She is also involved in project management in the project, including planning, milestones tracking, resource planning as well as project status and performance analysis. Oracle, Sybase, SQL, Java, Shell, Informatica and Business Objects are the technology/tool used everyday.
+Yimei is working for The Jonah Group Ltd. in Toronto. She is a technical developer on a USD\$12-million data warehouse project. She is also involved in project management in the project, including planning, milestones tracking, resource planning as well as project status and performance analysis. Oracle, Sybase, SQL, Java, Shell, Informatica and Business Objects are the technology/tool used everyday.
 <h2>Volodymyr Mnih</h2>
 I'm currently finishing up my Master's degree at U of Alberta and I'll be starting a PhD back at UofT in the fall.
 <h2>Andrew Potapov</h2>

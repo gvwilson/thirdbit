@@ -25,7 +25,7 @@ categories: [diversity, software-carpentry]
   This bootcamp is open to women at all stages of their research careers,
   from graduate students, post-docs, and faculty
   to staff scientists at hospitals and in the public, private, and non-profit sectors.
-  Registration is only $20;
+  Registration is only \$20;
   to sign up, or find out more, please visit
   the <u>registration page</u>
   or email us.

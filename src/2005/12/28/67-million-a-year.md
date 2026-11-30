@@ -1,9 +1,9 @@
 ---
-title: "$67 million a year"
+title: "\$67 million a year"
 date: 2005-12-28
 categories: [software-engineering]
 ---
-The US Dept. of Energy has just announced the <a href="http://www.supercomputingonline.com/article.php?sid=10109">next round of funding</a> for <a href="http://www.scidac.org">SciDAC</a>, its flagship supercomputing program.  US$67 million per year for three to five years.  Supercomputing Online reports:
+The US Dept. of Energy has just announced the <a href="http://www.supercomputingonline.com/article.php?sid=10109">next round of funding</a> for <a href="http://www.scidac.org">SciDAC</a>, its flagship supercomputing program.  US\$67 million per year for three to five years.  Supercomputing Online reports:
 
 <blockquote>Research proposals funded under the SciDAC program will help create a comprehensive, scientific computing software infrastructure that integrates applied mathematics, computer science and computational science in the physical, biological and environmental sciences for scientific discovery on petascale computers.</blockquote>
 

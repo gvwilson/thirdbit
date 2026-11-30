@@ -93,7 +93,7 @@ categories: [software-carpentry]
 <li><p>Money received by NumFOCUS on behalf of the Foundation is used to pay for core staff (such as the Executive Director), for special events (such as instructor travel costs for workshops in developing countries), and for incidental expenses (such as website hosting).</p></li>
 <li><p>NumFOCUS must present a monthly financial statement to the SCF Steering Committee.</p></li>
 <li><p>All expenditures except those covered by Rule 7e below must be approved in advance by the Steering Committee, or by a sub-committee appointed by it.</p></li>
-<li><p>The Executive Director may spend up to US$2000 per month on items whose individual cost is no greater than US$500 each without the prior approval of the Steering Committee, but must report all such expenditures to the Steering Committee in the month in which they occur.</p></li>
+<li><p>The Executive Director may spend up to US\$2000 per month on items whose individual cost is no greater than US\$500 each without the prior approval of the Steering Committee, but must report all such expenditures to the Steering Committee in the month in which they occur.</p></li>
 </ol></li>
 <li><p>The work of the Software Carpentry Foundation is done by core staff (those employed or contracted directly by the SCF), by staff working for Partners, Affiliates, and Sponsors (jointly referred to as "member organizations"), and by volunteers.</p>
 <ol style="list-style-type: lower-alpha">
@@ -110,8 +110,8 @@ categories: [software-carpentry]
 <li><p>Donations earmarked for particular purposes (e.g., to sponsor a particular workshop) must be approved by the Steering Committee or its appointed sub-committee before being accepted.</p></li>
 <li><p>The SCF may accept workshop registration fees, lump sum donations, and other contributions in exchange for helping to arrange workshops, create new curriculum, etc. All such arrangements must be approved in advance by the Steering Committee, or by a sub-committee appointed by it.</p></li>
 <li><p>Member organizations may accept donations, workshop registration fees, grants, and other contributions toward Software Carpentry activities. All such arrangements for Software Carpentry branded activities must be approved in advance by the Steering Committee, and money raised in this way must be reported quarterly to the Steering Committee.</p></li>
-<li><p>Foundation staff may not approach a grant agency or other organization for amounts in excess of US$5000 without first getting clearance from the Steering Committee.</p></li>
-<li><p>Member organizations are encouraged to share information about funding opportunities with the Steering Committee, and must get prior clearance from the Steering Committee or its appointed sub-committee for proposals that include support for Software Carpentry activities greater than US$5000.</p></li>
+<li><p>Foundation staff may not approach a grant agency or other organization for amounts in excess of US\$5000 without first getting clearance from the Steering Committee.</p></li>
+<li><p>Member organizations are encouraged to share information about funding opportunities with the Steering Committee, and must get prior clearance from the Steering Committee or its appointed sub-committee for proposals that include support for Software Carpentry activities greater than US\$5000.</p></li>
 <li><p>Foundation staff may not enter into private financial arrangements for Software Carpentry related activities without prior approval from the Steering Committee.</p></li>
 </ol></li>
 <li><p>The Steering Committee may amend these rules at any time by majority vote, and must re-approve these rules or an amended version of them every two years, beginning one year after its initial formation.</p></li>

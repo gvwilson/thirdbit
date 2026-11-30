@@ -69,7 +69,7 @@ categories: [software-carpentry]
         <li>Save commands in files (usually called shell scripts) for re-use.</li>
         <li>Use <code>bash <em>filename</em></code> to run saved commands.</li>
         <li><code>$*</code> refers to all of a shell script's command-line arguments.</li>
-        <li><code>$1</code>, <code>$2</code>, etc., refer to specified command-line arguments.</li>
+        <li><code>\$1</code>, <code>\$2</code>, etc., refer to specified command-line arguments.</li>
         <li>Letting users decide what files to process is more flexible and more consistent with built-in Unix commands.</li>
 </ul>
 <h3>Finding Things</h3>
@@ -617,4 +617,3 @@ categories: [software-carpentry]
 <ul>
         <li>Better algorithms are better than better hardware.</li>
 </ul>
-

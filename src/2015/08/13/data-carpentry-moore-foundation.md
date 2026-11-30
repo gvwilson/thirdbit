@@ -8,12 +8,12 @@ categories: [software-carpentry]
 </p>
 <p>
   We are extremely pleased to announce that Data Carpentry has
-  received $750,000 in funding from
+  received \$750,000 in funding from
   the <a href="http://moore.org">Gordon and Betty Moore
   Foundation</a>.
 </p>
 <p>
-  With more than $6.4 billion in assets, the Gordon and Betty Moore
+  With more than \$6.4 billion in assets, the Gordon and Betty Moore
   Foundation is the ninth largest foundation in the United States. The
   Science Program accounts for approximately 40 percent of the
   foundation's annual grant making, making the foundation one of the

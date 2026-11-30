@@ -105,7 +105,7 @@ categories: [software-carpentry]
 <ul>
 <li>Decide whether to provide coffee/snacks at breaks and/or lunch
 <ul>
-<li>Typically budget $5 per person per snack, $12-15 per person for lunch…</li>
+<li>Typically budget \$5 per person per snack, \$12-15 per person for lunch…</li>
 <li>…which adds up quickly</li>
 </ul>
 </li>

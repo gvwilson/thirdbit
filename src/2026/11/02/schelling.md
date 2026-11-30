@@ -72,9 +72,9 @@ what do we get when we ask an LLM to generate tests for this?
     -   An agent surrounded entirely by the same type returns 1.0
     -   One surrounded entirely by the opposite type returns 0.0
 4.  Stable segregated grid
-    -   A $4 \times 4$ grid with red in the left two columns and blue in the right two columns
+    -   A \$4 \times 4$ grid with red in the left two columns and blue in the right two columns
         is fully satisfied
-    -   Border agents have $5/8 = 0.625$ same-type neighbors which exceeds the threshold of 0.3
+    -   Border agents have \$5/8 = 0.625$ same-type neighbors which exceeds the threshold of 0.3
     -   One step must leave the grid unchanged
 5.  Satisfaction increases
     -   Starting from the random initial grid,

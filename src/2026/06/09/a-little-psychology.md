@@ -515,7 +515,7 @@ Kikukawa's response was to call an emergency board meeting and vote Woodford out
 Woodford went public.
 The Olympus board denied everything for a few weeks,
 but then the numbers collapsed, Kikukawa resigned, and criminal charges followed.
-The fraud—a sustained effort to conceal $1.7 billion in losses—had been running for nearly twenty years,
+The fraud—a sustained effort to conceal \$1.7 billion in losses—had been running for nearly twenty years,
 through the tenure of multiple CEOs.
 What is notable about the Olympus scandal is not that individuals behaved dishonestly.
 It is that they weren't necessarily bad people.

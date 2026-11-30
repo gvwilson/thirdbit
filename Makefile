@@ -2,6 +2,25 @@
 
 QUARTO=q2
 
+# directories in docs/ that are external (not generated from src/) and must survive
+KEEP_DIRS = \
+  browsercast \
+  change \
+  closure \
+  files \
+  js4ds \
+  mccole \
+  mrsp \
+  py-rse \
+  rstx \
+  sdgc \
+  sdx \
+  sdxjs \
+  sdxpy \
+  sql \
+  tidynomicon \
+  unbreak
+
 ## commands: show available commands
 commands:
 	@grep -h -E '^##' ${MAKEFILE_LIST} | sed -e 's/## //g' | column -t -s ':'
@@ -10,17 +29,7 @@ commands:
 site:
 	python bin/reading-list.py reading.csv src/reading-list.md
 	cd src && $(QUARTO) render
-	@$(MAKE) slides
-	@$(MAKE) publish
-
-## slides: build the talk slide decks with pandoc
-slides:
-	python bin/build-slides.py
-
-## publish: copy the staging output into docs/ (preserving external HTML)
-publish:
-	@$(MAKE) sterile
-	@rsync -a _site/ docs/
+	@rsync -a --delete $(patsubst %,--exclude %/,$(KEEP_DIRS)) _site/ docs/
 	@touch docs/.nojekyll
 
 ## serve: build and serve locally
@@ -87,14 +96,3 @@ links:
 clean:
 	@find . -name '*~' -exec rm {} \;
 	@find . -name '.DS_Store' -exec rm {} \;
-
-## sterile: erase the site's generated content in docs/ (keeps external HTML)
-sterile:
-	@make clean
-	@rm -rf docs/20*
-	@rm -rf docs/about docs/aosa docs/archive docs/bib docs/blog
-	@rm -rf docs/colophon docs/conduct docs/cv docs/fiction
-	@rm -rf docs/ideas docs/license docs/packages docs/projects
-	@rm -rf docs/reading-list docs/references docs/sdx docs/shapers-and-bots
-	@rm -rf docs/talks docs/words
-	@rm -f docs/index.html docs/404.html docs/atom.xml

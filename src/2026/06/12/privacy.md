@@ -506,8 +506,8 @@ within years it was also protecting the assets that wealthy Europeans
 were hiding from their own governments',
 and then the money, art, and treasures that Nazis had looted from their victims.
 
-Gabriel Zucman estimates that approximately $7.6 trillion in private wealth is held in offshore accounts,
-costing governments roughly $200 billion annually in lost corporate tax revenue
+Gabriel Zucman estimates that approximately \$7.6 trillion in private wealth is held in offshore accounts,
+costing governments roughly \$200 billion annually in lost corporate tax revenue
 and further amounts in lost personal income tax [Zucman2015].
 This is money not available for schools, infrastructure, or healthcare
 in the countries where the underlying economic activity occurred.
@@ -518,15 +518,15 @@ The Panama Papers and Pandora Papers, published in 2016 and 2021,
 revealed how this system operated across the world:
 
 -   The Marcos family in the Philippines used shell companies in Switzerland and the Cayman Islands
-    to hold an estimated $5–10 billion looted from the Philippine treasury
+    to hold an estimated \$5–10 billion looted from the Philippine treasury
     during Ferdinand Marcos's dictatorship.
 
--   Mobutu Sese Seko of Zaire accumulated an estimated $5 billion in Swiss and other offshore accounts
+-   Mobutu Sese Seko of Zaire accumulated an estimated \$5 billion in Swiss and other offshore accounts
     while the country's public services collapsed.
 
 -   Augusto Pinochet of Chile,
     who tortured thousands in the name of fiscal discipline,
-    was revealed after his arrest in London to hold $27 million in hidden offshore accounts
+    was revealed after his arrest in London to hold \$27 million in hidden offshore accounts
     that his family had denied existed.
 
 Corporate secrecy operates the same way at a smaller scale.

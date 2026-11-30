@@ -36,7 +36,7 @@ which requires apps to ask permission before tracking users across other platfor
 This is the hero narrative.
 Google, cast as the villain, harvests behavioral data at industrial scale.
 
-What the kayfabe obscures is that Apple earns approximately $20 billion a year
+What the kayfabe obscures is that Apple earns approximately \$20 billion a year
 from a deal that makes Google the default search engine on every iPhone sold.
 The two rivals are financially interdependent,
 and each needs the other to play its designated role.
@@ -108,7 +108,7 @@ and continued the practices it had been fined for.
 
 In 2016,
 World Wrestling Entertainment signed a ten-year contract to hold live events in Saudi Arabia,
-worth over $50 million per year.
+worth over \$50 million per year.
 At the time WWE was running a prominent "Women's Evolution" campaign celebrating female wrestlers.
 Women were prohibited from competing at Saudi events for the first two years of the deal.
 When asked about the contradiction,

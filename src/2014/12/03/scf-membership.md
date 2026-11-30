@@ -64,7 +64,7 @@ categories: [software-carpentry]
 <ol style="list-style-type: lower-alpha">
 <li><p>Has at least 3 qualified instructors associated with it.</p></li>
 <li><p>Coordinates at least 20 workshops annually. If the Partner has a principal location (e.g., a university campus), at least half the workshops it coordinates must be at other sites; if the Partner is a distributed collaboration, no more than one third of the workshops may be at any single site.</p></li>
-<li><p>Provides at least 20 person-days of staff time or US$10,000 to the SCF annually for activities agreed upon with the SCF Steering Committee.</p></li>
+<li><p>Provides at least 20 person-days of staff time or US\$10,000 to the SCF annually for activities agreed upon with the SCF Steering Committee.</p></li>
 <li><p>May advertise its status as an SCF Partner.</p></li>
 <li><p>May elect to not pay an administration fee for internal workshops.</p></li>
 </ol>
@@ -81,7 +81,7 @@ categories: [software-carpentry]
 <li><p>Has at least 2 qualified instructors associated with it.</p></li>
 <li><p>Organizes at least 3 workshops annually (either internal or external).</p></li>
 <li><p>May advertise its status as an SCF Affiliate.</p></li>
-<li><p>May elect to provide at least 10 person-days of staff time or US$5000 annually for activities agreed upon with the SCF Steering Committee in lieu of paying workshop administration fees.</p></li>
+<li><p>May elect to provide at least 10 person-days of staff time or US\$5000 annually for activities agreed upon with the SCF Steering Committee in lieu of paying workshop administration fees.</p></li>
 </ol>
 <p>In return, the SCF:</p>
 <ol style="list-style-type: lower-alpha">
@@ -93,7 +93,7 @@ categories: [software-carpentry]
 <li id="sponsor"><p>A <em>Sponsor</em> is an organization that wishes to support SCF activities in a significant way, but does not wish to coordinate or host workshops itself. A Sponsor:</p>
 <ol style="list-style-type: lower-alpha">
 <li><p>Underwrites the cost of 2 or more workshops per year.</p></li>
-<li><p>Provides at least 5 person-days of staff time or US$2000 to the SCF annually.</p></li>
+<li><p>Provides at least 5 person-days of staff time or US\$2000 to the SCF annually.</p></li>
 <li><p>May advertise its status as an SCF Sponsor.</p></li>
 </ol>
 <p>In return, the SCF:</p>

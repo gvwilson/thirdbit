@@ -27,9 +27,9 @@ categories: [programming, software-carpentry]
   if I know the DOI that identifies a particular paper,
   should I be able to type:
 </p>
-<pre>
+```sh
   $ conda install doi://10.1109/SECSE.2009.5069155
-</pre>
+```
 <p>
   and get the LaTeX source for the article,
   the style files it depends on,

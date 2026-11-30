@@ -9,30 +9,37 @@ categories: [software-carpentry]
 <h3>Version Control</h3>
 <p>Check out a working copy of the version control repository. You will do all of your work in this working copy, and use version control to commit your solutions as you go.</p>
 <p><em>Solution:</em></p>
-<pre>svn checkout $URL</pre>
+```xml
+svn checkout $URL</pre>
 <h3>Shell</h3>
 <p>Once you have a working copy, use the cd command to go into it. Use a single shell command to create a list of all files with names ending in .dat in or below this directory in a file called all-dat-files.txt.</p>
 <p><em>Solution:</em></p>
-<pre>find . -name '*.dat' -print &gt; all-dat-files.txt</pre>
+<pre>find . -name '*.dat' -print &gt; all-dat-files.txt
+```
 <h3>Make</h3>
 <p>The analyze.py program takes exactly two arguments: the name of its input file and the name of its output file, in that order. For example, if inputs/a.dat changes, running make will execute the command:</p>
-<pre>./analyze.py inputs/a.dat outputs/a.out</pre>
+```xml
+./analyze.py inputs/a.dat outputs/a.out</pre>
 <p>Edit the file Makefile in the root directory of the working copy so that if any .dat file in the inputs directory changes, the program analyze.py is run to create a file named .out in the outputs directory.</p>
 <p><em>Solution:</em></p>
 <pre>outputs/%.out : inputs/%.dat
-        ./analyze.py $&lt; $@</pre>
+        ./analyze.py $&lt; $@
+```
 <h3>Version Control</h3>
 <p>Commit your changes to Makefile to the version control repository.</p>
 <p><em>Solution:</em></p>
-<pre>svn commit -m "Building .out files for .dat files" Makefile</pre>
+```xml
+svn commit -m "Building .out files for .dat files" Makefile</pre>
 <p>Note: examinees may use an editor instead of -m to provide a log comment.</p>
 <h3>Testing</h3>
 <p>The analyze.py program contains a function called running_total, which is supposed to calculate the total of each increasing sequence of numbers in a list:</p>
 <pre>running_total([1, 2, 1, 8, 9, 2])       == [3, 18, 2]
-running_total([1, 3, 4, 2, 5, 4, 6, 9]) == [8, 7, 19]</pre>
+running_total([1, 3, 4, 2, 5, 4, 6, 9]) == [8, 7, 19]
+```
 <p>In the file test_analyze.py, write the four (4) unit tests that you think are most important to run to test this function. Do not test for cases of invalid input (i.e., inputs that are strings, lists of lists, or anything else that isn't a flat list of numbers).</p>
 <p><em>Solution:</em></p>
-<pre>def test_empty():
+```python
+def test_empty():
     assert running_total([]) == []
 
 def test_equal():
@@ -42,7 +49,8 @@ def test_negative():
     assert running_total([1, 5, -5, -3]) == [6, -8]
 
 def test_float():
-    assert running_total([1.0, 5.0, 2.0]) == [6.0, 2.0]</pre>
+    assert running_total([1.0, 5.0, 2.0]) == [6.0, 2.0]
+```
 <p>Submit your work by committing your changes to version control.</p>
 <p><em>Solution:</em></p>
 <ul>
@@ -54,25 +62,32 @@ def test_float():
 <p>Edit a file called answer.txt in the root directory of your working copy and write a brief explanation of one situation in which running_total would produce an incorrect answer. Submit your answer by committing the file answer.txt to version control.</p>
 <p><em>Solution:</em> running_total will produce the wrong answer if a sequence includes consecutive floating-point values with very small and very large magnitudes.</p>
 <p><em>and:</em></p>
-<pre>svn commit -m "Answer to numerical programming question" answer.txt</pre>
+```xml
+svn commit -m "Answer to numerical programming question" answer.txt</pre>
 <p>Note: While the examinee is working on previous questions, the examiner will edit answer.txt, and will check in changes so that the examinee must resolve a conflict before being able to commit.</p>
 <h3>Code Review</h3>
 <p>The program power2.py takes a single non-negative integer as a command line argument and produces the powers of two that total to that number. For example:</p>
-<pre>./power2.py 27</pre>
+<pre>./power2.py 27
+```
 <p>produces:</p>
-<pre>16
+```
+16
 8
 2
-1</pre>
+1
+```
 <p>Edit this program to improve its structure and readability <em>without</em> changing its behavior.</p>
 <p>The file test_power2.py has tests for power2.py. You can check that your changes have not changed power2.py's behaviour by running:</p>
-<pre>nosetests test_power2.py</pre>
+```xml
+nosetests test_power2.py</pre>
 <p><em>Solution:</em> This one requires subjective judgment by the examiner, but the starting code is awful enough to leave lots of room for improvement.</p>
 <h3>Shell</h3>
 <p>Write a shell script called do-many.sh that runs power2.py for many different numbers. For example:</p>
-<pre>./do-many.sh 27 9 35</pre>
+<pre>./do-many.sh 27 9 35
+```
 <p>must produce:</p>
-<pre>16
+```
+16
 8
 2
 1
@@ -80,13 +95,16 @@ def test_float():
 1
 32
 2
-1</pre>
+1
+```
 <p>as its output. You do not need to do error-checking on the command-line parameters, i.e., you may assume that they are all non-negative integers.</p>
 <p><em>Solution:</em></p>
-<pre>for number in $*
+```
+for number in $*
 do
     ./power2.py $number
-done</pre>
+done
+```
 <hr />
 <h2>Feedback</h2>
 <h3>Introduction</h3>

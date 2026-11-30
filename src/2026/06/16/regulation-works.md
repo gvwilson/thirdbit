@@ -165,7 +165,7 @@ states sued to recover the cost of treating sick smokers.
 Mississippi was first in 1994,
 and by 1998 forty-six states had reached the Master Settlement Agreement
 with the four largest cigarette manufacturers.
-The companies agreed to pay $206 billion over twenty-five years,
+The companies agreed to pay \$206 billion over twenty-five years,
 restrict marketing to minors,
 and disband the organizations they had used to manufacture doubt.
 

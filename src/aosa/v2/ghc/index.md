@@ -347,7 +347,7 @@ Nevertheless, it has been a huge win to have an explicitly-typed intermediate la
 
   Now imagine instead that we run `Lint` after every optimisation pass (and we do, if you use the flag `-dcore-lint`): it will report a precisely located error immediately after the offending optimisation. What a blessing.
 
-  Of course, type soundness is not the same as correctness: `Lint` will not signal an error if you "optimise" $(x*1)$ to $1$ instead of to $x$. But if the program passes `Lint`, it will guarantee to run without seg-faults; and moreover in practice we have found that it is surprisingly hard to accidentally write optimisations that are type-correct but not semantically correct.
+  Of course, type soundness is not the same as correctness: `Lint` will not signal an error if you "optimise" $(x*1)$ to \$1$ instead of to $x$. But if the program passes `Lint`, it will guarantee to run without seg-faults; and moreover in practice we have found that it is surprisingly hard to accidentally write optimisations that are type-correct but not semantically correct.
 
 - The type inference algorithm for Haskell is very large and very complex: a glance at Figure 1 confirms that the type checker is by far the largest single component of GHC. Large and complex means error-prone. But `Lint` serves as an 100% independent check on the type inference engine; if the type inference engine accepts a program that is not, in fact, type-correct, `Lint` will reject it. So `Lint` serves as a powerful auditor of the type inference engine.
 

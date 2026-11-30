@@ -6,7 +6,7 @@ categories: [community, diversity]
 
 If you and your team are looking for an entertaining and informative lunch-and-learn session,
 I am willing to give any of the five talks listed below via video conferencing
-in exchange for a donation of US$200 or more to [Rainbow Railroad](https://donate.rainbowrailroad.org/team/515984),
+in exchange for a donation of US\$200 or more to [Rainbow Railroad](https://donate.rainbowrailroad.org/team/515984),
 a non-profit group that helps LGBTQI+ people escape state-sponsored violence.
 (I hope to add a sixth talk based on [*Software Design by Example*][sdxjs] by May
 if that would be more interesting.)

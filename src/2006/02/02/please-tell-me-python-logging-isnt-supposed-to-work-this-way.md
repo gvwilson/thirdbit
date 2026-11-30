@@ -6,49 +6,49 @@ categories: [programming]
 <p>I'm looking at <a href="http://www.python.org/doc/2.4.1/lib/minimal-example.html">http://www.python.org/doc/2.4.1/lib/minimal-example.html</a>;
 I try a cut-down version of the example:</p>
 
-<pre>
+```python
 $ python
 &gt;&gt;&gt; import logging
 &gt;&gt;&gt; logging.debug('debug')
 &gt;&gt;&gt; logging.info('info')
 &gt;&gt;&gt; logging.warning('warning')
 WARNING:root:warning
-</pre>
+```
 
 <p>Cool.  Now I do this:</p>
 
-<pre>
+```
 &gt;&gt;&gt; logging.basicConfig(level=logging.DEBUG)
-</pre>
+```
 
 <p>I believe I've turned on output for debug-level logging, but no,
 it's still working as before:</p>
 
-<pre>
+```
 &gt;&gt;&gt; logging.debug('debug')
 &gt;&gt;&gt; logging.info('info')
 &gt;&gt;&gt; logging.warning('warning')
 WARNING:root:warning
-</pre>
+```
 
 <p>Hm… OK, try it in a fresh Python session:</p>
 
-<pre>
+```sh
 $ python
 &gt;&gt;&gt; logging.basicConfig(level=logging.DEBUG)
 &gt;&gt;&gt; logging.debug('debug')
 DEBUG:root:debug
-</pre>
+```
 
 <p>So is really only possible to configure logging once???  Bah…
 Let's try this:</p>
 
-<pre>
+```sh
 $ python
 &gt;&gt;&gt; logging.getLogger().setLevel(logging.DEBUG)
 &gt;&gt;&gt; logging.debug('debug')
 DEBUG:root:debug
-</pre>
+```
 
 <p>All right, so I can grab the internal logger object out of the
 logging framework, and change its settings, but
@@ -69,7 +69,7 @@ like a worse idea in Python."  You have to grab the root logger to set
 the log level for all child loggers.  Unless of course you have those
 child loggers with overridden log levels.</p>
 
-<pre>
+```sh
 $ python
 &gt;&gt;&gt; from logging import *
 &gt;&gt;&gt; debug('fda')
@@ -78,13 +78,13 @@ $ python
 &gt;&gt;&gt; root.level = DEBUG
 &gt;&gt;&gt; debug('fda')
 DEBUG:root:fda
-</pre>
+```
 
 <p>The documentation isn't all that clear but with <code>basicConfig</code> <code>debug()</code>,
 <code>warn()</code>, <code>info()</code> or other logging commands,
 you're registering a handler.  From <code>basicConfig</code>:</p>
 
-<pre>
+```
 1203     if len(root.handlers) == 0:
 1204         filename = kwargs.get("filename")
 1205         if filename:
@@ -98,13 +98,13 @@ you're registering a handler.  From <code>basicConfig</code>:</p>
 1213         fmt = Formatter(fs, dfs)
 1214         hdlr.setFormatter(fmt)
 1215         root.addHandler(hdlr)
-</pre>
+```
 
 <p>Basically - you're expected to get loggers by calling
 <code>getLogger('your.named.logger')</code>.  You build a hierarchy of
 loggers up and the log levels cascade down the dotted namespace:</p>
 
-<pre>
+```sh
 $ python
 &gt;&gt;&gt; from logging import *
 &gt;&gt;&gt; root
@@ -125,7 +125,7 @@ WARNING:a:from a
 INFO:a.b:from a.b
 &gt;&gt;&gt; logAB.warn('from a.b')
 WARNING:a.b:from a.b
-</pre>
+```
 
 <p>Bah—I think that structured logging is essential to good software
 development, but I'd be embarrassed putting this in front of students

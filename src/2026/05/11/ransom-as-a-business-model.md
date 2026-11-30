@@ -45,7 +45,7 @@ The 2017 WannaCry attack encrypted hundreds of thousands of computers across 150
 demanding Bitcoin payments in exchange for decryption keys;
 the attack was later blamed on North Korean state actors.
 Four years later, the DarkSide ransomware group (probably based in Russia)
-shut down the Colonial Pipeline in the United States and demanded approximately $4.4 million in Bitcoin.
+shut down the Colonial Pipeline in the United States and demanded approximately \$4.4 million in Bitcoin.
 The company paid within hours.
 
 Modern ransomware groups operate on an affiliate model:

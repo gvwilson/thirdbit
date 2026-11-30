@@ -524,7 +524,7 @@ hiring private investigators to gather personal information on IRS staff,
 and conducting what the IRS's own documents describe as a covert intelligence operation against the agency.
 Google, Meta, and Amazon have not run intelligence operations against their regulators
 (that we know of).
-They *have* collectively spent over $100 million per year on lobbying in the United States alone,
+They *have* collectively spent over \$100 million per year on lobbying in the United States alone,
 employed virtually every major lobbying firm in Washington,
 and placed former executives in regulatory positions
 in a sustained campaign to shape the rules governing them.
@@ -596,7 +596,7 @@ The 2017 WannaCry attack encrypted hundreds of thousands of computers across 150
 demanding Bitcoin payments in exchange for decryption keys;
 the attack was later blamed on North Korean state actors.
 Four years later, the DarkSide ransomware group (probably based in Russia)
-shut down the Colonial Pipeline in the United States and demanded approximately $4.4 million in Bitcoin.
+shut down the Colonial Pipeline in the United States and demanded approximately \$4.4 million in Bitcoin.
 The company paid within hours.
 
 Modern ransomware groups operate on an affiliate model:

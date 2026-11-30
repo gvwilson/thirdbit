@@ -40,7 +40,7 @@ date: "2024-10-18"
 -   You'll get anything from 12% to 50% royalties from a publisher
     -   Higher percentage if you self-publish…
     -   …but 100% of nothing is nothing
--   Assume a sale price of $50 and sales of a thousand copies, you'll make about $10K
+-   Assume a sale price of \$50 and sales of a thousand copies, you'll make about \$10K
 -   It'll take (at least) a few hundred hours to write the book
 -   You're almost certainly better off doing contract coding
     -   Or flipping burgers

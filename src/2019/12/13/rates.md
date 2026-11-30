@@ -15,12 +15,12 @@ by looking at what you pay and doing a little math.
 It does not necessarily reflect the views of my employers.*
 
 For example,
-you might pay $350 for a full-day workshop at an academic conference.
+you might pay \$350 for a full-day workshop at an academic conference.
 If there are 30 attendees,
-that's a gross revenue of $10.5K;
-the venue is probably getting $1.5K for the room,
+that's a gross revenue of \$10.5K;
+the venue is probably getting \$1.5K for the room,
 so even if we double that to include coffee and the union electrician on standby,
-you and the organizers have $7.5K to split.
+you and the organizers have \$7.5K to split.
 Now,
 that money might be underwriting the conference,
 so you might only get travel, accommodation, and free registration,
@@ -30,16 +30,16 @@ and it's perfectly reasonable to ask.
 
 At the other end,
 a two-day workshop at a medical or financial conference
-is probably going to cost attendees $2K each
+is probably going to cost attendees \$2K each
 (or rather, cost their employers,
 since they're almost certainly *not* paying out of pocket).
 If there are 30 attendees once again,
-that's a gross of $60K;
-figure $3K/day for a nicer room
-and $100/day per attendee for food and drink
+that's a gross of \$60K;
+figure \$3K/day for a nicer room
+and \$100/day per attendee for food and drink
 (yes, venues charge like fairgrounds and movie theaters)
-and there's $48K on the table.
-A 50/50 split with the organizers gives you $24K for two days of teaching,
+and there's \$48K on the table.
+A 50/50 split with the organizers gives you \$24K for two days of teaching,
 which compares favorably with what adjunct (sessional) teachers make at some schools in a year.
 
 Of course,
@@ -47,13 +47,13 @@ this doesn't take lesson development time into account.
 I budget a full day of work for an hour of lesson material
 *if I already know the subject reasonably well*.
 For the one-day academic scenario outlined above,
-that means I earn (roughly) $3000 for 7 days of prep plus 1 day of teaching,
-which is very roughly $50/hr.
+that means I earn (roughly) \$3000 for 7 days of prep plus 1 day of teaching,
+which is very roughly \$50/hr.
 (By comparison,
-my guitar teacher charges $75 for a one-hour lesson.)
+my guitar teacher charges \$75 for a one-hour lesson.)
 For the two-day commercial scenario,
-the all-in rate is about $160/hr,
-which is $10/hr more than I used to charge for contract software development.
+the all-in rate is about \$160/hr,
+which is \$10/hr more than I used to charge for contract software development.
 
 What about amortization?
 If I teach the same workshop several times without modification

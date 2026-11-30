@@ -1913,7 +1913,7 @@ categories: [humanities-writing]
     Portfolio/Penguin,
     2012,
     [9781591846888](https://isbnsearch.org/isbn/9781591846888).
-    *First-hand account by the Olympus CEO who uncovered a $1.7 billion fraud and was fired for reporting it.*
+    *First-hand account by the Olympus CEO who uncovered a \$1.7 billion fraud and was fired for reporting it.*
 
 <span id="Wright2013">Wright2013</span>
 :   Lawrence Wright:

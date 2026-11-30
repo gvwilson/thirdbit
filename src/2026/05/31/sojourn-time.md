@@ -41,7 +41,7 @@ $$L = \rho\mu \cdot \frac{1}{\mu(1-\rho)} = \frac{\rho}{1-\rho}$$
 
 ### Why $W_s = 1/\mu$ regardless of $\rho$
 
-Service time is drawn from an exponential distribution with rate $\mu$, so its mean is $1/\mu$. This is a property of the distribution, not of the queue. No matter how busy the server is, once it starts serving you it takes on average $1/\mu$ time.
+Service time is drawn from an exponential distribution with rate $\mu$, so its mean is \$1/\mu$. This is a property of the distribution, not of the queue. No matter how busy the server is, once it starts serving you it takes on average \$1/\mu$ time.
 
 ### Deriving $W_q$
 

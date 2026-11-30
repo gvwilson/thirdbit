@@ -7,12 +7,14 @@ One of the minor items on my to-do list is to replace the <a href="http://projec
 
 Step 1: what am I looking for?  If you take a look at the Argon site, you'll see two logos: a large banner at the top of the page, and a smaller "Trac Powered" logo at the bottom.  "View Source" shows me that the top one is produced by the following HTML:
 
-<pre>&lt;div id="header"&gt;
+```
+&lt;div id="header"&gt;
 &lt;a id="logo" xhref="http://trac.edgewall.com/" mce_href="http://trac.edgewall.com/" &gt;
 &lt;img xsrc="/trac-static/trac_banner.png" mce_src="/trac-static/trac_banner.png"  width="236" height="73" alt="Trac" /&gt;
 &lt;/a&gt;
 &lt;hr /&gt;
-&lt;/div&gt;</pre>
+&lt;/div&gt;
+```
 
 The footer is similar.
 
@@ -34,7 +36,8 @@ $ fgrep -e 'id="header"' `find . -type f -print | fgrep -v -e '.svn'`
 
 Step 3: take a closer look at the contents of <code>header.cs</code>:
 
-<pre>&lt;div id="header"&gt; &lt;a id="logo" xhref="&lt;?cs var:header_logo.link ?&gt;"&gt;&lt;img xsrc="&lt;?cs var:header_logo.src ?&gt;" width="&lt;?cs var:header_logo.width ?&gt;" height="&lt;?cs var:header_logo.height ?&gt;" alt="&lt;?cs var:header_logo.alt ?&gt;" /&gt;&lt;/a&gt; &lt;hr /&gt; &lt;/div&gt;</pre>
+```python
+&lt;div id="header"&gt; &lt;a id="logo" xhref="&lt;?cs var:header_logo.link ?&gt;"&gt;&lt;img xsrc="&lt;?cs var:header_logo.src ?&gt;" width="&lt;?cs var:header_logo.width ?&gt;" height="&lt;?cs var:header_logo.height ?&gt;" alt="&lt;?cs var:header_logo.alt ?&gt;" /&gt;&lt;/a&gt; &lt;hr /&gt; &lt;/div&gt;</pre>
 
 The notation <code>var:header_logo.link</code> tells ClearSilver to look in the HDF (Hierarchical Data Format) structure that the Python CGI builds up for it, find the <code>header_logo</code> key, and use the value associated with its <code>link</code> subkey.  Do another search:
 
@@ -93,7 +96,8 @@ Ah ha!  The configuration object initializes itself by reading from <code>trac.i
 Step 5: Our Trac is run by Apache 2 on Debian Linux, which keeps configuration information under the <code>/etc/apache2/conf.d</code> directory.  Sure enough, there's a <code>trac</code> file in <code>conf.d</code>, which contains the following lines:
 
 ```
-Alias /trac-static/ "/usr/share/trac/htdocs/" &lt;Directory "/usr/share/trac/htdocs/"&gt; Options Indexes MultiViews AllowOverride None Order allow,deny Allow from all &lt;/Directory&gt;  &lt;Directory "/usr/share/trac/cgi-bin"&gt; AllowOverride None Options ExecCGI -MultiViews +SymLinksIfOwnerMatch AddHandler cgi-script .cgi  Order allow,deny Allow from all &lt;/Directory&gt;  &lt;LocationMatch "/trac/[[:alnum:]]+/login"&gt; AuthPAM_Enabled on AuthName "Pyre Trac" AuthType Basic require valid-user &lt;/LocationMatch&gt;</pre>
+Alias /trac-static/ "/usr/share/trac/htdocs/" &lt;Directory "/usr/share/trac/htdocs/"&gt; Options Indexes MultiViews AllowOverride None Order allow,deny Allow from all &lt;/Directory&gt;  &lt;Directory "/usr/share/trac/cgi-bin"&gt; AllowOverride None Options ExecCGI -MultiViews +SymLinksIfOwnerMatch AddHandler cgi-script .cgi  Order allow,deny Allow from all &lt;/Directory&gt;  &lt;LocationMatch "/trac/[[:alnum:]]+/login"&gt; AuthPAM_Enabled on AuthName "Pyre Trac" AuthType Basic require valid-user &lt;/LocationMatch&gt;
+```
 
 Remember looking at the HTML source in Step 1?  The image path specified there was <code>/trac-static/trac_banner.png</code>, so only the first stanza matters right now.  It specifies that <code>/trac-static</code> is translated into <code>/usr/share/trac/htdocs</code>, and sure enough, that directory contains the PNG images for the two logos.  It also contains a <code>trac.ico</code> file, which produces the little pawprint logo next to Trac URLs in the browser and in Favorites links.
 

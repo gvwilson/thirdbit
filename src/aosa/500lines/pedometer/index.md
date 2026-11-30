@@ -304,7 +304,7 @@ The cleanest way for us to deal with this is to take our two input formats and f
 ![Standard format](pedometer-images/standard-format.png)Our standard format allows us to store a time series, as each element represents acceleration at a point in time. We've defined it as an array of arrays of arrays. Let's peel that onion.
 
 * The first array is just a wrapper to hold the all of the data.
-* The second set of arrays contains one array per data sample taken. If our sampling rate is 100 and we sample data for 10 seconds, we'll have $100 * 10$, or 1000, arrays in this second set.
+* The second set of arrays contains one array per data sample taken. If our sampling rate is 100 and we sample data for 10 seconds, we'll have \$100 * 10$, or 1000, arrays in this second set.
 * The third set of arrays is the pair of arrays enclosed within the second set. They both contain acceleration data in the $x$, $y$, and $z$ directions; the first representing user acceleration and the second, gravitational acceleration.
 
 ### The Pipeline

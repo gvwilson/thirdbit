@@ -121,7 +121,7 @@ Returning to the example, initially no other value has been accepted, so the acc
 ```
 
 If another proposer later initiates a ballot with a lower ballot number and a different operation (say, a transfer to acount ``'Dustin J. Mitchell'``), the acceptors will simply not accept it.
-If that ballot has a larger ballot number, then the ``Promise`` from the acceptors will inform the proposer about Michael's $100.00 deposit operation, and the proposer will send that value in the ``Accept`` message instead of the transfer to Dustin.
+If that ballot has a larger ballot number, then the ``Promise`` from the acceptors will inform the proposer about Michael's \$100.00 deposit operation, and the proposer will send that value in the ``Accept`` message instead of the transfer to Dustin.
 The new ballot will be accepted, but in favor of the same value as the first ballot.
 
 In fact, the protocol will never allow two different values to be decided, even if the ballots overlap, messages are delayed, or a minority of acceptors fail.

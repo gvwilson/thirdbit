@@ -18,7 +18,7 @@ If you would like to take part, please provide us with your name and email
 address by filling in this form.  We will randomly assign you
 to one of the two rounds (either collecting questions or ranking questions) and
 contact you shortly thereafter to participate.  You may choose to be entered
-into a draw for a $250 gift card.
+into a draw for a \$250 gift card.
 
 Thank you very much - we greatly appreciate your contribution!
 

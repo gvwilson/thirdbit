@@ -48,7 +48,7 @@ categories: [software-carpentry]
 <li><p>Modify wording for waivers to fees</p></li>
 <li><p>The Board adopts the draft budget for 2015 laid out in budget.xlsx subject to amendments to bring it into line with the changes to the membership model discussed above.</p></li>
 <li><p>The SCF accepts the support offered by RStudio.</p></li>
-<li><p>The Board authorizes the Executive Director to seek $20K in donations to cover the cost of running online instructor training in Jan-Apr 2015.</p></li>
+<li><p>The Board authorizes the Executive Director to seek \$20K in donations to cover the cost of running online instructor training in Jan-Apr 2015.</p></li>
 </ul>
 <p>Discussion</p>
 <ul>

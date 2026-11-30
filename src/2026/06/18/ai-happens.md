@@ -167,7 +167,7 @@ but we know that's not going to happen.
 
 AI services are currently cheap or free,
 but that can't last.
-OpenAI lost approximately $5 billion in 2024 providing cheap API access.
+OpenAI lost approximately \$5 billion in 2024 providing cheap API access.
 The cheap phase exists because companies are burning investor capital to capture market share
 and deprive competitors of users.
 This is enshittification all over again:
@@ -195,7 +195,7 @@ if professional enough,
 is indistinguishable from any other fee-for-service arrangement.
 The 2017 WannaCry attack encrypted hundreds of thousands of computers across 150 countries in a single weekend.
 Four years later,
-the DarkSide group shut down the Colonial Pipeline and demanded approximately $4.4 million in Bitcoin;
+the DarkSide group shut down the Colonial Pipeline and demanded approximately \$4.4 million in Bitcoin;
 the company paid within hours.
 
 Modern ransomware groups operate on an affiliate model—core developers write the malware,
@@ -266,7 +266,7 @@ Canada, Brazil, South Korea, and the United Kingdom all have AI governance frame
 Before the EU's General Data Protection Regulation took effect in 2018,
 industry associations described it as "unworkable"
 and predicted that it would destroy European tech competitiveness.
-By 2024 it had generated approximately $4 billion in fines
+By 2024 it had generated approximately \$4 billion in fines
 and had changed how companies worldwide handle personal data,
 including companies with no European operations
 that simply chose to comply rather than maintain two systems.

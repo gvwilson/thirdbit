@@ -27,8 +27,8 @@ categories: [community, diversity, noticed]
   </p>
   <ul>
     <li>
-      15% of the sample population earns less than $10K per year (an
-      additional 21% earns less than $20K).
+      15% of the sample population earns less than \$10K per year (an
+      additional 21% earns less than \$20K).
     </li>
     <li>
       78% of transgender Americans faced severe harassment during
@@ -44,7 +44,7 @@ categories: [community, diversity, noticed]
     training academy in Chicago focussing on trans people. I'm
     currently on their advisory board and their 15k in 15 Days
     Committee, and today is my day. My goal is to help raise at least
-    $1,000 to help launch their new program to address unemployment in
+    \$1,000 to help launch their new program to address unemployment in
     the transgender community.
   </p>
   <p>

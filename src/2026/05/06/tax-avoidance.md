@@ -103,7 +103,7 @@ since implementation depended on each country passing domestic legislation.
 
 Gabriel Zucman's estimates suggest that
 roughly 40% of multinational profits are shifted to tax havens annually,
-costing governments approximately $200 billion per year in corporate tax revenue.
+costing governments approximately \$200 billion per year in corporate tax revenue.
 This is money that does not fund schools,
 infrastructure,
 or healthcare in the countries where the economic activity actually occurred.

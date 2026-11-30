@@ -26,13 +26,13 @@ categories: [software-carpentry]
   <li>
     If an HTML or Markdown file has a header consisting of three
     dashes, some data about the page, and three more dashes:
-<pre>
+```
 ---
 key_1: value_1
 key_2: value_2
 ---
 page contents
-</pre>
+```
     then GitHub doesn't just copy the file over verbatim. Instead,
     it runs the file through a translator
     called <a href="https://en.wikipedia.org/wiki/Jekyll_%28software%29">Jekyll</a>
@@ -69,9 +69,9 @@ page contents
     Download the latest version of a shell script
     called <code>create_workshop.sh</code> from the Software
     Carpentry website and run it like this:
-<pre>
+```sh
 $ bash create_workshop.sh github_user_name workshop_id
-</pre>
+```
     where <code>github_user_name</code> could
     be <code>swcarpentry</code>, your GitHub ID, or whatever,
     and <code>workshop_id</code> is something
@@ -378,8 +378,10 @@ $ bash create_workshop.sh github_user_name workshop_id
   will have access to WiFi, and so on. Whoever created the GitHub
   repository will need to run:
 </p>
-<pre>$ make permission user_name</pre>
+```sh
+$ make permission user_name</pre>
 <p>
   for each of the other instructors to give them permission to push
   changes and modify issues.
 </p>
+```

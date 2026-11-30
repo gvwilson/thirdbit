@@ -78,7 +78,7 @@ categories: [software-carpentry]
 <ol>
   <li>
     Poll hosts of previous bootcamps to find out what their actual costs were,
-    and whether they would have been willing/able to donate $1000-$1500 per bootcamp to help keep the lights on.
+    and whether they would have been willing/able to donate \$1000-\$1500 per bootcamp to help keep the lights on.
   </li>
   <li>
     Depending on the results of that poll,

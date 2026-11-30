@@ -60,7 +60,7 @@ categories: [open-source, research]
   it's more fruitful to hit the "Back" button
   and try the next link in their search results
   than to try to find a way around or through the paywall.
-  An economist could argue that they ought to pay $20 a paper on the chance it might be useful,
+  An economist could argue that they ought to pay \$20 a paper on the chance it might be useful,
   because if even one in fifty saves them a month of work,
   they'll be ahead,
   but most people don't think that way.
@@ -110,7 +110,7 @@ categories: [open-source, research]
     The <a href="http://www.computer.org/csdl/mags/co/2013/09/index.html">September 2013</a> issue
     of <cite>IEEE Computer</cite> is devoted to computing education.
     If I've done my math right,
-    it'll cost me $95 to read the five articles it contains on the topic.
+    it'll cost me \$95 to read the five articles it contains on the topic.
     In the immortal words of Reverend Horton Heat,
     it ain't gonna happen.
   </em>

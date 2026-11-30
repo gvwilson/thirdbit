@@ -5,7 +5,7 @@ categories: [aosa, technical-writing]
 ---
 So how is <a href="http://aosabook.org"><cite>The Architecture of Open Source Applications</cite></a> doing?
 
-1. As of this morning, we have sold 377 print copies and 244 PDF copies, which means we've raised about $5000 for Amnesty International.  This is a little slower than sales of <em>Beautiful Code</em> were in its first two weeks, but better than <em>Making Software</em>; please help get the word out any way you can (and send us links).
+1. As of this morning, we have sold 377 print copies and 244 PDF copies, which means we've raised about \$5000 for Amnesty International.  This is a little slower than sales of <em>Beautiful Code</em> were in its first two weeks, but better than <em>Making Software</em>; please help get the word out any way you can (and send us links).
 
 2. We've had 88K visitors and 304.5K page views.  Those statistics are slightly distorted by the fact that a couple of people have duplicated the site, and are somehow showing up on Google Analytics–I'm trying to figure that out–but they're still healthy numbers.
 

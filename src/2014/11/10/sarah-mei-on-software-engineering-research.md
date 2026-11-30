@@ -5,7 +5,7 @@ categories: [software-engineering, noticed]
 ---
 <p>
   Sarah Mei tweeted this
-  in response to news that researchers at Rice were getting $11 million
+  in response to news that researchers at Rice were getting \$11 million
   for a souped-up autocomplete:
 </p>
 <blockquote>

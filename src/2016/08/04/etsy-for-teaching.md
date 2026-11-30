@@ -10,7 +10,7 @@ categories: [education, noticed]
   <a href="https://www.teacherspayteachers.com/">Teachers Pay Teachers</a> is
   "… the first and largest open marketplace where teachers share, sell, and buy original educational resources",
   i.e., it's Etsy for teaching rather than Wikipedia.
-  Their site says they have earned $200 million for their teacher-authors since their founding,
+  Their site says they have earned \$200 million for their teacher-authors since their founding,
   and have two million "resources" available,
   ranging from lesson plans and interactive notebooks to games and classroom decor.
 </p>

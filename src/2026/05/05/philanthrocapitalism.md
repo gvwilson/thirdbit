@@ -52,7 +52,7 @@ while capturing the tax benefit immediately.
 Donor-advised funds extend this logic further:
 the donor takes an immediate deduction
 but retains the ability to direct distributions to any eligible recipient for decades.
-In 2022, donor-advised funds held over $230 billion in assets.
+In 2022, donor-advised funds held over \$230 billion in assets.
 
 <div class="callout" markdown="1">
 

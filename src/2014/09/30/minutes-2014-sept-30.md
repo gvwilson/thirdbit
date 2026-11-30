@@ -83,7 +83,7 @@ categories: [software-carpentry]
 </ul></li>
 <li>Discussion of operations FAQ</li>
 <li>SCF staff may no approach = SCF staff may not approach (simple typo)</li>
-<li>Adding a sentence that &lt;$1k not necessary to get board approval.</li>
+<li>Adding a sentence that &lt;\$1k not necessary to get board approval.</li>
 <li>what is "core" vs. "not-core" donation?</li>
 <li><p>Question on #3: the "directed by SCF" - does that present big management / bandwidth issues for SCF?</p></li>
 <li>Discussion of strawman SCF budget</li>

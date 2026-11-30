@@ -3,7 +3,7 @@ title: "Misdirection and Javascript"
 date: 2005-05-04
 categories: [programming]
 ---
-<p>When I was twelve, I spent $3.95 on a book that promised to teach
+<p>When I was twelve, I spent \$3.95 on a book that promised to teach
 me how to do magic tricks that would astound my friends.  I didn't
 make it past the second chapter ("No way—I have to
 <em>practice</em>!?"), but I still remember the way the word

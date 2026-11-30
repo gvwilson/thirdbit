@@ -16,7 +16,7 @@ It's a sunny Sunday morning in Atlanta, and I'm on my way home. I came down Thur
 
 I put less time into #2 than I probably should have, but still got some good feedback (which I've posted on the Basie blog). Long story short, if we can make Basie faster and provide a Trac-to-Basie migration tool, our prospects are good.
 
-I wasn't thinking of #3 (UCOSP) when I proposed my talk, but it's what people were most interested in. Several students and professors said that they would like to be involved; the trick now is to find money to hire a half-time admin to take care of fundraising and organization.  If you have $35K you can spare, please let me know. (And my slides are up if you're interested.)
+I wasn't thinking of #3 (UCOSP) when I proposed my talk, but it's what people were most interested in. Several students and professors said that they would like to be involved; the trick now is to find money to hire a half-time admin to take care of fundraising and organization.  If you have \$35K you can spare, please let me know. (And my slides are up if you're interested.)
 
 The best part of the trip? Talking to people I've only ever met electronically, or haven't seen since my last PyCon eight years ago. Some of the discussion was about programming, but not a lot (since I don't actually program any more). Mostly it was about kids, careers, and the meaning of life—all the catching up you do with people that you really wish you got to see more often.
 
