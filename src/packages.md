@@ -36,7 +36,6 @@ this package adds a few features and provides a Python wrapper.
 
 </div>
 </div>
-</div>
 
 <div class="row" markdown="1">
 <div class="col-6 col" markdown="1">
@@ -56,6 +55,22 @@ or by writing stylized HTML or Markdown.
 <div class="col-6 col" markdown="1">
 <div class="card" markdown="1">
 
+## frml
+
+`frml` (pronounced "fermle") iis a small, imperative, statically typed,
+contract-based programming language for teaching formal verification.
+
+-   [NPM][frml-pkg]
+-   [GitHub][frml-repo]
+
+</div>
+</div>
+</div>
+
+<div class="row" markdown="1">
+<div class="col-6 col" markdown="1">
+<div class="card" markdown="1">
+
 ## jorma
 
 `jorma` uses static and dynamic analysis to determine
@@ -66,9 +81,6 @@ the [roles of variables][roles] in Python programs.
 
 </div>
 </div>
-</div>
-
-<div class="row" markdown="1">
 <div class="col-6 col" markdown="1">
 <div class="card" markdown="1">
 
@@ -85,6 +97,9 @@ and other features needed in tutorials.
 
 </div>
 </div>
+</div>
+
+<div class="row" markdown="1">
 <div class="col-6 col" markdown="1">
 <div class="card" markdown="1">
 
@@ -102,6 +117,9 @@ and with varying statistical properties.
 
 </div>
 </div>
+<div class="col-6 col" markdown="1">
+<!-- empty -->
+</div>
 </div>
 
 [asimpy-docs]: https://asimpy.readthedocs.io/
@@ -112,6 +130,8 @@ and with varying statistical properties.
 [chart-repo]: https://github.com/gvwilson/chart.xkcd
 [forma-pkg]: https://www.npmjs.com/package/@gvwilson/forma
 [forma-repo]: https://github.com/gvwilson/forma
+[frml-pkg]: https://www.npmjs.com/package/@gvwilson/frml
+[frml-repo]: https://github.com/gvwilson/frml
 [jorma-pkg]: https://pypi.org/project/jorma/
 [jorma-repo]: https://github.com/gvwilson/jorma
 [mccole-docs]: https://mccole.readthedocs.io/

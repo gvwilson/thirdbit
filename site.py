@@ -71,7 +71,7 @@ books = [
         "title": "Software Design by Example in Python",
         "url": "@root/sdxpy/",
         "description": "Two dozen worked examples that teach software design by showing how to build the tools that programmers use every day using Python (2024).",
-        "image": {"src": "@root/sdxpy/_static/sdxpy-cover.png", "alt": "Software Design by Example in Python"},
+        "image": {"src": "@root/sdxpy/images/sdxpy-cover.png", "alt": "Software Design by Example in Python"},
     },
     {
         "title": "Software Design by Example in JavaScript",
