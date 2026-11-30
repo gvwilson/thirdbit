@@ -1,13 +1,15 @@
 .DEFAULT: commands
 
+QUARTO=q2
+
 ## commands: show available commands
 commands:
 	@grep -h -E '^##' ${MAKEFILE_LIST} | sed -e 's/## //g' | column -t -s ':'
 
-## site: rebuild the site (Quarto + slides) and copy into docs/
+## site: rebuild the site (quarto + slides) and copy into docs/
 site:
 	python bin/reading-list.py reading.csv src/reading-list.md
-	cd src && quarto render
+	cd src && $(QUARTO) render
 	@$(MAKE) slides
 	@$(MAKE) publish
 
@@ -23,7 +25,7 @@ publish:
 
 ## serve: build and serve locally
 serve:
-	cd src && quarto preview
+	cd src && $(QUARTO) preview
 
 ## categories: show categories
 categories:
