@@ -14,7 +14,8 @@ Dr. Greg Wilson is a programmer, author, and educator based in Toronto.
 He co-founded and was the first Executive Director of [Software Carpentry][carpentries],
 and has authored or edited over a dozen books.
 Greg is a member of the [Python Software Foundation][psf]
-and a recipient of [ACM SIGSOFT][sigsoft]'s Influential Educator of the Year award.
+and a recipient of [ACM SIGSOFT][sigsoft]'s Influential Educator of the Year award,
+and is a signatory of [the Contributor Pledge][contributor-pledge].
 You can reach him by email at [gvwilson@third-bit.com](mailto:gvwilson@third-bit.com).
 
 <div class="center">
@@ -79,6 +80,7 @@ please [drop me a line](mailto:gvwilson@third-bit.com).
 [aosabook]: https://aosabook.org/
 [bc]: https://www.oreilly.com/library/view/beautiful-code/9780596510046/
 [carpentries]: https://carpentries.org/
+[contributor-pledge]: https://contributorpledge.com/signatories/0d70cfab-45ec-4e2e-a839-518ec5681923
 [datacamp]: https://www.buzzfeednews.com/article/daveyalba/datacamp-sexual-harassment-metoo-tech-startup
 [dg]: https://deepgenomics.com/
 [epcc]: http://www.epcc.ed.ac.uk/
