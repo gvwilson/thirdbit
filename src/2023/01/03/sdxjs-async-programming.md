@@ -23,7 +23,7 @@ the metaphors and level of detail depends on how much the learner is ready to kn
 I draft [a notional machine for Python][python_notional_machine] and [a notional machine for R][r_notional_machine]
 as I was writing the first few examples for this book.
 I never wrote one out for JavaScript,
-but I think it would be a great [summative_assessment].
+but I think it would be a great [summative_assessment][summative_assessment].
 
 > Terms defined: call stack, character encoding, class, constructor, event loop, exception, fluent interface, method, method chaining, non-blocking execution, promise, promisification, protocol, UTF-8.
 
