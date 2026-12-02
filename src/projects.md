@@ -3,17 +3,37 @@ title: "Student Projects"
 template: "page"
 ---
 I have always enjoyed supervising undergraduate capstone projects.  If you're
-interested in any of these, please [get in touch][email].
+interested in any of these, please [get in touch][email].  Please note: "will
+run [dates]" means some students have signed up to work on the project, but
+there's room for more. Projects not marked this way are still open for sign-ups
+as well.
+
+<div class="center" markdown="1">
+<figure>
+<img src="@root/files/2024/csc49x.png" width="75%" alt="map of 200 previous students' birthplaces">
+<figcaption>Birthplaces of 200 previous project students</figcaption>
+</figure>
+</div>
 
 ## Tools
 
-A Software Development Simulator (filled for Winter 2027)
+A Software Development Simulator
 :   I created [asimpy][asimpy] so that I could build simulations of software
     development teams similar to [these ones][curious-duck]. The goal of this
     project is to build those simulations and use them to explore the impact of
     AI tooling on the software lifecycle.
 	<br>
-	*Team is forming for Jan-Apr 2027.*
+	*Will run Jan-Apr 2027.*
+
+Bram Studio
+:   [Bram][bram] ("Bram runs agents mindfully") is a desktop app that embeds
+    Claude Code and Codex in a GUI that provides structured, audited workflows.
+    Bram Studio is a screencast editor built as a companion to Bram. At present
+    it allows users to edit and annotate videos; this project will extend it so
+    that they can create [browsercasts][browsercast] to replay HTML slideshows
+    in sync with a voiceover.
+	<br>
+	*Will run Apr-Jul 2026.*
 
 A Little Program Analyzer
 :   [Jorma][jorma] uses a combination of static and dynamic analysis to identify
@@ -21,7 +41,7 @@ A Little Program Analyzer
     extend the dynamic analysis capabilities and test it on a larger set of
     programs
 	<br>
-	*Team is forming for Apr-Jul 2026.*
+	*Will run Apr-Jul 2026.*
 
 Spex:
 :   The [Spex][spex] project (SQLite Packaged Executables) expands on Fareed
@@ -32,14 +52,6 @@ Spex:
     Spex proposes to improve the comprehensibility and security of the systems
     we use by eliminating entire classes of complexity and replacing the
     associated tools with tiny and easily understood SQL statements.
-
-Bram Studio
-:   [Bram][bram] ("Bram runs agents mindfully") is a desktop app that embeds
-    Claude Code and Codex in a GUI that provides structured, audited workflows.
-    Bram Studio is a screencast editor built as a companion to Bram. At present
-    it allows users to edit and annotate videos; this project will extend it so
-    that they can create [browsercasts][browsercast] to replay HTML slideshows
-    in sync with a voiceover.
 
 A Little Program Verifier
 :   [Frml][frml] is a formal verifier for a very simple programming language,
@@ -53,6 +65,15 @@ An I/O Library for Dafny
     project will build [those libraries][dafny-io] and make them available to
 	the Dafny community.
 
+Concept Maps for Lessons
+:   A [concept map][concept-map] is a diagram showing a mental model, i.e., the
+    key concepts and the relationships between them. They are frequently used
+	to design and summarize lessons, and deliberately have a looser semantics
+	than (for example) entity-relationship diagrams. This project will build
+	on the work in [these][concept-maps-1] [two][concept-maps-2] blog posts to
+	explore ways of getting LLMs to create, validate, and maintain concept
+	maps.
+
 ## Games
 
 Stardew Valley Murders
@@ -60,7 +81,7 @@ Stardew Valley Murders
     vegetables, then trade them for gossip and clues until you figure out who
     murdered Clint and why.
 	<br>
-	*Team is forming for Jan-Apr 2027.*
+	*Will run Jan-Apr 2027.*
 
 Tower Support Game
 :   A [tower defense game][tower-defense] is one in which the player builds
@@ -78,6 +99,9 @@ Tower Support Game
 [bram]: https://github.com/judell/bram
 [browsercast]: @root/browsercast/
 [chart.xkcd]: https://github.com/gvwilson/chart.xkcd/
+[concept-map]: @root/ideas/concept-maps/
+[concept-maps-1]: @root/2026/11/28/describing-a-lesson/
+[concept-maps-2]: @root/2026/11/29/llm-summaries-of-lessons/
 [curious-duck]: https://sim.curiousduck.io/
 [dafny]: https://dafny.org/
 [dafny-io]: @root/2026/09/20/io-for-sd/
