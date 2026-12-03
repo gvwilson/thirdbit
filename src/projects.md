@@ -43,7 +43,7 @@ A Little Program Analyzer
 	<br>
 	*Will run Apr-Jul 2026.*
 
-Spex:
+Spex
 :   The [Spex][spex] project (SQLite Packaged Executables) expands on Fareed
     Sakaria's SQLite-As-Executable research to create a new approach to package
     management that radically simplifies software delivery, installation and

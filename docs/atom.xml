@@ -3,12 +3,249 @@
  <title>The Third Bit</title>
  <link href="https://third-bit.com/atom.xml" rel="self"/>
  <link href="/"/>
- <updated>2026-11-29T00:00:00Z</updated>
+ <updated>2026-12-03T00:00:00Z</updated>
  <id>https://third-bit.com/</id>
  <author>
    <name>Greg Wilson</name>
    <email>gvwilson@third-bit.com</email>
  </author>
+ 
+ <entry>
+   <title>Bram in Brief</title>
+   <link href="https://third-bit.com/2026/12/03/bram-in-brief/"/>
+   <updated>2026-12-03T00:00:00Z</updated>
+   <id>https://third-bit.com/2026/12/03/bram-in-brief/</id>
+   <content type="html">&lt;p&gt;I&amp;rsquo;ve been using and enjoying Jon Udell&amp;rsquo;s &lt;a href=&#34;https://judell.github.io/bram/&#34;&gt;Bram&lt;/a&gt; (which stands for &amp;ldquo;Bram Runs Agents Mindfully&amp;rdquo;).
+Here&amp;rsquo;s a summary of what I&amp;rsquo;ve learned so far.&lt;/p&gt;
+&lt;h2&gt;Introduction&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;A desktop application that wraps the agent CLI you already use&lt;/li&gt;
+&lt;li&gt;Started as a way to show people a web app under development&lt;ul&gt;
+&lt;li&gt;Terminal and browser side-by-side, ask for things in the terminal and see the result in the browser&lt;/li&gt;
+&lt;li&gt;Terminal was horrible UX, so packaged and unified that split-screen experience&lt;/li&gt;
+&lt;li&gt;Later added Worklist feature for managing todo items, and it took off&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Design assumptions:&lt;ul&gt;
+&lt;li&gt;The bottlenecks in agentic development are comprehension, review, and trust&lt;/li&gt;
+&lt;li&gt;Tools should reinforce pre-existing good practices&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Terminology&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Model: a gajillion parameters derived from stolen intellectual property&lt;/li&gt;
+&lt;li&gt;Prompt: one discrete instruction given to the model&lt;/li&gt;
+&lt;li&gt;Agent: a program that mediates between a model and a user&lt;ul&gt;
+&lt;li&gt;Translates change requests into invocations of command-line tools, edits files, etc.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Harness: the program that guides and controls the agent&lt;/li&gt;
+&lt;li&gt;Gate: a checkpoint where the harness (and possibly the user) allows an agent to do something or not&lt;/li&gt;
+&lt;li&gt;Grant: permission to do something, either indefinitely or for a limited time or purpose&lt;/li&gt;
+&lt;li&gt;Item: one proposed change on the Worklist&lt;ul&gt;
+&lt;li&gt;A plan with before/after prose and a prediction of the files it will touch&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Turn: one complete cycle of prompt and action or response&lt;/li&gt;
+&lt;li&gt;Forge: a repository host such as GitHub, GitLab, or Forgejo&lt;/li&gt;
+&lt;li&gt;Signature: the attribution block Bram attaches to an agent-authored forge post&lt;ul&gt;
+&lt;li&gt;&lt;em&gt;Not&lt;/em&gt; a cryptographic signature, but rather an HTML &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt; expander&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Gating&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Every change moves through the worklist&lt;ul&gt;
+&lt;li&gt;Agent proposes a draft with before/after and a prediction of files that will be modified&lt;/li&gt;
+&lt;li&gt;Bram only authorizes edits when the user clicks &amp;ldquo;Start&amp;rdquo;&lt;/li&gt;
+&lt;li&gt;Committing requires a separate authorization&lt;/li&gt;
+&lt;li&gt;The user can discuss, refine, challenge, etc. between proposing and committing&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;An edit not covered by an approved item is rejected before it happens&lt;ul&gt;
+&lt;li&gt;No relying on the agent&amp;rsquo;s good will&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Enforcement is two layers that work together:&lt;ul&gt;
+&lt;li&gt;&amp;ldquo;Soft&amp;rdquo; is prose in Markdown: the conventions the agent reads&lt;/li&gt;
+&lt;li&gt;&amp;ldquo;Hard&amp;rdquo; is provider-neutral &lt;code&gt;PreToolUse&lt;/code&gt; hook layer, now a separate &lt;code&gt;bram-guard&lt;/code&gt; binary&lt;/li&gt;
+&lt;li&gt;Soft can graduate to hard once experience proves the need&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Authorization&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Design assumes that both users and agents can make mistakes&lt;/li&gt;
+&lt;li&gt;Two records sit behind each work item:&lt;ul&gt;
+&lt;li&gt;Authorization: a durable grant (e.g., &amp;ldquo;the user clicked start&amp;rdquo;) that survives across turns&lt;/li&gt;
+&lt;li&gt;Claim: the &amp;ldquo;something is running right now&amp;rdquo; marker, which is dropped when the turn ends&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Each grant is a state machine: live → {complete, known failure, uncertain} → ended&lt;/li&gt;
+&lt;li&gt;A receipt records how it was authorized (e.g., a click, a phrase, or evidence)&lt;ul&gt;
+&lt;li&gt;&amp;ldquo;Evidence&amp;rdquo; == Git showing the work landed&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Ownership&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Problem: concurrent work (i.e., two subagents editing the same file at once)&lt;/li&gt;
+&lt;li&gt;Bram attributes each line of a diff to the item that wrote it&lt;ul&gt;
+&lt;li&gt;Doesn&amp;rsquo;t use &lt;code&gt;git blame&lt;/code&gt;: that works over commits, while this ownership is over uncommitted changes&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Mechanism:&lt;ul&gt;
+&lt;li&gt;Each time the set of active items changes, Bram snapshots the whole project tree into a temporary index&lt;/li&gt;
+&lt;li&gt;A single Git tree object that doesn&amp;rsquo;t copy files or touch the real staging area&lt;/li&gt;
+&lt;li&gt;Ownership is then a diff of consecutive snapshots&lt;/li&gt;
+&lt;li&gt;Each line is credited to whichever item&amp;rsquo;s edits last produced it&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;When the user commits the file, lines that no item owns (e.g., a chat edit made outside any item) ride along&lt;ul&gt;
+&lt;li&gt;The commit report lists those lines so that the user can see them rather than have them hidden&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Relies heavily on Git plumbing (temporary indexes, boundary trees, worktrees)&lt;ul&gt;
+&lt;li&gt;Reducing this reliance is a standing goal&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;A Note on Commits&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Commits are whole-file: Bram stages and commits entire files, not individual hunks&lt;ul&gt;
+&lt;li&gt;Git does &lt;em&gt;not&lt;/em&gt; force this: &lt;code&gt;git add -p&lt;/code&gt; lets you stage hunks and commit a partial file&lt;/li&gt;
+&lt;li&gt;Whole-file is the current design, not a settled principle&lt;/li&gt;
+&lt;li&gt;Keeps a file shared between concurrent tasks from being half-committed&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;A commit that times out is never blindly retried: the rule is &amp;ldquo;check &lt;code&gt;git log&lt;/code&gt; first&amp;rdquo;&lt;ul&gt;
+&lt;li&gt;The commit runs over a loopback HTTP request&lt;/li&gt;
+&lt;li&gt;If that request times out or drops,
+    the agent never gets the success response even though Git already wrote the commit&lt;/li&gt;
+&lt;li&gt;So a blind retry could double-commit&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Provenance&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Agent posts to forge through the user&amp;rsquo;s account&lt;ul&gt;
+&lt;li&gt;So an unattributed agent post can&amp;rsquo;t be distinguished from a post the user made&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Every agent-authored artifact therefore carries an attribution block (not a cryptographic signature)&lt;ul&gt;
+&lt;li&gt;Applies to issue body, comment, PR description, code review&lt;/li&gt;
+&lt;li&gt;Bram version, model, subagent, machine, commit, agent CLI&lt;/li&gt;
+&lt;li&gt;Displayed as an HTML summary/details block: summary visible, provenance inside&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;A guard denies unattributed writes to the forge&lt;ul&gt;
+&lt;li&gt;Whoever makes the write attaches the attribution block&lt;/li&gt;
+&lt;li&gt;A subagent&amp;rsquo;s findings carry the orchestrator&amp;rsquo;s attribution with the subagent credited inline&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Provider Agnostic&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Bram supports Claude, Codex, OpenCode, and Antigravity&lt;ul&gt;
+&lt;li&gt;We&amp;rsquo;d like to add more&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;A feature built for one is built for all&lt;ul&gt;
+&lt;li&gt;Bram branches on the provider only where that provider&amp;rsquo;s own CLI or file format forces it&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;The guard polices the project, not the machine&lt;ul&gt;
+&lt;li&gt;An edit anywhere else (e.g., a dotfile in your home dir, or another repo) is allowed&lt;/li&gt;
+&lt;li&gt;Bram still records it so there&amp;rsquo;s a trace note that Bram saw the edit and let it pass&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Evidence Before Theory&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;No single external signal is authoritative&lt;ul&gt;
+&lt;li&gt;PTY output is fast but noisy&lt;/li&gt;
+&lt;li&gt;Provider JSONL is structured but delayed&lt;/li&gt;
+&lt;li&gt;XMLUI state is what you see&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Bram&amp;rsquo;s answer is the &lt;em&gt;turn-state spine&lt;/em&gt;&lt;ul&gt;
+&lt;li&gt;&amp;ldquo;Turn-state&amp;rdquo; = state of the turn (working, waiting, finished)&lt;/li&gt;
+&lt;li&gt;&amp;ldquo;Spine&amp;rdquo; because it&amp;rsquo;s the backbone every UI surface reads from&lt;/li&gt;
+&lt;li&gt;Instead of each surface inferring state on its own&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;provider&lt;/code&gt;, &lt;code&gt;phase&lt;/code&gt;, &lt;code&gt;pendingMenu&lt;/code&gt;, &lt;code&gt;turnStamp&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;The spine is an example of &amp;ldquo;evidence before theory&amp;rdquo;&lt;ul&gt;
+&lt;li&gt;Built by adding instrumentation and letting noisy signals be arbitrated in one place rather than guessing which was right&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Bram indexes the project&amp;rsquo;s whole history in SQLite&lt;ul&gt;
+&lt;li&gt;Session transcripts, commits with diffs, issues, worklist history, etc.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Bram queries this before diagnosing a bug, proposing a change, or asserting a fact about the past&lt;ul&gt;
+&lt;li&gt;Interprets a miss as &amp;ldquo;nothing matched&amp;rdquo; rather than as proof of absence&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Development is log-first&lt;ul&gt;
+&lt;li&gt;When something misbehaves, Bram reads what the logs recorded before theorizing about the code&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Attention Budget&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Warn only when a nontechnical user can take action &lt;em&gt;and&lt;/em&gt; the action is named in plain words&lt;/li&gt;
+&lt;li&gt;Never nudge toward commit&lt;ul&gt;
+&lt;li&gt;Describe a committable item factually and stop&lt;/li&gt;
+&lt;li&gt;&amp;ldquo;Looks good&amp;rdquo; is &lt;em&gt;not&lt;/em&gt; authorization: Bram only commits on the durable record (the click),
+    not on a polite remark it might have misread&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Bram defines its own terminology when it is first used&lt;/li&gt;
+&lt;li&gt;Opens only what needs action&lt;/li&gt;
+&lt;li&gt;Decisions vs. focus&lt;ul&gt;
+&lt;li&gt;Persisted choices go to local storage&lt;/li&gt;
+&lt;li&gt;Where you were (e.g., scroll position or drafts) goes to session storage&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Issues&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Issues are not closed at commit time&lt;ul&gt;
+&lt;li&gt;The close is queued and only fires once the commit has been pushed&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;A rebase changes hashes even when the patch is identical, so a queued close could strand&lt;ul&gt;
+&lt;li&gt;Bram re-anchors it with &lt;code&gt;git patch-id --stable&lt;/code&gt; before the final check&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Again, closing never pushes: pushing is the user&amp;rsquo;s responsibility&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Reasoning as an Artifact&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Mindfulness is not politeness&lt;ul&gt;
+&lt;li&gt;It is a set of enforced invariants that make the agent&amp;rsquo;s work legible&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Decisions are recorded with the evidence, the rejected alternatives, and a &amp;ldquo;revisit when&amp;rdquo; condition&lt;ul&gt;
+&lt;li&gt;Tries to prevent a settled choice being re-argued later&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Git is infrastructure, not just a revision store&lt;ul&gt;
+&lt;li&gt;Bram keeps its own bookkeeping (e.g., ownership snapshots) as Git objects,
+    so that state lasts as long as the repo does instead of living in a side database&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Read Me Next&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;README.md&lt;/code&gt;: the tour&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;docs/authorization.md&lt;/code&gt;: the security model&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;docs/git-as-infrastructure.md&lt;/code&gt;: the mechanics&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;docs/attribution-model.md&lt;/code&gt;: line ownership&lt;/li&gt;
+&lt;/ul&gt;</content>
+ </entry>
  
  <entry>
    <title>LLM Summaries of Lessons</title>
@@ -3007,97 +3244,6 @@ fn g() -&amp;gt; Bool
   ensures result == (exists i: Int :: 0 &amp;lt;= i and i &amp;lt; 3 and i == 2)
 { return true; }
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</content>
- </entry>
- 
- <entry>
-   <title>Anniversary Thoughts</title>
-   <link href="https://third-bit.com/2026/10/09/anniversary/"/>
-   <updated>2026-10-09T00:00:00Z</updated>
-   <id>https://third-bit.com/2026/10/09/anniversary/</id>
-   <content type="html">&lt;p&gt;Coming up on the anniversary of being laid off,
-I&amp;rsquo;m thinking about what I&amp;rsquo;d like to do differently in year 2:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;
-&lt;p&gt;Find people in the east end of Toronto who want to play some jazz once a week.
-    I&amp;rsquo;m currently commuting to the west end to do that:
-    I enjoy playing, but the travel time is wearying.
-    If you&amp;rsquo;re interested, I&amp;rsquo;m &lt;a href=&#34;mailto:gvwilson@third-bit.com&#34;&gt;easy to reach&lt;/a&gt;.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Find a small F&amp;amp;SF writers&amp;rsquo; group, also in the east end, to swap crits with.
-    I&amp;rsquo;m currently getting great feedback from a friend,
-    but would like more perspectives and an excuse to drink coffee.
-    (Scribophile has been moderately useful,
-    Wattpad hardly at all.)
-    Again,
-    if you&amp;rsquo;re interested, please &lt;a href=&#34;mailto:gvwilson@third-bit.com&#34;&gt;reach out&lt;/a&gt;.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Go on long bike rides.
-    A friend has been going on 50km+ rides this year;
-    it&amp;rsquo;ll take me a long time (and probably a new bike) to get up to that,
-    but it&amp;rsquo;s a shame not to be out on sunny days like today.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Teach something that I&amp;rsquo;m interested in learning myself.
-    I built a &lt;a href=&#34;https://gvwilson.github.io/asimpy&#34;&gt;discrete event simulation framework&lt;/a&gt; last winter,
-    and a &lt;a href=&#34;https://gvwilson.github.io/frml&#34;&gt;little formal verifier&lt;/a&gt; this summer,
-    with an eye to building lessons on top of them,
-    but no-one seemed interested.
-    The &lt;a href=&#34;https://third-bit.com/change/&#34;&gt;organizational change&lt;/a&gt; and &lt;a href=&#34;https://third-bit.com/closure/&#34;&gt;project closure&lt;/a&gt; workshops
-    have had a bit more traction,
-    but aren&amp;rsquo;t about programming,
-    and &lt;a href=&#34;https://third-bit.com/sdgc/&#34;&gt;SDGC&lt;/a&gt; is stalled.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;I started working on &lt;a href=&#34;https://catmaid.readthedocs.io/&#34;&gt;CATMAID&lt;/a&gt; a few weeks ago;
-    between teaching and other commitments I haven&amp;rsquo;t been able to immerse myself yet,
-    but I&amp;rsquo;m hoping to do that in November.
-    On the upside,
-    fixing bugs in software that scientists use is pretty rewarding.
-    On the other hand,
-    it&amp;rsquo;s all remote work,
-    and I miss being able to grab a cup of coffee with colleagues in person.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Over (almost) 12 months I sent more than 60 job applications,
-    which led to four interviews and three offers
-    (one of which I now wish I&amp;rsquo;d taken).
-    I don&amp;rsquo;t think I&amp;rsquo;m going to send CVs to people I don&amp;rsquo;t know any more,
-    but if something interesting comes up in Toronto,
-    see the note above about coffee with colleagues.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;I&amp;rsquo;m using Jon Udell&amp;rsquo;s &lt;a href=&#34;https://github.com/judell/bram&#34;&gt;Bram&lt;/a&gt; to experiment with AI coding,
-    mostly so that I won&amp;rsquo;t just be recycling other people&amp;rsquo;s talking points
-    in discussions about the subject.
-    I expect I&amp;rsquo;ll keep doing this,
-    and hope to start contributing to the tool itself.&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;I&amp;rsquo;ve nominated myself for a seat on the &lt;a href=&#34;https://carpentries.org/&#34;&gt;Carpentries&lt;/a&gt; board.
-    I dithered about this for a long time,
-    but in the end decided that I&amp;rsquo;d regret &lt;em&gt;not&lt;/em&gt; doing it.
-    Let&amp;rsquo;s see how the voting goes…&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;I&amp;rsquo;d like to run some &lt;a href=&#34;https://third-bit.com/2026/09/25/student-projects/&#34;&gt;undergraduate projects&lt;/a&gt; next semester.
-    I have students lined up for one of the games,
-    but am still looking for people for the others.
-    As always, please &lt;a href=&#34;mailto:gvwilson@third-bit.com&#34;&gt;reach out&lt;/a&gt; if you&amp;rsquo;re interested
-    (or if you have students who might be).&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Most of all,
-    I&amp;rsquo;d like to be happier in the coming year than I have been in the one gone past.
-    Losing my job just a few weeks after my daughter left home for university
-    put me in a tailspin.
-    I&amp;rsquo;ve &lt;a href=&#34;https://third-bit.com/2011/02/09/lets-talk/&#34;&gt;dealt with depression&lt;/a&gt; off and on for years;
-    the last twelve months weren&amp;rsquo;t as bad as some dips,
-    but the trough has lasted longer.
-    Let&amp;rsquo;s see what the next year brings.&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ol&gt;</content>
  </entry>
  
 </feed>

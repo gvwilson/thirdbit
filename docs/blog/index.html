@@ -132,6 +132,245 @@
 
 <article class="post">
   <h3 class="post-title">
+    <a href="../2026/12/03/bram-in-brief/">
+      Bram in Brief
+    </a>
+  </h3>
+  <p><time datetime="2026-12-03" class="post-date">2026-12-03</time></p>
+  <p>I&rsquo;ve been using and enjoying Jon Udell&rsquo;s <a href="https://judell.github.io/bram/">Bram</a> (which stands for &ldquo;Bram Runs Agents Mindfully&rdquo;).
+Here&rsquo;s a summary of what I&rsquo;ve learned so far.</p>
+<h2>Introduction</h2>
+<ul>
+<li>A desktop application that wraps the agent CLI you already use</li>
+<li>Started as a way to show people a web app under development<ul>
+<li>Terminal and browser side-by-side, ask for things in the terminal and see the result in the browser</li>
+<li>Terminal was horrible UX, so packaged and unified that split-screen experience</li>
+<li>Later added Worklist feature for managing todo items, and it took off</li>
+</ul>
+</li>
+<li>Design assumptions:<ul>
+<li>The bottlenecks in agentic development are comprehension, review, and trust</li>
+<li>Tools should reinforce pre-existing good practices</li>
+</ul>
+</li>
+</ul>
+<h2>Terminology</h2>
+<ul>
+<li>Model: a gajillion parameters derived from stolen intellectual property</li>
+<li>Prompt: one discrete instruction given to the model</li>
+<li>Agent: a program that mediates between a model and a user<ul>
+<li>Translates change requests into invocations of command-line tools, edits files, etc.</li>
+</ul>
+</li>
+<li>Harness: the program that guides and controls the agent</li>
+<li>Gate: a checkpoint where the harness (and possibly the user) allows an agent to do something or not</li>
+<li>Grant: permission to do something, either indefinitely or for a limited time or purpose</li>
+<li>Item: one proposed change on the Worklist<ul>
+<li>A plan with before/after prose and a prediction of the files it will touch</li>
+</ul>
+</li>
+<li>Turn: one complete cycle of prompt and action or response</li>
+<li>Forge: a repository host such as GitHub, GitLab, or Forgejo</li>
+<li>Signature: the attribution block Bram attaches to an agent-authored forge post<ul>
+<li><em>Not</em> a cryptographic signature, but rather an HTML <code>&lt;details&gt;</code> expander</li>
+</ul>
+</li>
+</ul>
+<h2>Gating</h2>
+<ul>
+<li>Every change moves through the worklist<ul>
+<li>Agent proposes a draft with before/after and a prediction of files that will be modified</li>
+<li>Bram only authorizes edits when the user clicks &ldquo;Start&rdquo;</li>
+<li>Committing requires a separate authorization</li>
+<li>The user can discuss, refine, challenge, etc. between proposing and committing</li>
+</ul>
+</li>
+<li>An edit not covered by an approved item is rejected before it happens<ul>
+<li>No relying on the agent&rsquo;s good will</li>
+</ul>
+</li>
+<li>Enforcement is two layers that work together:<ul>
+<li>&ldquo;Soft&rdquo; is prose in Markdown: the conventions the agent reads</li>
+<li>&ldquo;Hard&rdquo; is provider-neutral <code>PreToolUse</code> hook layer, now a separate <code>bram-guard</code> binary</li>
+<li>Soft can graduate to hard once experience proves the need</li>
+</ul>
+</li>
+</ul>
+<h2>Authorization</h2>
+<ul>
+<li>Design assumes that both users and agents can make mistakes</li>
+<li>Two records sit behind each work item:<ul>
+<li>Authorization: a durable grant (e.g., &ldquo;the user clicked start&rdquo;) that survives across turns</li>
+<li>Claim: the &ldquo;something is running right now&rdquo; marker, which is dropped when the turn ends</li>
+</ul>
+</li>
+<li>Each grant is a state machine: live → {complete, known failure, uncertain} → ended</li>
+<li>A receipt records how it was authorized (e.g., a click, a phrase, or evidence)<ul>
+<li>&ldquo;Evidence&rdquo; == Git showing the work landed</li>
+</ul>
+</li>
+</ul>
+<h2>Ownership</h2>
+<ul>
+<li>Problem: concurrent work (i.e., two subagents editing the same file at once)</li>
+<li>Bram attributes each line of a diff to the item that wrote it<ul>
+<li>Doesn&rsquo;t use <code>git blame</code>: that works over commits, while this ownership is over uncommitted changes</li>
+</ul>
+</li>
+<li>Mechanism:<ul>
+<li>Each time the set of active items changes, Bram snapshots the whole project tree into a temporary index</li>
+<li>A single Git tree object that doesn&rsquo;t copy files or touch the real staging area</li>
+<li>Ownership is then a diff of consecutive snapshots</li>
+<li>Each line is credited to whichever item&rsquo;s edits last produced it</li>
+</ul>
+</li>
+<li>When the user commits the file, lines that no item owns (e.g., a chat edit made outside any item) ride along<ul>
+<li>The commit report lists those lines so that the user can see them rather than have them hidden</li>
+</ul>
+</li>
+<li>Relies heavily on Git plumbing (temporary indexes, boundary trees, worktrees)<ul>
+<li>Reducing this reliance is a standing goal</li>
+</ul>
+</li>
+</ul>
+<h2>A Note on Commits</h2>
+<ul>
+<li>Commits are whole-file: Bram stages and commits entire files, not individual hunks<ul>
+<li>Git does <em>not</em> force this: <code>git add -p</code> lets you stage hunks and commit a partial file</li>
+<li>Whole-file is the current design, not a settled principle</li>
+<li>Keeps a file shared between concurrent tasks from being half-committed</li>
+</ul>
+</li>
+<li>A commit that times out is never blindly retried: the rule is &ldquo;check <code>git log</code> first&rdquo;<ul>
+<li>The commit runs over a loopback HTTP request</li>
+<li>If that request times out or drops,
+    the agent never gets the success response even though Git already wrote the commit</li>
+<li>So a blind retry could double-commit</li>
+</ul>
+</li>
+</ul>
+<h2>Provenance</h2>
+<ul>
+<li>Agent posts to forge through the user&rsquo;s account<ul>
+<li>So an unattributed agent post can&rsquo;t be distinguished from a post the user made</li>
+</ul>
+</li>
+<li>Every agent-authored artifact therefore carries an attribution block (not a cryptographic signature)<ul>
+<li>Applies to issue body, comment, PR description, code review</li>
+<li>Bram version, model, subagent, machine, commit, agent CLI</li>
+<li>Displayed as an HTML summary/details block: summary visible, provenance inside</li>
+</ul>
+</li>
+<li>A guard denies unattributed writes to the forge<ul>
+<li>Whoever makes the write attaches the attribution block</li>
+<li>A subagent&rsquo;s findings carry the orchestrator&rsquo;s attribution with the subagent credited inline</li>
+</ul>
+</li>
+</ul>
+<h2>Provider Agnostic</h2>
+<ul>
+<li>Bram supports Claude, Codex, OpenCode, and Antigravity<ul>
+<li>We&rsquo;d like to add more</li>
+</ul>
+</li>
+<li>A feature built for one is built for all<ul>
+<li>Bram branches on the provider only where that provider&rsquo;s own CLI or file format forces it</li>
+</ul>
+</li>
+<li>The guard polices the project, not the machine<ul>
+<li>An edit anywhere else (e.g., a dotfile in your home dir, or another repo) is allowed</li>
+<li>Bram still records it so there&rsquo;s a trace note that Bram saw the edit and let it pass</li>
+</ul>
+</li>
+</ul>
+<h2>Evidence Before Theory</h2>
+<ul>
+<li>No single external signal is authoritative<ul>
+<li>PTY output is fast but noisy</li>
+<li>Provider JSONL is structured but delayed</li>
+<li>XMLUI state is what you see</li>
+</ul>
+</li>
+<li>Bram&rsquo;s answer is the <em>turn-state spine</em><ul>
+<li>&ldquo;Turn-state&rdquo; = state of the turn (working, waiting, finished)</li>
+<li>&ldquo;Spine&rdquo; because it&rsquo;s the backbone every UI surface reads from</li>
+<li>Instead of each surface inferring state on its own</li>
+<li><code>provider</code>, <code>phase</code>, <code>pendingMenu</code>, <code>turnStamp</code></li>
+</ul>
+</li>
+<li>The spine is an example of &ldquo;evidence before theory&rdquo;<ul>
+<li>Built by adding instrumentation and letting noisy signals be arbitrated in one place rather than guessing which was right</li>
+</ul>
+</li>
+<li>Bram indexes the project&rsquo;s whole history in SQLite<ul>
+<li>Session transcripts, commits with diffs, issues, worklist history, etc.</li>
+</ul>
+</li>
+<li>Bram queries this before diagnosing a bug, proposing a change, or asserting a fact about the past<ul>
+<li>Interprets a miss as &ldquo;nothing matched&rdquo; rather than as proof of absence</li>
+</ul>
+</li>
+<li>Development is log-first<ul>
+<li>When something misbehaves, Bram reads what the logs recorded before theorizing about the code</li>
+</ul>
+</li>
+</ul>
+<h2>Attention Budget</h2>
+<ul>
+<li>Warn only when a nontechnical user can take action <em>and</em> the action is named in plain words</li>
+<li>Never nudge toward commit<ul>
+<li>Describe a committable item factually and stop</li>
+<li>&ldquo;Looks good&rdquo; is <em>not</em> authorization: Bram only commits on the durable record (the click),
+    not on a polite remark it might have misread</li>
+</ul>
+</li>
+<li>Bram defines its own terminology when it is first used</li>
+<li>Opens only what needs action</li>
+<li>Decisions vs. focus<ul>
+<li>Persisted choices go to local storage</li>
+<li>Where you were (e.g., scroll position or drafts) goes to session storage</li>
+</ul>
+</li>
+</ul>
+<h2>Issues</h2>
+<ul>
+<li>Issues are not closed at commit time<ul>
+<li>The close is queued and only fires once the commit has been pushed</li>
+</ul>
+</li>
+<li>A rebase changes hashes even when the patch is identical, so a queued close could strand<ul>
+<li>Bram re-anchors it with <code>git patch-id --stable</code> before the final check</li>
+</ul>
+</li>
+<li>Again, closing never pushes: pushing is the user&rsquo;s responsibility</li>
+</ul>
+<h2>Reasoning as an Artifact</h2>
+<ul>
+<li>Mindfulness is not politeness<ul>
+<li>It is a set of enforced invariants that make the agent&rsquo;s work legible</li>
+</ul>
+</li>
+<li>Decisions are recorded with the evidence, the rejected alternatives, and a &ldquo;revisit when&rdquo; condition<ul>
+<li>Tries to prevent a settled choice being re-argued later</li>
+</ul>
+</li>
+<li>Git is infrastructure, not just a revision store<ul>
+<li>Bram keeps its own bookkeeping (e.g., ownership snapshots) as Git objects,
+    so that state lasts as long as the repo does instead of living in a side database</li>
+</ul>
+</li>
+</ul>
+<h2>Read Me Next</h2>
+<ul>
+<li><code>README.md</code>: the tour</li>
+<li><code>docs/authorization.md</code>: the security model</li>
+<li><code>docs/git-as-infrastructure.md</code>: the mechanics</li>
+<li><code>docs/attribution-model.md</code>: line ownership</li>
+</ul>
+</article>
+
+<article class="post">
+  <h3 class="post-title">
     <a href="../2026/11/29/llm-summaries-of-lessons/">
       LLM Summaries of Lessons
     </a>
@@ -1427,28 +1666,6 @@ logout.</p>
   code path from the check, so both sides look correct in isolation.</p>
 </li>
 </ul>
-</article>
-
-<article class="post">
-  <h3 class="post-title">
-    <a href="../2026/11/09/llm-as-interface/">
-      LLM as Interface
-    </a>
-  </h3>
-  <p><time datetime="2026-11-09" class="post-date">2026-11-09</time></p>
-  <p>I&rsquo;m old enough to remember when graphical user interfaces appeared on desktop machines in the 1980s.
-Many of them were wrappers around pre-existing programs;
-while some programmers (including my younger self) sneered at them for being pointless eye candy,
-all of a sudden ordinary people didn&rsquo;t have to remember a long list of obscure command-line spells
-in order to make computers do useful things.</p>
-<p>I&rsquo;m now old enough to remember when LLMs appeared in the 2020s.
-All of a sudden people didn&rsquo;t have to learn how to write syntactically correct YAML
-or figure out which of Git&rsquo;s eleventy jillion flags would safely and correctly do
-whatever they wanted to do.
-I&rsquo;m now wondering whether &ldquo;LLMs make it feasible for non-specialists who aren&rsquo;t heavily invested to use X&rdquo;
-is the same as &ldquo;X&rsquo;s interface never actually needed to be so user-hostile&rdquo;,
-and whether &ldquo;talk through it with an LLM&rdquo;
-is going to make complex software more accessible in the same way that GUIs did.</p>
 </article>
 
 
