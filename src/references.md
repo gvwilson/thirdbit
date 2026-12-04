@@ -1508,6 +1508,11 @@ Choudhuri, Rudrajit, Christian Bird, Carmen Badea, and Anita Sarma.
 2026. <em>To Copilot and Beyond: 22 AI Systems Developers Want
 Built</em>. <a href="https://arxiv.org/abs/2604.07830">https://arxiv.org/abs/2604.07830</a>.
  <em>Survey of 860 Microsoft developers identifies 22 desired AI systems across 5 task categories, revealing a "bounded delegation" pattern where developers want AI to handle assembly work but not core craft.</em></p>
+<p id="choudhuri2026c">
+Choudhuri, Rudrajit, Fatima A. Moussaoui, Carmen Badea, et al. 2026.
+<em>"What Should i Do?" Guidelines for Responsibly Integrating AI in
+Software Engineering</em>. <a href="https://arxiv.org/abs/2611.28996">https://arxiv.org/abs/2611.28996</a>.
+ <em>A large-scale study of 1,118 developers at Microsoft, GitHub, and Pfizer developed and validated 35 practical guidelines for responsible AI integration in software engineering, finding strong developer support for using AI to enhance skills and delegate verifiable tasks while retaining human judgment and accountability.</em></p>
 <p id="chow2021">
 Chow, Scott P., Tanay Komarlu, and Phillip T. Conrad. 2021.
 “Teaching Testing with Modern Technology Stacks in Undergraduate
@@ -2498,6 +2503,12 @@ Troncoso, and Alessandra Gorla. 2020. “Angel or Devil? A Privacy
 Study of Mobile Parental Control Apps.” <em>Proceedings on
 Privacy Enhancing Technologies</em> 2020: 314–35. <a href="https://api.semanticscholar.org/CorpusID:211226351">https://api.semanticscholar.org/CorpusID:211226351</a>.
  <em>Study of 46 Android parental control apps finds 34% gather personal data without consent, 72% share data with third parties undisclosed in privacy policies, and they request more dangerous permissions than top apps.</em></p>
+<p id="fedchin2026">
+Fedchin, Aleksandr, Antero Mejr, Hari Sundar, and Jeffrey S. Foster.
+2026. “DafnyMPI: A Dafny Library for Verifying Message-Passing
+Concurrent Programs.” <em>Proceedings of the ACM on Programming
+Languages</em> 10 (POPL): 1820–46. <a href="https://doi.org/10.1145/3776705">10.1145/3776705</a>.
+ <em>DafnyMPI introduces a scalable formal verification framework that extends Dafny to verify MPI-based parallel programs for deadlock freedom, termination, and functional correctness, enabling safer high-performance computing through provable communication guarantees and reusable verification techniques.</em></p>
 <p id="feld2022">
 Feld, Jan, Edwin Ip, Andreas Leibbrandt, and Joseph Vecci. 2022.
 <em>Identifying and Overcoming Gender Barriers in Tech: A Field
@@ -4549,6 +4560,11 @@ Kavaler, David, Asher Trockman, Bogdan Vasilescu, and Vladimir Filkov.
 Usage Outcomes in GitHub Projects.” <em>2019 41st Conference on
 Software Engineering (ICSE)</em>, May, 476–87. <a href="https://doi.org/10.1109/icse.2019.00060">10.1109/icse.2019.00060</a>.
  <em>Time-dependent analysis of linter, dependency manager, and coverage tool adoption in npm projects shows specific tools are associated with better outcomes; adoption order also matters.</em></p>
+<p id="kawada2026">
+Kawada, Takuro, Ryugo Morita, Ryotaro Shimizu, Ko Watanabe, and Hitoshi
+Iyatomi. 2026. <em>Code2Figure: Generating Implementation-Faithful and
+Controllable Method Figures from Research Code</em>. <a href="https://arxiv.org/abs/2611.40508">https://arxiv.org/abs/2611.40508</a>.
+ <em>Code2Figure introduces a system that automatically generates scientifically readable, code-grounded method figures from research repositories, using hierarchical figure graphs to ensure implementation faithfulness, controllable detail, and visual quality, outperforming ten baselines on a new benchmark of 550 published papers.</em></p>
 <p id="kawamata2021">
 Kawamata, Taisuke, Yoshitatsu Matsuda, Takayuki Sekiya, and Kazunori
 Yamaguchi. 2021. “Analysis of Computer Science Textbooks by Topic
@@ -5536,21 +5552,13 @@ Promote Collaboration in Block-Based Environments.” <em>Proc.
 51st ACM Technical Symposium on Computer Science Education</em>,
 February, 832–38. <a href="https://doi.org/10.1145/3328778.3366943">10.1145/3328778.3366943</a>.
  <em>Pilot study (25 pairs, K-12) of Netsblox collaborative programming modes including Partner Puzzles (blocks split between partners); students preferred Partner Puzzle mode; recommendations for assignment design.</em></p>
-<p id="ma2024a">
-Ma, Boxuan, Li Chen, and Shin’ichi Konomi. 2024. “Enhancing
-Programming Education with ChatGPT: A Case Study on Student Perceptions
-and Interactions in a Python Course.” In <em>Artificial
-Intelligence in Education. Posters and Late Breaking Results, Workshops
-and Tutorials, Industry and Innovation Tracks, Practitioners, Doctoral
-Consortium and Blue Sky</em>. Springer Nature Switzerland. <a href="https://doi.org/10.1007/978-3-031-64315-6_9">10.1007/978-3-031-64315-6_9</a>.
- <em>HypoCompass, an LLM-powered teachable-agent system in which novices play teaching assistants and hypothesize causes of code errors while LLMs handle code completion; a 19-student pre/post study found an 11.7% debugging score gain and 13.6% faster completion, a 15% rise in self-rated debugging confidence, and LLM-generated practice materials produced 4.67x faster than by human TAs at 90% quality.</em></p>
 <p id="ma2025">
 Ma, Qianou, Weirui Peng, Chenyang Yang, Hua Shen, Ken Koedinger, and
 Tongshuang Wu. 2025. “What Should We Engineer in Prompts? Training
 Humans in Requirement-Driven LLM Use.” <em>ACM Transactions on
 Computer-Human Interaction</em> 32 (4): 1–27. <a href="https://doi.org/10.1145/3731756">10.1145/3731756</a>.
  <em>Randomized experiment with 30 novices finds Requirement-Oriented Prompt Engineering (ROPE) training achieves 20% gains vs. 1% for conventional prompt engineering training.</em></p>
-<p id="ma2024b">
+<p id="ma2024a">
 Ma, Qianou, Hua Shen, Kenneth Koedinger, and Sherry Tongshuang Wu. 2024.
 “How to Teach Programming in the AI Era? Using LLMs as a Teachable
 Agent for Debugging.” <em>Lecture Notes in Computer Science</em>,
@@ -5665,6 +5673,11 @@ Evelyn Eastmond. 2010. “The Scratch Programming Language and
 Environment.” <em>ACM Transactions on Computing Education</em> 10
 (November). <a href="https://doi.org/10.1145/1868358.1868363">10.1145/1868358.1868363</a>.
  <em>Scratch's visual programming environment for ages 8-16 supports self-directed learning through tinkering and peer collaboration on personally meaningful projects like games and animated stories.</em></p>
+<p id="malviyathakur2026">
+Malviya-Thakur, Addi, Reed Milewicz, Gregory R. Watson, and Audris
+Mockus. 2026. <em>Measuring What Matters in the Age of AI: The Research
+Software Metrics Landscape</em>. <a href="https://arxiv.org/abs/2611.23253">https://arxiv.org/abs/2611.23253</a>.
+ <em>This study synthesizes 49 references to organize research software quality and impact metrics into eight families, highlighting how AI-generated code challenges existing measures of provenance, maintainability, attribution, and scientific impact, and advocating for responsible, context-aware, mixed-method evaluation to ensure trustworthy science and fair scholarly credit.</em></p>
 <p id="malviyathakur2024">
 Malviya-Thakur, Addi, and Audris Mockus. 2024. <em>The Role of Data
 Filtering in Open Source Software Ranking and Selection</em>. January
@@ -6017,8 +6030,8 @@ Software Engineering</em> 43 (12): 1178–93. <a href="https://doi.org/10.1109/t
 <p id="meyer2014">
 Meyer, André N., Thomas Fritz, Gail C. Murphy, and Thomas Zimmermann.
 2014. “Software Developers’ Perceptions of Productivity.”
-<em>Proc. 22nd ACM SIGSOFT International Symposium on Foundations of
-Software Engineering</em>, ahead of print, November. <a href="https://doi.org/10.1145/2635868.2635892">10.1145/2635868.2635892</a>.
+<em>Proceedings of the 22nd ACM SIGSOFT International Symposium on
+Foundations of Software Engineering</em>, SIGSOFT/FSE’14, 19–29. <a href="https://doi.org/10.1145/2635868.2635892">10.1145/2635868.2635892</a>.
  <em>379-developer survey and 11-developer observational study shows developers feel productive when completing big tasks without interruptions, yet actually switch tasks frequently while still feeling productive.</em></p>
 <p id="meysenburg2018">
 Meysenburg, Mark, Tessa Durham Brooks, Raychelle Burks, Erin Doyle, and
@@ -6225,6 +6238,10 @@ for Population Analysis in Software Engineering Research</em>. April 23.
 Monnier, Stefan, and Michael Sperber. 2020. “Evolution of Emacs
 Lisp.” <em>Proc. ACM on Programming Languages</em> 4 (June). <a href="https://doi.org/10.1145/3386324">10.1145/3386324</a>.
  <em>History of Emacs Lisp over 30+ years from Mocklisp through the Emacs/XEmacs schism to the modern renaissance; core remained stable to preserve compatibility while macros and packages enabled rapid surface evolution.</em></p>
+<p id="monperrus2026">
+Monperrus, Martin. 2026. <em>TinyMonOS: An Operating System Entirely
+Written by AI Built by a Compiler Entirely Written by AI</em>. <a href="https://arxiv.org/abs/2611.38658">https://arxiv.org/abs/2611.38658</a>.
+ <em>TinyMonOS demonstrates that an AI coding agent (Claude) can independently build a complete, self-hosting 32-bit x86 operating system, including its bootloader, kernel, compiler, and development tools, highlighting the critical role of diverse testing oracles in detecting defects and ensuring the reliability of AI-generated software.</em></p>
 <p id="montes2025">
 Montes, Cristina Martinez, Birgit Penzenstadler, and Robert Feldt. 2025.
 <em>The Factors Influencing Well-Being in Software Engineers: A
@@ -6618,6 +6635,12 @@ Kentaro Toyama. 2020. “Critical Race Theory for HCI.”
 <em>Proc. 2020 CHI Conference on Human Factors in Computing
 Systems</em>, ahead of print, April. <a href="https://doi.org/10.1145/3313831.3376392">10.1145/3313831.3376392</a>.
  <em>Applies critical race theory to HCI; argues racism is pervasive in socio-technical systems via interest convergence and neoliberal tech industry; uses storytelling to highlight problems; recommends race-conscious HCI research and community participation.</em></p>
+<p id="ogenrwot2026">
+Ogenrwot, Daniel, John Businge, and Andreas Stefik. 2026. “An
+Empirical Study on the Impact of String Interpolation on Program
+Readability and Comprehension.” <em>ACM Transactions on Computing
+Education</em>, ahead of print. <a href="https://doi.org/10.1145/3872269">10.1145/3872269</a>.
+ <em>A randomized controlled study of 314 programmers found that literal string interpolation improves code readability and reduces comprehension time compared with string concatenation, particularly for complex expressions, while highlighting the importance of consistent formatting, syntax conventions, and IDE support.</em></p>
 <p id="oinn2005">
 Oinn, Tom, Mark Greenwood, Matthew Addis, et al. 2005. “Taverna:
 Lessons in Creating a Workflow Environment for the Life
@@ -9587,7 +9610,7 @@ Filtering Spreadsheet Data Using Examples.” <em>Proc. 2016 ACM
 SIGPLAN Conference on Object-Oriented Programming, Systems, Languages,
 and Applications</em>, SPLASH ’16, October, 195–213. <a href="https://doi.org/10.1145/2983990.2984030">10.1145/2983990.2984030</a>.
  <em>FIDEX system learns data filtering expressions (for spreadsheet tasks) from positive and negative string examples; addresses end-user data filtering needs efficiently from small example sets.</em></p>
-<p id="wang2026">
+<p id="wang2026a">
 Wang, Yingying, Masih Beigi Rizi, Fatemeh Khashei, and Julia Rubin.
 2026. “From Specifications to Implementation in the Gen-AI Era:
 Lessons from a Project-Based Software Engineering Course.”
@@ -9701,6 +9724,11 @@ Welty, Ethan, Michael Zemp, Francisco Navarro, et al. 2020.
 <em>Worldwide Version-Controlled Database of Glacier Thickness
 Observations</em>. May. <a href="https://doi.org/10.5194/essd-2020-87">10.5194/essd-2020-87</a>.
  <em>GlaThiDa v3: glacier thickness database with 3.85M measurements across ~3,000 glaciers; covers 14% of global glacier area within 1km of a measurement (up from 6%); uses open-source metadata and modern data management practices.</em></p>
+<p id="wessel2026">
+Wessel, Mairieli, Kiev Gama, Joukje Oosterman, and Ronnie de Souza
+Santos. 2026. <em>"My Code Runs Fine, i Don’t": Understanding How
+Software Professionals Work Through Chronic Pain</em>. <a href="https://arxiv.org/abs/2611.41594">https://arxiv.org/abs/2611.41594</a>.
+ <em>Interviews with 34 software professionals revealed that chronic pain creates significant physical, cognitive, and emotional challenges that affect productivity, code quality, and collaboration, highlighting the need for more adaptable, inclusive, and sustainable software development workplaces.</em></p>
 <p id="wessel2018">
 Wessel, Mairieli, Bruno Mendes de Souza, Igor Steinmacher, et al. 2018.
 “The Power of Bots.” <em>Proc. ACM on Human-Computer
@@ -10306,6 +10334,11 @@ FLOSS Community? Modeling Participant’s Initial
 Behavior.” <em>IEEE Transactions on Software Engineering</em> 41
 (January). <a href="https://doi.org/10.1109/tse.2014.2349496">10.1109/tse.2014.2349496</a>.
  <em>Getting first issue fixed in month one doubles newcomer's odds of becoming long-term contributor; high project popularity with low peer attention reduces odds; prediction precision 38x random baseline.</em></p>
+<p id="zhu2026">
+Zhu, Fengmin, and Andreas Zeller. 2026. “FLAT: Formal Languages as
+Types.” <em>ACM Transactions on Software Engineering and
+Methodology</em> 35 (12): 1–28. <a href="https://doi.org/10.1145/3799978">10.1145/3799978</a>.
+ <em>FLAT treats formal languages as types to distinguish different string formats, improve input validation, and prevent vulnerabilities, while its Python framework, FLAT-PY, uses code annotations and language-based fuzzing to automatically detect type errors and logical bugs.</em></p>
 <p id="zhu2022">
 Zhu, Shuofei, Ziyi Zhang, Boqin Qin, Aiping Xiong, and Linhai Song.
 2022. “Learning and Programming Challenges of Rust.”
