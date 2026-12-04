@@ -3,10 +3,10 @@ title: "Student Projects"
 template: "page"
 ---
 I have always enjoyed supervising undergraduate capstone projects.  If you're
-interested in any of these, please [get in touch][email].  Please note: "will
-run [dates]" means some students have signed up to work on the project, but
-there's room for more. Projects not marked this way are still open for sign-ups
-as well.
+interested in any of these, please [get in touch][email]. If a project is marked
+as "Running date-to-date", that means some students are signed up to work on it
+then, but there's usually room for more, either then or at some other
+time. Please reach out if you have any questions.
 
 <div class="center" markdown="1">
 <figure>
@@ -22,6 +22,8 @@ A Software Development Simulator
     development teams similar to [these ones][curious-duck]. The goal of this
     project is to build those simulations and use them to explore the impact of
     AI tooling on the software lifecycle.
+    <br>
+    *Running Jan-Apr 2027.*
 
 Bram Studio
 :   [Bram][bram] ("Bram runs agents mindfully") is a desktop app that embeds
@@ -36,6 +38,8 @@ A Little Program Analyzer
     the roles of variables using Sajaniemi et al's taxonomy. This project will
     extend the dynamic analysis capabilities and test it on a larger set of
     programs
+    <br>
+    *Running Apr-Jul 2027.*
 
 Spex
 :   The [Spex][spex] project (SQLite Packaged Executables) expands on Fareed
@@ -74,6 +78,8 @@ Stardew Valley Murders
 :   A mod that turns [Stardew Valley][stardew] into a murder mystery game.  Grow
     vegetables, then trade them for gossip and clues until you figure out who
     murdered Clint and why.
+    <br>
+    *Running Jan-Apr 2027.*
 
 Tower Support Game
 :   A [tower defense game][tower-defense] is one in which the player builds
