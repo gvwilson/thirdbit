@@ -17,7 +17,7 @@ time. Please reach out if you have any questions.
 
 ## Tools
 
-A Software Development Simulator
+A Software Development Simulator {#devsim}
 :   I created [asimpy][asimpy] so that I could build simulations of software
     development teams similar to [these ones][curious-duck]. The goal of this
     project is to build those simulations and use them to explore the impact of
@@ -25,7 +25,7 @@ A Software Development Simulator
     <br>
     *Running Jan-Apr 2027.*
 
-Bram Studio
+Bram Studio {#bram-studio}
 :   [Bram][bram] ("Bram runs agents mindfully") is a desktop app that embeds
     Claude Code and Codex in a GUI that provides structured, audited workflows.
     Bram Studio is a screencast editor built as a companion to Bram. At present
@@ -33,7 +33,7 @@ Bram Studio
     that they can create [browsercasts][browsercast] to replay HTML slideshows
     in sync with a voiceover.
 
-A Little Program Analyzer
+A Little Program Analyzer {#jorma}
 :   [Jorma][jorma] uses a combination of static and dynamic analysis to identify
     the roles of variables using Sajaniemi et al's taxonomy. This project will
     extend the dynamic analysis capabilities and test it on a larger set of
@@ -41,7 +41,7 @@ A Little Program Analyzer
     <br>
     *Running Apr-Jul 2027.*
 
-Spex
+Spex {#spex}
 :   The [Spex][spex] project (SQLite Packaged Executables) expands on Fareed
     Sakaria's SQLite-As-Executable research to create a new approach to package
     management that radically simplifies software delivery, installation and
@@ -51,19 +51,19 @@ Spex
     we use by eliminating entire classes of complexity and replacing the
     associated tools with tiny and easily understood SQL statements.
 
-A Little Program Verifier
+A Little Program Verifier {#frml}
 :   [Frml][frml] is a formal verifier for a very simple programming language,
     written to teach people how verifiers work. This project will extend both
     the underlying language and the verifier to handle simple concurrency
     features.
 
-An I/O Library for Dafny
+An I/O Library for Dafny {#dafny-io}
 :   [Dafny][dafny] is widely used for teaching formal verification, but its I/O
     and systems programming libraries offer only the most basic features. This
     project will build [those libraries][dafny-io] and make them available to
 	the Dafny community.
 
-Concept Maps for Lessons
+Concept Maps for Lessons {#concept-maps}
 :   A [concept map][concept-map] is a diagram showing a mental model, i.e., the
     key concepts and the relationships between them. They are frequently used
 	to design and summarize lessons, and deliberately have a looser semantics
@@ -74,14 +74,14 @@ Concept Maps for Lessons
 
 ## Games
 
-Stardew Valley Murders
+Stardew Murders {#sdm}
 :   A mod that turns [Stardew Valley][stardew] into a murder mystery game.  Grow
     vegetables, then trade them for gossip and clues until you figure out who
     murdered Clint and why.
     <br>
     *Running Jan-Apr 2027.*
 
-Tower Support Game
+Tower Support Game {#tower-support}
 :   A [tower defense game][tower-defense] is one in which the player builds
     fixed defenses against incoming waves of attackers. The objective of this
     game is to prototype a simple tower *support* game, in which the player
