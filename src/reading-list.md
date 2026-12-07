@@ -190,6 +190,7 @@ template: page
 | Goodnight Silver | Abi Elphinstone | [978-1398538016](https://isbnsearch.org/isbn/978-1398538016) | 2026 |
 | Blood of Gods and Girls | Katja Kaine | [978-0241707739](https://isbnsearch.org/isbn/978-0241707739) | 2026 |
 | Thorn | A.F. Harrold | [978-1917894159](https://isbnsearch.org/isbn/978-1917894159) | 2026 |
+| Everything We Do Is Music | Elizabeth Aker | [978-0571370177](https://isbnsearch.org/isbn/978-0571370177) | 2025 |
 | Judge of Worlds | Daniel Abraham | [978-0316421935](https://isbnsearch.org/isbn/978-0316421935) | 2027 |
 | Ruins | Lily Brooks-Dalton | [978-1538770535](https://isbnsearch.org/isbn/978-1538770535) | 2027 |
 | The Unnatural History of Malware | Lena Yu | [978-1718505162](https://isbnsearch.org/isbn/978-1718505162) | 2027 |

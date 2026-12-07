@@ -17,30 +17,6 @@ time. Please reach out if you have any questions.
 
 ## Tools
 
-A Software Development Simulator {#devsim}
-:   I created [asimpy][asimpy] so that I could build simulations of software
-    development teams similar to [these ones][curious-duck]. The goal of this
-    project is to build those simulations and use them to explore the impact of
-    AI tooling on the software lifecycle.
-    <br>
-    *Running Jan-Apr 2027.*
-
-Bram Studio {#bram-studio}
-:   [Bram][bram] ("Bram runs agents mindfully") is a desktop app that embeds
-    Claude Code and Codex in a GUI that provides structured, audited workflows.
-    Bram Studio is a screencast editor built as a companion to Bram. At present
-    it allows users to edit and annotate videos; this project will extend it so
-    that they can create [browsercasts][browsercast] to replay HTML slideshows
-    in sync with a voiceover.
-
-A Little Program Analyzer {#jorma}
-:   [Jorma][jorma] uses a combination of static and dynamic analysis to identify
-    the roles of variables using Sajaniemi et al's taxonomy. This project will
-    extend the dynamic analysis capabilities and test it on a larger set of
-    programs
-    <br>
-    *Running Apr-Jul 2027.*
-
 Spex {#spex}
 :   The [Spex][spex] project (SQLite Packaged Executables) expands on Fareed
     Sakaria's SQLite-As-Executable research to create a new approach to package
@@ -63,6 +39,16 @@ An I/O Library for Dafny {#dafny-io}
     project will build [those libraries][dafny-io] and make them available to
 	the Dafny community.
 
+Bram Studio {#bram-studio}
+:   [Bram][bram] ("Bram runs agents mindfully") is a desktop app that embeds
+    Claude Code and Codex in a GUI that provides structured, audited workflows.
+    Bram Studio is a screencast editor built as a companion to Bram. At present
+    it allows users to edit and annotate videos; this project will extend it so
+    that they can create [browsercasts][browsercast] to replay HTML slideshows
+    in sync with a voiceover.
+    <br>
+    *Status: 1 student, Jan-Apr 2027.*
+
 Concept Maps for Lessons {#concept-maps}
 :   A [concept map][concept-map] is a diagram showing a mental model, i.e., the
     key concepts and the relationships between them. They are frequently used
@@ -71,15 +57,26 @@ Concept Maps for Lessons {#concept-maps}
 	on the work in [these][concept-maps-1] [two][concept-maps-2] blog posts to
 	explore ways of getting LLMs to create, validate, and maintain concept
 	maps.
+    <br>
+    *Status: 1 student, Jan-Apr 2027.*
+
+A Little Program Analyzer {#jorma}
+:   [Jorma][jorma] uses a combination of static and dynamic analysis to identify
+    the roles of variables using Sajaniemi et al's taxonomy. This project will
+    extend the dynamic analysis capabilities and test it on a larger set of
+    programs
+    <br>
+    *Status: 1 student, Apr-Jul 2027.*
+
+A Software Development Simulator {#devsim}
+:   I created [asimpy][asimpy] so that I could build simulations of software
+    development teams similar to [these ones][curious-duck]. The goal of this
+    project is to build those simulations and use them to explore the impact of
+    AI tooling on the software lifecycle.
+    <br>
+    *Status: 4 students, Jan-Apr 2027.*
 
 ## Games
-
-Stardew Murders {#sdm}
-:   A mod that turns [Stardew Valley][stardew] into a murder mystery game.  Grow
-    vegetables, then trade them for gossip and clues until you figure out who
-    murdered Clint and why.
-    <br>
-    *Running Jan-Apr 2027.*
 
 Tower Support Game {#tower-support}
 :   A [tower defense game][tower-defense] is one in which the player builds
@@ -87,6 +84,13 @@ Tower Support Game {#tower-support}
     game is to prototype a simple tower *support* game, in which the player
     builds bridges, first aid stations, and so on to help travelers reach their
     destination.
+
+Stardew Murders {#sdm}
+:   A mod that turns [Stardew Valley][stardew] into a murder mystery game.  Grow
+    vegetables, then trade them for gossip and clues until you figure out who
+    murdered Clint and why.
+    <br>
+    *Status: 6 students, Jan-Apr 2027.*
 
 ## Archive
 
