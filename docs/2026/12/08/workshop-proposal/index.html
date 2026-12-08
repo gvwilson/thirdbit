@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="me" href="https://mastodon.social/@gvwilson">
+<link rel="shortcut icon" type="image/x-icon" href="../../../../favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="The Third Bit" href="../../../../atom.xml">
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+    <link rel="stylesheet" href="../../../../files/mccole.css" type="text/css">
+    <link rel="stylesheet" href="../../../../mccole/mccole-book.css" type="text/css">
+    <link rel="stylesheet" href="../../../../files/thirdbit.css" type="text/css">
+    
+<title>The Third Bit: Workshop Proposal</title>
+
+    
+    
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav class="nav" aria-label="Site navigation">
+  <div class="nav-left">
+    <a class="brand" href="../../../../">Third&nbsp;Bit</a>
+  </div>
+  <div class="nav-right">
+    <a href="../../../../about/">about</a>
+    <a href="../../../../blog/">blog</a>
+    <a href="../../../../projects/">projects</a>
+    <a href="../../../../talks/">talks</a>
+    <a href="../../../../packages/">packages</a>
+    <a href="../../../../bib/">bibliography</a>
+    <a href="../../../../fiction/">fiction</a>
+  </div>
+</nav>
+    <main id="main-content">
+      
+<h1>Workshop Proposal</h1>
+
+
+<div class="row">
+  <div class="col-2 left">
+    
+      <a href="../../../../2026/12/03/bram-in-brief/">
+        &lArr; <span class="pagination-text">previous</span>
+      </a>
+    
+  </div>
+  <div class="col-8 center">
+    Posted <time datetime="2026-12-08" class="post-date">2026-12-08</time>
+  </div>
+  <div class="col-2 right">
+    
+  </div>
+</div>
+<!-- content --><p>I&rsquo;d like to run this tutorial at tech conferences next year.
+It would have been a natural for Strange Loop, but sadly, those days are gone.
+Where would be a good home for it instead?
+If you have suggestions, please <a href="mailto:gvwilson@third-bit.com">reach out</a>.</p>
+<h2>1. Title</h2>
+<p>Hype-othesis Testing: How to Tell If AI is Helping or Not</p>
+<h2>2. Description</h2>
+<p>Your team adopted an AI coding tool because everyone else did.  Is it helping?
+This hands-on workshop will show you how to turn that worry into a testable
+question, and how to design and run a small study you can actually run with the
+skills and resources you have.</p>
+<h2>3. Audience</h2>
+<p>Level: Some experience.</p>
+<p>This tutorial is for working programmers, tech leads, engineering managers, and
+data scientists: anyone whose team uses an AI coding assistant, is being asked
+to adopt one, and has to justify their token spend. It is also for people who
+have been asked what AI use should look like in a performance review, or how
+their organization should judge the tool.</p>
+<ul>
+<li>Expected background: experience working in software teams, over periods of
+  weeks to months, on applications with real users.</li>
+<li>Who would benefit most: people who must answer, &ldquo;Is this helping?&rdquo;  for
+  themselves, their team, or their manager, and who would rather answer it with
+  evidence than with a vendor slide deck.</li>
+</ul>
+<h2>4. Learning goals</h2>
+<p>After this tutorial, attendees will be able to:</p>
+<ol>
+<li>Turn a vague concern into a specific, answerable question.</li>
+<li>Choose an evaluation method that fits the team&rsquo;s needs, culture, and
+   resources, and write a one-page justification and analysis plan for it.</li>
+<li>Recognize common failure modes, including gamed proxies, novelty and
+   Hawthorne effects, selection effects, task-mix changes, p-hacking, and
+   over-reading small samples.</li>
+</ol>
+<h2>5. Format</h2>
+<ul>
+<li>The tutorial is highly interactive: every block after the opening ends with
+  something the attendees have produced and can defend.</li>
+<li>Six 30-minute blocks, with a 15-minute break folded into the fourth block.</li>
+<li>45% short lecture and demo, 40% hands-on pair exercises, 15% discussion and
+  share-out.</li>
+<li>Attendees work in pairs or threes.</li>
+<li>Synthetic data will be provided for participants to explore and analyze.</li>
+</ul>
+<h2>6. Outline</h2>
+<p>The outline presents four low-resource approaches, each of which introduces a
+different kind of method. Note that one or two sections may be replaced with
+other approaches by the time the workshop runs, based on earlier runs of this
+material.</p>
+<h3>0:00-0:30: &ldquo;Is this thing on?&rdquo;</h3>
+<ul>
+<li>Why vendor claims don&rsquo;t answer a team&rsquo;s question: &ldquo;55% faster&rdquo; came from 95
+  developers on one 90-minute greenfield task, vendor-funded.</li>
+<li>What makes evidence credible: comparison, pre-declared outcome, enough data,
+  attention to confounds.</li>
+<li>The approaches we will cover: task speed and rework; the working day; team and
+  organizational outcomes; where the tool helps or hinders.</li>
+<li>Opener: pairs name a result that would change their mind and the decision it
+  would inform.</li>
+<li>Deliverable: a decision statement and a first choice of approach.</li>
+</ul>
+<h3>0:30-1:00: Controlled comparison</h3>
+<ul>
+<li>Randomized paired tasks: the same kind of task with and without the assistant,
+  order randomized; 10-20 pairs is enough to see large effects.</li>
+<li>Pre-declare the primary metric and decision rule; analyze with a median
+  difference and a percentile bootstrap interval, and interpret the interval.</li>
+<li>Worked example: a preregistered two-phase experiment found a 30.7% median time
+  reduction (but what about maintainability?).</li>
+<li>Exercise: pairs choose one task type, write the comparison and decision rule,
+  and check it for confounds (novelty, learning, task mix).</li>
+<li>Deliverable: a paired-task plan the team could run next sprint.</li>
+</ul>
+<h3>1:00-1:30: Diary study</h3>
+<ul>
+<li>Brief daily or end-of-task prompts (under two minutes): task, assistant use,
+  perceived productivity, friction, one surprise.</li>
+<li>Two to three weeks lets novelty wear off; keep the prompts unchanged
+  throughout.</li>
+<li>Worked example: a 3-week diary alongside an RCT found sustained use raised
+  perceived usefulness and enjoyment while trust was unchanged; daily surveys
+  across five teams found individual perceptions predict team perceptions.</li>
+<li>Exercise: pairs write five prompts and a schedule, then mark which results
+  will be distorted by Hawthorne effect or social desirability.</li>
+<li>Deliverable: a two-week diary plan and a pre-declared summary measure.</li>
+</ul>
+<h3>1:30-2:00: Break</h3>
+<ul>
+<li>15-minute break.</li>
+</ul>
+<h3>2:00-2:30: Repository-plus-interview case study</h3>
+<ul>
+<li>Start with data the team already has (cycle time, review time, rework,
+  throughput, and incidents from Git, issues, and CI); explain why it&rsquo;s hard to
+  normalize for task mix and seasonality.</li>
+<li>Compare adopters with non-adopters or a pre/post baseline, and check for
+  selection.</li>
+<li>Add three to five short interviews to explain the numbers; use SPACE to check
+  that speed is not crowding out satisfaction, collaboration, or quality.</li>
+<li>Exercise: pairs map the data they can get, one comparison, and one interview
+  question; mark the biggest selection risk.</li>
+<li>Deliverable: a brief measurement plan for the team or organization.</li>
+</ul>
+<h3>2:30-3:00: Think-aloud observation</h3>
+<ul>
+<li>Three representative tasks, four or five developers, one observer per session;
+  record friction, workarounds, prompt strategies, and time lost per occurrence.</li>
+<li>Use RITE-style iteration: after each session, fix the biggest problem in the
+  task or instructions and rerun.</li>
+<li>Worked example: a 27-developer think-aloud study found five interaction modes
+  and ten underlying needs, showing that one workflow does not fit everyone.</li>
+<li>Exercise: pairs run a ten-minute think-aloud on a supplied task and compare
+  notes.</li>
+<li>Decision clinic: choose one or two approaches, write one performance-review
+  sentence and one manager ask, and book the retrospective that will repeat the
+  measurement.</li>
+</ul>
+<h2>7. Teaching team</h2>
+<p>The proposer will be the main instructor. He is currently editing a multi-author
+book, each chapter of which describes a different actionable way to assess the
+impact of AI on software development.  Contributors to that book who are at the
+conference will be invited to talk about their chapters in the appropriate
+tutorial segments.</p>
+<h2>8. Past experience</h2>
+<p>Greg Wilson has taught people in academia and industry how to program, analyze
+data, and teach for thirty-five years. In 2026 alone he delivered half a dozen
+workshops in person or online on topics ranging from the basics of the Unix
+shell and SQL to organizational change and project closure.</p>
+<h2>9. Example presentation</h2>
+<p>https://www.youtube.com/watch?v=ewXvFQByRqY</p>
+<h2>10. Internet preparation plan</h2>
+<p>Seven days before: email every enrolled attendee to ask them to bring a laptop
+with Python 3.11 or later, and to download the exercise bundle (about 150 KB of
+plain files) from the tutorial page.</p>
+<p>Two days before: reminder email with a one-minute self-check, and an invitation
+to reply with problems.</p>
+<p>On the day:</p>
+<ul>
+<li>USB drives holding the complete bundle are available at the door.</li>
+<li>Attendees who did not prepare, or who enroll on the day, are paired with a
+  prepared neighbor and given a USB drive; a helper gets them running during the
+  first exercise while the rest of the room continues.</li>
+<li>The first exercise has a short on-ramp, so a late start costs no content.</li>
+</ul>
+<p>The bundle is small enough (less than a megabyte) to copy over the conference
+network in seconds if someone prefers that to the USB drive.</p>
+<h2>11. Internet during the tutorial</h2>
+<p>The tutorial is offline-first. Data exercises use local CSV files and stock
+Python; design and observation exercises use a text editor.</p>
+<ul>
+<li>At the conference&rsquo;s expected bandwidth of less than 1 Mbps per attendee,
+  nothing changes: the only download is the data bundle.</li>
+<li>If the network fails entirely, the tutorial proceeds unchanged (modulo the
+  time required to share the USB).</li>
+<li>If an attendee&rsquo;s laptop fails, they pair with a neighbor.</li>
+</ul>
+<h2>12. Accessibility requests</h2>
+<p>Disability-related needs: none currently known.</p>
+<p>Room and materials requests:</p>
+<ul>
+<li>A projector with HDMI and USB-C inputs.</li>
+<li>Tables arranged so that pairs can work side by side.</li>
+<li>Power access at the tables.</li>
+<li>A microphone for the presenter.</li>
+</ul>
+<p>Material accommodations: slides will be shared 48 hours in advance; a
+large-print workbook is available on request; every exercise (except the
+bootstrap resampling) will have a paper equivalent and requires no audio or
+video. We will work with the conference on any captioning or transcription
+request.</p>
+<h2>13. Known conflicts</h2>
+<ul>
+<li>The Education Summit may run on May 12-13, overlapping the tutorial days.</li>
+</ul>
+<h2>14. Notes to reviewers</h2>
+<ul>
+<li>This tutorial distills a 10-12 chapter open book on practical ways to assess
+  AI&rsquo;s impact on software developers and teams. Chapter drafts are due April
+  2027, but material that can be used to prepare the four lectures described
+  above will be available by March.</li>
+<li>The subject is assessment, not a product: no specific tools are promoted, and
+  the material is designed to remain useful as the tools change.</li>
+<li>Data exercises use Python; design and observation exercises do not depend on
+  the language, and the methods themselves transfer to any language.</li>
+<li>The tutorial complements existing tutorials on using AI tools by asking if the
+  tool is helping at all, and if so, who and how.</li>
+</ul>
+<h2>15. Biography</h2>
+<p>Greg Wilson co-founded Software Carpentry and was its first Executive Director,
+growing it into a worldwide volunteer organization that has taught basic
+software skills to tens of thousands of researchers.  He is a Fellow of the
+Python Software Foundation, author of <em>Teaching Tech Together</em>, co-editor of
+<em>Beautiful Code</em>, <em>Making Software</em>, and the first two volumes of <em>The
+Architecture of Open Source Applications</em>, and received ACM SIGSOFT&rsquo;s
+Influential Educator Award in 2020.</p><!-- /content -->
+
+<div class="row post-categories">
+  <div class="col-12">
+    Categories:
+    <a href="../../../../blog/software-engineering/">software-engineering</a>, <a href="../../../../blog/education/">education</a>
+  </div>
+</div>
+
+
+    </main>
+    <footer>
+  &copy; 2004-2026 <a href="../../../../about/">Greg Wilson</a>
+  <a href="mailto:gvwilson@third-bit.com"><img src="../../../../files/icons/envelope.svg" alt="email" class="footer-icon"></a>
+  <a href="https://www.linkedin.com/in/gvwilson/"><img src="../../../../files/icons/linkedin.svg" alt="LinkedIn" class="footer-icon"></a>
+  <a href="https://mastodon.social/@gvwilson"><img src="../../../../files/icons/mastodon.svg" alt="Mastodon" class="footer-icon"></a>
+  <!-- <a href="https://calendly.com/gvwilson/30min"><img src="../../../../files/icons/calendar.svg" alt="Calendly" class="footer-icon"></a> -->
+  <a href="https://github.com/gvwilson"><img src="../../../../files/icons/github.svg" alt="GitHub" class="footer-icon"></a>
+  <a href="https://www.youtube.com/channel/UCbDQ7FIeYB3FHRADAjUjfrg"><img src="../../../../files/icons/youtube.svg" alt="YouTube" class="footer-icon"></a>
+  <a href="../../../../bib/"><img src="../../../../files/icons/orcid.svg" alt="ORCID" class="footer-icon"></a>
+  <a href="../../../../atom.xml"><img src="../../../../files/icons/rss.svg" alt="RSS feed" class="footer-icon"></a>
+  <a href="../../../../license/"><img src="../../../../files/icons/cc-by.svg" alt="license" class="footer-icon"></a>
+  <a href="../../../../colophon/"><img src="../../../../files/icons/pencil.svg" alt="colophon" class="footer-icon"></a>
+  <a href="../../../../cv/"><img src="../../../../files/icons/file.svg" alt="CV" class="footer-icon"></a>
+  <br>
+  The material on this site may not be used to train AI models without the express permission of the author.
+</footer>
+    
+  </body>
+</html>

@@ -132,6 +132,211 @@
 
 <article class="post">
   <h3 class="post-title">
+    <a href="../2026/12/08/workshop-proposal/">
+      Workshop Proposal
+    </a>
+  </h3>
+  <p><time datetime="2026-12-08" class="post-date">2026-12-08</time></p>
+  <p>I&rsquo;d like to run this tutorial at tech conferences next year.
+It would have been a natural for Strange Loop, but sadly, those days are gone.
+Where would be a good home for it instead?
+If you have suggestions, please <a href="mailto:gvwilson@third-bit.com">reach out</a>.</p>
+<h2>1. Title</h2>
+<p>Hype-othesis Testing: How to Tell If AI is Helping or Not</p>
+<h2>2. Description</h2>
+<p>Your team adopted an AI coding tool because everyone else did.  Is it helping?
+This hands-on workshop will show you how to turn that worry into a testable
+question, and how to design and run a small study you can actually run with the
+skills and resources you have.</p>
+<h2>3. Audience</h2>
+<p>Level: Some experience.</p>
+<p>This tutorial is for working programmers, tech leads, engineering managers, and
+data scientists: anyone whose team uses an AI coding assistant, is being asked
+to adopt one, and has to justify their token spend. It is also for people who
+have been asked what AI use should look like in a performance review, or how
+their organization should judge the tool.</p>
+<ul>
+<li>Expected background: experience working in software teams, over periods of
+  weeks to months, on applications with real users.</li>
+<li>Who would benefit most: people who must answer, &ldquo;Is this helping?&rdquo;  for
+  themselves, their team, or their manager, and who would rather answer it with
+  evidence than with a vendor slide deck.</li>
+</ul>
+<h2>4. Learning goals</h2>
+<p>After this tutorial, attendees will be able to:</p>
+<ol>
+<li>Turn a vague concern into a specific, answerable question.</li>
+<li>Choose an evaluation method that fits the team&rsquo;s needs, culture, and
+   resources, and write a one-page justification and analysis plan for it.</li>
+<li>Recognize common failure modes, including gamed proxies, novelty and
+   Hawthorne effects, selection effects, task-mix changes, p-hacking, and
+   over-reading small samples.</li>
+</ol>
+<h2>5. Format</h2>
+<ul>
+<li>The tutorial is highly interactive: every block after the opening ends with
+  something the attendees have produced and can defend.</li>
+<li>Six 30-minute blocks, with a 15-minute break folded into the fourth block.</li>
+<li>45% short lecture and demo, 40% hands-on pair exercises, 15% discussion and
+  share-out.</li>
+<li>Attendees work in pairs or threes.</li>
+<li>Synthetic data will be provided for participants to explore and analyze.</li>
+</ul>
+<h2>6. Outline</h2>
+<p>The outline presents four low-resource approaches, each of which introduces a
+different kind of method. Note that one or two sections may be replaced with
+other approaches by the time the workshop runs, based on earlier runs of this
+material.</p>
+<h3>0:00-0:30: &ldquo;Is this thing on?&rdquo;</h3>
+<ul>
+<li>Why vendor claims don&rsquo;t answer a team&rsquo;s question: &ldquo;55% faster&rdquo; came from 95
+  developers on one 90-minute greenfield task, vendor-funded.</li>
+<li>What makes evidence credible: comparison, pre-declared outcome, enough data,
+  attention to confounds.</li>
+<li>The approaches we will cover: task speed and rework; the working day; team and
+  organizational outcomes; where the tool helps or hinders.</li>
+<li>Opener: pairs name a result that would change their mind and the decision it
+  would inform.</li>
+<li>Deliverable: a decision statement and a first choice of approach.</li>
+</ul>
+<h3>0:30-1:00: Controlled comparison</h3>
+<ul>
+<li>Randomized paired tasks: the same kind of task with and without the assistant,
+  order randomized; 10-20 pairs is enough to see large effects.</li>
+<li>Pre-declare the primary metric and decision rule; analyze with a median
+  difference and a percentile bootstrap interval, and interpret the interval.</li>
+<li>Worked example: a preregistered two-phase experiment found a 30.7% median time
+  reduction (but what about maintainability?).</li>
+<li>Exercise: pairs choose one task type, write the comparison and decision rule,
+  and check it for confounds (novelty, learning, task mix).</li>
+<li>Deliverable: a paired-task plan the team could run next sprint.</li>
+</ul>
+<h3>1:00-1:30: Diary study</h3>
+<ul>
+<li>Brief daily or end-of-task prompts (under two minutes): task, assistant use,
+  perceived productivity, friction, one surprise.</li>
+<li>Two to three weeks lets novelty wear off; keep the prompts unchanged
+  throughout.</li>
+<li>Worked example: a 3-week diary alongside an RCT found sustained use raised
+  perceived usefulness and enjoyment while trust was unchanged; daily surveys
+  across five teams found individual perceptions predict team perceptions.</li>
+<li>Exercise: pairs write five prompts and a schedule, then mark which results
+  will be distorted by Hawthorne effect or social desirability.</li>
+<li>Deliverable: a two-week diary plan and a pre-declared summary measure.</li>
+</ul>
+<h3>1:30-2:00: Break</h3>
+<ul>
+<li>15-minute break.</li>
+</ul>
+<h3>2:00-2:30: Repository-plus-interview case study</h3>
+<ul>
+<li>Start with data the team already has (cycle time, review time, rework,
+  throughput, and incidents from Git, issues, and CI); explain why it&rsquo;s hard to
+  normalize for task mix and seasonality.</li>
+<li>Compare adopters with non-adopters or a pre/post baseline, and check for
+  selection.</li>
+<li>Add three to five short interviews to explain the numbers; use SPACE to check
+  that speed is not crowding out satisfaction, collaboration, or quality.</li>
+<li>Exercise: pairs map the data they can get, one comparison, and one interview
+  question; mark the biggest selection risk.</li>
+<li>Deliverable: a brief measurement plan for the team or organization.</li>
+</ul>
+<h3>2:30-3:00: Think-aloud observation</h3>
+<ul>
+<li>Three representative tasks, four or five developers, one observer per session;
+  record friction, workarounds, prompt strategies, and time lost per occurrence.</li>
+<li>Use RITE-style iteration: after each session, fix the biggest problem in the
+  task or instructions and rerun.</li>
+<li>Worked example: a 27-developer think-aloud study found five interaction modes
+  and ten underlying needs, showing that one workflow does not fit everyone.</li>
+<li>Exercise: pairs run a ten-minute think-aloud on a supplied task and compare
+  notes.</li>
+<li>Decision clinic: choose one or two approaches, write one performance-review
+  sentence and one manager ask, and book the retrospective that will repeat the
+  measurement.</li>
+</ul>
+<h2>7. Teaching team</h2>
+<p>The proposer will be the main instructor. He is currently editing a multi-author
+book, each chapter of which describes a different actionable way to assess the
+impact of AI on software development.  Contributors to that book who are at the
+conference will be invited to talk about their chapters in the appropriate
+tutorial segments.</p>
+<h2>8. Past experience</h2>
+<p>Greg Wilson has taught people in academia and industry how to program, analyze
+data, and teach for thirty-five years. In 2026 alone he delivered half a dozen
+workshops in person or online on topics ranging from the basics of the Unix
+shell and SQL to organizational change and project closure.</p>
+<h2>9. Example presentation</h2>
+<p>https://www.youtube.com/watch?v=ewXvFQByRqY</p>
+<h2>10. Internet preparation plan</h2>
+<p>Seven days before: email every enrolled attendee to ask them to bring a laptop
+with Python 3.11 or later, and to download the exercise bundle (about 150 KB of
+plain files) from the tutorial page.</p>
+<p>Two days before: reminder email with a one-minute self-check, and an invitation
+to reply with problems.</p>
+<p>On the day:</p>
+<ul>
+<li>USB drives holding the complete bundle are available at the door.</li>
+<li>Attendees who did not prepare, or who enroll on the day, are paired with a
+  prepared neighbor and given a USB drive; a helper gets them running during the
+  first exercise while the rest of the room continues.</li>
+<li>The first exercise has a short on-ramp, so a late start costs no content.</li>
+</ul>
+<p>The bundle is small enough (less than a megabyte) to copy over the conference
+network in seconds if someone prefers that to the USB drive.</p>
+<h2>11. Internet during the tutorial</h2>
+<p>The tutorial is offline-first. Data exercises use local CSV files and stock
+Python; design and observation exercises use a text editor.</p>
+<ul>
+<li>At the conference&rsquo;s expected bandwidth of less than 1 Mbps per attendee,
+  nothing changes: the only download is the data bundle.</li>
+<li>If the network fails entirely, the tutorial proceeds unchanged (modulo the
+  time required to share the USB).</li>
+<li>If an attendee&rsquo;s laptop fails, they pair with a neighbor.</li>
+</ul>
+<h2>12. Accessibility requests</h2>
+<p>Disability-related needs: none currently known.</p>
+<p>Room and materials requests:</p>
+<ul>
+<li>A projector with HDMI and USB-C inputs.</li>
+<li>Tables arranged so that pairs can work side by side.</li>
+<li>Power access at the tables.</li>
+<li>A microphone for the presenter.</li>
+</ul>
+<p>Material accommodations: slides will be shared 48 hours in advance; a
+large-print workbook is available on request; every exercise (except the
+bootstrap resampling) will have a paper equivalent and requires no audio or
+video. We will work with the conference on any captioning or transcription
+request.</p>
+<h2>13. Known conflicts</h2>
+<ul>
+<li>The Education Summit may run on May 12-13, overlapping the tutorial days.</li>
+</ul>
+<h2>14. Notes to reviewers</h2>
+<ul>
+<li>This tutorial distills a 10-12 chapter open book on practical ways to assess
+  AI&rsquo;s impact on software developers and teams. Chapter drafts are due April
+  2027, but material that can be used to prepare the four lectures described
+  above will be available by March.</li>
+<li>The subject is assessment, not a product: no specific tools are promoted, and
+  the material is designed to remain useful as the tools change.</li>
+<li>Data exercises use Python; design and observation exercises do not depend on
+  the language, and the methods themselves transfer to any language.</li>
+<li>The tutorial complements existing tutorials on using AI tools by asking if the
+  tool is helping at all, and if so, who and how.</li>
+</ul>
+<h2>15. Biography</h2>
+<p>Greg Wilson co-founded Software Carpentry and was its first Executive Director,
+growing it into a worldwide volunteer organization that has taught basic
+software skills to tens of thousands of researchers.  He is a Fellow of the
+Python Software Foundation, author of <em>Teaching Tech Together</em>, co-editor of
+<em>Beautiful Code</em>, <em>Making Software</em>, and the first two volumes of <em>The
+Architecture of Open Source Applications</em>, and received ACM SIGSOFT&rsquo;s
+Influential Educator Award in 2020.</p>
+</article>
+
+<article class="post">
+  <h3 class="post-title">
     <a href="../2026/12/03/bram-in-brief/">
       Bram in Brief
     </a>
@@ -1342,329 +1547,6 @@ the same vocabulary as any other data.</p>
 <ul>
 <li>The <a href="https://www.nushell.sh/book/">Nushell book</a> and <a href="https://www.nushell.sh/commands/">command reference</a></li>
 <li>The PowerShell documentation for <a href="https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/convertto-json">ConvertTo-Json</a> and <a href="https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_commonparameters">CommonParameters</a></li>
-</ul>
-</article>
-
-<article class="post">
-  <h3 class="post-title">
-    <a href="../2026/11/10/intermediate-debugging-examples/">
-      Intermediate Debugging Examples
-    </a>
-  </h3>
-  <p><time datetime="2026-11-10" class="post-date">2026-11-10</time></p>
-  <p>I&rsquo;m thinking about extending <a href="../unbreak/">this set of debugging examples</a>
-with the more complex examples described below.
-I&rsquo;d be very grateful for feedback:
-would they be useful?
-Would they be useful <em>to you</em>?
-What other examples could be included,
-or should be included instead of some of the ones I&rsquo;ve outlined?</p>
-<h2>Log Ingestion Pipeline</h2>
-<p>A command-line Python tool that reads application log files, normalizes each
-line, extracts structured fields, and loads them into SQLite for later querying.</p>
-<ul>
-<li>
-<p>What it does: walks a directory of log files, parses each line with a regex,
-  converts the timestamp, extracts level/component/message, and inserts a row
-  per line into a <code>logs</code> table.</p>
-</li>
-<li>
-<p>Components: a scanner, a parser/normalizer, a loader, and a query/report
-  module that runs after loading.</p>
-</li>
-<li>
-<p>The bug: the normalizer converts timestamps to UTC and stores them as naive
-  datetimes, while the query layer assumes local time and compares against naive
-  <code>datetime.now()</code>. Reports are shifted by the local UTC offset. Secondarily,
-  the regex silently drops lines it doesn&rsquo;t match, but the loader reports &ldquo;N
-  lines loaded&rdquo; from the file&rsquo;s own count, so missing events are invisible.</p>
-</li>
-<li>
-<p>What it teaches: the wrong rows are <em>present and plausible</em>; nothing raises.
-  The two timezone assumptions live in different files, and the dropped-line bug
-  only shows up as a <em>shortfall</em> the learner has to notice rather than an error.</p>
-</li>
-</ul>
-<h2>Concurrent Web Crawler</h2>
-<p>A Python crawler using <code>httpx</code> with a thread or <code>asyncio</code> worker pool that
-fetches pages, normalizes URLs, deduplicates by content hash, and records pages
-and links in SQLite.</p>
-<ul>
-<li>
-<p>What it does: starts from seed URLs, fetches pages concurrently, extracts
-  links, and stores each page body plus a <code>pages</code>/<code>links</code> relationship in
-  SQLite.</p>
-</li>
-<li>
-<p>Components: a frontier/queue, a fetcher pool, a link extractor, a URL
-  normalizer, and a storage layer.</p>
-</li>
-<li>
-<p>The bug: the &ldquo;have I seen this URL?&rdquo; check and the subsequent insert are not
-  atomic, so two workers can both pass the check and fetch/store the same page
-  (duplicate rows, double work). Separately, URL normalization (stripping
-  trailing slashes, fragments, and normalizing case) is applied in the fetch
-  path but not in the link-extraction path, so the <em>same</em> page is keyed under
-  two URLs.</p>
-</li>
-<li>
-<p>What it teaches: it is a race, so it reproduces intermittently and only under
-  concurrency. The normalization mismatch produces near-duplicate rows that look
-  like different records at a glance.</p>
-</li>
-</ul>
-<h2>Library Lending API</h2>
-<p>A FastAPI application with SQLite persistence and an htmx front end for a small
-library: books, members, loans, and holds.</p>
-<ul>
-<li>
-<p>What it does: serves pages listing books and loans, and endpoints to check a
-  book out to a member, return it, and place holds. htmx renders table rows and
-  status fragments server-side.</p>
-</li>
-<li>
-<p>Components: route handlers, a data-access layer, SQLite models, htmx
-  templates, and a small availability helper used by both listing and checkout.</p>
-</li>
-<li>
-<p>The bug: checkout/return is not wrapped in a transaction, so the copy count is
-  decremented, then a later <code>INSERT</code> (the loan row) fails, leaving the count
-  wrong. The loan list also issues one query per row (N+1), which is fine until
-  the table grows. Availability is derived from loans in the listing path but
-  from a cached copy count in the checkout path, and the two drift.</p>
-</li>
-<li>
-<p>What it teaches: the transaction bug corrupts state that looks consistent
-  until a specific failure; the N+1 only bites under load; the availability
-  discrepancy is a disagreement between two places that each look individually
-  correct.</p>
-</li>
-</ul>
-<h2>Job Queue with Retries</h2>
-<p>A Python worker pool backed by a SQLite <code>jobs</code> table that claims, runs, and
-marks jobs done, with retry and exponential backoff.</p>
-<ul>
-<li>
-<p>What it does: producers insert jobs; N workers poll for pending jobs, claim
-  one, run it, and update its status; failures are retried with backoff up to a
-  maximum attempt count.</p>
-</li>
-<li>
-<p>Components: an enqueue function, a claim loop, a runner, and a retry/settle
-  routine.</p>
-</li>
-<li>
-<p>The bug: claiming is a <code>SELECT</code> followed by a separate <code>UPDATE ... WHERE
-  status='pending'</code>, not an atomic claim, so two workers can claim the same job.
-  The retry logic also treats permanent failures (a job that always raises the
-  same way) as retryable until the cap, then marks them &ldquo;failed&rdquo;, while a
-  transient timeout path re-enqueues a job that was in fact already completed.</p>
-</li>
-<li>
-<p>What it teaches: duplicate execution and dropped jobs both manifest as <em>count</em>
-  mismatches across a run, and the two bugs interact: retries resurface jobs the
-  duplicate-claim bug already ran.</p>
-</li>
-</ul>
-<h2>Checkout Wizard</h2>
-<p>A multi-step checkout workflow where an Alpine.js front end holds state across
-steps and a FastAPI backend validates and submits the order.</p>
-<ul>
-<li>
-<p>What it does: the client advances through steps, applying a discount code and
-  stock availability checks as it goes; the final submit posts the whole order
-  to the server, which re-validates.</p>
-</li>
-<li>
-<p>Components: Alpine components per step, a client-side cart/discount store, and
-  FastAPI endpoints for validation and order submission.</p>
-</li>
-<li>
-<p>The bug: client-side validation and server-side validation disagree: the
-  discount is applied client-side for display but not re-applied server-side,
-  and an out-of-stock item passes the client check (the client&rsquo;s stock number is
-  stale) and only fails at submit. Alpine state is not reset when the user
-  navigates back and starts a new order, so a stale discount or address leaks
-  in.</p>
-</li>
-<li>
-<p>What it teaches: the UI <em>shows</em> a valid-looking order that the server rejects,
-  and the leak is state the learner can&rsquo;t see in the markup. The two validation
-  layers are in different languages and files.</p>
-</li>
-</ul>
-<h2>Report Generator</h2>
-<p>A Python command-line tool that reads SQLite, groups records into day/week/month
-buckets, and emits CSV or HTML.</p>
-<ul>
-<li>
-<p>What it does: runs aggregation queries with a chosen granularity, formats
-  bucket labels, and writes the result to a report file.</p>
-</li>
-<li>
-<p>Components: a query builder, a bucket/label formatter, and an output writer.</p>
-</li>
-<li>
-<p>The bug: the aggregation query uses inclusive/exclusive boundaries or naive
-  vs. UTC datetimes differently from the label formatter, so records landing
-  exactly on a boundary are double-counted in one bucket and omitted from the
-  next, and the label&rsquo;s date is off by one. The two bucket definitions live in
-  separate functions.</p>
-</li>
-<li>
-<p>What it teaches: totals look plausible but don&rsquo;t sum to the source row count,
-  and the error only appears for records on exact boundaries (a small,
-  intermittent-looking slice of the data).</p>
-</li>
-</ul>
-<h2>Incremental Backup Tool</h2>
-<p>A Python command-line tool that walks a source tree, content-hashes files,
-deduplicates, and copies changed files into a backup directory while recording a
-manifest in SQLite.</p>
-<ul>
-<li>
-<p>What it does: scans the tree, hashes each file, compares against the manifest,
-  and copies new/changed files, updating the manifest.</p>
-</li>
-<li>
-<p>Components: a walker/scanner, a hasher, a differ, and a copier/manifest
-  updater.</p>
-</li>
-<li>
-<p>The bug: the tool scans, then copies, with no snapshot in between, so a file
-  changed between the scan and the copy is copied in a torn state or missed
-  entirely. The dedup key is the content hash alone, while the manifest records
-  path + mtime, so an empty file (or a file that became empty) is treated as
-  unchanged because &ldquo;missing&rdquo; and &ldquo;empty&rdquo; collide.</p>
-</li>
-<li>
-<p>What it teaches: the race is timing-dependent and only affects files touched
-  during the backup; the empty-vs-missing collision silently skips a file the
-  learner expected to be copied.</p>
-</li>
-</ul>
-<h2>Legacy Data Migration ETL</h2>
-<p>A Python script that reads a legacy SQLite schema and writes a normalized schema
-for the same data.</p>
-<ul>
-<li>
-<p>What it does: reads rows from several legacy tables and inserts them into new
-  tables with foreign keys, <code>NOT NULL</code> constraints, and unique indexes.</p>
-</li>
-<li>
-<p>Components: a reader per legacy table, a transformer, and a writer with
-  constraint handling.</p>
-</li>
-<li>
-<p>The bug: insert ordering isn&rsquo;t respected (child rows are inserted before their
-  parents, violating foreign keys) and legacy rows contain empty strings and
-  duplicates that violate the new schema&rsquo;s <code>NOT NULL</code> and unique constraints, so
-  the load fails partway and leaves a half-migrated database.</p>
-</li>
-<li>
-<p>What it teaches: the failure is a constraint violation deep in a bulk load,
-  far from the code that read the offending row, and the partial state makes
-  rerunning the migration unsafe without cleanup.</p>
-</li>
-</ul>
-<h2>Notification Dispatcher</h2>
-<p>A Python daemon that polls a SQLite <code>outbox</code> table, sends each pending message
-(email or HTTP), and marks it sent.</p>
-<ul>
-<li>
-<p>What it does: a loop selects unsent rows, sends them, and updates their
-  status; on send failure it leaves the row pending for retry.</p>
-</li>
-<li>
-<p>Components: a poller, a sender (SMTP/HTTP), and a status updater.</p>
-</li>
-<li>
-<p>The bug: send-then-mark is not atomic, so a crash or timeout after the send
-  but before the <code>UPDATE</code> leaves the row pending, and the message is sent again
-  on the next poll. There is no idempotency key on the receiving side, so a slow
-  or duplicated request produces duplicate deliveries.</p>
-</li>
-<li>
-<p>What it teaches: the duplicated side effect (an extra email) happens outside
-  the process, on the recipient&rsquo;s side, and the learner sees a &ldquo;pending&rdquo; row
-  that looks like it was never sent.</p>
-</li>
-</ul>
-<h2>Plugin-Based CLI</h2>
-<p>A Python command-line tool (argparse or typer) that loads plugins from a
-directory; plugins register subcommands and share a config object.</p>
-<ul>
-<li>
-<p>What it does: discovers plugin modules, imports them, collects the subcommands
-  each registers, and dispatches a chosen subcommand.</p>
-</li>
-<li>
-<p>Components: a plugin loader, a registry, a shared config object, and the
-  dispatch/argument parser.</p>
-</li>
-<li>
-<p>The bug: the shared config is a mutable dict aliased into every plugin; one
-  plugin mutates it and another reads the mutated value, so behavior depends on
-  plugin registration order. A plugin that registers a subcommand whose name
-  collides with an existing one silently overwrites the earlier registration.</p>
-</li>
-<li>
-<p>What it teaches: the bug moves with load order and only appears when a
-  specific combination of plugins is installed; the overwrite leaves no error,
-  just a missing command.</p>
-</li>
-</ul>
-<h2>Metrics Dashboard</h2>
-<p>A dashboard where htmx polls a FastAPI endpoint for JSON and Alpine.js renders
-charts, backed by SQLite sample storage.</p>
-<ul>
-<li>
-<p>What it does: a collector writes samples to SQLite; a FastAPI endpoint returns
-  the latest samples as JSON; an htmx-triggered poll fetches them and Alpine
-  components render the charts.</p>
-</li>
-<li>
-<p>Components: a sample collector, a query endpoint, htmx polling markup, and
-  Alpine chart components.</p>
-</li>
-<li>
-<p>The bug: timestamp comparison uses the browser&rsquo;s wall clock against server/DB
-  timestamps, so clock skew makes samples appear duplicated or missing at the
-  boundary. An htmx poll response can arrive out of order and update the DOM
-  <em>after</em> a newer response, overwriting fresh data with stale data.</p>
-</li>
-<li>
-<p>What it teaches: both bugs are timing/ordering problems that don&rsquo;t reproduce
-  deterministically, and the symptom (a chart briefly showing old values) looks
-  like a rendering glitch.</p>
-</li>
-</ul>
-<h2>Session &amp; Auth Service</h2>
-<p>A FastAPI application with SQLite and an htmx front end that logs users in,
-issues a session token, validates it in middleware, and invalidates it on
-logout.</p>
-<ul>
-<li>
-<p>What it does: login verifies credentials and issues a token (stored in a
-  sessions table); middleware validates the token on each request; logout marks
-  the session invalid.</p>
-</li>
-<li>
-<p>Components: login/logout routes, session/token storage, validation middleware,
-  and a refresh path.</p>
-</li>
-<li>
-<p>The bug: token expiry is checked in the middleware, but the refresh path
-  extends a <em>different</em> record (or logout invalidates the session row without
-  invalidating already-issued tokens), so a session that should be expired or
-  logged out still authenticates. A race between the expiry check and request
-  handling lets a request past just as the token lapses.</p>
-</li>
-<li>
-<p>What it teaches: the security-sensitive behavior only fails at the exact
-  expiry/logout boundary, and the invalid state lives in a different table or
-  code path from the check, so both sides look correct in isolation.</p>
-</li>
 </ul>
 </article>
 
