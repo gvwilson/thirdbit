@@ -2,30 +2,11 @@
 title: "Student Projects"
 template: "page"
 ---
-I have always enjoyed supervising undergraduate capstone projects.  If you're
-interested in any of these, please [get in touch][email]. If a project is marked
-as "Running date-to-date", that means some students are signed up to work on it
-then, but there's usually room for more, either then or at some other
-time. Please reach out if you have any questions.
-
-<div class="center" markdown="1">
-<figure>
-<img src="@root/files/2024/csc49x.png" width="75%" alt="map of 200 previous students' birthplaces">
-<figcaption>Birthplaces of 200 previous project students</figcaption>
-</figure>
-</div>
+If you are interested in working on any of these undergraduate
+capstone projects, or have students who might be, , please [get in
+touch][email].
 
 ## Tools
-
-Spex {#spex}
-:   The [Spex][spex] project (SQLite Packaged Executables) expands on Fareed
-    Sakaria's SQLite-As-Executable research to create a new approach to package
-    management that radically simplifies software delivery, installation and
-    legibility.  By starting from the position that the executable is also a
-    database, and can easily be investigated and extended with standard tools,
-    Spex proposes to improve the comprehensibility and security of the systems
-    we use by eliminating entire classes of complexity and replacing the
-    associated tools with tiny and easily understood SQL statements.
 
 A Little Program Verifier {#frml}
 :   [Frml][frml] is a formal verifier for a very simple programming language,
@@ -38,6 +19,18 @@ An I/O Library for Dafny {#dafny-io}
     and systems programming libraries offer only the most basic features. This
     project will build [those libraries][dafny-io] and make them available to
 	the Dafny community.
+
+Spex {#spex}
+:   The [Spex][spex] project (SQLite Packaged Executables) expands on Fareed
+    Sakaria's SQLite-As-Executable research to create a new approach to package
+    management that radically simplifies software delivery, installation and
+    legibility.  By starting from the position that the executable is also a
+    database, and can easily be investigated and extended with standard tools,
+    Spex proposes to improve the comprehensibility and security of the systems
+    we use by eliminating entire classes of complexity and replacing the
+    associated tools with tiny and easily understood SQL statements.
+    <br>
+    *Status: 1 student, Jan-Apr 2027.*
 
 Bram Studio {#bram-studio}
 :   [Bram][bram] ("Bram runs agents mindfully") is a desktop app that embeds
@@ -58,7 +51,15 @@ Concept Maps for Lessons {#concept-maps}
 	explore ways of getting LLMs to create, validate, and maintain concept
 	maps.
     <br>
-    *Status: 1 student, Jan-Apr 2027.*
+    *Status: 2 students, Jan-Apr 2027.*
+
+A Software Development Simulator {#devsim}
+:   I created [asimpy][asimpy] so that I could build simulations of software
+    development teams similar to [these ones][curious-duck]. The goal of this
+    project is to build those simulations and use them to explore the impact of
+    AI tooling on the software lifecycle.
+    <br>
+    *Status: full (4 students), Jan-Apr 2027.*
 
 A Little Program Analyzer {#jorma}
 :   [Jorma][jorma] uses a combination of static and dynamic analysis to identify
@@ -67,14 +68,6 @@ A Little Program Analyzer {#jorma}
     programs
     <br>
     *Status: 1 student, Apr-Jul 2027.*
-
-A Software Development Simulator {#devsim}
-:   I created [asimpy][asimpy] so that I could build simulations of software
-    development teams similar to [these ones][curious-duck]. The goal of this
-    project is to build those simulations and use them to explore the impact of
-    AI tooling on the software lifecycle.
-    <br>
-    *Status: 4 students, Jan-Apr 2027.*
 
 ## Games
 
@@ -90,7 +83,7 @@ Stardew Murders {#sdm}
     vegetables, then trade them for gossip and clues until you figure out who
     murdered Clint and why.
     <br>
-    *Status: 6 students, Jan-Apr 2027.*
+    *Status: full (6 students), Jan-Apr 2027.*
 
 ## Archive
 
