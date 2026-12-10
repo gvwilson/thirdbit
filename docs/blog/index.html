@@ -132,6 +132,119 @@
 
 <article class="post">
   <h3 class="post-title">
+    <a href="../2026/12/10/pycon-tutorial-proposal/">
+      PyCon 2027 Tutorial Proposal
+    </a>
+  </h3>
+  <p><time datetime="2026-12-10" class="post-date">2026-12-10</time></p>
+  <h2>Hype-othesis Testing: How to Tell If AI is Helping or Not</h2>
+<p>Your team adopted an AI coding tool because everyone else did.  Is it helping?
+This hands-on workshop will show you how to turn that worry into a testable
+question, and how to design and run a small study you can actually run with the
+skills and resources you have.</p>
+<h2>Audience</h2>
+<p>This tutorial is for working programmers, tech leads, engineering managers, and
+data scientists: anyone whose team uses an AI coding assistant, is being asked
+to adopt one, and has to justify their token spend. It is also for people who
+have been asked what AI use should look like in a performance review, or how
+their organization should judge the tool.</p>
+<h2>Learning goals</h2>
+<p>After this tutorial, attendees will be able to:</p>
+<ol>
+<li>Turn a vague concern into a specific, answerable question.</li>
+<li>Choose an evaluation method that fits the team&rsquo;s needs, culture, and
+   resources, and write a one-page justification and analysis plan for it.</li>
+<li>Recognize common failure modes, including gamed proxies, novelty and
+   Hawthorne effects, selection effects, task-mix changes, p-hacking, and
+   over-reading small samples.</li>
+</ol>
+<h2>Format</h2>
+<ul>
+<li>The tutorial is highly interactive: every block after the opening ends with
+  something the attendees have produced and can defend.</li>
+<li>Six 30-minute blocks, with a 15-minute break folded into the fourth block.</li>
+<li>45% short lecture and demo, 40% hands-on pair exercises, 15% discussion and
+  share-out.</li>
+<li>Attendees work in pairs or threes.</li>
+<li>Synthetic data will be provided for participants to explore and analyze.</li>
+</ul>
+<h2>Outline</h2>
+<p>The outline presents four low-resource approaches, each of which introduces a
+different kind of method. Note that one or two sections may be replaced with
+other approaches by the time the workshop runs, based on earlier runs of this
+material.</p>
+<h3>0:00-0:30: &ldquo;Is this thing on?&rdquo;</h3>
+<ul>
+<li>Why vendor claims don&rsquo;t answer a team&rsquo;s question: &ldquo;55% faster&rdquo; came from 95
+  developers on one 90-minute greenfield task, vendor-funded.</li>
+<li>What makes evidence credible: comparison, pre-declared outcome, enough data,
+  attention to confounds.</li>
+<li>The approaches we will cover: task speed and rework; the working day; team and
+  organizational outcomes; where the tool helps or hinders.</li>
+<li>Opener: pairs name a result that would change their mind and the decision it
+  would inform.</li>
+<li>Deliverable: a decision statement and a first choice of approach.</li>
+</ul>
+<h3>0:30-1:00: Controlled comparison</h3>
+<ul>
+<li>Randomized paired tasks: the same kind of task with and without the assistant,
+  order randomized; 10-20 pairs is enough to see large effects.</li>
+<li>Pre-declare the primary metric and decision rule; analyze with a median
+  difference and a percentile bootstrap interval, and interpret the interval.</li>
+<li>Worked example: a preregistered two-phase experiment found a 30.7% median time
+  reduction (but note: it did not consider maintainability).</li>
+<li>Exercise: pairs choose one task type, write the comparison and decision rule,
+  and check it for confounds (novelty, learning, task mix).</li>
+<li>Deliverable: a paired-task plan the team could run next sprint.</li>
+</ul>
+<h3>1:00-1:30: Diary study</h3>
+<ul>
+<li>Brief daily or end-of-task prompts (under two minutes): task, assistant use,
+  perceived productivity, friction, one surprise.</li>
+<li>Two to three weeks lets novelty wear off; keep the prompts unchanged
+  throughout.</li>
+<li>Worked example: a 3-week diary alongside an RCT found sustained use raised
+  perceived usefulness and enjoyment while trust was unchanged; daily surveys
+  across five teams found individual perceptions predict team perceptions.</li>
+<li>Exercise: pairs write five prompts and a schedule, then mark which results
+  will be distorted by Hawthorne effect or social desirability.</li>
+<li>Deliverable: a two-week diary plan and a pre-declared summary measure.</li>
+</ul>
+<h3>1:30-2:00: Break</h3>
+<ul>
+<li>15-minute break.</li>
+</ul>
+<h3>2:00-2:30: Repository-plus-interview case study</h3>
+<ul>
+<li>Start with data the team already has (cycle time, review time, rework,
+  throughput, and incidents from Git, issues, and CI); explain why it&rsquo;s hard to
+  normalize for task mix and seasonality.</li>
+<li>Compare adopters with non-adopters or a pre/post baseline, and check for
+  selection.</li>
+<li>Add three to five short interviews to explain the numbers; use SPACE to check
+  that speed is not crowding out satisfaction, collaboration, or quality.</li>
+<li>Exercise: pairs map the data they can get, one comparison, and one interview
+  question; mark the biggest selection risk.</li>
+<li>Deliverable: a brief measurement plan for the team or organization.</li>
+</ul>
+<h3>2:30-3:00: Think-aloud observation</h3>
+<ul>
+<li>Three representative tasks, four or five developers, one observer per session;
+  record friction, workarounds, prompt strategies, and time lost per occurrence.</li>
+<li>Use RITE-style iteration: after each session, fix the biggest problem in the
+  task or instructions and rerun.</li>
+<li>Worked example: a 27-developer think-aloud study found five interaction modes
+  and ten underlying needs, showing that one workflow does not fit everyone.</li>
+<li>Exercise: pairs run a ten-minute think-aloud on a supplied task and compare
+  notes.</li>
+<li>Decision clinic: choose one or two approaches, write one performance-review
+  sentence and one manager ask, and book the retrospective that will repeat the
+  measurement.</li>
+</ul>
+</article>
+
+<article class="post">
+  <h3 class="post-title">
     <a href="../2026/12/08/in-the-short-run-im-unemployed/">
       In the Short Run, I'm Unemployed
     </a>
@@ -1026,61 +1139,6 @@ accidentally release some sort of engineered plague,
 and/or trigger a <a href="https://en.wikipedia.org/wiki/Kessler_syndrome">Kessler event</a> that makes visiting rather difficult).</p>
 <p>Watch the skies, my friends.
 Watch the skies…</p>
-</article>
-
-<article class="post">
-  <h3 class="post-title">
-    <a href="../2026/11/17/this-book-would-be-really-useful/">
-      This Book Would Be Really Useful
-    </a>
-  </h3>
-  <p><time datetime="2026-11-17" class="post-date">2026-11-17</time></p>
-  <p>I&rsquo;ve <a href="../ideas/not-on-the-shelves/">often blogged</a> about books I want to read that I don&rsquo;t know enough to write;
-here&rsquo;s another entry in that list:</p>
-<blockquote>
-<p>I want ten chapters,
-each describing a study that an overworked VP Eng could feasibly implement
-to assess their software development team and practices.</p>
-</blockquote>
-<p>In more detail:</p>
-<ul>
-<li>
-<p><em>Ten chapters</em>, each about 15 pages long, because
-    (a) I don&rsquo;t think an overworked VP will read any more than that
-    and (b) I think ten different studies will pretty much cover the possibilities.</p>
-</li>
-<li>
-<p><em>Describing</em> means both &ldquo;here&rsquo;s a template you can start from&rdquo;
-    (down to the level of specific questions in questionnaires
-    and some Python scripts to analyze the data if the study is quantitative)
-    and
-    &ldquo;here&rsquo;s an explanation of the science behind it
-    that someone with no training in psychology or the social sciences
-    will be able to understand and will find persuasive&rdquo;.</p>
-</li>
-<li>
-<p><em>Feasibly implement</em> means set up with a few hours of work given the template mentioned above.
-    It also means having a rationale that&rsquo;s comprehensible and acceptable to higher-ups.
-    &ldquo;We want to know if our developers feel fulfilled&rdquo; is hard to sell to tech bros;
-    &ldquo;we want to get a handle on which parts of our AI spend are actually helping&rdquo; is a lot easier,
-    even if the questions and the analysis are the same.</p>
-</li>
-<li>
-<p><em>Assess</em> doesn&rsquo;t just mean &ldquo;measure quantitatively&rdquo;.
-    As I&rsquo;ve said <a href="../talks/ai-assess/">elsewhere</a>,
-    UX teams have a long history of using qualitative methods
-    to answer interesting-to-capitalists questions
-    in ways that are culturally acceptable in Silicon Valley.</p>
-</li>
-</ul>
-<p>So, who would write such a book?
-My <a href="https://www.drcathicks.com/">first choice</a> is probably too busy to do more than a single chapter (if that),
-but people who took part in <a href="https://neverworkintheory.org/">It Will Never Work in Theory</a>
-might find it interesting enough to contribute.
-I think it would be useful and timely,
-and a way to get researchers and practitioners to talk to each other.
-If this sounds like something you&rsquo;d be interested in,
-please <a href="mailto:gvwilson@third-bit.com">give me a shout</a>.</p>
 </article>
 
 
