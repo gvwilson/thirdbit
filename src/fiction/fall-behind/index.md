@@ -1100,7 +1100,7 @@ George picked up her pen.
 *He set the last stone on the double cairn
 and wiped the sweat from his brow.
 His younger brother had held off the polyps
-while the old woman somehow make them real enough for his blaster to kill,
+while the old woman somehow made them real enough for his blaster to kill,
 but the effort had drained them both.
 With her last breath,
 the old woman had whispered something in his brother's ear.
