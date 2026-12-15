@@ -3,12 +3,51 @@
  <title>The Third Bit</title>
  <link href="https://third-bit.com/atom.xml" rel="self"/>
  <link href="/"/>
- <updated>2026-12-14T00:00:00Z</updated>
+ <updated>2026-12-15T00:00:00Z</updated>
  <id>https://third-bit.com/</id>
  <author>
    <name>Greg Wilson</name>
    <email>gvwilson@third-bit.com</email>
  </author>
+ 
+ <entry>
+   <title>Abstinence Solutions</title>
+   <link href="https://third-bit.com/2026/12/15/abstinence-solutions/"/>
+   <updated>2026-12-15T00:00:00Z</updated>
+   <id>https://third-bit.com/2026/12/15/abstinence-solutions/</id>
+   <content type="html">&lt;p&gt;I was on a webinar today about AI and developer productivity.
+One panelist said people need to become &amp;ldquo;double experts&amp;rdquo; to thrive in the brave new world;
+I asked whether that meant we were essentially reserving top jobs for people from affluent backgrounds
+(who can afford extra schooling and/or have free time for side projects)
+even more than at present.
+Another panelist quoted research showing that investment in training pays big dividends in the long run;
+I pointed out that we&amp;rsquo;ve known that for decades,
+but the overwhelming majority of companies only pay lip service to on-the-job training and skill improvement,
+so what&amp;rsquo;s changed now?
+(Asking companies that are waving away the climate impact of data centers
+to worry about where they&amp;rsquo;re going to get senior developers ten years from now
+seems a tad naïve to me.)&lt;/p&gt;
+&lt;p&gt;I&amp;rsquo;m not asking these questions (just) because I&amp;rsquo;m a grumpy old curmudgeon.
+I&amp;rsquo;m asking them because we need to think a couple of moves ahead,
+and because I&amp;rsquo;ve lost patience with what people in public health sometimes call &amp;ldquo;abstinence solutions&amp;rdquo;.
+The problems of teenage pregnancy and STDs would go away if people stopped having sex,
+but advocating that as a policy is fundamentally dishonest:
+it allows you to pretend that you&amp;rsquo;ve solved the problem when you know full well that you haven&amp;rsquo;t.
+Saying &amp;ldquo;we should just…&amp;rdquo; when asked what we&amp;rsquo;re going to do about
+the negative impact of AI on actual people&amp;rsquo;s actual work
+feels like the same kind of dodge.&lt;/p&gt;
+&lt;p&gt;And since I&amp;rsquo;m asking for honesty:
+while I was on that webinar,
+DeepSeek wrote me 170 lines of Python to do some bibliographic cleanup
+I&amp;rsquo;ve been putting off since last October.
+I&amp;rsquo;ve found LLMs useful,
+but so are asbestos (banned),
+oxycontin (regulated, but frequently abused),
+and methanol (can be bought without a license, please don&amp;rsquo;t drink).
+We decided that &amp;ldquo;we should just be careful about how we use them&amp;rdquo; wasn&amp;rsquo;t always an answer for chemicals;
+I think it&amp;rsquo;s time people who are making predictions about AI
+started talking seriously about how we&amp;rsquo;re going to manage the cognitive pollution that comes with it.&lt;/p&gt;</content>
+ </entry>
  
  <entry>
    <title>Twelve Books for 2026</title>
@@ -2743,105 +2782,6 @@ including but not limited to:&lt;/p&gt;
 &lt;li&gt;authentication tokens for various systems&lt;/li&gt;
 &lt;li&gt;the &lt;code&gt;.ssh&lt;/code&gt; directory holding my SSH keys&lt;/li&gt;
 &lt;/ul&gt;</content>
- </entry>
- 
- <entry>
-   <title>Frml: Next Steps</title>
-   <link href="https://third-bit.com/2026/10/15/frml-complete/"/>
-   <updated>2026-10-15T00:00:00Z</updated>
-   <id>https://third-bit.com/2026/10/15/frml-complete/</id>
-   <content type="html">&lt;p&gt;Previous posts in this series &lt;a href=&#34;https://third-bit.com/2026/10/05/frml-intro/&#34;&gt;introduced Frml&lt;/a&gt;,
-explained &lt;a href=&#34;https://third-bit.com/2026/10/08/frml-scalar/&#34;&gt;how it checks simplar scalar code&lt;/a&gt;
-and handles &lt;a href=&#34;https://third-bit.com/2026/10/10/frml-contracts/&#34;&gt;contracts between functions&lt;/a&gt;,
-and then discussed how it &lt;a href=&#34;https://third-bit.com/2026/10/12/frml-loops/&#34;&gt;deals with loops&lt;/a&gt;,
-&lt;a href=&#34;https://third-bit.com/2026/10/13/frml-arrays/&#34;&gt;checks arrays&lt;/a&gt;,
-and &lt;a href=&#34;https://third-bit.com/2026/10/14/frml-builtin/&#34;&gt;checks built-in functions&lt;/a&gt;.
-The final language level, &lt;code&gt;complete&lt;/code&gt;,
-doesn&amp;rsquo;t add any new features.
-Instead,
-it serves as a placeholder in case we want to extend the language further.
-I&amp;rsquo;m not going to do this myself,
-but if you are a student (or a professor looking for projects for students)
-please &lt;a href=&#34;mailto:gvwilson@third-bit.com&#34;&gt;get in touch&lt;/a&gt;.&lt;/p&gt;
-&lt;h2&gt;Algebraic Data Types and Pattern Matching&lt;/h2&gt;
-&lt;p&gt;Add &lt;code&gt;enum&lt;/code&gt; sum types and a &lt;code&gt;match&lt;/code&gt; expression
-to teach structural induction over data and Z3&amp;rsquo;s datatype theory.
-A sample program would be:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;enum Option&amp;lt;T&amp;gt; { None, Some(T) }
-
-fn get_or(a: Option&amp;lt;Int&amp;gt;, d: Int) -&amp;gt; Int
-  ensures result == d or result != d
-{
-  match a {
-    None =&amp;gt; d,
-    Some(v) =&amp;gt; v,
-  }
-}
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;p&gt;Frml currently proves things about numbers and arrays
-but never about the shape of a value.
-Lists, options, and trees are where induction over data structures becomes real,
-and the classic proofs
-(list length, &lt;code&gt;append&lt;/code&gt; associativity, &lt;code&gt;map&lt;/code&gt; distributes over &lt;code&gt;append&lt;/code&gt;)
-are exactly what separates &amp;ldquo;checked the arithmetic&amp;rdquo; from &amp;ldquo;verified a data structure&amp;rdquo;.
-Z3 has a native datatype sort,
-so this is more a type-checker and visitor addition than new solver machinery.
-It would sit as a &lt;code&gt;datatype&lt;/code&gt; level above &lt;code&gt;contracts&lt;/code&gt;,
-and recursive types would reuse the existing &lt;code&gt;decreases&lt;/code&gt; machinery.&lt;/p&gt;
-&lt;h2&gt;Explicit Frame Clauses (&lt;code&gt;modifies&lt;/code&gt; / &lt;code&gt;reads&lt;/code&gt;)&lt;/h2&gt;
-&lt;p&gt;Frml already infers &lt;code&gt;written_params&lt;/code&gt;,
-but the language gives the programmer no way to state what a call may touch.
-An explicit, checked clause makes that contract visible:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;fn increment_first(a: Array&amp;lt;Int&amp;gt;)
-  modifies a
-  ensures a[0] == old(a[0]) + 1
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;p&gt;This would teach the frame problem, modular verification, and information hiding.
-The pedagogical payoff is the frame problem:
-proving that a call does not change everything else.
-A student who writes &lt;code&gt;modifies a&lt;/code&gt; and then has the verifier flag an unlisted write
-learns why modularity fails without framing,
-and why &amp;ldquo;what may this function change?&amp;rdquo; is a first-class specification question
-rather than an implementation detail.
-It also becomes the bridge to the hardest topics:
-aliasing and separation logic,
-which the current &amp;ldquo;arrays are references but aliasing is forbidden&amp;rdquo; design
-deliberately sidesteps.&lt;/p&gt;
-&lt;h2&gt;Machine Integers (Bit Vectors) vs. Mathematical Integers&lt;/h2&gt;
-&lt;p&gt;Frml&amp;rsquo;s &lt;code&gt;Int&lt;/code&gt; is an unbounded mathematical integer,
-so &lt;code&gt;x + 1 &amp;gt; x&lt;/code&gt; is always true.
-If we add a bounded type or a &lt;code&gt;--int-model bitvector&lt;/code&gt; switch,
-that theorem quietly breaks:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;fn add_one(x: Int32) -&amp;gt; Bool
-  ensures x + 1 &amp;gt; x   // false when x == Int32.max
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;p&gt;This is arguably the most important caveat in applied verification:
-the model is not the machine.
-It teaches why SMT solvers are split into theories,
-why overflow is a real bug class,
-and why a verified program can still be wrong if the verification model diverges from the runtime.
-It also gives a natural way to discuss the tradeoff,
-since bit-vector reasoning is harder for the solver than integer arithmetic.&lt;/p&gt;
-&lt;h2&gt;Ghost Code and Lemmas&lt;/h2&gt;
-&lt;p&gt;The final idea is to extend the language
-so that programmers can introduce names and functions that exist only in specifications:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;ghost var count: Int = 0;
-
-lemma append_len(a: List&amp;lt;Int&amp;gt;, b: List&amp;lt;Int&amp;gt;)
-  ensures length(a ++ b) == length(a) + length(b);
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;p&gt;These &lt;em&gt;ghost variables&lt;/em&gt; are the classic trick for proving properties
-that the running program has no reason to record,
-and lemmas are how a verified fact gets packaged and reused across functions
-instead of being re-derived inline.
-Together they teach that a proof is a structure of its own
-that can be layered on top of,
-but kept separate from,
-the executable program,
-and they unlock the &amp;ldquo;mathematical library&amp;rdquo; style of verification
-that makes large programs tractable.
-This composes naturally with the first feature idea,
-since inductive lemmas over data types are the standard way to prove list properties.&lt;/p&gt;</content>
  </entry>
  
 </feed>
