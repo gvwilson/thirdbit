@@ -951,5 +951,11 @@ Sultana et al 2026: "The Role of Social Identity in Shaping Biases Against Minor
 Tang et al 2026: "From Logic to Toolchains: An Empirical Study of Bugs in the TypeScript Ecosystem" <https://arxiv.org/abs/2601.21186>
 :   "Our results reveal a fault landscape dominated not by logic or syntax errors but by tooling and configuration faults, API misuses, and asynchronous error-handling issues …while static typing in TypeScript has reduced traditional runtime and type errors, it has shifted fragility toward build systems and toolchains"
 
+Ueyama & Shinagawa 2026: "Decoupling the Unix Dynamic Linker from the C Library" <https://arxiv.org/abs/2612.23815>
+:   "This paper shows that the loader and libc can be separated. We define a small public interface between them. In it, the loader owns loading, linking and thread-local storage, and libc owns everything else. We reorganize glibc, musl and FreeBSD's libc around the interface without changing their ABIs and validate them with their own test suites."
+
+Oukhay et al 2026: "Same Issues, Different Fixes: Code Quality in LLM-Generated and Human-Written Patches" <https://arxiv.org/abs/2612.23351>
+:   "LLM-generated patches touch fewer files, affect a smaller portion of the codebase, and rely more heavily on adding code than on revising existing logic. They also introduce more cyclomatic complexity, while coupling and inheritance remain comparable across the two groups. LLM-generated patches include more documentation but more frequently introduce unused imports and overly broad exception handling."
+
 [nwit]: https://neverworkintheory.org/
 [postmortem]: https://www.computer.org/csdl/magazine/so/5555/01/10424425/1Ulj1Qa8tJ6

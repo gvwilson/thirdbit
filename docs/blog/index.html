@@ -132,6 +132,33 @@
 
 <article class="post">
   <h3 class="post-title">
+    <a href="../2026/12/16/four-tables-on-the-danforth/">
+      Four Tables on the Danforth
+    </a>
+  </h3>
+  <p><time datetime="2026-12-16" class="post-date">2026-12-16</time></p>
+  <p>I&rsquo;m in a diner on the Danforth.
+Person at table 1 is on the phone talking a co-worker through prompts to ChatGPT
+to solve a tech problem because tech support is (and I&rsquo;m quoting) &ldquo;thumb-sucking useless&rdquo;.
+Table 2 is using AI to prep for a job interview that will be conducted by AI.
+Table 3 is high schoolers talking about using AI to build a video game (they&rsquo;re very excited).
+Table 4 is two women worried their daughter won&rsquo;t be able to find a job when she graduates this month
+because of AI.</p>
+<p>I agree with (almost) all of your criticisms of AI.
+I also believe there&rsquo;s zero chance we&rsquo;re going to put it in the same &ldquo;do not&rdquo; bucket as DDT and CFCs.
+That&rsquo;s why I&rsquo;m trying to learn as much as I can about how we regulated other mixed blessings
+(and no, that&rsquo;s not the right noun phrase, but I don&rsquo;t know what is)
+and how we (occasionally) hold their vendors liable for harm,
+because that&rsquo;s the only plausible future I see.</p>
+<p>So if you&rsquo;re a journalist, or otherwise prose-inclined,
+there&rsquo;s a best-selling, Pulitzer-winning book waiting to be written here.
+It&rsquo;s not one that people like me with backgrounds in tech are qualified to put together,
+but I&rsquo;ll throw $50 into your Kickstarter if you have a halfway credible plan.
+Hit me up if you want to chat…</p>
+</article>
+
+<article class="post">
+  <h3 class="post-title">
     <a href="../2026/12/15/abstinence-solutions/">
       Abstinence Solutions
     </a>
@@ -1001,164 +1028,6 @@ please <a href="mailto:gvwilson@third-bit.com">reach out</a>.</p>
 </a>
 </div>
 </div>
-</article>
-
-<article class="post">
-  <h3 class="post-title">
-    <a href="../2026/11/28/describing-a-lesson/">
-      Describing a Lesson
-    </a>
-  </h3>
-  <p><time datetime="2026-11-28" class="post-date">2026-11-28</time></p>
-  <p>For years,
-I&rsquo;ve been searching for a high-level notation for modeling and describing lessons.
-My search is inspired by things like flowcharts and UML diagrams,
-which should also inspire caution,
-since most programmers don&rsquo;t use them unless they&rsquo;re forced to.
-One reason,
-I think,
-has been tooling:
-graphical notations don&rsquo;t lend themselves to version control,
-and as soon as you start editing the Java or C++ spat out by code generators,
-you realize that &ldquo;round trip&rdquo; is a myth.</p>
-<p>I&rsquo;ve always found <a href="../ideas/concept-maps/">concept maps</a> very useful for designing lessons
-or giving people an overview of what they contain.
-What I&rsquo;ve struggled with is:</p>
-<ol>
-<li>
-<p>managing them with version control tools,
-    which still insist that the whole world be expressed as punchcards
-    (i.e., lines of text),
-    and</p>
-</li>
-<li>
-<p>keeping the diagrams in sync with the lessons they summarize and vice versa.</p>
-</li>
-</ol>
-<p>So,
-here are some concept maps I use in my <a href="../sql/">lesson on basic SQL</a>,
-along with textual descriptions similar to those used by
-<a href="https://graphviz.org/">graphviz</a> and <a href="https://mermaid.js.org/">Mermaid</a>.
-I&rsquo;d like to know:</p>
-<ol>
-<li>
-<p>Can an LLM compare the concept map&rsquo;s textual description
-    with the lesson it summarizes
-    and report inconsistencies and omissions?</p>
-</li>
-<li>
-<p>Can it report <em>changes</em> such as,
-    &ldquo;The latest change to the text introduces another connection between A and B,&rdquo;
-    or,
-    &ldquo;The latest change breaks that connection&rdquo;?</p>
-</li>
-<li>
-<p>Is some other textual representation of the concept map
-    provably better for these purposes?
-    Here,
-    &ldquo;provably better&rdquo; means
-    &ldquo;you can describe a set of empirical studies that will convince me
-    that your proposed notation improves the efficiency and accuracy
-    of both human users and LLMs&rdquo;.</p>
-</li>
-<li>
-<p>If the answers to the previous questions are &ldquo;yes&rdquo;,
-    can the notation and graphical representation be extended
-    to represent things like clusters of concepts,
-    the order in which things should be taught,
-    and other things I haven&rsquo;t even though of?</p>
-</li>
-<li>
-<p>Most importantly,
-    what can we learn from this exercise
-    about using higher-level abstractions to communicate simultaneously
-    with people and machines?</p>
-</li>
-</ol>
-<p>If you&rsquo;re a grad student looking for a project,
-or if something like this already exists,
-please <a href="mailto:gvwilson@third-bit.com">get in touch</a>.</p>
-<h2>Introduction</h2>
-<p><img src="../files/2026/sql_intro.svg" alt="introduction"></p>
-<div class="highlight"><pre><span></span><code>database -- contains -&gt; information
-database -- managed by -&gt; DBMS
-DBMS -- can be implemented as -&gt; {library, server}
-DBMS -- can be -&gt; {NoSQL, RDBMS}
-NoSQL -- does not use -&gt; tables
-RDBMS -- stores information as -&gt; tables
-RDBMS -- queried with -&gt; SQL
-</code></pre></div>
-<h2>Basic Selection</h2>
-<p><img src="../files/2026/sql_basic_select.svg" alt="basic selection"></p>
-<div class="highlight"><pre><span></span><code>select -- chooses -&gt; {rows, columns}
-rows -- can be paged with -&gt; {limit, offset}
-{rows, columns} -- from -&gt; table
-columns -- specified by -&gt; {names, calculations, * (for all)}
-table -- specified by -&gt; name
-</code></pre></div>
-<h2>Filtering</h2>
-<p><img src="../files/2026/sql_filter.svg" alt="filtering"></p>
-<div class="highlight"><pre><span></span><code>filter -- specifies -&gt; condition
-condition -- must be -&gt; Boolean
-condition -- evaluated for each -&gt; rows
-filter -- does not modify -&gt; columns
-filter -- keeps some -&gt; rows
-rows -- from -&gt; table
-table -- has -&gt; columns
-</code></pre></div>
-<h2>Grouping and Aggregation</h2>
-<p><img src="../files/2026/sql_aggregate_group.svg" alt="grouping and aggregation"></p>
-<div class="highlight"><pre><span></span><code>group by -- specifies -&gt; columns
-group by &lt;- usually used with -&gt; aggregation
-aggregation -- specifies -&gt; {column, function}
-grouping column -- usually not -&gt; aggregated column
-function -- combines values from -&gt; rows
-</code></pre></div>
-<h2>Nulls</h2>
-<p><img src="../files/2026/sql_null.svg" alt="nulls"></p>
-<div class="highlight"><pre><span></span><code>null -- produces itself in -&gt; {arithmetic, comparison}
-null -- represents -&gt; {"I don't know"}
-null -- is not -&gt; {false, empty string, (un)equal to itself, zero}
-null -- ignored in -&gt; aggregation
-null -- checked using -&gt; {is null, is not null}
-</code></pre></div>
-<h2>Joins</h2>
-<p><img src="../files/2026/sql_join.svg" alt="joins"></p>
-<div class="highlight"><pre><span></span><code>join -- can be -&gt; {left join, inner join, outer join}
-join -- usually uses -&gt; condition
-condition -- selects rows of -&gt; temporary table
-join -- combines rows from -&gt; {left table, right table}
-{left table, right table} -- to create -&gt; temporary table
-</code></pre></div>
-<h2>Keys</h2>
-<p><img src="../files/2026/sql_keys.svg" alt="keys"></p>
-<div class="highlight"><pre><span></span><code>tables -- can have -&gt; {primary key, foreign key}
-primary key -- is -&gt; {unique, not null}
-foreign key -- refers to -&gt; primary key
-{primary key, foreign key} -- used in -&gt; join
-foreign key -- expresses -&gt; {one-to-many, many-to-many}
-relationship -- can be -&gt; {one-to-many, many-to-many}
-join table -- is a -&gt; table
-join table -- captures -&gt; many-to-many
-</code></pre></div>
-<h2>Subqueries</h2>
-<p><img src="../files/2026/sql_subquery.svg" alt="subqueries"></p>
-<div class="highlight"><pre><span></span><code>CTE &lt;- alternative to -&gt; subquery
-{CTE, subquery} -- is a -&gt; complete query
-CTE -- defines a -&gt; temporary table
-{CTE, subquery} -- often used for -&gt; negation
-subquery -- evaluated before -&gt; outer query
-outer query -- uses result of -&gt; subquery
-</code></pre></div>
-<h2>Modifying Data</h2>
-<p><img src="../files/2026/sql_modify.svg" alt="modifying data"></p>
-<div class="highlight"><pre><span></span><code>tables -- defined with -&gt; {name, columns}
-rows -- can be -&gt; {created, updated, deleted, copied to other tables}
-columns -- must have -&gt; {name, type}
-types -- may be -&gt; {integer, text, real, blob}
-columns -- may have -&gt; constraint
-constraint -- may be -&gt; {unique, primary key, autoincrement, not null}
-</code></pre></div>
 </article>
 
 
