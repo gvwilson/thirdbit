@@ -957,5 +957,11 @@ Ueyama & Shinagawa 2026: "Decoupling the Unix Dynamic Linker from the C Library"
 Oukhay et al 2026: "Same Issues, Different Fixes: Code Quality in LLM-Generated and Human-Written Patches" <https://arxiv.org/abs/2612.23351>
 :   "LLM-generated patches touch fewer files, affect a smaller portion of the codebase, and rely more heavily on adding code than on revising existing logic. They also introduce more cyclomatic complexity, while coupling and inheritance remain comparable across the two groups. LLM-generated patches include more documentation but more frequently introduce unused imports and overly broad exception handling."
 
+Wu et al 2026: "SciProgramBench: Can Coding Agents Rebuild Scientific Software from Scratch?" <https://arxiv.org/abs/2612.26678>
+:   "Even the strongest agents rebuild only part of a product," "Scientific software is harder to rebuild than the general-purpose programs," and (crucially for me), "Copied source code does not explain the scores."
+
+Hu et al 2026: "Spot, Spell, Score: Rule-Aligned Fine-Grained Figure Skating Assessment" <https://arxiv.org/abs/2612.26562>
+:   I did not know this was a thing.
+
 [nwit]: https://neverworkintheory.org/
 [postmortem]: https://www.computer.org/csdl/magazine/so/5555/01/10424425/1Ulj1Qa8tJ6

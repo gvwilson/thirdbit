@@ -132,6 +132,52 @@
 
 <article class="post">
   <h3 class="post-title">
+    <a href="../2026/12/16/student-projects-winter-2017/">
+      Student Projects Winter 2017
+    </a>
+  </h3>
+  <p><time datetime="2026-12-16" class="post-date">2026-12-16</time></p>
+  <p>I&rsquo;m looking forward to (co-)supervising several undergraduate projects at the
+University of Toronto next semester (January-April 2027).  I have ideas for
+<a href="../projects/">several others</a>; if you have students you need to keep busy over the
+summer, please <a href="mailto:gvwilson@third-bit.com">get in touch</a>.</p>
+<dl>
+<dt id="bram-studio">Bram Studio</dt>
+<dd><a href="https://github.com/judell/bram">Bram</a> (&ldquo;Bram runs agents mindfully&rdquo;) is a desktop app that embeds
+Claude Code and Codex in a GUI that provides structured, audited workflows.
+Bram Studio is a screencast editor built as a companion to Bram. At present
+it allows users to edit and annotate videos; this project will extend it so
+that they can create <a href="../browsercast/">browsercasts</a> to replay HTML slideshows
+in sync with a voiceover. (1 student)</dd>
+<dt id="concept-maps">Concept Maps for Lessons</dt>
+<dd>A <a href="../ideas/concept-maps/">concept map</a> is a diagram showing a mental model, i.e., the
+key concepts and the relationships between them. They are frequently used
+to design and summarize lessons, and deliberately have a looser semantics
+than (for example) entity-relationship diagrams. This project will build
+on the work in <a href="../2026/11/28/describing-a-lesson/">these</a> <a href="../2026/11/29/llm-summaries-of-lessons/">two</a> blog posts to
+explore ways of getting LLMs to create, validate, and maintain concept
+maps. (3 students)</dd>
+<dt id="devsim">A Software Development Simulator</dt>
+<dd>I created <a href="https://asimpy.readthedocs.io/">asimpy</a> so that I could build simulations of software
+development teams similar to <a href="https://sim.curiousduck.io/">these ones</a>. The goal of this
+project is to build those simulations and use them to explore the impact of
+AI tooling on the software lifecycle. (4 students)</dd>
+<dt id="spex">Spex</dt>
+<dd>The <a href="https://github.com/mhoye/spex-main">Spex</a> project (SQLite Packaged Executables) shows that an
+executable is also a database that can easily be investigated and extended
+with standard tools. We will see if we can improve the comprehensibility and
+security of the systems we use by eliminating entire classes of complexity
+and replacing the associated tools with tiny and easily understood SQL
+statements. (1 student)</dd>
+<dt id="sdm">Stardew Murders</dt>
+<dd>A mod that turns <a href="https://www.stardewvalley.net/">Stardew Valley</a> into a murder mystery game.  Grow
+vegetables, then trade them for gossip and clues until you figure out who
+murdered Clint and why. (6 students)</dd>
+</dl>
+</article>
+
+<article class="post">
+  <h3 class="post-title">
     <a href="../2026/12/16/four-tables-on-the-danforth/">
       Four Tables on the Danforth
     </a>
@@ -855,179 +901,6 @@ Here&rsquo;s a summary of what I&rsquo;ve learned so far.</p>
 <li><code>docs/git-as-infrastructure.md</code>: the mechanics</li>
 <li><code>docs/attribution-model.md</code>: line ownership</li>
 </ul>
-</article>
-
-<article class="post">
-  <h3 class="post-title">
-    <a href="../2026/11/29/llm-summaries-of-lessons/">
-      LLM Summaries of Lessons
-    </a>
-  </h3>
-  <p><time datetime="2026-11-29" class="post-date">2026-11-29</time></p>
-  <p>Following up on <a href="../2026/11/28/describing-a-lesson/">yesterday&rsquo;s post</a>
-about using LLMs to generate and check concepts maps for lessons,
-I gave DeepSeek the <a href="../sql/">SQL lessons</a>
-and the textual descriptions of the corresponding concept maps,
-and prompted it to
-(a) fix any important omissions or inconsistencies in the latter
-and (b) write <code>.dot</code> files for <a href="https://graphviz.org/">graphviz</a>
-to generate a new set of concept maps.</p>
-<p>The results (shown below) aren&rsquo;t terrible,
-but they&rsquo;re also not usable.
-Setting aside the number of crossed lines (which aren&rsquo;t the LLM&rsquo;s fault),
-some key relationships are garbled or missing entirely.
-And despite explicit prompting,
-the LLM conflates multiple uses of the same relationship:
-<code>A--X-&gt;B</code> and <code>C--X-&gt;D</code> becomes <code>{A,C}--X-&gt;{C,D}</code>,
-which just ain&rsquo;t so.</p>
-<p>I&rsquo;m interested in this line of thought
-because I want to be able to interact with the LLM at a higher level than punchcards
-(which is what all text formats are, with or without ASCII arrows or Markdown conventions).
-I use concept maps because I can get an overview of a lesson (or anything else)
-much more quickly from a diagram than I can from point-form text.
-I also think that I&rsquo;m more likely to review a diagram
-than I am to review an equivalent textual expression
-of the same information.
-However,
-if the diagrams that the LLM produces have gaps or are misleading,
-the fact that those mistakes are happening at a higher level
-also means that they&rsquo;re going to have more impact.</p>
-<blockquote>
-<p>Later: someone has pointed out that
-using an LLM to generate a diagram may be a category error.
-An LLM is a large <em>language</em> model;
-it can only generate meaningful diagrams
-insofar as what&rsquo;s meaningful in those diagrams can be captured accurately in text.
-I don&rsquo;t know enough to know if this is a valid argument or not.
-If you&rsquo;re working in this area,
-or can point me at evidence-backed results (not vendor hype or &ldquo;it seems to me&rdquo; claims),
-please <a href="mailto:gvwilson@third-bit.com">reach out</a>.</p>
-</blockquote>
-<h2>Introduction</h2>
-<div class="row">
-<div class="col-6">
-<a href="../files/2026/sql_intro.svg">
-<img src="../files/2026/sql_intro.svg" alt="introduction" width="90%">
-</a>
-</div>
-<div class="col-6">
-<a href="../files/2026/llm_intro.svg">
-<img src="../files/2026/llm_intro.svg" alt="introduction (LLM)" width="90%">
-</a>
-</div>
-</div>
-
-<h2>Basic Selection</h2>
-<div class="row">
-<div class="col-6">
-<a href="../files/2026/sql_basic_select.svg">
-<img src="../files/2026/sql_basic_select.svg" alt="basic selection" width="90%">
-</a>
-</div>
-<div class="col-6">
-<a href="../files/2026/llm_basic_select.svg">
-<img src="../files/2026/llm_basic_select.svg" alt="basic selection (LLM)" width="90%">
-</a>
-</div>
-</div>
-
-<h2>Filtering</h2>
-<div class="row">
-<div class="col-6">
-<a href="../files/2026/sql_filter.svg">
-<img src="../files/2026/sql_filter.svg" alt="filtering" width="90%">
-</a>
-</div>
-<div class="col-6">
-<a href="../files/2026/llm_filter.svg">
-<img src="../files/2026/llm_filter.svg" alt="filtering (LLM)" width="90%">
-</a>
-</div>
-</div>
-
-<h2>Grouping and Aggregation</h2>
-<div class="row">
-<div class="col-6">
-<a href="../files/2026/sql_aggregate_group.svg">
-<img src="../files/2026/sql_aggregate_group.svg" alt="grouping and aggregation" width="90%">
-</a>
-</div>
-<div class="col-6">
-<a href="../files/2026/llm_aggregate_group.svg">
-<img src="../files/2026/llm_aggregate_group.svg" alt="grouping and aggregation (LLM)" width="90%">
-</a>
-</div>
-</div>
-
-<h2>Nulls</h2>
-<div class="row">
-<div class="col-6">
-<a href="../files/2026/sql_null.svg">
-<img src="../files/2026/sql_null.svg" alt="nulls" width="90%">
-</a>
-</div>
-<div class="col-6">
-<a href="../files/2026/llm_null.svg">
-<img src="../files/2026/llm_null.svg" alt="nulls (LLM)" width="90%">
-</a>
-</div>
-</div>
-
-<h2>Joins</h2>
-<div class="row">
-<div class="col-6">
-<a href="../files/2026/sql_join.svg">
-<img src="../files/2026/sql_join.svg" alt="joins" width="90%">
-</a>
-</div>
-<div class="col-6">
-<a href="../files/2026/llm_join.svg">
-<img src="../files/2026/llm_join.svg" alt="joins (LLM)" width="90%">
-</a>
-</div>
-</div>
-
-<h2>Keys</h2>
-<div class="row">
-<div class="col-6">
-<a href="../files/2026/sql_keys.svg">
-<img src="../files/2026/sql_keys.svg" alt="keys" width="90%">
-</a>
-</div>
-<div class="col-6">
-<a href="../files/2026/llm_keys.svg">
-<img src="../files/2026/llm_keys.svg" alt="keys (LLM)" width="90%">
-</a>
-</div>
-</div>
-
-<h2>Subqueries</h2>
-<div class="row">
-<div class="col-6">
-<a href="../files/2026/sql_subquery.svg">
-<img src="../files/2026/sql_subquery.svg" alt="subqueries" width="90%">
-</a>
-</div>
-<div class="col-6">
-<a href="../files/2026/llm_subquery.svg">
-<img src="../files/2026/llm_subquery.svg" alt="subqueries (LLM)" width="90%">
-</a>
-</div>
-</div>
-
-<h2>Modifying Data</h2>
-<div class="row">
-<div class="col-6">
-<a href="../files/2026/sql_modify.svg">
-<img src="../files/2026/sql_modify.svg" alt="modifying data" width="90%">
-</a>
-</div>
-<div class="col-6">
-<a href="../files/2026/llm_modify.svg">
-<img src="../files/2026/llm_modify.svg" alt="modifying data (LLM)" width="90%">
-</a>
-</div>
-</div>
 </article>
 
 
