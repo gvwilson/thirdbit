@@ -1,6 +1,6 @@
 ---
 title: The Year That Was
-date: 2025-12-17
+date: 2026-12-17
 category: personal
 ---
 Another year, another "where did the time go?" post…
@@ -39,12 +39,26 @@ Another year, another "where did the time go?" post…
     of which a bit less than half survived editing and revision.
     I also collected over three dozen rejections without making a single sale.
 
+-   Ongoing projects:
+    another YA fantasy novel (fifth end-to-end rewrite),
+    a [discrete event simulation package][asimpy],
+    a [little program verifier][frml],
+    [XKCD charts][chart.xkcd],
+    a [Quarto template for my tutorials][mcq],
+    the [aforementioned][change] [tutorials][closure],
+    and the book on how to assess the impact of AI on your developers.
+    Let's see how far I get with any of them.
+
 Time for another cup of tea.
 If you came in peace, be welcome.
 
 [ai-assess]: @root/talks/ai-assess/
+[asimpy]: https://github.com/gvwilson/asimpy/
 [change]: @root/change/
+[chart.xkcd]: https://github.com/gvwilson/chart.xkcd
 [closure]: @root/closure/
 [fermi]: @root/2026/11/22/my-latest-theory/
 [four-tables]: @root/2026/12/16/four-tables-on-the-danforth/
+[frml]: https://github.com/gvwilson/frml/
 [humanities-writing]: @root/blog/humanities-writing/
+[mcq]: https://github.com/gvwilson/mccole-quarto
