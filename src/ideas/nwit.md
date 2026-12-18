@@ -963,5 +963,8 @@ Wu et al 2026: "SciProgramBench: Can Coding Agents Rebuild Scientific Software f
 Hu et al 2026: "Spot, Spell, Score: Rule-Aligned Fine-Grained Figure Skating Assessment" <https://arxiv.org/abs/2612.26562>
 :   I did not know this was a thing.
 
+Alfonso et al 2026: "The BESSER method: a Low-Code Workflow for Reliable Agentic Development" <https://arxiv.org/abs/2612.29338>
+:   "We present a workflow for hybrid agentic low-code development that generates deterministically everything the application models can express, and delegates only the remainder to a coding agent."
+
 [nwit]: https://neverworkintheory.org/
 [postmortem]: https://www.computer.org/csdl/magazine/so/5555/01/10424425/1Ulj1Qa8tJ6
