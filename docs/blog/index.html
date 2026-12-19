@@ -132,6 +132,96 @@
 
 <article class="post">
   <h3 class="post-title">
+    <a href="../2026/12/19/bootstrapping/">
+      Bootstrapping
+    </a>
+  </h3>
+  <p><time datetime="2026-12-19" class="post-date">2026-12-19</time></p>
+  <p>A lot of video games have tech trees:
+you start with A and B,
+and can then &ldquo;invent&rdquo; C or D next.
+Once you have them,
+you can move on to E, F, or G.
+I started wondering yesterday what the equivalent would be for programming.
+Suppose you find yourself sitting in front of a computer that has:</p>
+<ol>
+<li>A keyboard, a screen, RAM, a CPU, and an SSD for permanent storage.
+    (It also has a mouse and a network connection,
+    but you don&rsquo;t have any software for those yet.)</li>
+<li>A full-screen plain text editor like Notepad or Nano.</li>
+<li>An interpreter for a Lua-sized language
+    (integers, floats, strings, lists, hashes, loops, conditionals, and first-class functions).
+    The interpreter can be embedded in the editor or vice versa.</li>
+<li>A standard library that consists of &ldquo;write to a named file&rdquo;,
+    &ldquo;read from a named file&rdquo;,
+    &ldquo;delete file&rdquo;,
+    &ldquo;list files&rdquo;,
+    and a few primitives for drawing on the screen.</li>
+</ol>
+<p>What do you build next, in what order, and why?
+My tentative list is:</p>
+<ol>
+<li>
+<p>A <em>module loader</em> so that scripts can load shared code.</p>
+</li>
+<li>
+<p>A <em>test runner</em> so that I can tell if I&rsquo;m making progress or not.</p>
+</li>
+<li>
+<p>A <em>command shell</em>:
+    by this point, I&rsquo;m pretty sure I&rsquo;m tired of doing everything with function calls inside the REPL.</p>
+</li>
+<li>
+<p>A better <em>I/O library</em>,
+    because by this point I want more than just &ldquo;read all bytes&rdquo;.
+    (<a href="../2026/09/20/io-for-sd/">This post</a> has details.)</p>
+</li>
+<li>
+<p><em>Diff</em> on top of that, because it&rsquo;s a pre-requisite for:</p>
+</li>
+<li>
+<p><em>Version control</em>, because I hate losing work.</p>
+</li>
+<li>
+<p>A <em>hierarchical file system</em>, because I hate not being able to find things.</p>
+</li>
+<li>
+<p>A <em>regular expression library</em>.
+    I&rsquo;ve undoubtedly built other libraries by this point,
+    but this one is big enough to be worth mentioning,
+    in part because it&rsquo;s needed for:</p>
+</li>
+<li>
+<p>A <em>text search engine</em>,
+    because I won&rsquo;t always remember where I put things.</p>
+</li>
+<li>
+<p>A <em>network stack</em> so that I can talk to people, publish or back up my work, and so on.</p>
+</li>
+<li>
+<p>A <em>mouse driver</em>, so that I can build…</p>
+</li>
+<li>
+<p>…a <em>window manager</em>.
+    I programmed pretty well for a decade before I had a mouse and windows,
+    but they <em>are</em> pretty handy.</p>
+</li>
+</ol>
+<p>I&rsquo;m surprised a few things didn&rsquo;t make this bootstrapping list.
+In particular,
+I use a symbolic debugger all the time,
+but I can build everything else on this list with <code>print</code> statements.
+I also use code formatting and linting tools,
+a build manager,
+a document compiler (a.k.a. static site generator),
+and an email client,
+but at this point everything becomes parallel development branches.</p>
+<p>So:
+what&rsquo;s on your list?</p>
+</article>
+
+<article class="post">
+  <h3 class="post-title">
     <a href="../2026/12/17/the-year-that-was/">
       The Year That Was
     </a>
@@ -525,211 +615,6 @@ I&rsquo;m on the side of the frustrated junior who says,
 </li>
 </ol>
 </div>
-</article>
-
-<article class="post">
-  <h3 class="post-title">
-    <a href="../2026/12/08/workshop-proposal/">
-      Workshop Proposal
-    </a>
-  </h3>
-  <p><time datetime="2026-12-08" class="post-date">2026-12-08</time></p>
-  <p>I&rsquo;d like to run this tutorial at tech conferences next year.
-It would have been a natural for Strange Loop, but sadly, those days are gone.
-Where would be a good home for it instead?
-If you have suggestions, please <a href="mailto:gvwilson@third-bit.com">reach out</a>.</p>
-<h2>1. Title</h2>
-<p>Hype-othesis Testing: How to Tell If AI is Helping or Not</p>
-<h2>2. Description</h2>
-<p>Your team adopted an AI coding tool because everyone else did.  Is it helping?
-This hands-on workshop will show you how to turn that worry into a testable
-question, and how to design and run a small study you can actually run with the
-skills and resources you have.</p>
-<h2>3. Audience</h2>
-<p>Level: Some experience.</p>
-<p>This tutorial is for working programmers, tech leads, engineering managers, and
-data scientists: anyone whose team uses an AI coding assistant, is being asked
-to adopt one, and has to justify their token spend. It is also for people who
-have been asked what AI use should look like in a performance review, or how
-their organization should judge the tool.</p>
-<ul>
-<li>Expected background: experience working in software teams, over periods of
-  weeks to months, on applications with real users.</li>
-<li>Who would benefit most: people who must answer, &ldquo;Is this helping?&rdquo;  for
-  themselves, their team, or their manager, and who would rather answer it with
-  evidence than with a vendor slide deck.</li>
-</ul>
-<h2>4. Learning goals</h2>
-<p>After this tutorial, attendees will be able to:</p>
-<ol>
-<li>Turn a vague concern into a specific, answerable question.</li>
-<li>Choose an evaluation method that fits the team&rsquo;s needs, culture, and
-   resources, and write a one-page justification and analysis plan for it.</li>
-<li>Recognize common failure modes, including gamed proxies, novelty and
-   Hawthorne effects, selection effects, task-mix changes, p-hacking, and
-   over-reading small samples.</li>
-</ol>
-<h2>5. Format</h2>
-<ul>
-<li>The tutorial is highly interactive: every block after the opening ends with
-  something the attendees have produced and can defend.</li>
-<li>Six 30-minute blocks, with a 15-minute break folded into the fourth block.</li>
-<li>45% short lecture and demo, 40% hands-on pair exercises, 15% discussion and
-  share-out.</li>
-<li>Attendees work in pairs or threes.</li>
-<li>Synthetic data will be provided for participants to explore and analyze.</li>
-</ul>
-<h2>6. Outline</h2>
-<p>The outline presents four low-resource approaches, each of which introduces a
-different kind of method. Note that one or two sections may be replaced with
-other approaches by the time the workshop runs, based on earlier runs of this
-material.</p>
-<h3>0:00-0:30: &ldquo;Is this thing on?&rdquo;</h3>
-<ul>
-<li>Why vendor claims don&rsquo;t answer a team&rsquo;s question: &ldquo;55% faster&rdquo; came from 95
-  developers on one 90-minute greenfield task, vendor-funded.</li>
-<li>What makes evidence credible: comparison, pre-declared outcome, enough data,
-  attention to confounds.</li>
-<li>The approaches we will cover: task speed and rework; the working day; team and
-  organizational outcomes; where the tool helps or hinders.</li>
-<li>Opener: pairs name a result that would change their mind and the decision it
-  would inform.</li>
-<li>Deliverable: a decision statement and a first choice of approach.</li>
-</ul>
-<h3>0:30-1:00: Controlled comparison</h3>
-<ul>
-<li>Randomized paired tasks: the same kind of task with and without the assistant,
-  order randomized; 10-20 pairs is enough to see large effects.</li>
-<li>Pre-declare the primary metric and decision rule; analyze with a median
-  difference and a percentile bootstrap interval, and interpret the interval.</li>
-<li>Worked example: a preregistered two-phase experiment found a 30.7% median time
-  reduction (but what about maintainability?).</li>
-<li>Exercise: pairs choose one task type, write the comparison and decision rule,
-  and check it for confounds (novelty, learning, task mix).</li>
-<li>Deliverable: a paired-task plan the team could run next sprint.</li>
-</ul>
-<h3>1:00-1:30: Diary study</h3>
-<ul>
-<li>Brief daily or end-of-task prompts (under two minutes): task, assistant use,
-  perceived productivity, friction, one surprise.</li>
-<li>Two to three weeks lets novelty wear off; keep the prompts unchanged
-  throughout.</li>
-<li>Worked example: a 3-week diary alongside an RCT found sustained use raised
-  perceived usefulness and enjoyment while trust was unchanged; daily surveys
-  across five teams found individual perceptions predict team perceptions.</li>
-<li>Exercise: pairs write five prompts and a schedule, then mark which results
-  will be distorted by Hawthorne effect or social desirability.</li>
-<li>Deliverable: a two-week diary plan and a pre-declared summary measure.</li>
-</ul>
-<h3>1:30-2:00: Break</h3>
-<ul>
-<li>15-minute break.</li>
-</ul>
-<h3>2:00-2:30: Repository-plus-interview case study</h3>
-<ul>
-<li>Start with data the team already has (cycle time, review time, rework,
-  throughput, and incidents from Git, issues, and CI); explain why it&rsquo;s hard to
-  normalize for task mix and seasonality.</li>
-<li>Compare adopters with non-adopters or a pre/post baseline, and check for
-  selection.</li>
-<li>Add three to five short interviews to explain the numbers; use SPACE to check
-  that speed is not crowding out satisfaction, collaboration, or quality.</li>
-<li>Exercise: pairs map the data they can get, one comparison, and one interview
-  question; mark the biggest selection risk.</li>
-<li>Deliverable: a brief measurement plan for the team or organization.</li>
-</ul>
-<h3>2:30-3:00: Think-aloud observation</h3>
-<ul>
-<li>Three representative tasks, four or five developers, one observer per session;
-  record friction, workarounds, prompt strategies, and time lost per occurrence.</li>
-<li>Use RITE-style iteration: after each session, fix the biggest problem in the
-  task or instructions and rerun.</li>
-<li>Worked example: a 27-developer think-aloud study found five interaction modes
-  and ten underlying needs, showing that one workflow does not fit everyone.</li>
-<li>Exercise: pairs run a ten-minute think-aloud on a supplied task and compare
-  notes.</li>
-<li>Decision clinic: choose one or two approaches, write one performance-review
-  sentence and one manager ask, and book the retrospective that will repeat the
-  measurement.</li>
-</ul>
-<h2>7. Teaching team</h2>
-<p>The proposer will be the main instructor. He is currently editing a multi-author
-book, each chapter of which describes a different actionable way to assess the
-impact of AI on software development.  Contributors to that book who are at the
-conference will be invited to talk about their chapters in the appropriate
-tutorial segments.</p>
-<h2>8. Past experience</h2>
-<p>Greg Wilson has taught people in academia and industry how to program, analyze
-data, and teach for thirty-five years. In 2026 alone he delivered half a dozen
-workshops in person or online on topics ranging from the basics of the Unix
-shell and SQL to organizational change and project closure.</p>
-<h2>9. Example presentation</h2>
-<p>https://www.youtube.com/watch?v=ewXvFQByRqY</p>
-<h2>10. Internet preparation plan</h2>
-<p>Seven days before: email every enrolled attendee to ask them to bring a laptop
-with Python 3.11 or later, and to download the exercise bundle (about 150 KB of
-plain files) from the tutorial page.</p>
-<p>Two days before: reminder email with a one-minute self-check, and an invitation
-to reply with problems.</p>
-<p>On the day:</p>
-<ul>
-<li>USB drives holding the complete bundle are available at the door.</li>
-<li>Attendees who did not prepare, or who enroll on the day, are paired with a
-  prepared neighbor and given a USB drive; a helper gets them running during the
-  first exercise while the rest of the room continues.</li>
-<li>The first exercise has a short on-ramp, so a late start costs no content.</li>
-</ul>
-<p>The bundle is small enough (less than a megabyte) to copy over the conference
-network in seconds if someone prefers that to the USB drive.</p>
-<h2>11. Internet during the tutorial</h2>
-<p>The tutorial is offline-first. Data exercises use local CSV files and stock
-Python; design and observation exercises use a text editor.</p>
-<ul>
-<li>At the conference&rsquo;s expected bandwidth of less than 1 Mbps per attendee,
-  nothing changes: the only download is the data bundle.</li>
-<li>If the network fails entirely, the tutorial proceeds unchanged (modulo the
-  time required to share the USB).</li>
-<li>If an attendee&rsquo;s laptop fails, they pair with a neighbor.</li>
-</ul>
-<h2>12. Accessibility requests</h2>
-<p>Disability-related needs: none currently known.</p>
-<p>Room and materials requests:</p>
-<ul>
-<li>A projector with HDMI and USB-C inputs.</li>
-<li>Tables arranged so that pairs can work side by side.</li>
-<li>Power access at the tables.</li>
-<li>A microphone for the presenter.</li>
-</ul>
-<p>Material accommodations: slides will be shared 48 hours in advance; a
-large-print workbook is available on request; every exercise (except the
-bootstrap resampling) will have a paper equivalent and requires no audio or
-video. We will work with the conference on any captioning or transcription
-request.</p>
-<h2>13. Known conflicts</h2>
-<ul>
-<li>The Education Summit may run on May 12-13, overlapping the tutorial days.</li>
-</ul>
-<h2>14. Notes to reviewers</h2>
-<ul>
-<li>This tutorial distills a 10-12 chapter open book on practical ways to assess
-  AI&rsquo;s impact on software developers and teams. Chapter drafts are due April
-  2027, but material that can be used to prepare the four lectures described
-  above will be available by March.</li>
-<li>The subject is assessment, not a product: no specific tools are promoted, and
-  the material is designed to remain useful as the tools change.</li>
-<li>Data exercises use Python; design and observation exercises do not depend on
-  the language, and the methods themselves transfer to any language.</li>
-<li>The tutorial complements existing tutorials on using AI tools by asking if the
-  tool is helping at all, and if so, who and how.</li>
-</ul>
-<h2>15. Biography</h2>
-<p>Greg Wilson co-founded Software Carpentry and was its first Executive Director,
-growing it into a worldwide volunteer organization that has taught basic
-software skills to tens of thousands of researchers.  He is a Fellow of the
-Python Software Foundation, author of <em>Teaching Tech Together</em>, co-editor of
-<em>Beautiful Code</em>, <em>Making Software</em>, and the first two volumes of <em>The
-Architecture of Open Source Applications</em>, and received ACM SIGSOFT&rsquo;s
-Influential Educator Award in 2020.</p>
 </article>
 
 

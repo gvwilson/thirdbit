@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="me" href="https://mastodon.social/@gvwilson">
+<link rel="shortcut icon" type="image/x-icon" href="../../../../favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="The Third Bit" href="../../../../atom.xml">
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+    <link rel="stylesheet" href="../../../../files/mccole.css" type="text/css">
+    <link rel="stylesheet" href="../../../../mccole/mccole-book.css" type="text/css">
+    <link rel="stylesheet" href="../../../../files/thirdbit.css" type="text/css">
+    
+<title>The Third Bit: Bootstrapping</title>
+
+    
+    
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav class="nav" aria-label="Site navigation">
+  <div class="nav-left">
+    <a class="brand" href="../../../../">Third&nbsp;Bit</a>
+  </div>
+  <div class="nav-right">
+    <a href="../../../../about/">about</a>
+    <a href="../../../../blog/">blog</a>
+    <a href="../../../../projects/">projects</a>
+    <a href="../../../../talks/">talks</a>
+    <a href="../../../../packages/">packages</a>
+    <a href="../../../../bib/">bibliography</a>
+    <a href="../../../../fiction/">fiction</a>
+  </div>
+</nav>
+    <main id="main-content">
+      
+<h1>Bootstrapping</h1>
+
+
+<div class="row">
+  <div class="col-2 left">
+    
+      <a href="../../../../2026/12/17/the-year-that-was/">
+        &lArr; <span class="pagination-text">previous</span>
+      </a>
+    
+  </div>
+  <div class="col-8 center">
+    Posted <time datetime="2026-12-19" class="post-date">2026-12-19</time>
+  </div>
+  <div class="col-2 right">
+    
+  </div>
+</div>
+<!-- content --><p>A lot of video games have tech trees:
+you start with A and B,
+and can then &ldquo;invent&rdquo; C or D next.
+Once you have them,
+you can move on to E, F, or G.
+I started wondering yesterday what the equivalent would be for programming.
+Suppose you find yourself sitting in front of a computer that has:</p>
+<ol>
+<li>A keyboard, a screen, RAM, a CPU, and an SSD for permanent storage.
+    (It also has a mouse and a network connection,
+    but you don&rsquo;t have any software for those yet.)</li>
+<li>A full-screen plain text editor like Notepad or Nano.</li>
+<li>An interpreter for a Lua-sized language
+    (integers, floats, strings, lists, hashes, loops, conditionals, and first-class functions).
+    The interpreter can be embedded in the editor or vice versa.</li>
+<li>A standard library that consists of &ldquo;write to a named file&rdquo;,
+    &ldquo;read from a named file&rdquo;,
+    &ldquo;delete file&rdquo;,
+    &ldquo;list files&rdquo;,
+    and a few primitives for drawing on the screen.</li>
+</ol>
+<p>What do you build next, in what order, and why?
+My tentative list is:</p>
+<ol>
+<li>
+<p>A <em>module loader</em> so that scripts can load shared code.</p>
+</li>
+<li>
+<p>A <em>test runner</em> so that I can tell if I&rsquo;m making progress or not.</p>
+</li>
+<li>
+<p>A <em>command shell</em>:
+    by this point, I&rsquo;m pretty sure I&rsquo;m tired of doing everything with function calls inside the REPL.</p>
+</li>
+<li>
+<p>A better <em>I/O library</em>,
+    because by this point I want more than just &ldquo;read all bytes&rdquo;.
+    (<a href="../../../../2026/09/20/io-for-sd/">This post</a> has details.)</p>
+</li>
+<li>
+<p><em>Diff</em> on top of that, because it&rsquo;s a pre-requisite for:</p>
+</li>
+<li>
+<p><em>Version control</em>, because I hate losing work.</p>
+</li>
+<li>
+<p>A <em>hierarchical file system</em>, because I hate not being able to find things.</p>
+</li>
+<li>
+<p>A <em>regular expression library</em>.
+    I&rsquo;ve undoubtedly built other libraries by this point,
+    but this one is big enough to be worth mentioning,
+    in part because it&rsquo;s needed for:</p>
+</li>
+<li>
+<p>A <em>text search engine</em>,
+    because I won&rsquo;t always remember where I put things.</p>
+</li>
+<li>
+<p>A <em>network stack</em> so that I can talk to people, publish or back up my work, and so on.</p>
+</li>
+<li>
+<p>A <em>mouse driver</em>, so that I can build…</p>
+</li>
+<li>
+<p>…a <em>window manager</em>.
+    I programmed pretty well for a decade before I had a mouse and windows,
+    but they <em>are</em> pretty handy.</p>
+</li>
+</ol>
+<p>I&rsquo;m surprised a few things didn&rsquo;t make this bootstrapping list.
+In particular,
+I use a symbolic debugger all the time,
+but I can build everything else on this list with <code>print</code> statements.
+I also use code formatting and linting tools,
+a build manager,
+a document compiler (a.k.a. static site generator),
+and an email client,
+but at this point everything becomes parallel development branches.</p>
+<p>So:
+what&rsquo;s on your list?</p><!-- /content -->
+
+<div class="row post-categories">
+  <div class="col-12">
+    Categories:
+    <a href="../../../../blog/software-engineering/">software-engineering</a>
+  </div>
+</div>
+
+
+    </main>
+    <footer>
+  &copy; 2004-2026 <a href="../../../../about/">Greg Wilson</a>
+  <a href="mailto:gvwilson@third-bit.com"><img src="../../../../files/icons/envelope.svg" alt="email" class="footer-icon"></a>
+  <a href="https://www.linkedin.com/in/gvwilson/"><img src="../../../../files/icons/linkedin.svg" alt="LinkedIn" class="footer-icon"></a>
+  <a href="https://mastodon.social/@gvwilson"><img src="../../../../files/icons/mastodon.svg" alt="Mastodon" class="footer-icon"></a>
+  <!-- <a href="https://calendly.com/gvwilson/30min"><img src="../../../../files/icons/calendar.svg" alt="Calendly" class="footer-icon"></a> -->
+  <a href="https://github.com/gvwilson"><img src="../../../../files/icons/github.svg" alt="GitHub" class="footer-icon"></a>
+  <a href="https://www.youtube.com/channel/UCbDQ7FIeYB3FHRADAjUjfrg"><img src="../../../../files/icons/youtube.svg" alt="YouTube" class="footer-icon"></a>
+  <a href="../../../../bib/"><img src="../../../../files/icons/orcid.svg" alt="ORCID" class="footer-icon"></a>
+  <a href="../../../../atom.xml"><img src="../../../../files/icons/rss.svg" alt="RSS feed" class="footer-icon"></a>
+  <a href="../../../../license/"><img src="../../../../files/icons/cc-by.svg" alt="license" class="footer-icon"></a>
+  <a href="../../../../colophon/"><img src="../../../../files/icons/pencil.svg" alt="colophon" class="footer-icon"></a>
+  <a href="../../../../cv/"><img src="../../../../files/icons/file.svg" alt="CV" class="footer-icon"></a>
+  <br>
+  The material on this site may not be used to train AI models without the express permission of the author.
+</footer>
+    
+  </body>
+</html>
