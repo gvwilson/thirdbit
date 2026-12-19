@@ -3,6 +3,14 @@ title: Bootstrapping
 date: 2026-12-19
 category: software-engineering
 ---
+
+> Ravna  had  known  that  "jumpstarting"  technology  must be  a  topic  in  the  ship's  library.
+> It  turned  out  the  subject  was a  major  academic  specialty.
+> Besides  ten  thousand  case studies,
+> there  were  customizing  programs  and  lots  of  very dull-looking  theory.
+>
+> — Vernor Vinge, *A Fire Upon the Deep*
+
 A lot of video games have tech trees:
 you start with A and B,
 and can then "invent" C or D next.
