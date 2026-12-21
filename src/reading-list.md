@@ -194,3 +194,5 @@ template: page
 | Judge of Worlds | Daniel Abraham | [978-0316421935](https://isbnsearch.org/isbn/978-0316421935) | 2027 |
 | Ruins | Lily Brooks-Dalton | [978-1538770535](https://isbnsearch.org/isbn/978-1538770535) | 2027 |
 | The Unnatural History of Malware | Lena Yu | [978-1718505162](https://isbnsearch.org/isbn/978-1718505162) | 2027 |
+| Never Say War | Asne Seierstad | [9780316613736](https://isbnsearch.org/isbn/9780316613736) | 2027 |
+| Everybody Loves Our Dollars | Oliver Bullough | [9781399618090](https://isbnsearch.org/isbn/9781399618090) | 2026 |

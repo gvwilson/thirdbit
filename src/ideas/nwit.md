@@ -966,5 +966,27 @@ Hu et al 2026: "Spot, Spell, Score: Rule-Aligned Fine-Grained Figure Skating Ass
 Alfonso et al 2026: "The BESSER method: a Low-Code Workflow for Reliable Agentic Development" <https://arxiv.org/abs/2612.29338>
 :   "We present a workflow for hybrid agentic low-code development that generates deterministically everything the application models can express, and delegates only the remainder to a coding agent."
 
+Koval et al 2026: "Teaching Concurrent Algorithms with Lincheck and IntelliJ IDEA" <https://arxiv.org/abs/2612.30648>
+:   "Our approach combines automated concurrency testing with interactive debugging features, including full execution trace, data structure state visualization, and time-travel debugging capabilities… Participants rated the recommendation of Lincheck for teaching at 4.90/5.0 and the four debugging features between 4.46 and 4.75/5.0."
+
+Langr 2026: "Managing Per-Thread State in C++ Across Threading APIs and Implementations: An Experimental Study and Guidelines" <https://arxiv.org/abs/2612.30482>
+:   This is basically what I did for a living for a couple of years in the mid-1990s; glad to see patterns written down, but sad that we're still using languages where those patterns are needed.
+
+Suzuki et al 2026: "Porting a Production CFD Code from Fortran to C++ Using a Self-Hosted LLM with Bitwise Validation" <https://arxiv.org/abs/2612.30539>
+:   The authors used a self-hosted model; after 18 days and 7.2G tokens (7.0G cached), they had bitwise validation of 110K lines of Fortran translated into C++. "However, stable operation of the self-hosted LLM and agent remained challenging…"
+
+Panchenko & Piatygorskiy 2026: "Enrichment of the HEPscore Benchmark by Energy Consumption Assessment" <https://arxiv.org/abs/2612.30449>
+:   Figuring out how much electricity your computer is actually using is a lot harder than you'd think.
+
+Bell et al 2026: "Agentic Process Patterns: Teaching Students to Solve Timeless Challenges" <https://arxiv.org/abs/2612.29483>
+:   Framed in terms of Alexander's gulf of execution vs. gulf of evaluation; I'm going to have to think about this one for a while…
+
+Fornlund 2026: "Dunnock, an open-source nesting engine for sheet metal" <https://arxiv.org/abs/2612.29492>
+:   Yes, people are still solving real-world problems with software.
+
+Bae et al 2026: "ADTT: Identifying JavaScript Trackers via Interaction Simulation and Dynamic Taint Tracking" <https://arxiv.org/abs/2612.30492>
+:   The arms race continues…
+
+
 [nwit]: https://neverworkintheory.org/
 [postmortem]: https://www.computer.org/csdl/magazine/so/5555/01/10424425/1Ulj1Qa8tJ6
