@@ -13,7 +13,9 @@ A month ago, I [wrote][useful-book] about a book I thought would be very useful:
 
 Contributors will cover both quantitative and qualitative approaches. Some possible topics suggested by a handful of friends are listed below; if you can spare a few minutes, we'd really like to know what others of a similar size you'd like to see. You can add your suggestions at:
 
-[URL TO BE ADDED SOON]
+<div class="center" markdown="1">
+<https://forms.gle/ahi2tEqcFoHwSAT77>
+</div>
 
 Please note: none of this work is endorsing the adoption of AI or defending the companies currently pushing it. As [I wrote a couple of days ago][four-tables], there's no plausible future in which people *don't* use it for software development, so as with other useful but hazardous materials, we need to figure out how to assess its harms and benefits in order to manage it sensibly. I hope this collection will be a step toward that.
 
