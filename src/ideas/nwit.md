@@ -987,6 +987,17 @@ Fornlund 2026: "Dunnock, an open-source nesting engine for sheet metal" <https:/
 Bae et al 2026: "ADTT: Identifying JavaScript Trackers via Interaction Simulation and Dynamic Taint Tracking" <https://arxiv.org/abs/2612.30492>
 :   The arms race continues…
 
+Guedes et al 2026: "Prompt, Guide, Verify: Preventing Security Defects Through Security-Aware Developer-AI Interaction" <https://arxiv.org/abs/2612.35367>
+:   53 subjects did 5 security-sensitive programming tasks (a) without AI, (b) with unrestricted AI, and (c) with security-aware AI assistance. Group B created less secure code; group C did a lot better, not by reducing reliance on generated code, but by reshaping developers' activities.
+
+Zarouei & Shokri 2026: "What Passing Tests Fail to Reveal About Automated C-to-Rust Translation" <https://arxiv.org/abs/2612.35176>
+:   "Despite passing existing tests, automated translations retain existing defects and introduce 56 defect causes with runtime reports, including 16 memory safety violations."
+
+Adejumo et al 2026: "The Code-Freeze Rush in Kubernetes" <https://arxiv.org/abs/2612.34971>
+:   Looks at PRs submitted in the rush just before (fixed-date) Kubernetes releases. "PRs ready in the final week are more than twice as likely as earlier ones to have a problem found after release" but "four common explanations (kind of changes, pressure on review, crowded merge queue, the freeze itself) account for little of this gap"
+
+Wang et al 2026: "Beyond Code Generation: Evaluating LLM Agents' Software Engineering Capabilities via Board Game Digitization" <https://arxiv.org/abs/2612.34655>
+:   Neat idea: evaluate how good LLMs are at creating stateful software systems by seeing how well they handle the rules for boardgames.
 
 [nwit]: https://neverworkintheory.org/
 [postmortem]: https://www.computer.org/csdl/magazine/so/5555/01/10424425/1Ulj1Qa8tJ6
