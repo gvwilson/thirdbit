@@ -1,5 +1,5 @@
 ---
-title: "Student Projects Winter 2017"
+title: "Student Projects Winter 2027"
 date: 2026-12-16
 category: software-engineering education
 ---
