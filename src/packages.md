@@ -84,6 +84,24 @@ the [roles of variables][roles] in Python programs.
 <div class="col-6 col" markdown="1">
 <div class="card" markdown="1">
 
+## massuni
+
+`massuni` is a rationalized set of command-line tools
+designed for both people and LLMs,
+which will (hopefully) make command traces easier to understand.
+
+-   [PyPI][massuni-pkg]
+-   [ReadTheDocs][massuni-docs]
+-   [GitHub][massuni-repo]
+
+</div>
+</div>
+</div>
+
+<div class="row" markdown="1">
+<div class="col-6 col" markdown="1">
+<div class="card" markdown="1">
+
 ## mccole
 
 `mccole` is a simple static site generator
@@ -97,9 +115,6 @@ and other features needed in tutorials.
 
 </div>
 </div>
-</div>
-
-<div class="row" markdown="1">
 <div class="col-6 col" markdown="1">
 <div class="card" markdown="1">
 
@@ -134,6 +149,9 @@ and with varying statistical properties.
 [frml-repo]: https://github.com/gvwilson/frml
 [jorma-pkg]: https://pypi.org/project/jorma/
 [jorma-repo]: https://github.com/gvwilson/jorma
+[massuni-docs]: https://massuni.readthedocs.io/
+[massuni-pkg]: https://pypi.org/project/massuni/
+[massuni-repo]: https://github.com/gvwilson/massuni
 [mccole-docs]: https://mccole.readthedocs.io/
 [mccole-pkg]: https://pypi.org/project/mccole/
 [mccole-repo]: https://github.com/gvwilson/mccole
