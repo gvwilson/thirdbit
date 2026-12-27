@@ -1005,5 +1005,14 @@ Igarashi et al 2026: "It takes more than a good leader: What makes a software en
 Qin & Xie 2026: "Coding Agents Can Write Code. Can They Delete It?" <https://arxiv.org/abs/2612.39207>
 :   "Overall, 56.8% of first-round patches removed every required target. Even among those that also passed the safety gate, 81.6% contained additional deletions that the scorer flagged as excess…Finding obsolete code and knowing when to stop are distinct skills."
 
+Kafoe et al 2026: "'Making Our Life Less Monotonous' or 'Just Tick Things Off': An Exploratory Multi-Method Study of Toil" <https://dl.acm.org/doi/10.1145/3744916.3764540>
+:   I hope the authors re-do this study in a couple of years as agents take on existing toil while creating more.
+
+Bucaioni et al 2026: "Technical Credit: Industry Views on Benefits and Barriers" <https://dl.acm.org/doi/full/10.1145/3786583.3786862>
+:   If we're going to talk about technical debt, we should talk about its opposite as well.
+
+Bardsiri et al 2026: "On the GitHub Actions Language: Usage, Evolution, and Workflow Reliability" <https://arxiv.org/abs/2605.26825>
+:   "We observe that only a small set of constructs and features are used very frequently, and that larger and more complex workflows are associated with higher failure rates and more maintenance effort. We identify specific features that are more likely to be linked with reliability and maintainability risks."
+
 [nwit]: https://neverworkintheory.org/
 [postmortem]: https://www.computer.org/csdl/magazine/so/5555/01/10424425/1Ulj1Qa8tJ6
