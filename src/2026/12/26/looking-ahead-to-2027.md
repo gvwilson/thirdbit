@@ -27,8 +27,7 @@ category: personal
     a couple of times each.
 1.  Publish the book on [assessing AI][assess-ai],
     and help people (including myself) figure out what to do about it.
-1.  As part of that,
-    finish [*Sex and Drugs and Guns and Code*][sdgc].
+1.  Finish [*Sex and Drugs and Guns and Code*][sdgc].
     I still don't think I know enough to write it on my own,
     but I've had no luck finding a co-author.
 1.  Finish the YA fantasy novel I'm working on.
