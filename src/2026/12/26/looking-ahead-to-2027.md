@@ -34,6 +34,18 @@ category: personal
     I'd like to get an agent and publish it (and my other stories),
     but I'm zero for 43 on submissions and pitches since I was laid off.
 
+Looking ahead even further,
+I'm about to turn sixty-four,
+which statistically means I'm probably entering the last quarter of my life.
+I have a lot of regrets about time I wasted and adventures I didn't have;
+the conventional answer is to have them now,
+but what I wish I had done at twenty-five isn't what I want to do now.
+I want to play the saxophone well enough that I would enjoy hearing it myself,
+to see the stories I write in print,
+to spend a lot more time with friends and loved ones,
+and to make the world a slightly better place for my daughter and everyone else.
+Here's hoping 2027 is the year…
+
 [assess-ai]: @root/2026/12/21/what-would-you-like-to-see/
 [carpentries]: https://carpentries.org/
 [closure]: https://github.com/gvwilson/closure-tips/
