@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Thinking</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../important/index.html">The Important Stuff</a></li><li><a href="../starting/index.html">Starting</a></li><li><a href="../teams/index.html">Teams</a></li><li><a href="../conflict/index.html">Managing Conflict</a></li><li><a href="../git-solo/index.html">Using Git On Your Own</a></li><li><a href="../git-team/index.html">Using Git Together</a></li><li><a href="../ip/index.html">Intellectual Property</a></li><li><a href="../communicate/index.html">Communicating</a></li><li><a href="../testing/index.html">Testing</a></li><li><a href="../design/index.html">Software Design</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../errors/index.html">Error Handling</a></li><li><a href="../debugging/index.html">Debugging</a></li><li><a href="../automation/index.html">Automation</a></li><li><a href="../tooling/index.html">Tooling</a></li><li><a href="../process/index.html">Process</a></li><li><a href="../research/index.html">Research</a></li><li><a href="../fairness/index.html">Fair Play</a></li><li><a href="../delivery/index.html">Wrapping Up</a></li><li><a href="../finale/index.html">Conclusion</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../thinking/index.html">Thinking</a></li><li><a href="../methods/index.html">Research Methods</a></li><li><a href="../onboarding/index.html">Onboarding Checklist</a></li><li><a href="../eval-project/index.html">Project Evaluation</a></li><li><a href="../eval-personal/index.html">Personal Evaluation</a></li><li><a href="../reading/index.html">Recommended Reading</a></li><li><a href="../rules-persuade/index.html">How to Talk People Into Things</a></li><li><a href="../rules-comfortable/index.html">How to Make Yourself Comfortable</a></li><li><a href="../rules-joining/index.html">How to Join an Existing Project</a></li><li><a href="../rules-newcomers/index.html">How to Welcome Newcomers</a></li><li><a href="../rules-research/index.html">How to be a Good Research Partner</a></li><li><a href="../rules-fired/index.html">How to Handle Being Fired</a></li><li><a href="../rules-handover/index.html">How to Hand Over and Move On</a></li><li><a href="../rules-freelance/index.html">How to Get Started Freelancing</a></li><li><a href="../rules-change/index.html">How to Change the World</a></li><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#different-kinds-of-learners" id="toc-different-kinds-of-learners"><span class="header-section-number">A.1</span> Different Kinds of Learners</a></li>
+<li><a href="#formative-assessment" id="toc-formative-assessment"><span class="header-section-number">A.2</span> Formative Assessment</a></li>
+<li><a href="#cognitive-load" id="toc-cognitive-load"><span class="header-section-number">A.3</span> Cognitive Load</a></li>
+<li><a href="#learning-strategies" id="toc-learning-strategies"><span class="header-section-number">A.4</span> Learning Strategies</a></li>
+<li><a href="#motivation" id="toc-motivation"><span class="header-section-number">A.5</span> Motivation</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/buildtogether.tech">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Thinking</h1>
+<p>We know as much about teaching and learning as we do about public health. The problem is, while university professors are experts in their own fields, many of them don’t know what we know. Most people in the tech industry don’t either, which means many of us learn more slowly and less reliably than we could. This chapter will give you a short overview of a few key facts that can help fix that.</p>
+<h2 data-number="A.1" id="different-kinds-of-learners"><span class="header-section-number">A.1</span> Different Kinds of Learners</h2>
+<p>Research starting in the 1980s showed that most neurotypical<!-- "neurotypical" --> adults undergo a series of fairly predictable <a href="../glossary/index.html#cognitive_transition">cognitive transitions</a><!-- "cognitive transition" --> on their way from being a novice to being an expert in any domain <span class="citation" data-cites="Benner2000">(<a href="../bibliography/index.html#ref-Benner2000" role="doc-biblioref">Benner 2000</a>)</span>. (We say “most” and “neurotypical” because as with anything involving people, there will be outliers.)</p>
+<p>For our purposes, we will say that people are <a href="../glossary/index.html#novice">novices</a><!-- "novice" -->, <a href="../glossary/index.html#competent_practitioner">competent practitioners</a><!-- "competent practitioner" -->, or <a href="../glossary/index.html#expert">experts</a><!-- "expert" -->. Some characteristics that most novices share include doing things by rote (i.e., following a series of steps without understanding why they work), asking questions that don’t make sense (“What color is the database?”) and not being able to tell what is and isn’t relevant—for example, using their own filenames or variable names when searching for help online because they don’t yet have a clear distinction between what belongs to the library and application and what is specific to their code.</p>
+<p>What ties these things together is that novices don’t have a mental model<!-- "mental model" --> of the problem. A mental model is a simplified representation of something that’s good enough for present needs. One example is the ball-and-spring models used to represent molecules in chemistry classes: real atoms aren’t marbles and atomic bonds aren’t springs, but this model is good enough to explain why burning methane produces carbon dioxide and water and a host of other things.</p>
+<p>What about experts? They can typically solve problems at a glance, and are usually much better at debugging than competent practitioners because they are better able to reason backward from effects to causes. They also tend to be <em>less</em> good as teachers because of <a href="../glossary/index.html#expert_blind_spot">expert blind spot</a><!-- "expert blind spot" -->: they know their subject so well that they’ve forgotten how hard it is for newcomers.</p>
+<p>To explain where these differences come from, imagine that the knowledge in your brain is stored as a graph in which ideas are nodes and the connections between them are arcs. (Your brain doesn’t actually work this way, but it’s a useful metaphor.) A novice’s mental model is disconnected: some key facts are missing, and other pieces don’t join up (<a href="#fig-thinking-models" class="quarto-xref">Figure&nbsp;<span>A.1</span></a>). In contrast, a competent practitioner’s mental model is fully connected: given fact <code>A</code>, he can reason his way through <code>B</code> and <code>C</code> to solution <code>D</code>. He might take a wrong turn to <code>Y</code> and <code>Z</code> along the way and have to backtrack, but he’ll get there eventually.</p>
+<p>What makes an expert different isn’t that she has more facts (though she usually does). What makes the difference is that she has many more connections, so the distance between any two ideas in her head is usually much less. In fact, in many cases the problem and its solution will be directly connected so that she can go from one to the other in a single step. This is what we mean by expert intuition: rather than <em>reasoning</em> their way through problems, they <em>recognize</em> them in the same way that most people recognize human faces. Being able to do this explains why they can solve problems at a glance, but also why they have trouble explaining their thinking: they can’t tell someone else how they did it any more than we can explain how we recognize faces.</p>
+<div id="fig-thinking-models" class="quarto-float quarto-figure quarto-figure-center" alt="Mental models">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-thinking-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="./thinking-models.svg" alt="Mental models">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-thinking-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;A.1: The differences between novice, competent, and expert mental models.
+</figcaption>
+</figure>
+</div>
+<div>
+<blockquote>
+<p><strong>Learning styles aren’t a thing</strong></p>
+<p>You may have heard of “learning styles<!-- "learning styles" "pseudoscience!learning
+styles" -->”, i.e., that some people learn better visually, while others do so more quickly or more accurately by listening, reading, or otherwise using language. It’s bullshit: while lots of companies make and sell materials based on this myth, no one has ever shown that tuning what or how we teach to match people’s preferences has any impact on outcomes <span class="citation" data-cites="DeBruyckere2015">(<a href="../bibliography/index.html#ref-DeBruyckere2015" role="doc-biblioref">Bruyckere et al. 2015</a>)</span>. Like Myers-Briggs personality types<!-- "Myers-Briggs Type
+Indicator" --> (<a href="../fairness/index.html" class="quarto-xref"><span>Chapter 19</span></a>), learning styles belong with healing crystals and astrology.</p>
+</blockquote>
+</div>
+<p>This model of learning leaves almost everything discussed in <span class="citation" data-cites="Kirschner2018">(<a href="../bibliography/index.html#ref-Kirschner2018" role="doc-biblioref">Kirschner et al. 2018</a>)</span> and other recent work, but is good enough to start with. Novices, competent practitioners, and experts are at different stages of cognitive development, so they need different kinds of teaching <span class="citation" data-cites="Kalyuga2003">(<a href="../bibliography/index.html#ref-Kalyuga2003" role="doc-biblioref">Kalyuga et al. 2003</a>)</span>. Novices need to be told what to learn next: since they don’t have yet a mental model of the problem, they don’t know what to ask for. As <span class="citation" data-cites="Kirschner2006">(<a href="../bibliography/index.html#ref-Kirschner2006" role="doc-biblioref">Kirschner et al. 2006</a>)</span> and many others have shown, discovery-based learning<!-- "discovery-based learning" --> in which people are told “go figure out how to solve this problem” is less effective for novices than guided learning because they don’t know what to ask next.</p>
+<p>Once someone is a competent practitioner, though, being told step-by-step what to tackle next is both unnecessary and frustrating. Competent practitioners should be mentored<!-- "mentoring" --> instead of lectured: they should tackle problems on their own, but have someone at hand to get them unstuck if it takes them more than a few minutes to figure out what to do next.</p>
+<p>Finally, the most effective way to “teach” experts is to have them reflect or introspect<!-- "introspection" --> on their own practice <span class="citation" data-cites="Schon1984">(<a href="../bibliography/index.html#ref-Schon1984" role="doc-biblioref">Schon 1984</a>)</span>. This usually happens in three stages:</p>
+<ol type="1">
+<li><p>You do some work and get feedback on it. For example, someone in grade school might write an essay about what they did with their summer holiday and get feedback from the teacher on their spelling, grammar, and structure.</p></li>
+<li><p>You give feedback on other people’s work and get feedback <em>on your feedback</em>. This is what most literature courses are about: instead of writing new material, people learn how to critique and analyze things.</p></li>
+<li><p>Once you know how to critique things, you can start to critique your own work as you produce it. This is the tightest feedback loop there can be, and people who reach this stage start to see continuous improvement in their work as a result.</p></li>
+</ol>
+<h2 data-number="A.2" id="formative-assessment"><span class="header-section-number">A.2</span> Formative Assessment</h2>
+<p>Suppose you are teaching a child how to do addition and you give them this multiple-choice question:</p>
+<blockquote>
+<p>What is 37 + 45?</p>
+<ul>
+<li>82</li>
+<li>72</li>
+<li>712</li>
+<li>73</li>
+</ul>
+</blockquote>
+<p>If they pick the first answer, it shows they know how to add multi-digit numbers. If they pick the second, it signals that they don’t know how to carry: they add 7 and 5 to get 12, throw away the 1, and then add 3 and 4 to get 7. (Alternatively, they might write down 12 and then write the 7 on top of the 1.)</p>
+<p>If they pick 712 it also signals that they don’t understand how to carry, but it’s a different kind of error: instead of throwing away the 1 or overwriting it, they’re treating the problem as two parallel single-digit problems. As for 73, it’s a sign that they’ve learned that they’re supposed to add the 1 from 12, but they’re adding it back into the ones column instead of carrying it over to the tens column.</p>
+<p>Each of these wrong answers has <a href="../glossary/index.html#diagnostic_power">diagnostic power</a><!-- "diagnostic power (of formative assessment)" -->. Like a good unit test, this multiple choice question doesn’t just tell us that something is wrong: it points us at the source of the problem. Using questions like these in class in order to diagnose misunderstandings so that they can be corrected is called <a href="../glossary/index.html#formative_assessment">formative assessment</a><!-- "formative assessment" --> because it forms (or shapes) the learning as it is taking place.</p>
+<p>A good formative assessment question takes 30–60 seconds to do (so that it doesn’t disrupt the flow of the lesson) and has an unambiguous right answer (so that it scales—if the answers are paragraphs long, it won’t be practical to use in a class of 20 students, much less 200). The most important thing, though, is that it tells the instructor what to say next. Different learners can misunderstand things in different ways; a good formative assessment tells the instructor what misconceptions these particular learners have and therefore what needs to be corrected.</p>
+<div>
+<blockquote>
+<p><strong>Recordings can’t respond</strong></p>
+<p>If an instructor uses a formative assessment in class and then says whatever they planned to say next instead of responding to the learner’s actual misunderstandings, they’re not a good teacher. Unfortunately, that is what almost all recorded videos do: they always say the same next thing regardless of what the viewer did or didn’t understand. Good video games provide many paths around or through each obstacle; recorded courses could in theory do that too, but in practice the cost is prohibitive.</p>
+</blockquote>
+</div>
+<p>Formative assessments have many other benefits. One is that in order to come up with good ones, the instructor has to build a mental model of all the ways in which the learner’s mental model might be wrong. Doing this helps them write a better lesson, in the same way that if you think about how your program might fail you’ll write code that prevents or handles those potential failures.</p>
+<p>Another benefit is that formative assessments tell the learners what they do and don’t actually understand. It’s common for someone to come out of a lesson believing that they’ve grasped the key ideas, only to discover when they to do homework that they didn’t understand after all. Formative assessment on its own won’t fill in the gaps in their knowledge, but at least they’ll know what they do and don’t actually understand.</p>
+<p>Finally, formative assessments can be used pre-emptively. I once had a professor start a math class by putting up a multiple choice question. It was pretty easy—I think everyone in the class got it—so he said, “All right, here’s twenty minutes of your life I don’t need to waste,” and set aside a section of his slides. He then did it again, and again, enough of us got it right that he said, “Here’s another twenty minutes of your life I don’t have to waste,” and set aside the second chunk of slides. It wasn’t until his third question that enough of us were wrong that he started lecturing. He did that with every topic in the course, and it was great: it meant he wasn’t wasting time telling us things we already knew, which meant he had more time for helping us understand the things we didn’t.</p>
+<h2 data-number="A.3" id="cognitive-load"><span class="header-section-number">A.3</span> Cognitive Load</h2>
+<div id="fig-cognitive-architecture" class="quarto-float quarto-figure quarto-figure-center" alt="Cognitive architecture">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-cognitive-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="./cognitive-architecture.svg" alt="Cognitive architecture">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cognitive-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;A.2: The cognitive architecture of the human mind (simplified).
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-cognitive-architecture" class="quarto-xref">Figure&nbsp;<span>A.2</span></a> shows a very (very) simple model of the cognitive architecture of the human brain. On the left is <a href="../glossary/index.html#long_term_memory">long-term memory</a><!-- "long-term memory" --> (LTM), which is where you store things like the spelling of your name and how that awful clown scared you when you were ten years old. It is very large—you can keep adding to it as long as you live—but you don’t have direct conscious access to it.</p>
+<p>Instead, evolution has given you a second subsystem called <a href="../glossary/index.html#short_term_memory">short-term memory</a><!-- "short-term memory" --> (STM) or <a href="../glossary/index.html#working_memory">working memory</a><!-- "working memory" -->. (More sophisticated models distinguish between these two concepts, but this simple model is good enough for our needs.) You are constantly fetching things from LTM into STM to use them, then re-encoding them and writing them back to LTM. This is one of the differences between your brain and a computer: reading data from a hard drive doesn’t alter it, but every time you access something in LTM, you may write it back in a different or augmented form. We call this “learning”.</p>
+<p>Here’s the problem: STM is very small<!-- "short-term memory!limited capacity of" -->. <span class="citation" data-cites="Miller1956">(<a href="../bibliography/index.html#ref-Miller1956" role="doc-biblioref">Miller 1956</a>)</span> famously estimated that it could hold 7±2 things at one time; more modern estimates put the number closer to 4±1 <span class="citation" data-cites="Didau2016">(<a href="../bibliography/index.html#ref-Didau2016" role="doc-biblioref">Didau and Rose 2016</a>)</span>. This means that STM is a bottleneck for learning: if too many new ideas are presented too quickly, the new arrivals will knock older ones out of STM before you have a chance to encode them and store them in LTM, so learning won’t take place.</p>
+<p>This realization and others have produced the theory of <a href="../glossary/index.html#cognitive_load">cognitive load</a><!-- "cognitive load theory" -->, which (among other things) divides the things you have to do while learning into three categories. The <a href="../glossary/index.html#intrinsic_load">intrinsic load</a><!-- "intrinsic load" "cognitive load!intrinsic" --> is the thinking that is required by the learning task itself. The <a href="../glossary/index.html#germane_load">germane</a><!-- "germane load" "cognitive load!germane" --> (or relevant) load is the other thinking that the problem requires, but which isn’t the focus of the lesson, while the <a href="../glossary/index.html#extraneous_load">extraneous load</a><!-- "extraneous load" "cognitive load!extraneous" --> is everything you’re being asked to do that is irrelevant.</p>
+<p>For example, suppose you are learning the grammar of Frisian. If I ask you to translate, “How is her knee today?” then the intrinsic load is the rules of grammar, but there is also the germane load of recalling vocabulary (which is necessary, but isn’t the main focus of the lesson). If, on the other hand, I give you the words as shown in <a href="#fig-thinking-frisian" class="quarto-xref">Figure&nbsp;<span>A.3</span></a> and ask you to rearrange them, I have eliminated the germane load, but have added some extraneous load by using a mix of fonts. You will solve the problem more quickly and more accurately if the words are all in the same font, no matter what that font is, than you will if your brain is wondering whether the difference is significant.</p>
+<div id="fig-thinking-frisian" class="quarto-float quarto-figure quarto-figure-center" alt="Translating a sentence">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-thinking-frisian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="./thinking-frisian.svg" alt="Translating a sentence">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-thinking-frisian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;A.3: Reducing germane load while increasing extraneous load.
+</figcaption>
+</figure>
+</div>
+<p>Cognitive load theory explains why tools like <a href="https://scratch.mit.edu/">Scratch</a><!-- "Scratch" --> work so well: they reduce germane load by getting rid of the commas, curly braces, and other distractions so that learners can focus on mastering concepts like assignment and loops. It also explains why working with code written in a mix of styles is so painful: each minor difference adds extraneous load.</p>
+<p>In order to handle larger sets of information, our minds create <a href="../glossary/index.html#chunking">chunks</a><!-- "chunking" "short-term memory!chunking" --> that only take up one slot in STM. For example, most of us remember words as single items rather than as sequences of letters. Similarly, the pattern made by five spots on cards or dice is remembered as a whole rather than as five separate pieces of information.</p>
+<p>Experts have more and larger chunks than non-experts, i.e., experts “see” larger patterns and have more patterns to match things against. This allows them to reason at a higher level and to search for information more quickly and more accurately. However, chunking can also mislead us if we mis-identify things: newcomers really can sometimes see things that experts have looked at and missed.</p>
+<p>Given how important chunking is to thinking, it is tempting to try to teach design patterns directly to learners as early as possible. These patterns help competent practitioners think and talk to each other in many domains, but pattern catalogs are too dry and too abstract for novices to make sense of on their own. However, giving names to a small number of patterns does seem to help, primarily by giving the learners a richer vocabulary to think and communicate with <span class="citation" data-cites="Sajaniemi2006">(<a href="../bibliography/index.html#ref-Sajaniemi2006" role="doc-biblioref">Sajaniemi et al. 2006</a>)</span>.</p>
+<h2 data-number="A.4" id="learning-strategies"><span class="header-section-number">A.4</span> Learning Strategies</h2>
+<p>All of this leads to six strategies<!-- "learning strategies" --> that have been proven to help people learn faster and better <span class="citation" data-cites="Weinstein2018">(<a href="../bibliography/index.html#ref-Weinstein2018" role="doc-biblioref">Weinstein et al. 2018</a>)</span>. While researchers still disagree on <em>why</em> they work, everyone now agrees that they <em>do</em>.</p>
+<dl>
+<dt>Spaced practice<!-- "spaced practice" "learning strategies!spaced practice" -->.</dt>
+<dd>
+Ten hours of study spread out over five days is more effective than two five-hour days, and far better than one ten-hour day. You should therefore create a study schedule that spreads study activities over time: block off at least half an hour to study each topic each day rather than trying to cram everything in the night before an exam <span class="citation" data-cites="Kang2016">(<a href="../bibliography/index.html#ref-Kang2016" role="doc-biblioref">Kang 2016</a>)</span>.
+You should also review material after each class, but not immediately after—take at least a half-hour break. Doing this also helps you catch any gaps or mistakes in previous sets of notes while there’s still time to correct them or ask questions.
+</dd>
+<dt>Retrieval practice<!-- "retrieval practice" "learning strategies!retrieval practice" -->.</dt>
+<dd>
+The limiting factor for long-term memory is not retention (what is stored) but recall (what can be accessed). Recall of specific information improves with practice, so outcomes in real situations can be improved by taking practice tests or summarizing the details of a topic from memory and then checking what was and wasn’t remembered.
+Recall is better when practice uses activities similar to those used in testing. For example, writing personal journal entries helps with multiple-choice quizzes, but less than doing practice quizzes. One way to exercise retrieval skills is to solve problems twice. The first time, do it entirely from memory without notes or discussion with peers. After grading your own work against a rubric supplied by the teacher, solve the problem again using whatever resources you want. The difference between the two shows you how well you were able to retrieve and apply knowledge.
+Another method is to create flash cards. Physical cards have a question or other prompt on one side and the answer on the other, and many flash card apps are available for phones. If you are studying as part of a group, swapping flash cards with a partner helps you discover important ideas that you may have missed or misunderstood.
+</dd>
+<dt>Interleaving<!-- "interleaving" "learning strategies!interleaving" -->.</dt>
+<dd>
+One way you can space your practice is to interleave study of different topics: instead of mastering one subject, then a second and third, shuffle study sessions. Even better, switch up the order: <code>A-B-C-B-A-C</code> is better than <code>A-B-C-A-B-C</code>, which in turn is better than <code>A-A-B-B-C-C</code> <span class="citation" data-cites="Rohrer2015">(<a href="../bibliography/index.html#ref-Rohrer2015" role="doc-biblioref">Rohrer et al. 2015</a>)</span>. This works because interleaving fosters creation of more links between different topics, which in turn improves recall. Interleaving study will initially feel harder than focusing on one topic at a time, but that’s a sign that it’s working. If you are using flash cards or practice tests to gauge your progress, you should see improvement after only a couple of days.
+</dd>
+<dt>Elaboration<!-- "elaboration" "learning strategies!elaboration" -->.</dt>
+<dd>
+Explaining things to yourself as you go through them helps you understand and remember them. One way to do this is to follow up each answer on a practice quiz with an explanation of why that answer is correct, or conversely with an explanation of why some other plausible answer isn’t. Another is to tell yourself how a new idea is similar to or different from one you have seen previously.
+Talking to yourself may seem like an odd way to study, but <span class="citation" data-cites="Bielaczyc1995">(<a href="../bibliography/index.html#ref-Bielaczyc1995" role="doc-biblioref">Bielaczyc et al. 1995</a>)</span> found that people trained in self-explanation outperformed those who hadn’t been trained. Similarly, <span class="citation" data-cites="Chi1989">(<a href="../bibliography/index.html#ref-Chi1989" role="doc-biblioref">Chi et al. 1989</a>)</span> found that some learners simply halt when they hit a step they don’t understand when trying to solve problems. Others pause and generate an explanation of what’s going on, and the latter group learns faster. An exercise to build this skill is to go through an example program line by line with a class, having a different person explain each line in turn and say why it is there and what it accomplishes.
+Note-taking<!-- "note-taking (as a learning strategy)" --> is a form of real-time elaboration: it forces you to organize and reflect on material as it’s coming in, which in turn increases the likelihood that you will transfer it to long-term memory. Many studies have shown that taking notes while learning improves retention <span class="citation" data-cites="Aiken1975 Bohay2011">(<a href="../bibliography/index.html#ref-Aiken1975" role="doc-biblioref">Aiken et al. 1975</a>; <a href="../bibliography/index.html#ref-Bohay2011" role="doc-biblioref">Bohay et al. 2011</a>)</span>.
+</dd>
+<dt>Concrete examples<!-- "concrete examples" "learning strategies!concrete examples" -->.</dt>
+<dd>
+One particularly useful form of elaboration is the use of concrete examples. Whenever you have a statement of a general principle, try to provide one or more examples of its use, or conversely take each particular problem and list the general principles it embodies. <span class="citation" data-cites="Rawson2014">(<a href="../bibliography/index.html#ref-Rawson2014" role="doc-biblioref">Rawson et al. 2014</a>)</span> found that interleaving examples and definitions like this made it more likely that learners would remember the latter correctly.
+One structured way to do this is the ADEPT method: give an analogy, draw a diagram, present an example, describe the idea in plain language, and then give the technical details. Again, if you are studying with a partner or in a group, you can swap and check work: see if you agree that other people’s examples actually embody the principle being discussed or which principles are used in an example that they haven’t listed.
+</dd>
+<dt>Dual coding<!-- "dual coding" "learning strategies!dual coding" -->.</dt>
+<dd>
+Different subsystems in our brains handle and store linguistic and visual information, so if complementary information is presented through both channels, they can reinforce one another. However, learning is less effective when the same information is presented simultaneously in two different channels, because then the brain has to expend effort to check the channels against each other <span class="citation" data-cites="Mayer2009">(<a href="../bibliography/index.html#ref-Mayer2009" role="doc-biblioref">Mayer 2009</a>)</span>.
+One way to take advantage of dual coding is to draw or label timelines, maps, family trees, or whatever else seems appropriate to the material. (I am personally fond of pictures showing which functions call which others in a program.) Drawing a diagram without labels and then coming back later to label it is excellent retrieval practice.
+</dd>
+</dl>
+<p>One powerful finding in learning research is the <a href="../glossary/index.html#hypercorrection_effect">hypercorrection effect</a><!-- "hypercorrection effect" --> <span class="citation" data-cites="Metcalfe2016">(<a href="../bibliography/index.html#ref-Metcalfe2016" role="doc-biblioref">Metcalfe 2016</a>)</span>. Most people don’t like to be told they’re wrong, so it would be reasonable to assume that the more confident someone is in the answer they’ve given on a test, the harder it is to change their mind if they were actually wrong. It turns out that the opposite is true: the more confident someone is that they were right, the more likely they are not to repeat the error if they are corrected.</p>
+<h2 data-number="A.5" id="motivation"><span class="header-section-number">A.5</span> Motivation</h2>
+<p>One of the strongest predictors of whether or not a neurotypical<!-- "neurotypical" --> adult will learn something or not is whether they are intrinsically motivated<!-- "intrinsic motivation" "motivation!intrinsic" --> to learn it, i.e., whether they’re learning it to satisfy their own goals. If someone is extrinsically motivated<!-- "extrinsic motivation" "motivation!extrinsic" -->—for example, if they’re taking a course because it’s a degree requirement but they have no real interest in the topic—the learning probably won’t stick <span class="citation" data-cites="Wlodkowski2017">(<a href="../bibliography/index.html#ref-Wlodkowski2017" role="doc-biblioref">Wlodkowski and Ginsberg 2017</a>)</span>. While motivation is deeply personal, these three factors influence most people:</p>
+<dl>
+<dt>Self-efficacy<!-- "self-efficacy" "motivation!self-efficacy" -->.</dt>
+<dd>
+Also called self-determination, this is the degree to which you feel you are in control of your own life. People don’t enjoy being treated like robots; anything the teacher does to put control back in their hands will increase engagement, and with it, learning. This is one of the reasons formative assessment works: if the teacher changes course to respond to students’ answers, it shows students that they have some control over their lives.
+</dd>
+<dt>Utility.</dt>
+<dd>
+Students will learn more if they think the material is useful, but it has to be useful to <em>them</em>. One reason to create learner personas<!-- "learner persona" --> like the ones in <a href="../intro/index.html" class="quarto-xref"><span>Chapter 1</span></a> is to remind instructors of the second rule of teaching: “You are not your learners.” (The first is, “Be kind.”)
+</dd>
+<dt>Community.</dt>
+<dd>
+Most people prefer to learn things that they can share with other people who are also learning it. (I can only dream of inspiring the same enthusiasm for programming as I see in baseball forums and fan discussions of <em>Avatar: The Last Airbender</em>.)
+</dd>
+</dl>
+<p>What about demotivation<!-- "demotivation" -->? Again, it turns out that the same few things turn most people off:</p>
+<dl>
+<dt>Unpredictability.</dt>
+<dd>
+If what you do seems to have no effect on the outcome, you soon learn to stop trying. This is called learned helplessness<!-- "learned helplessness" -->, and anyone who has ever wrestled with an intermittent bug or a poorly-written grading rubric is familiar with it.
+</dd>
+<dt>Unfairness.</dt>
+<dd>
+If people believe that a game is rigged, they will all try less hard: the people who are favored will know they can slack off, while everyone else will see less point in trying <span class="citation" data-cites="Wilkinson2011">(<a href="../bibliography/index.html#ref-Wilkinson2011" role="doc-biblioref">Wilkinson and Pickett 2011</a>)</span>.
+</dd>
+<dt>Indifference.</dt>
+<dd>
+Most of us have had a teacher who didn’t care whether we learned or not, and that kind of apathy is infectious.
+</dd>
+</dl>
+<p>These factors, both positive and negative, affect teams and team projects. You may not be able to control all of them, but whatever you <em>can</em> do will be repaid many times over.</p>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Aiken1975" class="csl-entry" role="listitem">
+Aiken, Edwin G., Gary S. Thomas, and William A. Shennum. 1975. <span>“Memory for a Lecture: <span>Effects</span> of Notes, Lecture Rate, and Informational Density.”</span> <em>Journal of Educational Psychology</em> 67 (3). <a href="https://doi.org/10.1037/h0076613">https://doi.org/10.1037/h0076613</a>.
+</div>
+<div id="ref-Benner2000" class="csl-entry" role="listitem">
+Benner, Patricia. 2000. <em>From Novice to Expert: Excellence and Power in Clinical Nursing Practice</em>. Pearson. ISBN 978-0130325228.
+</div>
+<div id="ref-Bielaczyc1995" class="csl-entry" role="listitem">
+Bielaczyc, Katerine, Peter L. Pirolli, and Ann L. Brown. 1995. <span>“Training in Self-Explanation and Self-Regulation Strategies: <span>Investigating</span> the Effects of Knowledge Acquisition Activities on Problem Solving.”</span> <em>Cognition and Instruction</em> 13 (2). <a href="https://doi.org/10.1207/s1532690xci1302_3">https://doi.org/10.1207/s1532690xci1302_3</a>.
+</div>
+<div id="ref-Bohay2011" class="csl-entry" role="listitem">
+Bohay, Mark, Daniel P. Blakely, Andrea K. Tamplin, and Gabriel A. Radvansky. 2011. <span>“Note Taking, Review, Memory, and Comprehension.”</span> <em>American Journal of Psychology</em> 124 (1). <a href="https://doi.org/10.5406/amerjpsyc.124.1.0063">https://doi.org/10.5406/amerjpsyc.124.1.0063</a>.
+</div>
+<div id="ref-DeBruyckere2015" class="csl-entry" role="listitem">
+Bruyckere, Pedro De, Paul A. Kirschner, and Casper D. Hulshof. 2015. <em>Urban Myths about Learning and Education</em>. Academic Press. ISBN 978-0128015377.
+</div>
+<div id="ref-Chi1989" class="csl-entry" role="listitem">
+Chi, Michelene T. H., Miriam Bassok, Matthew W. Lewis, Peter Reimann, and Robert Glaser. 1989. <span>“Self-Explanations: <span>How</span> Students Study and Use Examples in Learning to Solve Problems.”</span> <em>Cognitive Science</em> 13 (2). <a href="https://doi.org/10.1207/s15516709cog1302_1">https://doi.org/10.1207/s15516709cog1302_1</a>.
+</div>
+<div id="ref-Didau2016" class="csl-entry" role="listitem">
+Didau, David, and Nick Rose. 2016. <em>What Every Teacher Needs to Know about Psychology</em>. John Catt Educational. ISBN 978-1909717855.
+</div>
+<div id="ref-Kalyuga2003" class="csl-entry" role="listitem">
+Kalyuga, Slava, Paul Ayres, Paul Chandler, and John Sweller. 2003. <span>“The Expertise Reversal Effect.”</span> <em>Educational Psychologist</em> 38 (1). <a href="https://doi.org/10.1207/s15326985ep3801_4">https://doi.org/10.1207/s15326985ep3801_4</a>.
+</div>
+<div id="ref-Kang2016" class="csl-entry" role="listitem">
+Kang, Sean H. K. 2016. <span>“Spaced Repetition Promotes Efficient and Effective Learning.”</span> <em>Policy Insights from the Behavioral and Brain Sciences</em> 3 (1). <a href="https://doi.org/10.1177/2372732215624708">https://doi.org/10.1177/2372732215624708</a>.
+</div>
+<div id="ref-Kirschner2006" class="csl-entry" role="listitem">
+Kirschner, Paul A., John Sweller, and Richard E. Clark. 2006. <span>“Why Minimal Guidance During Instruction Does Not Work: <span>An</span> Analysis of the Failure of Constructivist, Discovery, Problem-Based, Experiential, and Inquiry-Based Teaching.”</span> <em>Educational Psychologist</em> 41 (2). <a href="https://doi.org/10.1207/s15326985ep4102_1">https://doi.org/10.1207/s15326985ep4102_1</a>.
+</div>
+<div id="ref-Kirschner2018" class="csl-entry" role="listitem">
+Kirschner, Paul A., John Sweller, Femke Kirschner, and Jimmy Zambrano R. 2018. <span>“From Cognitive Load Theory to Collaborative Cognitive Load Theory.”</span> <em>International Journal of Computer-Supported Collaborative Learning</em> 13. <a href="https://doi.org/10.1007/s11412-018-9277-y">https://doi.org/10.1007/s11412-018-9277-y</a>.
+</div>
+<div id="ref-Mayer2009" class="csl-entry" role="listitem">
+Mayer, Richard E. 2009. <em>Multimedia Learning</em>. Cambridge University Press. ISBN 978-0521735353.
+</div>
+<div id="ref-Metcalfe2016" class="csl-entry" role="listitem">
+Metcalfe, Janet. 2016. <span>“Learning from Errors.”</span> <em>Annual Review of Psychology</em> 68 (1). <a href="https://doi.org/10.1146/annurev-psych-010416-044022">https://doi.org/10.1146/annurev-psych-010416-044022</a>.
+</div>
+<div id="ref-Miller1956" class="csl-entry" role="listitem">
+Miller, George A. 1956. <span>“The Magical Number Seven, Plus or Minus Two:<span>Some</span> Limits on Our Capacity for Processing Information.”</span> <em>Psychological Review"</em> 63 (2). <a href="https://doi.org/10.1037/h0043158">https://doi.org/10.1037/h0043158</a>.
+</div>
+<div id="ref-Rawson2014" class="csl-entry" role="listitem">
+Rawson, Katherine A., Ruthann C. Thomas, and Larry L. Jacoby. 2014. <span>“The Power of Examples: <span>Illustrative</span> Examples Enhance Conceptual Learning of Declarative Concepts.”</span> <em>Educational Psychology Review</em> 27 (3). <a href="https://doi.org/10.1007/s10648-014-9273-3">https://doi.org/10.1007/s10648-014-9273-3</a>.
+</div>
+<div id="ref-Rohrer2015" class="csl-entry" role="listitem">
+Rohrer, Doug, Robert F. Dedrick, and Sandra Stershic. 2015. <span>“Interleaved Practice Improves Mathematics Learning.”</span> <em>Journal of Educational Psychology</em> 107 (3). <a href="https://doi.org/10.1037/edu0000001">https://doi.org/10.1037/edu0000001</a>.
+</div>
+<div id="ref-Sajaniemi2006" class="csl-entry" role="listitem">
+Sajaniemi, Jorma, Mordechai Ben-Ari, Pauli Byckling, Petri Gerdt, and Yevgeniya Kulikova. 2006. <span>“Roles of Variables in Three Programming Paradigms.”</span> <em>Computer Science Education</em> 16 (4). <a href="https://doi.org/10.1080/08993400600874584">https://doi.org/10.1080/08993400600874584</a>.
+</div>
+<div id="ref-Schon1984" class="csl-entry" role="listitem">
+Schon, Donald A. 1984. <em>The Reflective Practitioner: How Professionals Think in Action</em>. Basic Books. ISBN 978-0465068784.
+</div>
+<div id="ref-Weinstein2018" class="csl-entry" role="listitem">
+Weinstein, Yana, Megan Sumeracki, and Oliver Caviglioli. 2018. <em>Understanding How We Learn: A Visual Guide</em>. Routledge. ISBN 978-1138561724.
+</div>
+<div id="ref-Wilkinson2011" class="csl-entry" role="listitem">
+Wilkinson, Richard, and Kate Pickett. 2011. <em>The Spirit Level: Why Greater Equality Makes Societies Stronger</em>. Bloomsbury Press. ISBN 978-1608193417.
+</div>
+<div id="ref-Wlodkowski2017" class="csl-entry" role="listitem">
+Wlodkowski, Raymond J., and Margery B. Ginsberg. 2017. <em>Enhancing Adult Motivation to Learn: A Comprehensive Guide for Teaching All Adults</em>. Jossey-Bass. ISBN 978-1119077992.
+</div>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../finale/index.html">← Conclusion</a>
+    <a class="pager-link next" href="../methods/index.html">Research Methods →</a>
+  </nav>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Error Handling</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../important/index.html">The Important Stuff</a></li><li><a href="../starting/index.html">Starting</a></li><li><a href="../teams/index.html">Teams</a></li><li><a href="../conflict/index.html">Managing Conflict</a></li><li><a href="../git-solo/index.html">Using Git On Your Own</a></li><li><a href="../git-team/index.html">Using Git Together</a></li><li><a href="../ip/index.html">Intellectual Property</a></li><li><a href="../communicate/index.html">Communicating</a></li><li><a href="../testing/index.html">Testing</a></li><li><a href="../design/index.html">Software Design</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../errors/index.html">Error Handling</a></li><li><a href="../debugging/index.html">Debugging</a></li><li><a href="../automation/index.html">Automation</a></li><li><a href="../tooling/index.html">Tooling</a></li><li><a href="../process/index.html">Process</a></li><li><a href="../research/index.html">Research</a></li><li><a href="../fairness/index.html">Fair Play</a></li><li><a href="../delivery/index.html">Wrapping Up</a></li><li><a href="../finale/index.html">Conclusion</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../thinking/index.html">Thinking</a></li><li><a href="../methods/index.html">Research Methods</a></li><li><a href="../onboarding/index.html">Onboarding Checklist</a></li><li><a href="../eval-project/index.html">Project Evaluation</a></li><li><a href="../eval-personal/index.html">Personal Evaluation</a></li><li><a href="../reading/index.html">Recommended Reading</a></li><li><a href="../rules-persuade/index.html">How to Talk People Into Things</a></li><li><a href="../rules-comfortable/index.html">How to Make Yourself Comfortable</a></li><li><a href="../rules-joining/index.html">How to Join an Existing Project</a></li><li><a href="../rules-newcomers/index.html">How to Welcome Newcomers</a></li><li><a href="../rules-research/index.html">How to be a Good Research Partner</a></li><li><a href="../rules-fired/index.html">How to Handle Being Fired</a></li><li><a href="../rules-handover/index.html">How to Hand Over and Move On</a></li><li><a href="../rules-freelance/index.html">How to Get Started Freelancing</a></li><li><a href="../rules-change/index.html">How to Change the World</a></li><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#handling-errors" id="toc-handling-errors"><span class="header-section-number">13.1</span> Handling Errors</a></li>
+<li><a href="#defensive-programming" id="toc-defensive-programming"><span class="header-section-number">13.2</span> Defensive Programming</a></li>
+<li><a href="#writing-useful-error-messages" id="toc-writing-useful-error-messages"><span class="header-section-number">13.3</span> Writing Useful Error Messages</a></li>
+<li><a href="#logging" id="toc-logging"><span class="header-section-number">13.4</span> Logging</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/buildtogether.tech">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Error Handling</h1>
+<blockquote>
+<p>When Mister Safety Catch Is Not On, Mister Crossbow Is Not Your Friend.</p>
+<p>— Terry Pratchett<!-- "Pratchett, Terry" --></p>
+</blockquote>
+<p>We are imperfect people living in an imperfect world. People will misunderstand how to use our programs, and even if we test thoroughly as described in <a href="../testing/index.html" class="quarto-xref"><span>Chapter 10</span></a>, those programs will probably still contain bugs. We should therefore plan from the start to detect and handle errors.</p>
+<h2 data-number="13.1" id="handling-errors"><span class="header-section-number">13.1</span> Handling Errors</h2>
+<p><a href="../glossary/index.html#internal_error">Internal errors</a><!-- "internal error" "error!internal" --> are mistakes in the program itself, such as calling a function with <code>None</code> instead of a list. <a href="../glossary/index.html#external_error">External errors</a><!-- "external error" "error!external" --> are usually caused by interactions between the program and the outside world: a user may mis-type a filename, the network might be down, and so on.</p>
+<p>When an internal error occurs, the only thing we can do in most cases is report it and halt the program. If a function has been passed <code>None</code> instead of a valid list, for example, the odds are good that one of our data structures is corrupted. We can try to guess what the problem is and take corrective action, but our guess will often be wrong and our attempt to correct the problem might actually make things worse. When an external error occurs, on the other hand, we don’t always want the program to stop: if a user mis-types her password, prompting her to try again is friendlier than halting and requiring her to restart the program.</p>
+<p>Most modern programming languages use <a href="../glossary/index.html#exception">exceptions</a><!-- "exception" --> for error handling. In Python, for example, exceptions are handled using the keywords <code>try</code> and <code>except</code>. If nothing unexpected happens inside the <code>try</code> block, the <code>except</code> block isn’t run, but if something does go wrong, the program jumps immediately to the body of the <code>except</code>.</p>
+<p>We often want to know exactly what went wrong, so Python and other languages store information about the error in an object (which is also called an exception). We can <a href="../glossary/index.html#catch_exception">catch</a><!-- "exception!handling" "catch exception" --> an exception and inspect it as follows:</p>
+<div class="sourceCode" id="cb1" data-file="errors/catch_exception.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> denom <span class="kw">in</span> [<span class="op">-</span><span class="dv">5</span>, <span class="dv">0</span>, <span class="dv">5</span>]:</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> <span class="dv">1</span><span class="op">/</span>denom</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f'1/</span><span class="sc">{</span>denom<span class="sc">}</span><span class="ss"> == </span><span class="sc">{</span>result<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> error:</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>denom<span class="sc">}</span><span class="ss"> has no reciprocal: </span><span class="sc">{</span>error<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div>
+<pre data-file="errors/catch_exception.out"><code>1/-5 == -0.2
+0 has no reciprocal: division by zero
+1/5 == 0.2</code></pre>
+<p>Most languages also allow us to specify what kind of exception we want to catch. For example, we can write code to handle out-of-range indexing and division by zero in Python separately:</p>
+<div class="sourceCode" id="cb3" data-file="errors/specify_exception.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> [<span class="op">-</span><span class="dv">5</span>, <span class="dv">0</span>, <span class="dv">5</span>]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]:</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        denom <span class="op">=</span> numbers[i]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> <span class="dv">1</span><span class="op">/</span>denom</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f'1/</span><span class="sc">{</span>denom<span class="sc">}</span><span class="ss"> == </span><span class="sc">{</span>result<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">IndexError</span> <span class="im">as</span> error:</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f'index </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss"> out of range'</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">ZeroDivisionError</span> <span class="im">as</span> error:</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>denom<span class="sc">}</span><span class="ss"> has no reciprocal: </span><span class="sc">{</span>error<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div>
+<pre data-file="errors/specify_exception.out"><code>1/-5 == -0.2
+0 has no reciprocal: division by zero
+1/5 == 0.2
+index 3 out of range</code></pre>
+<p>So where do exceptions come from? The answer is that programmers can <a href="../glossary/index.html#raise_exception">raise</a><!-- "exception!raise" "raise exception" --> them explicitly:</p>
+<div class="sourceCode" id="cb5" data-file="errors/raise_exception.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> number <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>]:</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> number <span class="op">&lt;</span> <span class="dv">0</span>:</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f'no negatives: </span><span class="sc">{</span>number<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(number)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">ValueError</span> <span class="im">as</span> error:</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f'exception: </span><span class="sc">{</span>error<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div>
+<pre data-file="errors/raise_exception.out"><code>1
+0
+exception: no negatives: -1</code></pre>
+<p>We can define our own exception types, and many libraries do, but the built-in types are enough to cover common cases.</p>
+<p>One final note is that exceptions don’t have to be handled where they are raised: in fact, their greatest strength is that they allow long-range error handling. If an exception occurs inside a function and there is no <code>except</code> for it there, Python checks to see if whoever called the function is willing to handle the error. It keeps working its way up through the call stack until it finds a matching <code>except</code>. If there isn’t one, Python takes care of the exception itself.</p>
+<p>This behavior is designed to support a pattern called “throw low, catch high<!-- "throw low, catch
+high" -->”: write most of your code without exception handlers, since there’s nothing useful you can do in the middle of a small utility function, but put a few handlers in the outermost functions of your program to catch and report all errors. This also makes libraries more reusable: different applications will want to handle errors in different ways, so the library should just report the problem.</p>
+<div>
+<blockquote>
+<p><strong>Kinds of errors</strong></p>
+<p>The “<code>if</code> then <code>raise</code>” approach is sometimes referred to as, “Look before you leap,” while the <code>try/except</code> approach is, “It’s easier to ask for forgiveness than permission.” The first approach is more precise, but has the shortcoming that programmers can’t anticipate everything that can go wrong when running a program, so there should always be an <code>except</code> somewhere to deal with unexpected cases.</p>
+<p>The one rule we should <em>always</em> follow is to check for errors as early as possible<!-- "exception!when to check" --> so that we don’t waste the user’s time. Few things are as frustrating as being told at the end of an hour-long calculation that the program doesn’t have permission to write to an output directory. It’s a little extra work to check things like this up front, but the larger your program or the longer it runs, the more useful those checks will be.</p>
+</blockquote>
+</div>
+<h2 data-number="13.2" id="defensive-programming"><span class="header-section-number">13.2</span> Defensive Programming</h2>
+<p>The first step in building confidence in our programs is to assume that mistakes will happen and guard against them. This is called <a href="../glossary/index.html#defensive_programming">defensive programming</a><!-- "defensive programming" -->, and the most common way to do it is to add <a href="../glossary/index.html#assertion">assertions</a><!-- "assertion" --> to our code so that it checks itself as it runs. An assertion is a statement that something must be true at a certain point in a program. When the program runs, it checks the assertion’s condition. If it’s true, the program does nothing; if it’s false, it halts and prints a user-defined error message. For example, this Python code halts as soon as the loop encounters a negative word frequency:</p>
+<div class="sourceCode" id="cb7" data-file="errors/assert.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>frequencies <span class="op">=</span> [<span class="dv">13</span>, <span class="dv">10</span>, <span class="dv">2</span>, <span class="op">-</span><span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">25</span>]</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> freq <span class="kw">in</span> frequencies[:<span class="dv">5</span>]:</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> freq <span class="op">&gt;=</span> <span class="fl">0.0</span>, <span class="st">'Word frequencies must be non-negative'</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> freq</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'total frequency of first 5 words:'</span>, total)</span></code></pre></div>
+<p>Programs intended for widespread use are typically full of assertions: 10–20% of the code they contain is there to check that the other 80–90% is working correctly.</p>
+<h2 data-number="13.3" id="writing-useful-error-messages"><span class="header-section-number">13.3</span> Writing Useful Error Messages</h2>
+<p>This is not a useful error message:</p>
+<pre data-file="errors/useless_error_msg.txt"><code>OSError: Something went wrong, try again.</code></pre>
+<p>It doesn’t provide any information on what went wrong, so it is difficult for the user to know what to change next time. A slightly better message is:</p>
+<pre data-file="errors/better_error_msg.txt"><code>OSError: Unsupported file type.</code></pre>
+<p>This message tells us the problem is with the type of file we’re trying to process, but it still doesn’t tell us what file types are supported, which means we have to rely on guesswork or read the source code. Telling the user that a file isn’t a <a href="../glossary/index.html#csv">CSV</a> file makes it clear that the program only works with files of that type, but since we don’t actually check the content of the file, this message could confuse someone who has comma-separated values saved in a <code>.txt</code> file. An even better message<!-- "error message!writing helpful" --> would therefore be:</p>
+<pre data-file="errors/helpful_error_msg.txt"><code>OSError: File must end in .csv</code></pre>
+<p>This message tells us exactly what the criteria are to avoid the error.</p>
+<p>Error messages are often the first thing people read about a piece of software, so they should be its most carefully written documentation. A web search for “writing good error messages” turns up hundreds of hits, but recommendations are often more like gripes than guidelines and are usually not backed up by evidence. What research there is gives us the following rules <span class="citation" data-cites="Becker2016">(<a href="../bibliography/index.html#ref-Becker2016" role="doc-biblioref">Becker et al. 2016</a>)</span>:</p>
+<dl>
+<dt>Tell the user what they did, not what the program did.</dt>
+<dd>
+Putting it another way, the message shouldn’t state the effect of the error, it should state the cause.
+</dd>
+<dt>Be spatially correct</dt>
+<dd>
+I.e., point at the actual location of the error. Few things are as frustrating as being pointed at line 28 when the problem is on line 35.
+</dd>
+<dt>Be as specific as possible.</dt>
+<dd>
+For example, “file not found” is very different from “cannot open file”, since the latter could mean “no permissions” or many other things.
+</dd>
+<dt>Write for your audience’s level of understanding.</dt>
+<dd>
+For example, error messages should never use programming terms more advanced than those you would use to describe the code to the user.
+</dd>
+<dt>Do not blame the user, and do not use words like fatal, illegal, etc.</dt>
+<dd>
+The former can be frustrating—in many cases, “user error” actually isn’t—and the latter can make people worry that the program has damaged their data, their computer, or their reputation.
+</dd>
+<dt>Do not try to make the computer sound like a human being.</dt>
+<dd>
+In particular, avoid humor; very few jokes are funny on the dozenth re-telling, and most users are going to see error messages at least that often.
+</dd>
+<dt>Use a consistent vocabulary.</dt>
+<dd>
+This rule can be hard to enforce when error messages are written by several different people, but putting them all in one module makes review easier.
+</dd>
+</dl>
+<p>That last suggestion deserves a little elaboration. Most people write error messages directly in their code:</p>
+<div class="sourceCode" id="cb11" data-file="errors/error_msg_in_code.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> fname[<span class="op">-</span><span class="dv">4</span>:] <span class="op">!=</span> <span class="st">'.csv'</span>:</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">OSError</span>(<span class="ss">f'</span><span class="sc">{</span>fname<span class="sc">}</span><span class="ss">: File must end in .csv'</span>)</span></code></pre></div>
+<p>A better approach is to put all the error messages in a dictionary<!-- "error
+message!internationalizing" -->:</p>
+<div class="sourceCode" id="cb12" data-file="errors/error_msg_in_dict.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>ERRORS <span class="op">=</span> {</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'not_csv_suffix'</span> : <span class="st">'</span><span class="sc">{fname}</span><span class="st">: File must end in .csv'</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'config_corrupted'</span> : <span class="st">'</span><span class="sc">{config_name}</span><span class="st"> corrupted'</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ...more error messages...</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>and then only use messages from that dictionary:</p>
+<div class="sourceCode" id="cb13" data-file="errors/error_msg_use_dict.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> fname[<span class="op">-</span><span class="dv">4</span>:] <span class="op">!=</span> <span class="st">'.csv'</span>:</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">OSError</span>(ERRORS[<span class="st">'not_csv_suffix'</span>].<span class="bu">format</span>(fname<span class="op">=</span>fname))</span></code></pre></div>
+<p>Doing this makes it much easier to ensure that messages are consistent. It also makes it much easier to give messages in the user’s preferred language:</p>
+<div class="sourceCode" id="cb14" data-file="errors/error_msg_dictionary.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>ERRORS <span class="op">=</span> {</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">'en'</span> : {</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'not_csv_suffix'</span> : <span class="st">'</span><span class="sc">{fname}</span><span class="st">: File must end in .csv'</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'config_corrupted'</span> : <span class="st">'</span><span class="sc">{config_name}</span><span class="st"> corrupted'</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ...more error messages in English...</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  },</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">'fr'</span> : {</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'not_csv_suffix'</span> : <span class="st">'</span><span class="sc">{fname}</span><span class="st">: Doit se terminer par .csv'</span>,</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'config_corrupted'</span> : <span class="ss">f'</span><span class="sc">{</span>config_name<span class="sc">}</span><span class="ss"> corrompu'</span>,</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ...more error messages in French...</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  <span class="co"># ...other languages...</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>The error report is then looked up and formatted as:</p>
+<div class="sourceCode" id="cb15" data-file="errors/error_msg_fmt.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>ERRORS[user_language][<span class="st">'not_csv_suffix'</span>].<span class="bu">format</span>(fname<span class="op">=</span>fname)</span></code></pre></div>
+<p>where <code>user_language</code> is a two-letter code for the user’s preferred language.</p>
+<h2 data-number="13.4" id="logging"><span class="header-section-number">13.4</span> Logging</h2>
+<p>Something else you can design into your system to make your life easier later on is <a href="../glossary/index.html#logging">logging</a><!-- "logging" -->. Instead of writing <code>print</code> statements like this:</p>
+<div class="sourceCode" id="cb16" data-file="errors/print_msg.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> extrapolate(basis, case):</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span> <span class="st">"entering extrapolate..."</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    trials <span class="op">=</span> count_basis_width(basis)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> trials:</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span> <span class="st">"...no trials!"</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> InvalidDataException(<span class="st">"no trials"</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span> <span class="st">"...running"</span>, <span class="bu">len</span>(trials), <span class="st">"trials"</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> run_trial(trials[<span class="dv">0</span>])</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(trials)):</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> <span class="bu">max</span>(result, run_trial(trials[i]))</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span> <span class="st">"...exiting extrapolate with"</span>, result</span></code></pre></div>
+<p>you use your language’s logging library:</p>
+<div class="sourceCode" id="cb17" data-file="errors/log_msg.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> logging</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> extrapolate(basis, case):</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    logging.debug(<span class="st">"entering extrapolate..."</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    trials <span class="op">=</span> count_basis_width(basis)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> trials:</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>        logging.warning(<span class="st">"...no trials!"</span>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> InvalidDataException(<span class="st">"no trials"</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    logging.debug(<span class="ss">f"...running </span><span class="sc">{</span><span class="bu">len</span>(trials)<span class="sc">}</span><span class="ss"> trials"</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> run_trial(trials[<span class="dv">0</span>])</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(trials)):</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> <span class="bu">max</span>(result, run_trial(trials[i]))</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    logging.debug(<span class="ss">f"...exiting extrapolate with </span><span class="sc">{</span>result<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div>
+<p>At first glance this is just more verbose. The benefit, though, is that your messages are now divided into categories. If you want to get all the messages you put:</p>
+<div class="sourceCode" id="cb18" data-file="errors/log_config.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>logging.basicConfig(level<span class="op">=</span>logging.DEBUG)</span></code></pre></div>
+<p>somewhere near the start of your program. The <code>DEBUG</code> option identifies the lowest-level messages in your program—the ones you probably only want to see when you’re trying to figure out what’s gone wrong. In order, the more important levels<!-- "logging!levels" --> in most logging libraries are <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>, and <code>CRITICAL</code>. If you only want messages at the <code>WARNING</code> level and above, you change the configuration to:</p>
+<div class="sourceCode" id="cb19" data-file="errors/log_warning.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>logging.basicConfig(level<span class="op">=</span>logging.WARNING)</span></code></pre></div>
+<p>so that <code>DEBUG</code> and <code>INFO</code> messages aren’t printed.</p>
+<p>A logging library allows you to control how much your program tells you about its execution by making one change, in one place. It also means that you can leave these messages in your code, even when you release it—there’s no more commenting out <code>print</code> statements only to add them back in later. (And no more embarrassment from inappropriately-worded messages that <em>weren’t</em> commented out but should have been before your demo…)</p>
+<p>Logging libraries also let you divide messages into groups by component, so that you can (for example) turn on debugging-level messages from the database interface but only see errors and above from the image processing functions. They also let you control where your messages are sent. By default, they go to the screen, but you can send them to a file instead simply by changing the configuration:</p>
+<div class="sourceCode" id="cb20" data-file="errors/log_basic_config.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>logging.basicConfig(level<span class="op">=</span>logging.ERROR,</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>                    filename<span class="op">=</span><span class="st">"/tmp/mylog.txt"</span>,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>                    filemode<span class="op">=</span><span class="st">"append"</span>)</span></code></pre></div>
+<p>This is handy if it takes your program a while to get to the point where the error occurs. It’s also handy if you don’t know whether your program contains an error or not: if you leave logging turned on every time you run it, then whenever it does something unexpected (like crashing), you will have at least some idea of what it was doing beforehand.</p>
+<div>
+<blockquote>
+<p><strong>Logging for security</strong></p>
+<p>One of the recommendations in <a href="../security/index.html" class="quarto-xref"><span>Chapter 12</span></a> was to log actions<!-- "logging!for
+security" --> to help you find suspicious activity. When you do this, make sure the log records who, what, and when; in particular, make sure you have a record of every time permissions were changed or new accounts were created.</p>
+</blockquote>
+</div>
+<p>Most logging libraries also support <a href="../glossary/index.html#rotating_file">rotating files</a><!-- "logging!rotating files" -->, i.e., they will write to <code>log.1</code> on the first day, <code>log.2</code> on the second day, and so on until they reach (for example) <code>log.7</code>, then wrap around and overwrite <code>log.1</code>. Web servers and other long-lived programs are usually set up to do this so that they don’t fill up the disk with log information. It’s all straightforward to set up, and once it’s in place, it gives you a lot more insight into what your program is actually doing.</p>
+<div>
+<blockquote>
+<p><strong>Parsers as a sign of bad design</strong></p>
+<p>You will sometimes inspect logs yourself, but you will also frequently want to search them for patterns. All of the logs you produce should therefore be in a machine-readable format<!-- "logging!output format" --> like CSV, JSON, or <a href="../glossary/index.html#yaml">YAML</a>; you can easily write a small program to pretty-print the data you want for manual inspection.</p>
+<p>This guideline is one instance of a more general design rule. The world has more data formats than it needs, so if anyone has to write a parser to analyze what your program produces, you should probably be producing something else.</p>
+</blockquote>
+</div>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Becker2016" class="csl-entry" role="listitem">
+Becker, Brett A., Graham Glanville, Ricardo Iwashima, Claire McDonnell, Kyle Goslin, and Catherine Mooney. 2016. <span>“Effective Compiler Error Message Enhancement for Novice Programming Students.”</span> <em>CSE</em> 26 (2-3). <a href="https://doi.org/10.1080/08993408.2016.1225464">https://doi.org/10.1080/08993408.2016.1225464</a>.
+</div>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../security/index.html">← Security</a>
+    <a class="pager-link next" href="../debugging/index.html">Debugging →</a>
+  </nav>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

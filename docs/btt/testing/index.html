@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Testing</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../important/index.html">The Important Stuff</a></li><li><a href="../starting/index.html">Starting</a></li><li><a href="../teams/index.html">Teams</a></li><li><a href="../conflict/index.html">Managing Conflict</a></li><li><a href="../git-solo/index.html">Using Git On Your Own</a></li><li><a href="../git-team/index.html">Using Git Together</a></li><li><a href="../ip/index.html">Intellectual Property</a></li><li><a href="../communicate/index.html">Communicating</a></li><li><a href="../testing/index.html">Testing</a></li><li><a href="../design/index.html">Software Design</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../errors/index.html">Error Handling</a></li><li><a href="../debugging/index.html">Debugging</a></li><li><a href="../automation/index.html">Automation</a></li><li><a href="../tooling/index.html">Tooling</a></li><li><a href="../process/index.html">Process</a></li><li><a href="../research/index.html">Research</a></li><li><a href="../fairness/index.html">Fair Play</a></li><li><a href="../delivery/index.html">Wrapping Up</a></li><li><a href="../finale/index.html">Conclusion</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../thinking/index.html">Thinking</a></li><li><a href="../methods/index.html">Research Methods</a></li><li><a href="../onboarding/index.html">Onboarding Checklist</a></li><li><a href="../eval-project/index.html">Project Evaluation</a></li><li><a href="../eval-personal/index.html">Personal Evaluation</a></li><li><a href="../reading/index.html">Recommended Reading</a></li><li><a href="../rules-persuade/index.html">How to Talk People Into Things</a></li><li><a href="../rules-comfortable/index.html">How to Make Yourself Comfortable</a></li><li><a href="../rules-joining/index.html">How to Join an Existing Project</a></li><li><a href="../rules-newcomers/index.html">How to Welcome Newcomers</a></li><li><a href="../rules-research/index.html">How to be a Good Research Partner</a></li><li><a href="../rules-fired/index.html">How to Handle Being Fired</a></li><li><a href="../rules-handover/index.html">How to Hand Over and Move On</a></li><li><a href="../rules-freelance/index.html">How to Get Started Freelancing</a></li><li><a href="../rules-change/index.html">How to Change the World</a></li><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#unit-testing" id="toc-unit-testing"><span class="header-section-number">10.1</span> Unit Testing</a></li>
+<li><a href="#design-for-testability" id="toc-design-for-testability"><span class="header-section-number">10.2</span> Design for Testability</a></li>
+<li><a href="#testing-the-interface" id="toc-testing-the-interface"><span class="header-section-number">10.3</span> Testing the Interface</a></li>
+<li><a href="#performance-testing" id="toc-performance-testing"><span class="header-section-number">10.4</span> Performance Testing</a></li>
+<li><a href="#are-we-done-yet" id="toc-are-we-done-yet"><span class="header-section-number">10.5</span> Are We Done Yet?</a></li>
+<li><a href="#whats-hard-to-test" id="toc-whats-hard-to-test"><span class="header-section-number">10.6</span> What’s Hard to Test</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/buildtogether.tech">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Testing</h1>
+<p>A friend of mine once told me that she could write any application I wanted in under a minute, as long as I didn’t insist that it actually work. Her point was that software is only done when it works well enough to be used. It doesn’t have to be perfect—every non-trivial program has a few bugs, and most trivial ones do too—but if you care at all about your users (and your own reputation) you will do what you can to minimize these.</p>
+<p>That’s not the only reason to test, though. As we’ll see below, designing programs so that they <em>can</em> be tested makes them easier to understand and modify, which in turn makes the next piece of work easier to tackle.</p>
+<h2 data-number="10.1" id="unit-testing"><span class="header-section-number">10.1</span> Unit Testing</h2>
+<p>As the name suggests, a <a href="../glossary/index.html#unit_test">unit test</a><!-- "unit test" --> checks the correctness of a single unit of software. Exactly what constitutes a “unit” is subjective, but it typically means the behavior of a single function or method in one situation.</p>
+<p>A unit test will typically have:</p>
+<ul>
+<li><p>A <a href="../glossary/index.html#fixture">fixture</a><!-- "fixture (in unit test)" "unit test!fixture" -->, which is the thing being tested (e.g., an array of numbers). The fixture is typically a subset or smaller version of the data the function will typically process. In fact, it should be a reprex (<a href="../communicate/index.html" class="quarto-xref"><span>Chapter 9</span></a>), i.e., exactly the same kind of minimal example you would post online if you were asking for help.</p></li>
+<li><p>An <a href="../glossary/index.html#actual_result">actual result</a><!-- "actual result (in unit test)" "unit test!actual result" -->, which is what the code produces when given the fixture.</p></li>
+<li><p>An <a href="../glossary/index.html#expected_result">expected result</a><!-- "expected result (in unit test)" "unit test!expected result" --> that the actual result is compared to.</p></li>
+</ul>
+<p>Good programmers often run informal unit tests interactively when debugging (<a href="../tooling/index.html" class="quarto-xref"><span>Chapter 16</span></a>), but they are much more valuable when they can be re-run at a moment’s notice to make sure that the most recent changes haven’t broken anything that was working a few minutes ago. To do this, you can use a <a href="../glossary/index.html#test_framework">test framework</a><!-- "test framework" "unit test!test framework" --> (also called a <a href="../glossary/index.html#test_runner">test runner</a><!-- "test runner" -->). Dozens of these have been built for almost every language you can think of; most are very similar because they were inspired by the same forerunners. The most widely-used test framework for Python is called [<code>pytest</code>][pytest], which structures tests like this:</p>
+<ol type="1">
+<li>Tests are put in files whose names begin with <code>test_</code>.</li>
+<li>Each test is a function whose name also begins with <code>test_</code>.</li>
+<li>These functions use <code>assert</code> to check results.</li>
+</ol>
+<p>The <code>pytest</code> library comes with a command-line tool that is also called <code>pytest</code>. When it runs, it searches for all files in or below the working directory whose names match the pattern <code>test_*.py</code>. It then runs the test functions it finds in these files and summarizes their results.</p>
+<p>If running all the tests is taking so long that it’s disrupting your flow<!-- "flow" --> (<a href="../important/index.html" class="quarto-xref"><span>Chapter 2</span></a>), you can give <code>pytest</code> (and other test runners) arguments to specify which subset of tests to run. This speeds up development, but you should always re-run the entire <a href="../glossary/index.html#test_suite">test suite</a><!-- "test suite" "unit test!test suite" --> before committing your changes to version control. If the tests reveal that the change you have just made to one part of a program unexpectedly affects some other part, it’s a sign that you should change your design to remove that long-range interaction: sooner or later (probably sooner) it will break again, and you may not catch it the second time around.</p>
+<div>
+<blockquote>
+<p><strong>Fuzzing</strong></p>
+<p>In 1988, a professor teaching a class on operating systems decided to throw randomly-generated strings at standard Unix command-line utilities <span class="citation" data-cites="Miller1990">(<a href="../bibliography/index.html#ref-Miller1990" role="doc-biblioref">Miller et al. 1990</a>)</span>. To their surprise, the students were able to crash almost a third of the programs they tested, some of which had been in daily use for two decades.</p>
+<p>While they weren’t the first people to test with random data, their results sparked interest in <a href="../glossary/index.html#fuzz_testing">fuzz testing</a><!-- "fuzz testing" "unit test!fuzzing" --> (or “fuzzing” for short), which is now a standard part of most testers’ repertoire <span class="citation" data-cites="Zeller2019">(<a href="../bibliography/index.html#ref-Zeller2019" role="doc-biblioref">Zeller et al. 2019</a>)</span>. Despite this, <span class="citation" data-cites="Miller2020">(<a href="../bibliography/index.html#ref-Miller2020" role="doc-biblioref">Miller et al. 2020</a>)</span> found that thirty years later, programs are still failing at about the same rate and for the same reasons. <a href="../debugging/index.html" class="quarto-xref"><span>Chapter 14</span></a> discusses a technique for making fuzz testing even more useful.</p>
+</blockquote>
+</div>
+<h2 data-number="10.2" id="design-for-testability"><span class="header-section-number">10.2</span> Design for Testability</h2>
+<p>When most developers hear the word “design”, they think about either the application’s structure or its user interface. If you don’t think about how you’re going to test your application while you’re designing it, though, the odds are very good that you’ll build something that cannot (or cannot easily) be tested. Conversely, if you <a href="../glossary/index.html#design_for_test">design for test</a><!-- "design for test" "unit test!influence on software design" -->, it’ll be a lot easier to check whether your finished application actually does what it’s supposed to.</p>
+<p>Thinking about testability from the start turns out to be a good <a href="../glossary/index.html#heuristic">heuristic</a><!-- "software design!influence of testability" "testability!influence on software design" --> for design in general <span class="citation" data-cites="Feathers2004">(<a href="../bibliography/index.html#ref-Feathers2004" role="doc-biblioref">Feathers 2004</a>)</span>, since it forces you to think in terms of small components with well-defined interfaces. Not only can these be tested more easily, they can also be modified or replaced in isolation, which significantly reduces the probability of requiring rework in the naïve model presented at the start of this chapter.</p>
+<p>For example, let’s consider a typical three-tier web site that uses the <a href="../glossary/index.html#mvc">Model-View-Controller</a><!-- "model-view-controller architecture" --> (MVC) <a href="../glossary/index.html#design_pattern">design pattern</a><!-- "design pattern!model-view-controller" -->. The model, which is stored in a relational database, is the data that the application manipulates, such as purchase orders and game states. The controller encapsulates the application’s business rules: who’s allowed to cancel games while they’re in progress, how much interest to add on out-of-province orders, and so on. Finally, the view translates the application’s state into HTML for display and handles the button clicks and form submissions that drive the system from one state to another.</p>
+<div>
+<blockquote>
+<p><strong>Design patterns help</strong></p>
+<p>Design patterns were a hot topic in the 1990s and early 2000s, and while there isn’t as much excitement about them now, their value has not diminished. Knowing some design patterns is like knowing chord progressions in music: it gives you a larger mental toolkit to work with. <span class="citation" data-cites="Tichy2010">(<a href="../bibliography/index.html#ref-Tichy2010" role="doc-biblioref">Tichy 2010</a>)</span> summarizes some of the evidence, more recent studies like <span class="citation" data-cites="Krein2016">(<a href="../bibliography/index.html#ref-Krein2016" role="doc-biblioref">Krein et al. 2016</a>)</span> confirm it, and books like <span class="citation" data-cites="Olsen2007 Nystrom2014 Casciaro2020">(<a href="../bibliography/index.html#ref-Olsen2007" role="doc-biblioref">Olsen 2007</a>; <a href="../bibliography/index.html#ref-Nystrom2014" role="doc-biblioref">Nystrom 2014</a>; <a href="../bibliography/index.html#ref-Casciaro2020" role="doc-biblioref">Casciaro and Mammino 2020</a>)</span> are great places to get started.</p>
+</blockquote>
+</div>
+<p>The MVC architecture presents several challenges for testing<!-- "model-view-controller
+architecture!testing" -->:</p>
+<dl>
+<dt>Unit testing libraries are designed to run within a single process.</dt>
+<dd>
+As the word “library” implies, they’re made up of code that’s meant to be loaded into a single running program. Most debuggers and testing libraries don’t track interactions <em>between</em> processes.
+</dd>
+<dt>Configuring a test environment is a pain.</dt>
+<dd>
+You have to set up a database server, clear the browser’s cache, make sure the right clauses are in your web server’s configuration file, and so on.
+</dd>
+<dt>Running tests is slow.</dt>
+<dd>
+In order to ensure that tests are independent, you have to create an entirely new fixture for each test. This means reinitializing the database, restarting the web server, and so on, which can take several seconds per test. That translates into an hour or more for a thousand tests, which is pretty much a guarantee that developers won’t run them routinely while they’re coding, and might not even run them before checking changes in.
+</dd>
+</dl>
+<p>The first step in fixing this is to get rid of the browser and web server. One way to do this is to replace the browser with a script that generates HTTP requests as multi-line strings and passes them via a function call to a library that does whatever the web server’s HTTP handler would do. After invoking our actual program, this library passes the text of an HTTP response back to our script, which then checks that the right values are present (about which more in a moment). The library’s job is to emulate the environment the web app under test would see if it was being invoked by the real server: environment variables are set, standard input and output are replaced by <a href="../glossary/index.html#string_io">string I/O</a><!-- "string I/O" --> objects, and so on, so that the application has no (easy) way to tell how it’s being invoked.</p>
+<p>Why go through this rigmarole? Why not just have a top-level function in the web app that takes a URL, a dictionary full of header keys and values, and a string containing the POST data, and check the HTML page it generates? The answer is that structuring our tests in this way allows us to run them both in this test harness, and against a real system. By replacing the fake HTTP handler with code that sends the HTTP request through a socket connected to an actual web server, and reads that server’s response, we can check that our application still does what it’s supposed to when it’s actually deployed. The tests will run much more slowly, but that’s OK: if we’ve done our job properly, we’ll have caught most of the problems in our faked environment, where debugging is much easier to do.</p>
+<p>Now, how to check the result of the test? We’re expecting HTML, which is just text, so why not store the HTML page we want in the test and do a string comparison? The problem with that literal approach is that every time we make any change at all to the format of the HTML, we have to rewrite every test that produces that page. Even something as simple as introducing white space, or changing the order of attributes within a tag, will break string comparison.</p>
+<p>A better strategy is to add unique IDs to significant elements in the HTML page, and only check the contents of those elements. For example, if we’re testing login, then somewhere on the page there ought to be an element like this:</p>
+<div class="sourceCode" id="cb1" data-file="testing/current_user.html"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> id</span><span class="op">=</span><span class="st">"currentuser"</span><span class="dt">&gt;</span>Logged in as <span class="dt">&lt;</span><span class="kw">strong</span><span class="dt">&gt;</span>marian<span class="dt">&lt;/</span><span class="kw">strong</span><span class="dt">&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>(<span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"http://www.example.org/logout"</span><span class="dt">&gt;</span>logout<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>|</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"http://www.example.org/preferences"</span><span class="dt">&gt;</span>preferences<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div>
+<p>We can find that pretty easily with a <a href="../glossary/index.html#css_selector">CSS selector</a><!-- "CSS selector!use in testing" --> that looks for a <code>div</code> with the ID <code>currentuser</code>. We can then move the <code>div</code> around without breaking any of our tests; if we were a little more polite about formatting its internals (i.e., if we used something symbolic to highlight the user name and trusted CSS to do the formatting), we’d be in even better shape.</p>
+<p>We’ve still only addressed half of our overall problem, though: our web application is still talking to a database, and reinitializing it each time a test runs is slow. We can solve this by moving the database into memory. Most applications rely on an external database server, which is a long-lived process that manages data on disk. An alternative is an <a href="../glossary/index.html#embedded_database">embedded database</a><!-- "embedded database!use in testing" -->, in which the database manipulation code runs inside the user’s application as a normal library; <a href="https://www.sqlite.org/">SQLite</a> is probably the best known of these.</p>
+<p>The advantage of using an embedded database from a testing point of view is that it can be told to store data in memory, rather than on disk. This would be a silly thing to do in a production environment (after all, the whole point of a database is that it persists), but in a testing environment, an <a href="../glossary/index.html#in_memory_database">in-memory database</a><!-- "in-memory database!use in testing" --> can speed things up by a factor of thousands, since the hard drive never has to come into play. The cost of doing this is that you have to either commit to using one database in both environments, or avoid using the “improvements” that different databases have added to SQL.</p>
+<p>A third choice is to replace the database with a <a href="../glossary/index.html#mock_object">mock object</a><!-- "mock object" -->. A mock object has the same interface as the function, object, class, or library that it replaces, but is designed to be used solely for testing. For example, Node’s <code>mock-fs</code> library provides the same functions as its standard filesystem library, but stores everything in memory. This prevents tests that create or delete files from doing anything unfortunate and also makes tests much faster (since in-memory operations are thousands of times faster than operations that touch the disk).</p>
+<p>A mock object can also be designed to give pre-programmed responses to just a handful of specific requests:</p>
+<div class="sourceCode" id="cb2" data-file="testing/mock_http_server.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>INDEX_PAGE <span class="op">=</span> <span class="st">'&lt;html&gt;&lt;body&gt;&lt;h1&gt;Index Page&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;'</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>USER_PAGE <span class="op">=</span> <span class="st">'&lt;html&gt;&lt;body&gt;&lt;h1&gt;User Page&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;'</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mock_http_server(url):</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> url <span class="op">==</span> <span class="st">'/'</span>:</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> INDEX_PAGE</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> url <span class="kw">in</span> [<span class="st">'/user/'</span>, <span class="st">'/user/index.html'</span>]:</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> USER_PAGE</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> UrlError(<span class="ss">f'unhandled URL "</span><span class="sc">{</span>url<span class="sc">}</span><span class="ss">"'</span>)</span></code></pre></div>
+<p>The strength of the pre-programmed approach is that if anything ever sends an unexpected URL, the failure will be obvious. The weakness is the tedium of writing out all the cases, though in most testing scenarios there are fewer than you might expect.</p>
+<p>Once these changes have been made, the application zips through its tests quickly enough that developers actually will run the test suite before checking in changes to the code. The downside is the loss of <a href="../glossary/index.html#fidelity">fidelity</a>: the system we’re testing is a close cousin to what we’re deploying, but not exactly the same. However, this is a good economic tradeoff: we may miss a few bugs because our fake HTTP handler doesn’t translate HTTP requests exactly the same way as the real web server, but we catch (and prevent) a lot more by making testing cheap.</p>
+<h2 data-number="10.3" id="testing-the-interface"><span class="header-section-number">10.3</span> Testing the Interface</h2>
+<p>All right: we’ve broken our MVC application into testable modules and are reasonably sure that if the interface calls the right function when a button is pressed, the back end will respond the right way. But how do we test that the browser will call the right function with the right parameters when the button is clicked?</p>
+<p>The answer is to use a tool like <a href="https://www.selenium.dev/">Selenium</a> to automate the browser’s actions<!-- "browser
+automation!for testing" "unit test!browser automation" -->. Similar tools exist for desktop and mobile applications; all of them rely on the fact that the browser or the screen manager is just another piece of software. With a little bit of work, we can tell them to move the cursor to a specific (X,Y) location or a particular button or menu, to generate a mouse click, or to pretend that the user just typed the letter ‘G’. Once we’ve done that, we can check that the web page has the right elements or that the database has a new record just as we would with back-end tests.</p>
+<p>Most GUI testing frameworks have two other useful features. The first is record and playback<!-- "browser automation!record and playback" -->: you can step through a workflow manually, and the tool can then produce a script that will repeat those steps. These scripts tend to be fragile—i.e., small changes to the UI will break them—but if you edit them to replace things like absolute (X,Y) coordinates with the logical labels of UI elements, you can build a lot of tests in a hurry.</p>
+<p>The other thing GUI testing frameworks can do is automate your day-to-day work. Any time you have to go to one website to do the first part of a task, then copy some information from it to another website to complete the task, you could write a Selenium script instead. I’ve seen it used to file one issue in a repository for each student in a class and to check that names and addresses on half a dozen different websites are consistent with each other. I don’t think it’s worth learning just for this, but if you’re going to use it for testing, you might as well use it to make your life easier.</p>
+<h2 data-number="10.4" id="performance-testing"><span class="header-section-number">10.4</span> Performance Testing</h2>
+<p>Programs don’t just have to do the right thing; they have to do it quickly enough to be usable. How fast that needs to be depends on the program, but if a text editor takes nine seconds to display each character, people are going to write their reports some other way. You should therefore measure how long your tests take to run<!-- "unit
+test!performance" --> so that you can tell when the application is slowing down and do something about it.</p>
+<p>The simplest kind of performance testing<!-- "performance testing!manual" --> is simply to measure how much time elapses between the start and end of a test. You can do this manually:</p>
+<div class="sourceCode" id="cb3" data-file="testing/manual_timing.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_something():</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    start <span class="op">=</span> datetime.now()</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># …run the test…</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    elapsed <span class="op">=</span> datetime.now().microsecond <span class="op">-</span> start.microsecond</span></code></pre></div>
+<p>but most test frameworks will do it for you. If you are using <code>pytest</code>, for example, the <code>--durations</code> will report the slowest tests or the running time for all tests. If you want to average over several runs (which you should, because your computer is probably doing other things while it runs the tests, and those other things might slow it down) you can use something like [<code>pytest-benchmark</code>][pytest-benchmark].</p>
+<p>What most frameworks <em>don’t</em> do is save performance data in a format that is easy to diff. I sometimes do this so that I can tell how my latest changes have impacted running times; in practice, that means saving the output of <code>pytest --durations=0</code> as a text file in version control, and then using a one-page program I wrote to find tests whose performance has changed by more than a few percent. It’s probably more than you need for a class project, but it has probably saved my users from a lot of unnecessary frustration.</p>
+<div>
+<blockquote>
+<p><strong>Profiling</strong></p>
+<p>If you find a performance problem, the next step is to use a <a href="../glossary/index.html#profiler">profiler</a><!-- "profiler" "unit test!profiling" --> to figure out where the time is actually going. While a coverage tool checks which lines of code are executed, a profiler measures how long each line, block, or function takes to run. Most will report both the average time per run and the total time so that you can spot things that are fast but still affect performance because they are called hundreds of millions of times.</p>
+<p>Some profilers work by interrupting the program every few hundred microseconds and seeing what line of code is being executed; others work by adding extra instructions to the code to record the start and end times of functions. Both methods change the program’s behavior, so the output doesn’t reflect the running time of the unwatched program perfectly. (By analogy, if you put a thermometer in a glass of water, what it reports is the weighted average of its own temperature and the water’s.) However, most modern profiling tools don’t affect performance very much, and tend to slow down most parts of the program by the same amount; in practice, the <a href="../glossary/index.html#hot_spot">hot spots</a> are usually very easy to see.</p>
+</blockquote>
+</div>
+<h2 data-number="10.5" id="are-we-done-yet"><span class="header-section-number">10.5</span> Are We Done Yet?</h2>
+<p>The last thing you need (and you <em>do</em> need it) is some idea of how well you are testing. How much of your code do your tests actually check, and what parts of your code aren’t being tested? To find out, you can check the <a href="../glossary/index.html#code_coverage">code coverage</a><!-- "coverage!code" "code coverage" "unit test!code coverage" --> of your tests, i.e., measure the number of lines, statements, or possible paths through the code that the tests are actually exercising.</p>
+<p>If you are using Python, you can check your tests’ coverage with the <code>coverage</code> library. The command:</p>
+<div class="sourceCode" id="cb4" data-file="testing/run_coverage.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> coverage run <span class="at">-m</span> pytest</span></code></pre></div>
+<p>doesn’t display any information of its own, since mixing that in with our program’s output would be confusing. Instead, it puts coverage data in a file called <code>.coverage</code> in the current directory. To display that data, you run:</p>
+<div class="sourceCode" id="cb5" data-file="testing/run_coverage_report.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> coverage report <span class="at">-m</span></span></code></pre></div>
+<p>Its output shows you what percentage of your program was and wasn’t executed. You can get a more complete report by running <code>coverage html</code> at the command line and opening the file <code>htmlcov/index.html</code>, which displays a colorized line-by-line summary of execution.</p>
+<p>So how much testing is enough? The answer depends on what the software is being used for. If it is for a safety-critical application such as a medical device, you should aim for 100% code coverage, i.e., every single line in the application should be tested. In fact, we should probably go further and aim for 100% <a href="../glossary/index.html#path_coverage">path coverage</a><!-- "coverage!path" "path coverage" "unit test!path coverage" --> to ensure that every possible path through the code has been checked. Similarly, if the software has become popular and is being used by thousands of people all over the world, we should probably check that it’s not going to embarrass us.</p>
+<p>But most of us don’t write software like that, so requiring 100% code coverage is like asking for ten decimal places of accuracy when checking the voltage of a household electrical outlet. We always need to balance the effort required to create tests against the likelihood that those tests will uncover useful information. We also have to accept that no amount of testing can prove a piece of software is completely correct. A function with only two numeric arguments has \(2^{128}\) possible inputs. Even if we could write the tests, how could we be sure we were checking the result of each one correctly?</p>
+<h2 data-number="10.6" id="whats-hard-to-test"><span class="header-section-number">10.6</span> What’s Hard to Test</h2>
+<p>Some things are intrinsically harder to test than others. Take visualizations<!-- "visualization!difficulty of testing" "unit
+test!visualization" -->: any change to the dimension of the plot, however small, can change many pixels in a <a href="../glossary/index.html#raster_image">raster image</a>, and cosmetic changes such as moving the legend up a couple of pixels will cause all of the tests to fail.</p>
+<p>The simplest solution is therefore to test the data used to produce the image rather than the image itself. Unless the drawing library itself contains bugs, the correct data should always produce the correct plot. If you’re testing the drawing library itself, comparing pixels may be your only option; in that case, designing the library so that it can draw axes without data points, points without axes, and so on will minimize the number of tests you need to rewrite as the library changes.</p>
+<p>Computer graphics, data science, and anything else that uses floating-point arithmetic<!-- "floating-point arithmetic!difficulty of testing" "unit test!floating-point arithmetic" --> is also hard to test. One problem is that floating-point numbers are approximations, just as 0.33333333 is an approximation to 1/3. When we work with them, we have to think in terms of error bars, just as scientists working in a lab do; rather than checking if the actual result is exactly the same as the expected result, we have to ask, “Are they close enough that I don’t have to worry?” To answer that question, we have to decide what is “close enough”. One part in a thousand? One part in a million? Any two programmers will probably answer this question differently; if nothing else, writing tests forces us to be explicit about our tolerances.</p>
+<p>Another challenge when testing numerical software is that we often don’t know what the right answer is. If your program is supposed to simulate the gravitational effects of a rapidly-rotating black hole, there isn’t a formula that tells you what the answer should be—if there was, you’d use it instead of writing a program. Similarly, if you are using machine learning to cluster people according to their medical histories, there is no “right” answer: slightly different parameters can produce slightly different clusters, and if there was an easy way to predict the result, you’d be using that. Again, one of the benefits of writing tests is that it forces us to be explicit about what we think the right and wrong answers are so that we can have more productive conversations with our colleagues.</p>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Casciaro2020" class="csl-entry" role="listitem">
+Casciaro, Mario, and Luciano Mammino. 2020. <em>Node.js Design Patterns</em>. Packt. ISBN 978-1839214110.
+</div>
+<div id="ref-Feathers2004" class="csl-entry" role="listitem">
+Feathers, Michael C. 2004. <em>Working Effectively with Legacy Code</em>. Prentice-Hall. ISBN 978-0131177055.
+</div>
+<div id="ref-Krein2016" class="csl-entry" role="listitem">
+Krein, Jonathan L., Lutz Prechelt, Natalia Juristo, et al. 2016. <span>“A Multi-Site Joint Replication of a Design Patterns Experiment Using Moderator Variables to Generalize Across Contexts.”</span> <em>TSE</em> 42 (4). <a href="https://doi.org/10.1109/tse.2015.2488625">https://doi.org/10.1109/tse.2015.2488625</a>.
+</div>
+<div id="ref-Miller1990" class="csl-entry" role="listitem">
+Miller, Barton P., Louis Fredriksen, and Bryan So. 1990. <span>“An Empirical Study of the Reliability of UNIX Utilities.”</span> <em>CACM</em> 33 (12). <a href="https://doi.org/10.1145/96267.96279">https://doi.org/10.1145/96267.96279</a>.
+</div>
+<div id="ref-Miller2020" class="csl-entry" role="listitem">
+Miller, Barton, Mengxiao Zhang, and Elisa Heymann. 2020. <span>“The Relevance of Classic Fuzz Testing: <span>Have</span> We Solved This One?”</span> <em>TSE</em>, ahead of print. <a href="https://doi.org/10.1109/tse.2020.3047766">https://doi.org/10.1109/tse.2020.3047766</a>.
+</div>
+<div id="ref-Nystrom2014" class="csl-entry" role="listitem">
+Nystrom, Robert. 2014. <em>Game Programming Patterns</em>. Genever Benning. ISBN 978-0990582908.
+</div>
+<div id="ref-Olsen2007" class="csl-entry" role="listitem">
+Olsen, Russ. 2007. <em>Design Patterns in Ruby</em>. Addison-Wesley Professional. ISBN 978-0321490452.
+</div>
+<div id="ref-Tichy2010" class="csl-entry" role="listitem">
+Tichy, Walter. 2010. <span>“The Evidence for Design Patterns.”</span> In <em>Making Software</em>, edited by Andy Oram and Greg Wilson.
+</div>
+<div id="ref-Zeller2019" class="csl-entry" role="listitem">
+Zeller, Andreas, Rahul Gopinath, Marcel Böhme, Gordon Fraser, and Christian Holler. 2019. <em>The <span>Fuzzing</span> <span>Book</span></em>. <a href="https://www.fuzzingbook.org/">https://www.fuzzingbook.org/</a>.
+</div>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../communicate/index.html">← Communicating</a>
+    <a class="pager-link next" href="../design/index.html">Software Design →</a>
+  </nav>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

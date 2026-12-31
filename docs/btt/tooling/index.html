@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Tooling</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../important/index.html">The Important Stuff</a></li><li><a href="../starting/index.html">Starting</a></li><li><a href="../teams/index.html">Teams</a></li><li><a href="../conflict/index.html">Managing Conflict</a></li><li><a href="../git-solo/index.html">Using Git On Your Own</a></li><li><a href="../git-team/index.html">Using Git Together</a></li><li><a href="../ip/index.html">Intellectual Property</a></li><li><a href="../communicate/index.html">Communicating</a></li><li><a href="../testing/index.html">Testing</a></li><li><a href="../design/index.html">Software Design</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../errors/index.html">Error Handling</a></li><li><a href="../debugging/index.html">Debugging</a></li><li><a href="../automation/index.html">Automation</a></li><li><a href="../tooling/index.html">Tooling</a></li><li><a href="../process/index.html">Process</a></li><li><a href="../research/index.html">Research</a></li><li><a href="../fairness/index.html">Fair Play</a></li><li><a href="../delivery/index.html">Wrapping Up</a></li><li><a href="../finale/index.html">Conclusion</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../thinking/index.html">Thinking</a></li><li><a href="../methods/index.html">Research Methods</a></li><li><a href="../onboarding/index.html">Onboarding Checklist</a></li><li><a href="../eval-project/index.html">Project Evaluation</a></li><li><a href="../eval-personal/index.html">Personal Evaluation</a></li><li><a href="../reading/index.html">Recommended Reading</a></li><li><a href="../rules-persuade/index.html">How to Talk People Into Things</a></li><li><a href="../rules-comfortable/index.html">How to Make Yourself Comfortable</a></li><li><a href="../rules-joining/index.html">How to Join an Existing Project</a></li><li><a href="../rules-newcomers/index.html">How to Welcome Newcomers</a></li><li><a href="../rules-research/index.html">How to be a Good Research Partner</a></li><li><a href="../rules-fired/index.html">How to Handle Being Fired</a></li><li><a href="../rules-handover/index.html">How to Hand Over and Move On</a></li><li><a href="../rules-freelance/index.html">How to Get Started Freelancing</a></li><li><a href="../rules-change/index.html">How to Change the World</a></li><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#programming-language" id="toc-programming-language"><span class="header-section-number">16.1</span> Programming Language</a></li>
+<li><a href="#package-management" id="toc-package-management"><span class="header-section-number">16.2</span> Package Management</a></li>
+<li><a href="#integrated-development-environment" id="toc-integrated-development-environment"><span class="header-section-number">16.3</span> Integrated Development Environment</a></li>
+<li><a href="#refactoring" id="toc-refactoring"><span class="header-section-number">16.4</span> Refactoring</a></li>
+<li><a href="#the-next-level" id="toc-the-next-level"><span class="header-section-number">16.5</span> The Next Level</a></li>
+<li><a href="#modeling" id="toc-modeling"><span class="header-section-number">16.6</span> Modeling</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/buildtogether.tech">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Tooling</h1>
+<p>Tools don’t just help us do things more easily; they shape what we consider possible and encourage some working practices while discouraging others. They also advertise how seriously we take our craft: people who want to be good at something are willing to invest time in learning how to do it better.</p>
+<p>I believe that processes are more important than tools, but that’s because I know how to use whatever tools I have to support productive working practices. However, I focus on tools when talking to students because they are more tangible: it’s easier to tell if someone is using version control or a style checker than it is to tell if they’re designing or estimating sensibly.</p>
+<p><a href="../automation/index.html" class="quarto-xref"><span>Chapter 15</span></a> introduced build managers, style checkers, and profilers; the sections below discuss some other tools you might want in your toolbox. You shouldn’t try to adopt all of them in a single semester unless the focus of your project course is to try out as many tools as possible (which is actually a good theme for a project course). If you’d rather not improve your tools, but are afraid that someone on your team might want to do so, <span class="citation" data-cites="Farmer2006">(<a href="../bibliography/index.html#ref-Farmer2006" role="doc-biblioref">Farmer 2006</a>)</span> is a not-entirely-serious guide to preventing something new from being adopted.</p>
+<h2 data-number="16.1" id="programming-language"><span class="header-section-number">16.1</span> Programming Language</h2>
+<p>You may not get to choose what programming language you use for your project, but it may be the most important choice there is. Programmers have argued about which language is best for as long as there have <em>been</em> programmers. In my experience, it makes a lot less difference than most people think…</p>
+<p>…as long as you use the right one, that is. Twenty years ago there was a pretty clear tradeoff between how quickly you can get a program running and how fast it ran. <a href="../glossary/index.html#interpreted_language">Interpreted languages</a><!-- "programming language!interpreted" --> like Perl<!-- "Perl" --> optimized programmers’ time; <a href="../glossary/index.html#compiled_language">compiled languages</a><!-- "programming language!compiled" --> like C<!-- "C" --> optimized the machine’s.</p>
+<p>Today, the balance has shifted in favor of higher-level languages. One reason is that processors have gotten faster but people haven’t, so one programmer-hour is worth many more computer-hours than before. Another reason is that <a href="../glossary/index.html#jit">just-in-time compilers</a><!-- "just-in-time compiler" --> (JITs) and <a href="../glossary/index.html#generational_garbage_collection">generational garbage collection</a><!-- "generational garbage collection" "garbage collection!generational" --> have made higher-level languages intrinsically faster. The biggest, though, is that the execution time of a modern application depends less on squeezing cycles out of processors than it used to. The bottleneck in a web site is almost always network latency or the time required to perform database operations; your code probably accounts for only a few percent of the total, so doubling or tentupling its speed has less effect than you’d think.</p>
+<p>That said, there are three things to keep in mind:</p>
+<dl>
+<dt>Some languages are easier to learn<!-- "programming language!ease of learning" --> than others.</dt>
+<dd>
+<span class="citation" data-cites="Stefik2013">(<a href="../bibliography/index.html#ref-Stefik2013" role="doc-biblioref">Stefik and Siebert 2013</a>)</span> did a controlled experiment to see how quickly people could learn to recognize correct and incorrect syntax in several different languages. They found that <a href="../glossary/index.html#curly_brace_language">curly-brace languages</a> like Java<!-- "Java" --> and Perl<!-- "Perl" --> were as hard for people to learn as a language with a randomly designed syntax. (They rolled <em>Dungeons &amp; Dragons</em> dice to pick random names and characters for a made-up language.) Other languages like <a href="https://www.ruby-lang.org/">Ruby</a><!-- "Ruby" --> and <a href="https://www.python.org/">Python</a><!-- "Python" --> were significantly easier to learn, and they are now building a language called <a href="https://quorumlanguage.com/">Quorum</a><!-- "Quorum" --> by testing the usability of every language feature.
+</dd>
+<dt>Static typing helps, but only a little.</dt>
+<dd>
+A <a href="../glossary/index.html#static_typing">statically-typed</a><!-- "static typing" "typing!static" "programming language!statically typed" --> language like Java<!-- "Java" --> requires programmers to specify the data type of each variable; a <a href="../glossary/index.html#dynamic_typing">dynamically-typed</a><!-- "dynamic typing" "typing!dynamic" "programming language!dynamically typed" --> one like Python<!-- "Python" --> doesn’t require them, though you can add them if you want, while TypeScript<!-- "TypeScript" --> adds types as a layer on top of JavaScript<!-- "JavaScript" -->. <span class="citation" data-cites="Endrikat2014">(<a href="../bibliography/index.html#ref-Endrikat2014" role="doc-biblioref">Endrikat et al. 2014</a>)</span> found that declaring types does add complexity to programs, but it pays off fairly quickly by acting as documentation and by making <a href="../glossary/index.html#auto_completion">auto-completion</a><!-- "auto-completion" --> more accurate.
+</dd>
+<dt>The most important thing about a language is its community.</dt>
+<dd>
+Some programming communities work hard to welcome newcomers and treat everyone respectfully. Others are more likely to call naïve questions “stupid” or to make excuses when their leaders harass people<!-- "Linux!toxic leadership" --> <span class="citation" data-cites="Cohen2018">(<a href="../bibliography/index.html#ref-Cohen2018" role="doc-biblioref">Cohen 2018</a>)</span>. As a junior programmer, you will learn more from the former than from the latter.
+</dd>
+</dl>
+<p><span class="citation" data-cites="Stefik2017">(<a href="../bibliography/index.html#ref-Stefik2017" role="doc-biblioref">Stefik et al. 2017</a>)</span> is a good short summary of what we know and why we believe it’s true. If someone disagrees with it, ask them to show you their evidence.</p>
+<h2 data-number="16.2" id="package-management"><span class="header-section-number">16.2</span> Package Management</h2>
+<p>There is no point building software if you can’t install it. Inspired by the [Comprehensive TeX Archive Network][ctan]<!-- "Comprehensive TeX Archive Network (CTAN)" -->, most languages now have an online archive from which developers can download packages. Each package typically has a name and one or more version(s); each version may have a list of dependencies, and the package may specify a version or range of versions for each dependency.</p>
+<p>A <a href="../glossary/index.html#package_manager">package manager</a><!-- "package manager" --> is a program that keeps track of which packages are installed on your computer and how they depend on each other. Package managers became popular out of necessity in the 1990s along with Linux: so many distributions were being updated so often that people needed tools to keep track of what they had.</p>
+<p>Some package managers, like <a href="https://en.wikipedia.org/wiki/APT_(software)">APT</a><!-- "APT" "package manager!APT" --> for Linux<!-- "Linux" --> and <a href="https://en.wikipedia.org/wiki/Homebrew_(package_manager)">Homebrew</a><!-- "Homebrew" "package
+manager!Homebrew" --> for MacOS<!-- "MacOS" -->, can handle many languages. Others, like <a href="https://pypi.org/project/pip/">pip</a><!-- "pip" "package
+manager!pip" --> for Python<!-- "Python" --> and <a href="https://en.wikipedia.org/wiki/Npm_(software)">NPM</a><!-- "NPM" "package manager!NPM" --> for JavaScript<!-- "JavaScript" -->, are language-specific. No matter which one you use, the biggest challenge you’ll face is finding the packages you need: at the time of writing, <a href="https://www.npmjs.com/search?q=xml%20parser">this search</a> turns up over 700 XML parsers for a JavaScript. To help narrow the search, NPM allows the results to be sorted by popularity, quality, and maintenance. This obviously creates a feedback loop—if NPM labels a package “more popular” then more people will find it, which raises its popularity score even further—but <a href="https://npms.io/about">NPMS</a><!-- "NPMS" "package
+manager!package ratings" --> is open about how these scores are calculated, so package authors can find out what they need to do in order to improve their scores.</p>
+<p>Whatever package manager you use, your project should follow these rules:</p>
+<dl>
+<dt>Keep a record.</dt>
+<dd>
+NPM automatically updates a project’s <code>package.json</code><!-- "Node.js!package.json
+file" --> file to show which packages have been installed explicitly, and its <code>package-lock.json</code> file keeps track of exactly which versions of their dependencies have been installed as well, so in theory, someone else can duplicate your environment exactly. If you are using pip for Python, on the other hand, it’s up to you to create a file (typically called <code>requirements.txt</code>) that lists the packages someone needs to make your project work.
+</dd>
+<dt>To install is beautiful, to uninstall divine.</dt>
+<dd>
+You should install packages to try them out before committing to using them, but if you decide that something doesn’t do what you want, please remember to uninstall it. (I have worked with projects that used less than half of their “requirements”.)
+</dd>
+<dt>Keep an eye on security updates.</dt>
+<dd>
+NPM will warn you if there are security problems with things you depend on. The world would be a slightly safer place if other package managers did this as well.
+</dd>
+</dl>
+<div>
+<blockquote>
+<p><strong>Docker</strong></p>
+<p><a href="https://www.docker.com/">Docker</a><!-- "Docker" --> uses some clever tricks to run one operating system on top of another to create a <a href="../glossary/index.html#virtual_machine">virtual machine</a><!-- "virtual machine" --> (VM) that is isolated from everything beneath it. It and other tools like it are used by most cloud computing services and to run continuous integration systems (<a href="../automation/index.html" class="quarto-xref"><span>Chapter 15</span></a>), but they are essentially an admission that we haven’t figured out how to manage packaging reliably.</p>
+</blockquote>
+</div>
+<h2 data-number="16.3" id="integrated-development-environment"><span class="header-section-number">16.3</span> Integrated Development Environment</h2>
+<p>You are going to spend a lot of time editing code, documentation, and reports, so choosing a good editor is as important as choosing a comfortable chair. There are literally thousands to consider, from very small plain-text editors such as Notepad<!-- "Notepad" "editor!Notepad" --> (which comes with Windows<!-- "Windows" -->) to very large ones like Emacs<!-- "Emacs" "editor!Emacs" --> (which some people claim is actually Lisp-based operating system in disguise).</p>
+<div>
+<blockquote>
+<p><strong>Stuck in the punchcard era</strong></p>
+<p>In many ways, programming is still stuck in the punchcard era: we still insist that source code be represented as lines of characters that are drawn one-for-one on the screen. <a href="../glossary/index.html#wysiwyg">WYSIWYG</a> editors like Microsoft Word did away with this model decades ago; they store the file in a machine-friendly format and then render it in a human-friendly way. There’s no reason we couldn’t do the same with programs. There’s no reason we shouldn’t be able to draw a diagram directly in our source code like we can in a Google Doc; if you are looking for a project to tackle, this would be a good one.</p>
+</blockquote>
+</div>
+<p>You might already have a favorite editor. If you’re like most programmers, you will change jobs, languages, operating systems, and nationality before you’ll switch to another, because it has taken weeks or months for your hands to master the current one. However, if it is not an <a href="../glossary/index.html#ide">integrated development environment</a><!-- "IDE" --> (IDE) that combines an editor with other programming tools then getting work done will take longer and hurt more than it needs to.</p>
+<p>IDEs were invented in the 1970s, but didn’t really catch on until Borland<!-- "Borland" --> released Turbo Pascal<!-- "Turbo Pascal" --> in the 1980s. They usually include these tools:</p>
+<ul>
+<li><p>A <a href="../glossary/index.html#console">console</a><!-- "console" "IDE!console" --> so that you can type in expressions or call functions and see the results without having to start (or restart) your program.</p></li>
+<li><p>A <a href="../glossary/index.html#code_browser">code browser</a><!-- "code browser" --> that helps you navigate the packages, classes, methods, and data in your program.</p></li>
+<li><p>A <a href="../glossary/index.html#gui_designer">GUI designer</a><!-- "GUI designer" --> that lets you build GUIs by dragging and dropping components;</p></li>
+<li><p>A test runner<!-- "test runner" --> to display the results of tests and let you jump directly to ones that have failed. This is usually a GUI built on top of whatever unit testing framework you are using (<a href="../testing/index.html" class="quarto-xref"><span>Chapter 10</span></a>), just as graphical interfaces for version control are usually built on top of the command-line tools.</p></li>
+</ul>
+<p>The most popular IDE today is probably <a href="https://code.visualstudio.com/">Microsoft Visual Studio Code</a><!-- "VS Code" "Microsoft Visual Studio
+Code" "IDE!VS Code" -->, often referred to simply as “VS Code”. Along with all the tools above, it has hundreds of <a href="../glossary/index.html#plugin">plugins</a><!-- "plugin!for IDE" --> of varying quality to support database design, reverse engineering, dozens of different programming languages, and more. These all make you more productive than their disconnected counterparts. Since most of these store project data (including build instructions) in a proprietary format, your team will do much better if you all adopt the same IDE. This will also let you help one another solve problems and share plugins.</p>
+<p>But calling VS Code is the world’s most popular IDE is misleading. If you open developer tools<!-- "IDE!in browser" -->. in Firefox, Chrome, or Edge, you will be shown an HTML browser that’s smart enough to tell you which bits of CSS are in effect where, a console that displays messages from the JavaScript running in the page, a breakpointing debugger (<a href="../debugging/index.html" class="quarto-xref"><span>Chapter 14</span></a>), a network monitor, and much more. It won’t help you with your C# or Python—at least, not yet—but it will make all of your front-end work a lot easier.</p>
+<h2 data-number="16.4" id="refactoring"><span class="header-section-number">16.4</span> Refactoring</h2>
+<p>After a debugger, the most under-appreciated power of most IDEs is their ability to <a href="../glossary/index.html#refactoring">refactor</a><!-- "refactoring" --> code, i.e., to change its structure without changing what it does <span class="citation" data-cites="Fowler2018">(<a href="../bibliography/index.html#ref-Fowler2018" role="doc-biblioref">Fowler 2018</a>)</span>. It is just as much a part of programming as writing code in the first place: nobody gets things right the first time, and needs or insights can change over time <span class="citation" data-cites="Brand1995">(<a href="../bibliography/index.html#ref-Brand1995" role="doc-biblioref">Brand 1995</a>)</span>.</p>
+<p>Some common refactoring patterns include “hoist repeated calculation out of loop” and “replace repeated test with flag”. As <span class="citation" data-cites="Kerievsky2004">(<a href="../bibliography/index.html#ref-Kerievsky2004" role="doc-biblioref">Kerievsky 2004</a>)</span> showed, many refactorings make code fit a design pattern or move code from one design pattern to another. If you highlight a variable name in an IDE like VS Code and say, “Rename”, it parses the code to find all uses of that variable and changes their names and <em>only</em> their names, so that (for example) you don’t accidentally turn <code>alfred</code> into <code>alfblue</code>. “Extract method” is another favorite of mine: if a method is getting too long or you want to re-use part of its implementation, you can highlight a few lines, click, and enter a name, and the IDE will do the rest of the work for you.</p>
+<p>Using refactoring tools doesn’t just save you a few seconds of typing: it also reduces the chances of making a mistake so that you don’t lose time later trying to figure out what’s gone wrong. (The <code>alfblue</code> error mentioned in the previous paragraph cost me about ten minutes.) It also helps you maintain concentration, since you don’t have to make a mental switch from the code you’re writing to the refactoring you’re doing and then back again (<a href="../important/index.html" class="quarto-xref"><span>Chapter 2</span></a>).</p>
+<h2 data-number="16.5" id="the-next-level"><span class="header-section-number">16.5</span> The Next Level</h2>
+<p>You and your teammates could use many other tools to make yourselves more productive. Some aren’t part of the standard undergraduate curriculum yet, even though good developers have been relying on them for a decade or more. Others may be touched on, but only briefly, so a quick recap won’t hurt.</p>
+<p>The first is a <a href="../glossary/index.html#doc_generator">documentation generator</a><!-- "documentation generator" --> like <a href="https://jsdoc.app/">JSDoc</a><!-- "JSDoc" "documentation
+generator!JSDoc" -->. This is a compiler of a sort, but instead of translating source code into something executable, it extracts information from specially-formatted comments and strings, and turns it into human-readable documentation. The justification for this is that when code and documentation are stored separately, programmers won’t keep the latter up to date. Since “rusty” documentation can be worse than no documentation at all, it makes a lot of sense to keep the source of the documentation right beside the code. Many introductory courses require students to document their packages, classes, and methods this way; it’s a good habit, and one you should cultivate.</p>
+<p>Another set of tools complement the style checkers discussed in <a href="../automation/index.html" class="quarto-xref"><span>Chapter 15</span></a>. Style checkers do static analysis, i.e., they look at the text of your program while it’s at rest. Other tools do <a href="../glossary/index.html#dynamic_analysis">dynamic analysis</a><!-- "dynamic analysis" -->: tools like Valgrind<!-- "Valgrind" "dynamic analysis!Valgrind" --> watch your C<!-- "C" --> or C++<!-- "C++" --> program run and look for things like memory leaks, or inconsistent locking that might lead to deadlocks or race conditions.</p>
+<p>Real development projects rely on a lot of other tools as well: schedule builders like Microsoft Project<!-- "Microsoft Project" -->, requirements tracing tools, and so on. Most are bigger hammers than undergraduate projects really require, but good programmers don’t just use tools, they build them. For example, I have written two dozen short programs to help me write and maintain this book and others like it. These tools do things like check cross-references, make sure I’m using the right CSS attributes for elements, and so on. If you and your teammates find yourselves typing in the same commands over and over again, write a program to do it for you.</p>
+<div>
+<blockquote>
+<p><strong>From seeds to trees</strong></p>
+<p>A lot of open source projects and commercial products began with one programmer solving a problem for themselves and then discovering that other people found it useful as well. [Grand Perspective][grand-perspective]<!-- "Grand Perspective" --> displays a tree map to show what’s using disk space on a Mac; <a href="http://code52.org/carnac/">Carnac</a><!-- "Carnac" --> shows what special keys you’re pressing on Windows so that if you’re doing a demo, people can see the keyboard shortcuts you’re using, and so on. Building one small thing well is a lot more useful, and a lot more likely to be used, than building half of something larger.</p>
+</blockquote>
+</div>
+<h2 data-number="16.6" id="modeling"><span class="header-section-number">16.6</span> Modeling</h2>
+<p>If you want to go one big step further, you can start using modeling tools like <a href="https://alloytools.org/">Alloy</a><!-- "Alloy" "modeling tools!Alloy" --> <span class="citation" data-cites="Jackson2016">(<a href="../bibliography/index.html#ref-Jackson2016" role="doc-biblioref">Jackson 2016</a>)</span> and <a href="https://lamport.azurewebsites.net/tla/tla.html">TLA+</a><!-- "TLA+" "modeling tools!TLA+" --> <span class="citation" data-cites="Wayne2018">(<a href="../bibliography/index.html#ref-Wayne2018" role="doc-biblioref">Wayne 2018</a>)</span>. Instead of analyzing source code, you use these tools to build and analyze a <a href="../glossary/index.html#model">model</a> of what the code is supposed to do so that you can look for flaws in your algorithms.</p>
+<p>Alloy focuses on describing complex relationships, such as the integrity of data structures; TLA+ is designed to help you reason about sequences of concurrent actions, such as the different ways microservices can exchange messages. Both of them can find counter-examples, i.e., situations that break the rules you have described, but both have interfaces that make Git look simple. <a href="https://medium.com%2F@medium.com/@markgritter/finding-graph-counterexamples-with-alloy-e4114cc0f2fb">These</a> <a href="https://medium.com%2F@medium.com/@fuzz_ai/reproducing-a-memory-tracking-bug-with-tla-35ce0652ce72">articles</a> give an idea of what they can do; you probably won’t have time to learn them along the way while working on a project, but if your school offers a course devoted to them, it will probably change your view of programming just as much as it changed mine.</p>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Brand1995" class="csl-entry" role="listitem">
+Brand, Stewart. 1995. <em>How Buildings Learn: What Happens After They’re Built</em>. Penguin USA. ISBN 978-0140139969.
+</div>
+<div id="ref-Cohen2018" class="csl-entry" role="listitem">
+Cohen, Noam. 2018. <em>After Years of Abusive e-Mails, the Creator of Linux Steps Aside</em>. <a href="https://www.newyorker.com/science/elements/after-years-of-abusive-e-mails-the-creator-of-linux-steps-aside">https://www.newyorker.com/science/elements/after-years-of-abusive-e-mails-the-creator-of-linux-steps-aside</a>.
+</div>
+<div id="ref-Endrikat2014" class="csl-entry" role="listitem">
+Endrikat, Stefan, Stefan Hanenberg, Romain Robbes, and Andreas Stefik. 2014. <span>“How Do API Documentation and Static Typing Affect API Usability?”</span> <em>Proc. ICSE’14</em>. <a href="https://doi.org/10.1145/2568225.2568299">https://doi.org/10.1145/2568225.2568299</a>.
+</div>
+<div id="ref-Farmer2006" class="csl-entry" role="listitem">
+Farmer, Eugene. 2006. <span>“The Gatekeeper’s Guide, or How to Kill a Tool.”</span> <em>IEEE Software</em> 23 (6). <a href="https://doi.org/10.1109/ms.2006.174">https://doi.org/10.1109/ms.2006.174</a>.
+</div>
+<div id="ref-Fowler2018" class="csl-entry" role="listitem">
+Fowler, Martin. 2018. <em>Refactoring</em>. Addison-Wesley Professional. ISBN 978-0134757599.
+</div>
+<div id="ref-Jackson2016" class="csl-entry" role="listitem">
+Jackson, Daniel. 2016. <em>Software Abstractions: Logic, Language, and Analysis</em>. MIT Press. ISBN 978-0262528900.
+</div>
+<div id="ref-Kerievsky2004" class="csl-entry" role="listitem">
+Kerievsky, Joshua. 2004. <em>Refactoring to Patterns</em>. Addison-Wesley Professional. ISBN 978-0321213358.
+</div>
+<div id="ref-Stefik2017" class="csl-entry" role="listitem">
+Stefik, Andreas, Patrick Daleiden, Diana Franklin, et al. 2017. <em>Programming Languages and Learning</em>. <a href="https://quorumlanguage.com/evidence.html">https://quorumlanguage.com/evidence.html</a>.
+</div>
+<div id="ref-Stefik2013" class="csl-entry" role="listitem">
+Stefik, Andreas, and Susanna Siebert. 2013. <span>“An Empirical Investigation into Programming Language Syntax.”</span> <em>ACM Trans. Computing Education</em> 13 (4). <a href="https://doi.org/10.1145/2534973">https://doi.org/10.1145/2534973</a>.
+</div>
+<div id="ref-Wayne2018" class="csl-entry" role="listitem">
+Wayne, Hillel. 2018. <em>Practical TLA+: Planning Driven Development</em>. Apress. ISBN 978-1484238288.
+</div>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../automation/index.html">← Automation</a>
+    <a class="pager-link next" href="../process/index.html">Process →</a>
+  </nav>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Research</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../important/index.html">The Important Stuff</a></li><li><a href="../starting/index.html">Starting</a></li><li><a href="../teams/index.html">Teams</a></li><li><a href="../conflict/index.html">Managing Conflict</a></li><li><a href="../git-solo/index.html">Using Git On Your Own</a></li><li><a href="../git-team/index.html">Using Git Together</a></li><li><a href="../ip/index.html">Intellectual Property</a></li><li><a href="../communicate/index.html">Communicating</a></li><li><a href="../testing/index.html">Testing</a></li><li><a href="../design/index.html">Software Design</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../errors/index.html">Error Handling</a></li><li><a href="../debugging/index.html">Debugging</a></li><li><a href="../automation/index.html">Automation</a></li><li><a href="../tooling/index.html">Tooling</a></li><li><a href="../process/index.html">Process</a></li><li><a href="../research/index.html">Research</a></li><li><a href="../fairness/index.html">Fair Play</a></li><li><a href="../delivery/index.html">Wrapping Up</a></li><li><a href="../finale/index.html">Conclusion</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../thinking/index.html">Thinking</a></li><li><a href="../methods/index.html">Research Methods</a></li><li><a href="../onboarding/index.html">Onboarding Checklist</a></li><li><a href="../eval-project/index.html">Project Evaluation</a></li><li><a href="../eval-personal/index.html">Personal Evaluation</a></li><li><a href="../reading/index.html">Recommended Reading</a></li><li><a href="../rules-persuade/index.html">How to Talk People Into Things</a></li><li><a href="../rules-comfortable/index.html">How to Make Yourself Comfortable</a></li><li><a href="../rules-joining/index.html">How to Join an Existing Project</a></li><li><a href="../rules-newcomers/index.html">How to Welcome Newcomers</a></li><li><a href="../rules-research/index.html">How to be a Good Research Partner</a></li><li><a href="../rules-fired/index.html">How to Handle Being Fired</a></li><li><a href="../rules-handover/index.html">How to Hand Over and Move On</a></li><li><a href="../rules-freelance/index.html">How to Get Started Freelancing</a></li><li><a href="../rules-change/index.html">How to Change the World</a></li><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#what-do-we-know-about-programmer-productivity" id="toc-what-do-we-know-about-programmer-productivity"><span class="header-section-number">18.1</span> What Do We Know About Programmer Productivity?</a></li>
+<li><a href="#what-do-we-know-about-programming-style" id="toc-what-do-we-know-about-programming-style"><span class="header-section-number">18.2</span> What Do We Know About Programming Style?</a></li>
+<li><a href="#what-can-we-learn-from-analyzing-code" id="toc-what-can-we-learn-from-analyzing-code"><span class="header-section-number">18.3</span> What Can We Learn From Analyzing Code?</a></li>
+<li><a href="#what-do-we-know-about-the-quality-of-software" id="toc-what-do-we-know-about-the-quality-of-software"><span class="header-section-number">18.4</span> What Do We Know About the Quality of Software?</a></li>
+<li><a href="#what-do-we-know-about-software-projects" id="toc-what-do-we-know-about-software-projects"><span class="header-section-number">18.5</span> What Do We Know About Software Projects?</a></li>
+<li><a href="#what-do-we-know-about-the-psychology-of-programming" id="toc-what-do-we-know-about-the-psychology-of-programming"><span class="header-section-number">18.6</span> What Do We Know About the Psychology of Programming?</a></li>
+<li><a href="#what-do-we-know-about-innate-ability" id="toc-what-do-we-know-about-innate-ability"><span class="header-section-number">18.7</span> What Do We Know About Innate Ability?</a></li>
+<li><a href="#where-should-we-go-next" id="toc-where-should-we-go-next"><span class="header-section-number">18.8</span> Where Should We Go Next?</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/buildtogether.tech">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Research</h1>
+<p>Researchers have been studying programs and programmers since at least the 1960s; while there are many unknowns, they have learned a lot about what works and what doesn’t. Sadly, most people in industry still don’t know what we know or even what kinds of questions we have answers for. One reason is their belief that software engineering research is divorced from real-world problems; another is that many programmers haven’t done any science themselves since high school. The average biology students does thirty to forty experiments during their undergraduate degree; the average computer science student may only do one, so it’s not surprising that computer science graduates don’t understand or value the scientific method.</p>
+<p>A third reason is that many people would rather fail than change. People cling to creationism, refuse to accept the reality of anthropogenic climate change, or insist that vaccines cause autism. Given that, it’s not surprising that many programmers continue to act as if a couple of quotations from a tech entrepreneur who struck it lucky constitute “proof”.</p>
+<p>This chapter therefore presents a few evidence-based results that are relevant to the kind of work you may be doing in your project and that your instructor might want to incorporate into your course <span class="citation" data-cites="Fagerholm2017">(<a href="../bibliography/index.html#ref-Fagerholm2017" role="doc-biblioref">Fagerholm et al. 2017</a>)</span>. If you find them interesting and want to dig further, <a href="../methods/index.html" class="quarto-xref"><span>Appendix B</span></a> describes the methods software engineering researchers use. As with all research, though, some caution is required when interpreting results:</p>
+<dl>
+<dt>Theories change as more data becomes available.</dt>
+<dd>
+Software engineering is a comparatively young discipline—the term itself wasn’t used until 1968—so it would be surprising if everything we think we know turned out to be true.
+</dd>
+<dt>Most of these studies’ subjects are WEIRD<!-- "WEIRD" -->.</dt>
+<dd>
+They are from Western, Education, Industrialized, Rich, and Democratic societies <span class="citation" data-cites="Henrich2010">(<a href="../bibliography/index.html#ref-Henrich2010" role="doc-biblioref">Henrich et al. 2010</a>)</span>, and may not be representative of the other 99% of humanity.
+</dd>
+<dt>The data we have doesn’t capture everything.</dt>
+<dd>
+<span class="citation" data-cites="Aranda2009">(<a href="../bibliography/index.html#ref-Aranda2009" role="doc-biblioref">Aranda and Venolia 2009</a>)</span> found that in every one of the bugs they traced, some key insight or action wasn’t captured digitally. Similarly, <span class="citation" data-cites="Herzig2013">(<a href="../bibliography/index.html#ref-Herzig2013" role="doc-biblioref">Herzig et al. 2013</a>)</span> carefully examined thousands of bug reports from several projects and found that many mis-report themselves in ways that will inevitably skew the results of simplistic analysis.
+</dd>
+</dl>
+<p>Historically, juries in Scotland were allowed to return one of <a href="../glossary/index.html#scottish_verdict">three verdicts</a><!-- "Scottish verdict" -->: innocent, guilty, or not proven. The world would be a better place if we were all more comfortable saying, “I don’t know,” and with changing our minds as new evidence comes in.</p>
+<h2 data-number="18.1" id="what-do-we-know-about-programmer-productivity"><span class="header-section-number">18.1</span> What Do We Know About Programmer Productivity?</h2>
+<p>Let’s start our exploration of research results with the often-repeated claim that some programmers are ten times more productive<!-- "productivity!comparative" --> than others. Is it actually true? The short answer is, “It’s complicated.” As <span class="citation" data-cites="Prechelt2019">(<a href="../bibliography/index.html#ref-Prechelt2019" role="doc-biblioref">Prechelt 2019</a>)</span> shows, the answer depends on what exactly the question is intended to mean. Looking at exactly the same data, you could conclude that some programmers are 105 times more productive than others—except this doesn’t take into account whether people’s code actually works or what language they were using.</p>
+<p>If you only look at one language, the ratio goes down to 17:1, but that’s still comparing the very best to the very worst. Now the discussion starts to get statistical: if you compare the median of the slower half of programmers with the median of the top 10%, the ratio is 5:1 or 11:1, depending on whether you use everyone in the sample or restrict it to those who used the same language respectively.</p>
+<p><span class="citation" data-cites="Sadowski2019a">(<a href="../bibliography/index.html#ref-Sadowski2019a" role="doc-biblioref">Sadowski and Zimmermann 2019</a>)</span> summarizes of what we know, and more importantly, how to think about the problem. The chapter <span class="citation" data-cites="Sadowski2019b">(<a href="../bibliography/index.html#ref-Sadowski2019b" role="doc-biblioref">Sadowski et al. 2019</a>)</span> lays out a three-axis framework for discussion based on the <a href="../glossary/index.html#gqm">goal-question-metric</a><!-- "Goal-Question-Metric" --> approach. The more recent SPACE framework<!-- "SPACE framework" "productivity!SPACE framework" --> looks at Satisfaction, Performance, Activity, Communication, and Efficiency <span class="citation" data-cites="Forsgren2018 Forsgren2021">(<a href="../bibliography/index.html#ref-Forsgren2018" role="doc-biblioref">Forsgren et al. 2018</a>, <a href="../bibliography/index.html#ref-Forsgren2021" role="doc-biblioref">2021</a>)</span>. However productivity is measured, it’s important to remember [Goodhart’s Law][goodhart-law]<!-- "Goodhart's Law" -->: as soon as you use some measure to evaluate people it ceases to be a good measure because people will start to game the system. For example, <span class="citation" data-cites="Gitinabard2020">(<a href="../bibliography/index.html#ref-Gitinabard2020" role="doc-biblioref">Gitinabard et al. 2020</a>)</span> reports that it’s possible to classify student software teams as collaborative, cooperative, or solo-submit by analyzing the history of their version control repositories. If these measures are ever used for grading, students will immediately start making extra commits (or fewer, or whatever else is needed) in order to get the “right” profile.</p>
+<p>Another thing to keep in mind is the way that privilege defines performance. People naturally value the things they’re good at, so the people who define the criteria for high performance tend to emphasize things that just happen to give them high scores. As Kenneth Wesson wrote in <span class="citation" data-cites="Littky2004">(<a href="../bibliography/index.html#ref-Littky2004" role="doc-biblioref">Littky 2004</a>)</span>, “If poor inner-city children consistently outscored children from wealthy suburban homes on standardized tests, is anyone naïve enough to believe that we would still insist on using these tests as indicators of success?”</p>
+<div>
+<blockquote>
+<p><strong>What don’t you want to know?</strong></p>
+<p><span class="citation" data-cites="Begel2014">(<a href="../bibliography/index.html#ref-Begel2014" role="doc-biblioref">Begel and Zimmermann 2014</a>)</span> asked one set of developers what questions they most wanted researchers to answer, then asked another set of developers to rate those questions. Respondents favored questions about how customers typically use their applications, but were opposed questions related to assessing the performance of individual employees or comparing them with one another; <span class="citation" data-cites="Huijgens2020">(<a href="../bibliography/index.html#ref-Huijgens2020" role="doc-biblioref">Huijgens et al. 2020</a>)</span> found that data scientists viewed most possible research topics the same way.</p>
+</blockquote>
+</div>
+<h2 data-number="18.2" id="what-do-we-know-about-programming-style"><span class="header-section-number">18.2</span> What Do We Know About Programming Style?</h2>
+<p>As we mentioned in <a href="../tooling/index.html" class="quarto-xref"><span>Chapter 16</span></a>, <span class="citation" data-cites="Stefik2013">(<a href="../bibliography/index.html#ref-Stefik2013" role="doc-biblioref">Stefik and Siebert 2013</a>)</span> found that languages like C<!-- "C" -->, Java<!-- "Java" -->, and Perl<!-- "Perl" --> were as hard for people to learn as a language with a randomly designed syntax, while languages like Ruby<!-- "Ruby" --> and Python<!-- "Python" --> were significantly easier to learn. This result is one of several showing that a programming language is a user interface that can be studied and evaluated like any other.</p>
+<p>For example, <span class="citation" data-cites="Stylos2007">(<a href="../bibliography/index.html#ref-Stylos2007" role="doc-biblioref">Stylos and Clarke 2007</a>)</span> assessed how programmers use APIs with required parameters in objects’ constructors as opposed to parameterless default constructors. They hypothesized that required parameters would create more usable and self-documenting APIs by guiding programmers toward the correct use of objects and preventing errors. Contrary to expectations, programmers strongly preferred and were more effective with APIs that did not require constructor parameters. They then analyzed subjects’ behavior using the <a href="../glossary/index.html#cognitive_dimensions">cognitive dimensions</a><!-- "cognitive dimensions framework" --> framework, which showed that that requiring constructor parameters interfered with common learning strategies.</p>
+<p><span class="citation" data-cites="Binkley2012">(<a href="../bibliography/index.html#ref-Binkley2012" role="doc-biblioref">Binkley et al. 2012</a>)</span> reported that reading<!-- "reading code" --> and understanding code is fundamentally different from reading prose: “…the more formal structure and syntax of source code allows programmers to assimilate and comprehend parts of the code quite rapidly independent of style. In particular…beacons and program plans play a large role in comprehension.” It also found that experienced developers are relatively unaffected by identifier style, so just to use consistent style in all examples. Since most languages have style guides (e.g., <a href="https://www.python.org/dev/peps/pep-0008/">PEP8</a><!-- "PEP8" "Python!PEP8 style
+guide" --> for Python) and tools to check that code follows these guidelines. In contrast, <span class="citation" data-cites="Schankin2018">(<a href="../bibliography/index.html#ref-Schankin2018" role="doc-biblioref">Schankin et al. 2018</a>)</span> found that:</p>
+<blockquote>
+<p>With descriptive identifier names, developers spent more time in the lines of code before the actual defect occurred and changed their reading direction less often, finding the semantic defect about 14% faster than with shorter but less descriptive identifier names. These effects disappeared when developers searched for a syntax error, i.e., when no in-depth understanding of the code was required. Interestingly, the style of identifier names had a clear impact on program comprehension for more experienced developers but not for less experienced developers.</p>
+</blockquote>
+<p>More recently, <span class="citation" data-cites="Floyd2017 Krueger2020 Peitek2021">(<a href="../bibliography/index.html#ref-Floyd2017" role="doc-biblioref">Floyd et al. 2017</a>; <a href="../bibliography/index.html#ref-Krueger2020" role="doc-biblioref">Krueger et al. 2020</a>; <a href="../bibliography/index.html#ref-Peitek2021" role="doc-biblioref">Peitek et al. 2021</a>)</span> have used <a href="../glossary/index.html#fmri">fMRI</a><!-- "reading code!fMRI studies" --> to look at what programmers’ brain do when they are reading or writing code. The main findings are that reading code is cognitively different from reading prose, but that the more experienced programmers are, the less of a difference there is. This corroborates earlier work with eye tracking<!-- "reading code!eye tracking studies" --> like <span class="citation" data-cites="Hansen2013">(<a href="../bibliography/index.html#ref-Hansen2013" role="doc-biblioref">Hansen et al. 2013</a>)</span>, which also found that experience increases performance in most cases, but can actually <em>hurt</em> performance when assumptions about what code is supposed to do are violated (i.e., when the eye sees what the brain expects).</p>
+<p><span class="citation" data-cites="Kernighan1999">(<a href="../bibliography/index.html#ref-Kernighan1999" role="doc-biblioref">Kernighan and Pike 1999</a>)</span> wrote, “Programmers are often encouraged to use long variable names regardless of context. This is a mistake: clarity is often achieved through brevity.” Lots of programmers believe this, but <span class="citation" data-cites="Hofmeister2017">(<a href="../bibliography/index.html#ref-Hofmeister2017" role="doc-biblioref">Hofmeister et al. 2017</a>)</span> found that using full words in variable names<!-- "reading
+code!effect of variable names" "variable naming" --> led to an average of 19% faster comprehension compared to letters and abbreviations. In contrast, <span class="citation" data-cites="Beniamini2017">(<a href="../bibliography/index.html#ref-Beniamini2017" role="doc-biblioref">Beniamini et al. 2017</a>)</span> found that using single-letter variable names didn’t affect novices’ ability to modify code. This may be because their programs are shorter than professionals’ or because some single-letter variable names have implicit types and meanings. For example, most programmers assume that <code>i</code>, <code>j</code>, and <code>n</code> are integers and that <code>s</code> is a string, while <code>x</code>, <code>y</code>, and <code>z</code> are either floating-point numbers or integers more or less equally.</p>
+<p>Similarly, programmers have argued for decades about whether variables’ data types<!-- "type
+declaration!effect on readability" --> should have to be declared or not, usually based on their personal experience as professionals rather than on any kind of data. <span class="citation" data-cites="Hanenberg2013 Endrikat2014 Fischer2015">(<a href="../bibliography/index.html#ref-Hanenberg2013" role="doc-biblioref">Hanenberg et al. 2013</a>; <a href="../bibliography/index.html#ref-Endrikat2014" role="doc-biblioref">Endrikat et al. 2014</a>; <a href="../bibliography/index.html#ref-Fischer2015" role="doc-biblioref">Fischer and Hanenberg 2015</a>)</span> found that requiring variable type declarations does add some complexity to programs, but it pays off by acting as documentation for a method’s use—in particular, by forestalling questions about what’s available and how to use it. <span class="citation" data-cites="Gao2017">(<a href="../bibliography/index.html#ref-Gao2017" role="doc-biblioref">Gao et al. 2017</a>)</span> looked at how many bugs in JavaScript programs would have been caught if the code had been written in TypeScript (which adds types<!-- "type declaration!effectiveness at
+catching bugs" -->), and came up with a figure of 15%, which is either low (one in seven) or high (sales tax) depending on how you want to look at it.</p>
+<h2 data-number="18.3" id="what-can-we-learn-from-analyzing-code"><span class="header-section-number">18.3</span> What Can We Learn From Analyzing Code?</h2>
+<p>If engineering is applied science, then <span class="citation" data-cites="Eichberg2015">(<a href="../bibliography/index.html#ref-Eichberg2015" role="doc-biblioref">Eichberg et al. 2015</a>)</span> is a great example of software engineering. In it, the authors show that it’s possible to identify a wide range of problems in code by comparing the actual flow graph<!-- "flow
+graph!actual" --> (which is the set of all possible paths through the program) with the abstract interpretation flow graph<!-- "flow graph!abstract interpretation" --> (which is the set of all paths once possible data values are taken into account). To make this more concrete, the control flow graph for:</p>
+<div class="sourceCode" id="cb1" data-file="research/flow_graph.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">0</span>     <span class="co"># 01</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> x <span class="op">&gt;</span> <span class="dv">0</span>: <span class="co"># 02</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="dv">1</span> <span class="co"># 03</span></span></code></pre></div>
+<p>includes the statement on line 3, but the abstract interpretation flow graph doesn’t, because there’s no way it could ever be executed given the possible value(s) of <code>x</code>. Code paths that are never executed signal <a href="../glossary/index.html#dead_code">dead code</a><!-- "dead code" -->, which in turn usually signals logic errors, such as use of <code>and</code> instead of <code>or</code> in a logical test. The results from this kind of analysis are impressive: the authors found that a lot of code in widely-used libraries is littered with unnecessary <code>null</code> checks, and that even experienced developers don’t seem to understand Boolean operators as well as they should.</p>
+<p>Program analysis can tell us many other things as well, all of which should influence the design of future systems. For example, Python, JavaScript, and many other languages are dynamically typed<!-- "dynamic typing" "typing!dynamic" -->, while statically typed<!-- "static typing" "typing!static" --> languages like Java that restrict variables to particular types of data. <span class="citation" data-cites="Akerblom2015">(<a href="../bibliography/index.html#ref-Akerblom2015" role="doc-biblioref">Åkerblom and Wrigstad 2015</a>)</span> looked at how often Python programs actually rely on dynamic typing, and found that it was taken advantage of in only 2.5% of cases. Adding generics (i.e., type declarations like <code>Array&lt;int&gt;</code>) only makes half a percent of difference. This doesn’t mean that languages shouldn’t include more complex type systems, but it does (or should) mean that the onus is on their designers to show that the complexity is worthwhile.</p>
+<p>Meanwhile, lots of people say that copy-pasting code is bad practice: if you find yourself creating code clones<!-- "code clones" -->, you should put the repeated code in its own method and call it from all the original copies (<a href="../design/index.html" class="quarto-xref"><span>Chapter 11</span></a>). But when <span class="citation" data-cites="Kapser2008">(<a href="../bibliography/index.html#ref-Kapser2008" role="doc-biblioref">Kapser and Godfrey 2008</a>)</span> explored <em>why</em> developers create code clones, they found that code clones are OK in some cases:</p>
+<blockquote>
+<p>…the results of the case study identify a set of patterns that are most often harmful, namely <em>verbatim snippets</em> and <em>parameterized code</em>. While there were several examples of good usage of these clone patterns, the majority were deemed harmful. This may be an indication that developers should avoid this form of cloning. On the other hand several patterns were found to be mostly good: <em>boiler-plating</em>, <em>replicate and specialize</em>, and <em>cross-cutting concerns</em>. While not always good, when used with care (as with any form of design or implementation decision) these patterns are more likely to achieve an overall beneficial effect on the software system.</p>
+</blockquote>
+<h2 data-number="18.4" id="what-do-we-know-about-the-quality-of-software"><span class="header-section-number">18.4</span> What Do We Know About the Quality of Software?</h2>
+<p>The answer to the question in this section’s title is, “A lot, and it’s not good news.” For example, <span class="citation" data-cites="Nakshatri2016">(<a href="../bibliography/index.html#ref-Nakshatri2016" role="doc-biblioref">Nakshatri et al. 2016</a>)</span> looked at how exceptions<!-- "exception!under-used and abused" --> are actually used in Java programs. Rather than being used to make software more robust, exceptions are either ignored or used as a debugging aid. For example, the most common <code>catch</code> block is one that logs the error rather than trying to recover from it; the next most common are to do nothing at all (20% of cases), or to convert the checked exception into an unchecked exception so that it can be ignored. Similarly, most programmers ignore Java’s elaborate exception hierarchy and simply catch <code>Exception</code> (78%) or <code>Throwable</code> (84%) rather than any of their more specific subclasses.</p>
+<p>In a similar vein, <span class="citation" data-cites="Yuan2015">(<a href="../bibliography/index.html#ref-Yuan2015" role="doc-biblioref">Yuan et al. 2015</a>)</span> analyzed the <a href="../glossary/index.html#root_cause">root cause</a><!-- "error!root cause analysis" --> of around 200 confirmed failures in large distributed systems. They report many findings, but the key one is that 92% of the catastrophic system failures are the result of incorrect handling of non-fatal errors explicitly signaled in software, i.e., the software said, “Something’s wrong,” but nothing was in place to handle the error. In 58% of those cases, the underlying faults could easily have been detected through simple testing of error-handling code. The lesson is clear: make sure your tests check that your program does the right thing when things go wrong.</p>
+<p>One reason things go wrong is that developers don’t make use of the tools they have. <span class="citation" data-cites="Beller2019">(<a href="../bibliography/index.html#ref-Beller2019" role="doc-biblioref">Beller et al. 2019</a>)</span> monitored 2,443 software engineers over the course of 2.5 years in four IDEs<!-- "IDE!under-used and abused" -->. They found that:</p>
+<blockquote>
+<p>…half of the developers in our study does not test; developers rarely run their tests in the IDE; only once they start testing, do they do it heftily; most programming sessions end without any test execution; only a quarter of test cases is responsible for three quarters of all test failures; 12% of tests show flaky behavior; Test-Driven Development is not widely practiced; and software developers only spend a quarter of their time engineering tests, whereas they think they test half of their time.</p>
+</blockquote>
+<p>Another factor that affects quality is how comprehensible the software is: in particular, how easy or difficult it is to set it up. <span class="citation" data-cites="Xu2015">(<a href="../bibliography/index.html#ref-Xu2015" role="doc-biblioref">Xu et al. 2015</a>)</span> looked at how often various configuration parameters<!-- "configuration!parameters" --> are actually used, and how correctly; they report that:</p>
+<ul>
+<li><p>Only a small percentage (6.1%-16.7%) of configuration parameters are set by the majority of users; a significant percentage (up to 54.1%) of parameters are rarely set by any user.</p></li>
+<li><p>A small percentage (1.8%-7.8%) of parameters are configured by more than 90% of the users.</p></li>
+<li><p>A significant percentage (up to 47.4%) of numeric parameters have no more than five distinct settings among all the users’ settings. Similarly, for enumerative parameters with many options, typically only two to three of the options are actually used by the users, indicating once again the over-designed flexibility.</p></li>
+<li><p>Too many knobs do come with a cost: users encounter tremendous difficulties in knowing which parameters should be set among the large configuration space. This is reflected by the following two facts: (1) a significant percentage (up to 48.5%) of configuration issues are about users’ difficulties in finding or setting the parameters to obtain the intended system behavior; (2) a significant percentage (up to 53.3%) of configuration errors are introduced due to users’ staying with default values incorrectly.</p></li>
+</ul>
+<p>That said, most software actually <em>does</em> run despite the fact that programmers don’t do things the “right” way. One possible reason comes from the study of trivial packages reported in <span class="citation" data-cites="Abdalkareem2017">(<a href="../bibliography/index.html#ref-Abdalkareem2017" role="doc-biblioref">Abdalkareem et al. 2017</a>)</span>, which looked at 230,000 NPM packages and 38,000 JavaScript applications. It turns out that less than half of the trivial packages include tests; instead, they are “deployment tested”, i.e., their authors fix the breakages that users report, so that while they might not work in all situations, they work in all situations that matter.</p>
+<div>
+<blockquote>
+<p><strong>What <em>can’t</em> we learn?</strong></p>
+<p>Many people have put forward <a href="../glossary/index.html#code_metric">code metrics</a><!-- "code metrics!ineffectiveness of" --> that are supposed to measure the complexity or likely number of bugs in a piece of software. However, <span class="citation" data-cites="ElEmam2001">(<a href="../bibliography/index.html#ref-ElEmam2001" role="doc-biblioref">Emam et al. 2001</a>)</span> found that these metrics are no better at predicting things than simply counting the number of lines of code, because the longer the program is, the more likely it is to contain whatever kinds of problems those more sophisticated metrics are looking for.</p>
+</blockquote>
+</div>
+<h2 data-number="18.5" id="what-do-we-know-about-software-projects"><span class="header-section-number">18.5</span> What Do We Know About Software Projects?</h2>
+<p>If there is one “law” of software development that most practitioners have heard of, it is <a href="../glossary/index.html#brooks_law">Brooks' Law</a><!-- "Brook's Law" -->: adding people to a late project makes it later. <span class="citation" data-cites="Meneely2011">(<a href="../bibliography/index.html#ref-Meneely2011" role="doc-biblioref">Meneely et al. 2011</a>)</span> explores the correlation between adding people to a team and the quality of the software the team works on. The paper reports that adding people is correlated with a later increase in software quality, but adding them too quickly (that is, at a faster pace than in previous months) is correlated with a <em>decrease</em> in quality. This is puzzling because theoretically, adding people to a project increases its coordination costs, which in turn should impact all metrics of team success negatively, including quality.</p>
+<p><span class="citation" data-cites="Meneely2011">(<a href="../bibliography/index.html#ref-Meneely2011" role="doc-biblioref">Meneely et al. 2011</a>)</span> isn’t an isolated finding: <span class="citation" data-cites="Mockus2010">(<a href="../bibliography/index.html#ref-Mockus2010" role="doc-biblioref">Mockus 2010</a>)</span> found that more newcomers are not correlated with more defects, which supports this finding. One possibility is that newcomers are assigned easy tasks, and so they can’t really break things too dramatically or in a way that won’t get caught internally in time. Another possibility is that the product has matured over time—that software quality would go up no matter the team size simply because there’s less new functionality added as time goes on.</p>
+<p><span class="citation" data-cites="Posnett2011">(<a href="../bibliography/index.html#ref-Posnett2011" role="doc-biblioref">Posnett et al. 2011</a>)</span> present an interesting twist on this. In the open source projects they studied, they found that although code changes in general are associated with future defect fixing activity, as we might expect, those changes that correspond to new feature development and to code improvements are <em>not</em>. That’s interesting and counter-intuitive—one would expect new feature code commits to be among the buggiest. The authors offer a possible explanation: well-established open source projects tend to be quite conservative, and new feature code is heavily scrutinized, so that most defects are found and sorted out before the code is integrated.</p>
+<p>Another surprising result comes from <span class="citation" data-cites="Khomh2012">(<a href="../bibliography/index.html#ref-Khomh2012" role="doc-biblioref">Khomh et al. 2012</a>)</span>. They examined the effects of Mozilla’s switch from a yearly (or longer) release cycle to a much more frequent cycle. Their raw material is bug and crash data; their conclusions are:</p>
+<ol type="1">
+<li><p>Users experience crashes earlier during the execution of versions developed following a rapid release model.</p></li>
+<li><p>The Firefox rapid release model fixes bugs faster than using the traditional model, but fixes proportionally less bugs.</p></li>
+<li><p>With a rapid release model, users adopt new versions faster compared to the traditional release model.</p></li>
+</ol>
+<p>The third is good news; the second is (mostly) good, but the first is a puzzle for which the authors don’t have an explanation.</p>
+<p>One of the many reasons software projects fail is poor estimation, and one of the reasons people estimate badly is that they don’t keep track of what’s happened before. <span class="citation" data-cites="McIntosh2011">(<a href="../bibliography/index.html#ref-McIntosh2011" role="doc-biblioref">McIntosh et al. 2011</a>)</span> provides a baseline for both how much effort is required to keep the build system in working order, and how much those figures can be improved:</p>
+<blockquote>
+<p>…despite the difference in scale, the build system churn rate is comparable to that of the source code, and build changes induce more relative churn on the build system than source code changes induce on the source code. Furthermore, build maintenance yields up to a 27% overhead on source code development and a 44% overhead on test development. Up to 79% of source code developers and 89% of test code developers are significantly impacted by build maintenance, yet investment in build experts can reduce the proportion of impacted developers to 22% of source code developers and 24% of test code developers.</p>
+</blockquote>
+<p>How reliable are results like these? To find out, <span class="citation" data-cites="Anda2009">(<a href="../bibliography/index.html#ref-Anda2009" role="doc-biblioref">Anda et al. 2009</a>)</span> had four teams build the same software independently and in parallel so that they could look at which outcomes were reproducible and which were not:</p>
+<ul>
+<li><p>High reproducibility: actual lead time and usability</p></li>
+<li><p>Medium reproducibility: planned development process and cost</p></li>
+<li><p>Low reproducibility: firm price, planned schedule, schedule overrun, reliability, and maintainability</p></li>
+</ul>
+<p>Putting something in the “low” category here doesn’t mean that it was uniformly poor. Instead, it means that there was wide variation, i.e., that results were unpredictable. Their results match software engineering folklore, and are a guide to what research should focus on improving.</p>
+<h2 data-number="18.6" id="what-do-we-know-about-the-psychology-of-programming"><span class="header-section-number">18.6</span> What Do We Know About the Psychology of Programming?</h2>
+<p>Do happy programmers<!-- "programmers!happiness" --> produce better code? If they do, then focusing on their tools may be missing the point: it may be their environment and colleagues that matter more. Unfortunately, researchers haven’t yet discovered how to induce happiness, so a randomized controlled trial isn’t an option. Instead, <span class="citation" data-cites="Graziotin2014">(<a href="../bibliography/index.html#ref-Graziotin2014" role="doc-biblioref">Graziotin et al. 2014</a>)</span> measured emotional state using a questionnaire developed by psychology researchers. They divided up the study participants into positive and non-positive groups, then looked at how those groups performed on an analytical task and a creative task. The positive group did better at the analytic task, but there was no statistically significant difference on the creative task.</p>
+<p>The broader topic of personality<!-- "pair programming!effect of personality" --> also comes up in discussions of pair programming: do you need to be an extrovert to reap its benefits, is the contrast in personality with your peer important, and so on. Several studies have addressed these questions; <span class="citation" data-cites="Hannay2010">(<a href="../bibliography/index.html#ref-Hannay2010" role="doc-biblioref">Hannay et al. 2010</a>)</span> is a good place to start reading about them. As they say, “We found no strong indications that personality affects pair programming performance or pair gain in a consistent manner.” They go on to suggest that industry and research should “focus on other predictors of performance, including expertise and task complexity” instead, as these factors overshadow any personality effects.</p>
+<div>
+<blockquote>
+<p><strong>Myers-Briggs and other danger signs</strong></p>
+<p>The <a href="../glossary/index.html#myers_briggs">Myers-Briggs Type Indicator</a><!-- "Myers-Briggs Type Indicator" "pseudoscience!Myers-Briggs Type Indicator" --> advertises itself as personality profiling tool. It is popular on dating sites and some companies use it as part of their interview process—despite the fact that it is complete bullshit. Half or more of people who repeat the test within a few weeks get a different personality classification, it fails to predict job performance, and its categories are based on outdated (and very Western-centric) psychological theories. If a potential employer asks you to do it as part of the interview process, ask them if they would like a horoscope as well.</p>
+<p>Myers-Briggs has given the whole notion of personality profiling a bad reputation, but there are models of personality that have a scientific basis and are repeatable and cross-cultural. For example, the <a href="../glossary/index.html#ocean_model">OCEAN model</a> has five dimensions: Openness to experience, Conscientiousness, Extraversion, Agreeableness, and Neuroticism. Studies of twins and other research has found that about half of personality variation comes from genetics and about half from environment, and work like <span class="citation" data-cites="Hannay2010">(<a href="../bibliography/index.html#ref-Hannay2010" role="doc-biblioref">Hannay et al. 2010</a>)</span> has used this model in studies of programmers.</p>
+</blockquote>
+</div>
+<h2 data-number="18.7" id="what-do-we-know-about-innate-ability"><span class="header-section-number">18.7</span> What Do We Know About Innate Ability?</h2>
+<p>The most important result in this chapter comes from <span class="citation" data-cites="Patitsas2016">(<a href="../bibliography/index.html#ref-Patitsas2016" role="doc-biblioref">Patitsas et al. 2016</a>)</span>. Its abstract<!-- "programming!innate ability" --> is worth repeating in full:</p>
+<blockquote>
+<p>Although it has never been rigourously demonstrated, there is a common belief that CS grades are bimodal. We statistically analyzed 778 distributions of final course grades from a large research university, and found only 5.8% of the distributions passed tests of multimodality. We then devised a psychology experiment to understand why CS educators believe their grades to be bimodal.</p>
+<p>We showed 53 CS professors a series of histograms displaying ambiguous distributions and asked them to categorize the distributions. A random half of participants were primed to think about the fact that CS grades are commonly thought to be bimodal; these participants were more likely to label ambiguous distributions as bimodal. Participants were also more likely to label distributions as bimodal if they believed that some students are innately predisposed to do better at CS. These results suggest that bimodal grades are instructional folklore in CS, caused by confirmation bias and instructor beliefs about their students.</p>
+</blockquote>
+<p>In plain language, if some people are born programmers and others aren’t, there ought to be two humps in the grade distribution. There isn’t, but if people believe some people are “just better” at coding, they’re more likely to <em>see</em> two humps. These beliefs matter because they are a self-fulfilling prophecy <span class="citation" data-cites="Brophy1983">(<a href="../bibliography/index.html#ref-Brophy1983" role="doc-biblioref">Brophy 1983</a>)</span>: if a teacher believes that student A is more likely to succeed than student B, they will give student A more attention, which <em>makes</em> them more likely to succeed, which confirms the teacher’s bias.</p>
+<h2 data-number="18.8" id="where-should-we-go-next"><span class="header-section-number">18.8</span> Where Should We Go Next?</h2>
+<p>Some of the most interesting work in software engineering today is coming from people studying how we think when we program and how the ways we think should shape the tools we build. For example, <span class="citation" data-cites="Johnson2020">(<a href="../bibliography/index.html#ref-Johnson2020" role="doc-biblioref">Johnson 2020</a>)</span> reverse engineers the cognitive foundations of user interface guidelines, while <span class="citation" data-cites="Chattopadhyay2020">(<a href="../bibliography/index.html#ref-Chattopadhyay2020" role="doc-biblioref">Chattopadhyay et al. 2020</a>)</span> found that roughly 70% of the actions programmers later undo could be attributed to <a href="../glossary/index.html#cognitive_bias">cognitive bias</a><!-- "cognitive bias" -->.</p>
+<p>You don’t have to do a PhD to do this kind of research: you can gather and analyze data on your own, or collaborate with people in academia. It takes time and there are frequent setbacks, but the same is true of programming, and being the first person in the world to understand something is a feeling like no other.</p>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Abdalkareem2017" class="csl-entry" role="listitem">
+Abdalkareem, Rabe, Olivier Nourry, Sultan Wehaibi, Suhaib Mujahid, and Emad Shihab. 2017. <span>“Why Do Developers Use Trivial Packages? <span>An</span> Empirical Case Study on Npm.”</span> <em>Proc. ESEC/FSE’17</em>. <a href="https://doi.org/10.1145/3106237.3106267">https://doi.org/10.1145/3106237.3106267</a>.
+</div>
+<div id="ref-Akerblom2015" class="csl-entry" role="listitem">
+Åkerblom, Beatrice, and Tobias Wrigstad. 2015. <span>“Measuring Polymorphism in <span>Python</span> Programs.”</span> <em>Proc. DLS’15</em>. <a href="https://doi.org/10.1145/2816707.2816717">https://doi.org/10.1145/2816707.2816717</a>.
+</div>
+<div id="ref-Anda2009" class="csl-entry" role="listitem">
+Anda, B. C. D., D. I. K. Sjøberg, and A. Mockus. 2009. <span>“Variability and Reproducibility in Software Engineering: <span>A</span> Study of Four Companies That Developed the Same System.”</span> <em>TSE</em> 35 (3). <a href="https://doi.org/10.1109/tse.2008.89">https://doi.org/10.1109/tse.2008.89</a>.
+</div>
+<div id="ref-Aranda2009" class="csl-entry" role="listitem">
+Aranda, Jorge, and Gina Venolia. 2009. <span>“The Secret Life of Bugs: <span>Going</span> Past the Errors and Omissions in Software Repositories.”</span> <em>Proc. ICSE’09</em>. <a href="https://doi.org/10.1109/ICSE.2009.5070530">https://doi.org/10.1109/ICSE.2009.5070530</a>.
+</div>
+<div id="ref-Begel2014" class="csl-entry" role="listitem">
+Begel, Andrew, and Thomas Zimmermann. 2014. <span>“Analyze This! 145 Questions for Data Scientists in Software Engineering.”</span> <em>Proc. ICSE’14</em>. <a href="https://doi.org/10.1145/2568225.2568233">https://doi.org/10.1145/2568225.2568233</a>.
+</div>
+<div id="ref-Beller2019" class="csl-entry" role="listitem">
+Beller, Moritz, Georgios Gousios, Annibale Panichella, Sebastian Proksch, Sven Amann, and Andy Zaidman. 2019. <span>“Developer Testing in the <span>IDE</span>: <span>Patterns</span>, Beliefs, and Behavior.”</span> <em>TSE</em> 45 (3). <a href="https://doi.org/10.1109/tse.2017.2776152">https://doi.org/10.1109/tse.2017.2776152</a>.
+</div>
+<div id="ref-Beniamini2017" class="csl-entry" role="listitem">
+Beniamini, Gal, Sarah Gingichashvili, Alon Klein Orbach, and Dror G. Feitelson. 2017. <span>“Meaningful Identifier Names: <span>The</span> Case of Single-Letter Variables.”</span> <em>Proc. ICPC’17</em>, May. <a href="https://doi.org/10.1109/icpc.2017.18">https://doi.org/10.1109/icpc.2017.18</a>.
+</div>
+<div id="ref-Binkley2012" class="csl-entry" role="listitem">
+Binkley, Dave, Marcia Davis, Dawn Lawrie, Jonathan I. Maletic, Christopher Morrell, and Bonita Sharif. 2012. <span>“The Impact of Identifier Style on Effort and Comprehension.”</span> <em>ESE</em> 18 (2). <a href="https://doi.org/10.1007/s10664-012-9201-4">https://doi.org/10.1007/s10664-012-9201-4</a>.
+</div>
+<div id="ref-Brophy1983" class="csl-entry" role="listitem">
+Brophy, Jere E. 1983. <span>“Research on the Self-Fulfilling Prophecy and Teacher Expectations.”</span> <em>Journal of Educational Psychology</em> 75 (5). <a href="https://doi.org/10.1037/0022-0663.75.5.631">https://doi.org/10.1037/0022-0663.75.5.631</a>.
+</div>
+<div id="ref-Chattopadhyay2020" class="csl-entry" role="listitem">
+Chattopadhyay, Souti, Nicholas Nelson, Audrey Au, et al. 2020. <span>“A Tale from the Trenches: <span>Cognitive</span> Biases and Software Development.”</span> <em>Proc. ICSE’20</em>. <a href="https://doi.org/10.1145/3377811.3380330">https://doi.org/10.1145/3377811.3380330</a>.
+</div>
+<div id="ref-Eichberg2015" class="csl-entry" role="listitem">
+Eichberg, Michael, Ben Hermann, Mira Mezini, and Leonid Glanz. 2015. <span>“Hidden Truths in Dead Software Paths.”</span> <em>Proc. FSE’15</em>. <a href="https://doi.org/10.1145/2786805.2786865">https://doi.org/10.1145/2786805.2786865</a>.
+</div>
+<div id="ref-ElEmam2001" class="csl-entry" role="listitem">
+Emam, Khaled El, Saïda Benlarbi, Nishith Goel, and Shesh N. Rai. 2001. <span>“The Confounding Effect of Class Size on the Validity of Object-Oriented Metrics.”</span> <em>TSE</em> 27 (7). <a href="https://doi.org/10.1109/32.935855">https://doi.org/10.1109/32.935855</a>.
+</div>
+<div id="ref-Endrikat2014" class="csl-entry" role="listitem">
+Endrikat, Stefan, Stefan Hanenberg, Romain Robbes, and Andreas Stefik. 2014. <span>“How Do API Documentation and Static Typing Affect API Usability?”</span> <em>Proc. ICSE’14</em>. <a href="https://doi.org/10.1145/2568225.2568299">https://doi.org/10.1145/2568225.2568299</a>.
+</div>
+<div id="ref-Fagerholm2017" class="csl-entry" role="listitem">
+Fagerholm, Fabian, Marco Kuhrmann, and Jürgen Münch. 2017. <span>“Guidelines for Using Empirical Studies in Software Engineering Education.”</span> <em>PeerJ Computer Science</em> 3. <a href="https://doi.org/10.7717/peerj-cs.131">https://doi.org/10.7717/peerj-cs.131</a>.
+</div>
+<div id="ref-Fischer2015" class="csl-entry" role="listitem">
+Fischer, Lars, and Stefan Hanenberg. 2015. <span>“An Empirical Investigation of the Effects of Type Systems and Code Completion on API Usability Using TypeScript and JavaScript in MS Visual Studio.”</span> <em>Proc. DLS’15</em>. <a href="https://doi.org/10.1145/2816707.2816720">https://doi.org/10.1145/2816707.2816720</a>.
+</div>
+<div id="ref-Floyd2017" class="csl-entry" role="listitem">
+Floyd, Benjamin, Tyler Santander, and Westley Weimer. 2017. <span>“Decoding the Representation of Code in the Brain: <span>An</span> <span class="nocase">fMRI</span> Study of Code Review and Expertise.”</span> <em>Proc. ICSE’17</em>. <a href="https://doi.org/10.1109/ICSE.2017.24">https://doi.org/10.1109/ICSE.2017.24</a>.
+</div>
+<div id="ref-Forsgren2018" class="csl-entry" role="listitem">
+Forsgren, Nicole, Jez Humble, and Gene Kim. 2018. <em>Accelerate: Building and Scaling High Performing Technology Organizations</em>. IT Revolution Press. ISBN 978-1942788331.
+</div>
+<div id="ref-Forsgren2021" class="csl-entry" role="listitem">
+Forsgren, Nicole, Margaret-Anne Storey, Chandra Maddila, Thomas Zimmermann, Brian Houck, and Jenna Butler. 2021. <span>“The SPACE of Developer Productivity.”</span> <em>ACM Queue</em> 19 (1). <a href="https://doi.org/10.1145/3454122.3454124">https://doi.org/10.1145/3454122.3454124</a>.
+</div>
+<div id="ref-Gao2017" class="csl-entry" role="listitem">
+Gao, Zheng, Christian Bird, and Earl T. Barr. 2017. <span>“To Type or Not to Type: <span>Quantifying</span> Detectable Bugs in JavaScript.”</span> <em>ICSE’17</em>. <a href="https://doi.org/10.1109/ICSE.2017.75">https://doi.org/10.1109/ICSE.2017.75</a>.
+</div>
+<div id="ref-Gitinabard2020" class="csl-entry" role="listitem">
+Gitinabard, Niki, Ruth Okoilu, Yiqao Xu, Sarah Heckman, Tiffany Barnes, and Collin Lynch. 2020. <span>“Student Teamwork on Programming Projects: <span>What</span> Can <span>GitHub</span> Logs Show Us?”</span> <em>Proc. EDM’2020</em>.
+</div>
+<div id="ref-Graziotin2014" class="csl-entry" role="listitem">
+Graziotin, Daniel, Xiaofeng Wang, and Pekka Abrahamsson. 2014. <span>“Happy Software Developers Solve Problems Better: <span>Psychological</span> Measurements in Empirical Software Engineering.”</span> <em>PeerJ</em> 2 (March). <a href="https://doi.org/10.7717/peerj.289">https://doi.org/10.7717/peerj.289</a>.
+</div>
+<div id="ref-Hanenberg2013" class="csl-entry" role="listitem">
+Hanenberg, Stefan, Sebastian Kleinschmager, Romain Robbes, Éric Tanter, and Andreas Stefik. 2013. <span>“An Empirical Study on the Impact of Static Typing on Software Maintainability.”</span> <em>ESE</em> 19 (5). <a href="https://doi.org/10.1007/s10664-013-9289-1">https://doi.org/10.1007/s10664-013-9289-1</a>.
+</div>
+<div id="ref-Hannay2010" class="csl-entry" role="listitem">
+Hannay, J. E., E. Arisholm, H. Engvik, and D. I. K. Sjøberg. 2010. <span>“Effects of Personality on Pair Programming.”</span> <em>TSE</em> 36 (1). <a href="https://doi.org/10.1109/tse.2009.41">https://doi.org/10.1109/tse.2009.41</a>.
+</div>
+<div id="ref-Hansen2013" class="csl-entry" role="listitem">
+Hansen, Michael, Robert L. Goldstone, and Andrew Lumsdaine. 2013. <em>What Makes Code Hard to Understand?</em> <a href="https://arxiv.org/abs/1304.5257">https://arxiv.org/abs/1304.5257</a>.
+</div>
+<div id="ref-Henrich2010" class="csl-entry" role="listitem">
+Henrich, Joseph, Steven J. Heine, and Ara Norenzayan. 2010. <span>“The Weirdest People in the World?”</span> <em>Behavioral and Brain Sciences</em> 33 (2-3). <a href="https://doi.org/10.1017/s0140525x0999152x">https://doi.org/10.1017/s0140525x0999152x</a>.
+</div>
+<div id="ref-Herzig2013" class="csl-entry" role="listitem">
+Herzig, Kim, Sascha Just, and Andreas Zeller. 2013. <span>“It’s Not a Bug, It’s a Feature: <span>How</span> Misclassification Impacts Bug Prediction.”</span> <em>Proc. ICSE’13</em>.
+</div>
+<div id="ref-Hofmeister2017" class="csl-entry" role="listitem">
+Hofmeister, Johannes, Janet Siegmund, and Daniel V. Holt. 2017. <span>“Shorter Identifier Names Take Longer to Comprehend.”</span> <em>Proc. SANER’17</em>. <a href="https://doi.org/10.1109/saner.2017.7884623">https://doi.org/10.1109/saner.2017.7884623</a>.
+</div>
+<div id="ref-Huijgens2020" class="csl-entry" role="listitem">
+Huijgens, Hennie, Ayushi Rastogi, Ernst Mulders, Georgios Gousios, and Arie van Deursen. 2020. <span>“Questions for Data Scientists in Software Engineering: <span>A</span> Replication.”</span> <em>ESEC/FSE’20</em>. <a href="https://doi.org/10.1145/3368089.3409717">https://doi.org/10.1145/3368089.3409717</a>.
+</div>
+<div id="ref-Johnson2020" class="csl-entry" role="listitem">
+Johnson, Jeff. 2020. <em>Designing with the Mind in Mind: Simple Guide to Understanding User Interface Design Guidelines</em>. Morgan Kaufmann. ISBN 978-0128182024.
+</div>
+<div id="ref-Kapser2008" class="csl-entry" role="listitem">
+Kapser, Cory J., and Michael W. Godfrey. 2008. <span>“<span>’Cloning Considered Harmful’</span> Considered Harmful: Patterns of Cloning in Software.”</span> <em>ESE</em> 13 (6). <a href="https://doi.org/10.1007/s10664-008-9076-6">https://doi.org/10.1007/s10664-008-9076-6</a>.
+</div>
+<div id="ref-Kernighan1999" class="csl-entry" role="listitem">
+Kernighan, Brian W., and Rob Pike. 1999. <em>The Practice of Programming</em>. Addison-Wesley. ISBN 978-8177582482.
+</div>
+<div id="ref-Khomh2012" class="csl-entry" role="listitem">
+Khomh, Foutse, Tejinder Dhaliwal, Ying Zou, and Bram Adams. 2012. <span>“Do Faster Releases Improve Software Quality? <span>An</span> Empirical Case Study of Mozilla Firefox.”</span> <em>Proc. MSR’12</em>, June. <a href="https://doi.org/10.1109/msr.2012.6224279">https://doi.org/10.1109/msr.2012.6224279</a>.
+</div>
+<div id="ref-Krueger2020" class="csl-entry" role="listitem">
+Krueger, Ryan, Yu Huang, Xinyu Liu, Tyler Santander, Westley Weimer, and Kevin Leach. 2020. <span>“Neurological Divide: <span>An</span> <span class="nocase">fMRI</span> Study of Prose and Code Writing.”</span> <em>Proc. ICSE’20</em>. <a href="https://doi.org/10.1145/3377811.3380348">https://doi.org/10.1145/3377811.3380348</a>.
+</div>
+<div id="ref-Littky2004" class="csl-entry" role="listitem">
+Littky, Dennis. 2004. <em>The Big Picture: Education Is Everyone’s Business</em>. Association for Supervision &amp; Curriculum Development. ISBN 978-0871209719.
+</div>
+<div id="ref-McIntosh2011" class="csl-entry" role="listitem">
+McIntosh, Shane, Bram Adams, Thanh H. D. Nguyen, Yasutaka Kamei, and Ahmed E. Hassan. 2011. <span>“An Empirical Study of Build Maintenance Effort.”</span> <em>Proc. ICSE’11</em>. <a href="https://doi.org/10.1145/1985793.1985813">https://doi.org/10.1145/1985793.1985813</a>.
+</div>
+<div id="ref-Meneely2011" class="csl-entry" role="listitem">
+Meneely, Andrew, Pete Rotella, and Laurie Williams. 2011. <span>“Does Adding Manpower Also Affect Quality?”</span> <em>Proc. FSE’11</em>. <a href="https://doi.org/10.1145/2025113.2025128">https://doi.org/10.1145/2025113.2025128</a>.
+</div>
+<div id="ref-Mockus2010" class="csl-entry" role="listitem">
+Mockus, Audris. 2010. <span>“Organizational Volatility and Its Effects on Software Defects.”</span> <em>Proc. FSE’10</em>. <a href="https://doi.org/10.1145/1882291.1882311">https://doi.org/10.1145/1882291.1882311</a>.
+</div>
+<div id="ref-Nakshatri2016" class="csl-entry" role="listitem">
+Nakshatri, Suman, Maithri Hegde, and Sahithi Thandra. 2016. <span>“Analysis of Exception Handling Patterns in Java Projects.”</span> <em>Proc. MSR’16</em>. <a href="https://doi.org/10.1145/2901739.2903499">https://doi.org/10.1145/2901739.2903499</a>.
+</div>
+<div id="ref-Patitsas2016" class="csl-entry" role="listitem">
+Patitsas, Elizabeth, Jesse Berlin, Michelle Craig, and Steve Easterbrook. 2016. <span>“Evidence That Computer Science Grades Are Not Bimodal.”</span> <em>Proc. ICER’16</em>. <a href="https://doi.org/10.1145/2960310.2960312">https://doi.org/10.1145/2960310.2960312</a>.
+</div>
+<div id="ref-Peitek2021" class="csl-entry" role="listitem">
+Peitek, Norman, Sven Apel, Chris Parning, André Brechmann, and Janet Siegmund. 2021. <span>“Program Comprehension and Code Complexity Metrics: <span>An</span> <span class="nocase">fMRI</span> Study.”</span> <em>Proc. ICSE’21</em>.
+</div>
+<div id="ref-Posnett2011" class="csl-entry" role="listitem">
+Posnett, Daryl, Abram Hindle, and Prem Devanbu. 2011. <span>“Got Issues? <span>Do</span> New Features and Code Improvements Affect Defects?”</span> <em>Proc. WCRE’11</em>, October. <a href="https://doi.org/10.1109/wcre.2011.33">https://doi.org/10.1109/wcre.2011.33</a>.
+</div>
+<div id="ref-Prechelt2019" class="csl-entry" role="listitem">
+Prechelt, Lutz. 2019. <span>“The Mythical 10x Programmer.”</span> In <em>Rethinking Productivity in Software Engineering</em>, edited by Caitlin Sadowski and Thomas Zimmermann.
+</div>
+<div id="ref-Sadowski2019b" class="csl-entry" role="listitem">
+Sadowski, Caitlin, Margaret-Anne Storey, and Robert Feldt. 2019. <span>“A Software Development Productivity Framework.”</span> In <em>Rethinking Productivity in Software Engineering</em>, edited by Caitlin Sadowski and Thomas Zimmermann.
+</div>
+<div id="ref-Sadowski2019a" class="csl-entry" role="listitem">
+Sadowski, Caitlin, and Thomas Zimmermann, eds. 2019. <em>Rethinking Productivity in Software Engineering</em>. Apress. ISBN 978-1484242209.
+</div>
+<div id="ref-Schankin2018" class="csl-entry" role="listitem">
+Schankin, Andrea, Annika Berger, Daniel V. Holt, Johannes C. Hofmeister, Till Riedel, and Michael Beigl. 2018. <span>“Descriptive Compound Identifier Names Improve Source Code Comprehension.”</span> <em>ICPC’18</em>. <a href="https://doi.org/10.1145/3196321.3196332">https://doi.org/10.1145/3196321.3196332</a>.
+</div>
+<div id="ref-Stefik2013" class="csl-entry" role="listitem">
+Stefik, Andreas, and Susanna Siebert. 2013. <span>“An Empirical Investigation into Programming Language Syntax.”</span> <em>ACM Trans. Computing Education</em> 13 (4). <a href="https://doi.org/10.1145/2534973">https://doi.org/10.1145/2534973</a>.
+</div>
+<div id="ref-Stylos2007" class="csl-entry" role="listitem">
+Stylos, Jeffrey, and Steven Clarke. 2007. <span>“Usability Implications of Requiring Parameters in Objects’ Constructors.”</span> <em>Proc. ICSE’07</em>. <a href="https://doi.org/10.1109/icse.2007.92">https://doi.org/10.1109/icse.2007.92</a>.
+</div>
+<div id="ref-Xu2015" class="csl-entry" role="listitem">
+Xu, Tianyin, Long Jin, Xuepeng Fan, Yuanyuan Zhou, Shankar Pasupathy, and Rukma Talwadker. 2015. <span>“Hey, You Have Given Me Too Many Knobs!: <span>Understanding</span> and Dealing with over-Designed Configuration in System Software.”</span> <em>Proc. FSE’15</em>. <a href="https://doi.org/10.1145/2786805.2786852">https://doi.org/10.1145/2786805.2786852</a>.
+</div>
+<div id="ref-Yuan2015" class="csl-entry" role="listitem">
+Yuan, Ding, Yu Luo, Xin Zhuang, et al. 2015. <span>“Simple Testing Can Prevent Most Critical Failures: <span>An</span> Analysis of Production Failures in Distributed Data-Intensive Systems.”</span> <em>Login Usenix Magazine</em> 40 (1). <a href="https://www.usenix.org/publications/login/feb15/yuan">https://www.usenix.org/publications/login/feb15/yuan</a>.
+</div>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../process/index.html">← Process</a>
+    <a class="pager-link next" href="../fairness/index.html">Fair Play →</a>
+  </nav>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

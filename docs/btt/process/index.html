@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Process</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../important/index.html">The Important Stuff</a></li><li><a href="../starting/index.html">Starting</a></li><li><a href="../teams/index.html">Teams</a></li><li><a href="../conflict/index.html">Managing Conflict</a></li><li><a href="../git-solo/index.html">Using Git On Your Own</a></li><li><a href="../git-team/index.html">Using Git Together</a></li><li><a href="../ip/index.html">Intellectual Property</a></li><li><a href="../communicate/index.html">Communicating</a></li><li><a href="../testing/index.html">Testing</a></li><li><a href="../design/index.html">Software Design</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../errors/index.html">Error Handling</a></li><li><a href="../debugging/index.html">Debugging</a></li><li><a href="../automation/index.html">Automation</a></li><li><a href="../tooling/index.html">Tooling</a></li><li><a href="../process/index.html">Process</a></li><li><a href="../research/index.html">Research</a></li><li><a href="../fairness/index.html">Fair Play</a></li><li><a href="../delivery/index.html">Wrapping Up</a></li><li><a href="../finale/index.html">Conclusion</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../thinking/index.html">Thinking</a></li><li><a href="../methods/index.html">Research Methods</a></li><li><a href="../onboarding/index.html">Onboarding Checklist</a></li><li><a href="../eval-project/index.html">Project Evaluation</a></li><li><a href="../eval-personal/index.html">Personal Evaluation</a></li><li><a href="../reading/index.html">Recommended Reading</a></li><li><a href="../rules-persuade/index.html">How to Talk People Into Things</a></li><li><a href="../rules-comfortable/index.html">How to Make Yourself Comfortable</a></li><li><a href="../rules-joining/index.html">How to Join an Existing Project</a></li><li><a href="../rules-newcomers/index.html">How to Welcome Newcomers</a></li><li><a href="../rules-research/index.html">How to be a Good Research Partner</a></li><li><a href="../rules-fired/index.html">How to Handle Being Fired</a></li><li><a href="../rules-handover/index.html">How to Hand Over and Move On</a></li><li><a href="../rules-freelance/index.html">How to Get Started Freelancing</a></li><li><a href="../rules-change/index.html">How to Change the World</a></li><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#process-as-feedback-loops" id="toc-process-as-feedback-loops"><span class="header-section-number">17.1</span> Process as Feedback Loops</a></li>
+<li><a href="#daily-routine" id="toc-daily-routine"><span class="header-section-number">17.2</span> Daily Routine</a></li>
+<li><a href="#the-waterfall-model" id="toc-the-waterfall-model"><span class="header-section-number">17.3</span> The Waterfall Model</a></li>
+<li><a href="#agile" id="toc-agile"><span class="header-section-number">17.4</span> Agile</a></li>
+<li><a href="#planning-and-scheduling" id="toc-planning-and-scheduling"><span class="header-section-number">17.5</span> Planning and Scheduling</a></li>
+<li><a href="#cutting-corners" id="toc-cutting-corners"><span class="header-section-number">17.6</span> Cutting Corners</a></li>
+<li><a href="#triage" id="toc-triage"><span class="header-section-number">17.7</span> Triage</a></li>
+<li><a href="#which-process-should-you-use" id="toc-which-process-should-you-use"><span class="header-section-number">17.8</span> Which Process Should You Use?</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/buildtogether.tech">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Process</h1>
+<p>A <a href="../glossary/index.html#development_process">development process</a><!-- "development process" --> defines who does what, when, in order to build a piece of software. Many have been described over the last fifty-odd years; most have passionate advocates and equally passionate detractors, but the differences between them are smaller in practice than in theory. This chapter therefore starts by describing how most programmers work day-to-day and how to adapt that routine to the chaos of student life.</p>
+<div>
+<blockquote>
+<p><strong>Paying attention matters most</strong></p>
+<p>I am sceptical of most claims made about processes, partly because teams that adopt diametrically opposed processes all see productivity improve. One explanation is that common practice is the worst of all possible worlds, and any change at all would be an improvement. (There are days when I believe this.) A more likely explanation is that what really matters is paying attention to what you’re doing. It’s kind of like dieting: Atkins, macrobiotic, seasonal, or fruitarian is secondary to eating better and exercising more.</p>
+</blockquote>
+</div>
+<h2 data-number="17.1" id="process-as-feedback-loops"><span class="header-section-number">17.1</span> Process as Feedback Loops</h2>
+<p>I think about process in terms of feedback loops<!-- "feedback loops" --> on different timescales (<a href="#fig-feedback-loops" class="quarto-xref">Figure&nbsp;<span>17.1</span></a>). Any particular team emphasizes some of these and pays less attention to others.</p>
+<div id="fig-feedback-loops" class="quarto-float quarto-figure quarto-figure-center" alt="Feedback loops">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-feedback-loops-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="./feedback-loops.svg" alt="Feedback loops">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-feedback-loops-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.1: Software development feedback loops on different timescales.
+</figcaption>
+</figure>
+</div>
+<dl>
+<dt><a href="../glossary/index.html#pair_programming">Pair programming</a><!-- "pair programming" -->.</dt>
+<dd>
+One programmer, the driver, does the typing, while the other, called the navigator, watches and comments. Every twenty minutes or or so, the pair switches roles. The benefits of pair programming are proven for students as well as for professionals <span class="citation" data-cites="Williams2001 Hannay2009 DiBella2013">(<a href="../bibliography/index.html#ref-Williams2001" role="doc-biblioref">Williams and Upchurch 2001</a>; <a href="../bibliography/index.html#ref-Hannay2009" role="doc-biblioref">Hannay et al. 2009</a>; <a href="../bibliography/index.html#ref-DiBella2013" role="doc-biblioref">Bella et al. 2013</a>)</span>. First, the navigator will often notice mistakes in the driver’s code, or remember design decisions that the driver is too busy typing to recall. This is the tightest of the feedback loops, since feedback is nearly continuous.
+Second, pair programming spreads knowledge around: every piece of code has been seen by at least two people, which reduces the risk of “But I didn’t know” mistakes. It also helps people pick up new skills: if you have just seen someone do something with two clicks, you will probably do it that way when it’s your turn to drive, rather than spending two minutes doing it the way you always have. Finally, most people are less likely to check email every five minutes if someone else is working with them.
+</dd>
+<dt>Unit testing.</dt>
+<dd>
+Many developers are passionate about a technique called <a href="../glossary/index.html#tdd">test-driven development</a><!-- "test-driven development" -->, where you write the tests for a new bit of software before you write the software itself. Its advocates claim that it makes developers more productive because:
+<ol type="1">
+<li><p>writing the tests first helps you figure out what you’re actually trying to do,</p></li>
+<li><p>you’re less likely to polish things needlessly if you have set yourself a goal, and</p></li>
+<li><p>it ensures the tests actually get written.</p></li>
+</ol>
+However, multiple studies over many years have failed to show that it makes developers more productive <span class="citation" data-cites="Erdogmus2005 Fucci2016">(<a href="../bibliography/index.html#ref-Erdogmus2005" role="doc-biblioref">Erdogmus et al. 2005</a>; <a href="../bibliography/index.html#ref-Fucci2016" role="doc-biblioref">Fucci et al. 2016</a>)</span>. What <em>might</em> be the case is that working in short, interleaved segments is more productive than doing a lot of coding followed by a lot of testing or vice versa <span class="citation" data-cites="Fucci2017">(<a href="../bibliography/index.html#ref-Fucci2017" role="doc-biblioref">Fucci et al. 2017</a>)</span>.
+</dd>
+<dt>Continuous integration<!-- "continuous integration" -->.</dt>
+<dd>
+As discussed in <a href="../tooling/index.html" class="quarto-xref"><span>Chapter 16</span></a>), building the software and running tests every time someone creates a pull request or commits to the main branch gives the whole team feedback about what state the software is in. This is particularly important when other people or pairs are working on it: each change might work in isolation, but combining them might break things if someone hasn’t been careful about doing merges.
+</dd>
+<dt>Code review<!-- "code review" -->.</dt>
+<dd>
+<a href="../git-team/index.html" class="quarto-xref"><span>Chapter 7</span></a> explained when, why, and how to do this.
+</dd>
+</dl>
+<p>The other practices—stand-up meetings, sprints, analysis &amp; estimation—are covered below, while delivering releases is covered in <a href="../delivery/index.html" class="quarto-xref"><span>Chapter 20</span></a>. Before we explore them, though, let’s take a look at a typical afternoon in the life of a student programmer.</p>
+<h2 data-number="17.2" id="daily-routine"><span class="header-section-number">17.2</span> Daily Routine</h2>
+<p>Most guides to being productive tell you to establish a routine. Research shows that you’ll learn more from spacing things out than from cramming <span class="citation" data-cites="Weinstein2018">(<a href="../bibliography/index.html#ref-Weinstein2018" role="doc-biblioref">Weinstein et al. 2018</a>)</span>, and doing a bit of work on your project every day is good insurance against getting sick or being interrupted by other work. However, it often isn’t feasible when you’re juggling deadlines in four or five courses.</p>
+<p>Even if you can’t set a regular schedule, you <em>can</em> set aside blocks of time so that your flow isn’t interrupted, and be systematic in those blocks. Here’s an example:</p>
+<dl>
+<dt>3:00 p.m.</dt>
+<dd>
+You have two hours to spend on your project, so you launch VS Code and update your Git repository. Your teammates have changed 17 files since the meeting two days ago.
+</dd>
+<dt>3:05 p.m.</dt>
+<dd>
+You log in to GitHub. Five issues have been closed, but there are eight new ones, three of which are assigned to you. It looks like the file parser you wrote last week doesn’t handle the “clarification” the prof posted on Monday. You create a new branch and start writing unit tests to isolate the things that are breaking (<a href="../design/index.html" class="quarto-xref"><span>Chapter 11</span></a>).
+</dd>
+<dt>3:25 p.m.</dt>
+<dd>
+You have added twelve new tests, each between three and ten lines long. Eleven fail the way you expect; the twelfth triggers an assertion in a data structure one of your teammates built. You commit the tests to Git, file an issue with a reference to the test case, and start fixing your code.
+</dd>
+<dt>4:00 p.m.</dt>
+<dd>
+The eleven tests whose failure was your fault now pass, so you create a pull request with your fixes for one of your teammates to review. You mention the issues they wrote in the commit message so that GitHub automatically links the code to the issues and vice versa—it only takes a second to type in this information, and it makes it much easier for your teammates to keep track of what you’ve done. You then take a five-minute break to check email; when you’re done, you close your mail client again because you’ve learned the hard way that you can’t resist looking at new messages if you get notifications.
+</dd>
+<dt>4:05 p.m.</dt>
+<dd>
+You can now start work on the feature you want to add, which translates part of the program’s internal data structure into a blob of JSON to send to a web server. You have an hour less to do this than you originally planned, but that’s OK: by fixing bugs first, you’ve avoided the all-too-common situation of only half the code working when the project is “done”. Again, the first step is to create a new branch so that you can later create a small (i.e., reviewable) pull request.
+</dd>
+<dt>4:30 p.m.</dt>
+<dd>
+after a couple of drafts, you’re happy with the design of the new feature. With only 20 minutes until your next break, you know you won’t finish it and its tests today. Instead, you decide to write stubs of the helper methods you think you’re going to need. These stubs all return 0, <code>null</code>, or something else that allows you to write and run your first few tests.
+</dd>
+<dt>4:50 p.m.</dt>
+<dd>
+After checking everything in, you post a short message on the project’s Slack channel to tell your teammates what you’ve done. You then reward yourself by checking email and watching a few YouTube videos of cats doing stupid things.
+</dd>
+</dl>
+<p>Three or four sessions a week like that from each person on the team plus a meeting to stay organized and you will be in great shape.</p>
+<h2 data-number="17.3" id="the-waterfall-model"><span class="header-section-number">17.3</span> The Waterfall Model</h2>
+<p>To start our exploration of the longer feedback loops in <a href="#fig-feedback-loops" class="quarto-xref">Figure&nbsp;<span>17.1</span></a>, let’s look at a process that nobody uses, but which appears in almost every textbook. It’s called the <a href="../glossary/index.html#waterfall_model">waterfall model</a><!-- "waterfall model" "process!waterfall" -->, and it divides development into a series of discrete phases, each of which is completed before the next begins:</p>
+<ol type="1">
+<li><p>Gather requirements.</p></li>
+<li><p>Analyze them to produce <a href="../glossary/index.html#schema">data schemas</a> and <a href="../glossary/index.html#business_rule">business rules</a>.</p></li>
+<li><p>Design the software.</p></li>
+<li><p>Write it.</p></li>
+<li><p>Test it.</p></li>
+<li><p>Deploy it (i.e., install it, configure it, etc.).</p></li>
+</ol>
+<p>This process was first described in <span class="citation" data-cites="Royce1970">(<a href="../bibliography/index.html#ref-Royce1970" role="doc-biblioref">Royce 1970</a>)</span> as something that couldn’t possibly work. In real life, we always learn things in later stages that we couldn’t reasonably have anticipated in earlier ones, which means we constantly have to go back and revise earlier decisions. If we <em>do</em> try to figure out every detail in advance, we quickly succumb to analysis paralysis<!-- "analysis
+paralysis" -->.</p>
+<p>Every real software development processes attempts to resolve the tension between doing things once and spending so much time on planning that we never actually do anything. In order to understand the differences between them it helps to look at the <a href="../glossary/index.html#boehm_curve">Boehm Curve</a><!-- "Boehm Curve" -->, which shows the effort required to fix a bug based on when it is caught.</p>
+<p>In the 1970s and 1980s, Boehm showed that fixing bugs becomes more expensive as you move later and later in the development cycle <span class="citation" data-cites="Boehm1981">(<a href="../bibliography/index.html#ref-Boehm1981" role="doc-biblioref">Boehm 1981</a>)</span> (<a href="#fig-boehms-curve" class="quarto-xref">Figure&nbsp;<span>17.2</span></a>). Better tools and vastly more powerful computers have flattened Boehm’s curve over the past thirty years, but it is still takes more effort to fix things later than earlier <span class="citation" data-cites="Dawson2010">(<a href="../bibliography/index.html#ref-Dawson2010" role="doc-biblioref">Dawson et al. 2010</a>)</span>.</p>
+<div id="fig-boehms-curve" class="quarto-float quarto-figure quarto-figure-center" alt="Boehm's Curve">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-boehms-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="./boehms-curve.svg" alt="Boehm's Curve">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boehms-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.2: The cost of fixing bugs increases later in the development cycle.
+</figcaption>
+</figure>
+</div>
+<p>Development teams deal with this in three ways. The first is to ignore it. If you’re being paid a steady salary by a company that can survive delays and cost overruns in your project, or if you’re willing to give up your evenings and weekends, then this approach still doesn’t make much sense, but a lot of people adopt it anyway.</p>
+<p>The second strategy is to do a lot of planning and design to catch as many errors as possible during the early phases of the project. This is the classical engineering mindset: when you’re building a dam, fixing mistakes means moving several million tons of earth around, so it’s the only one that makes sense. The third strategy is to move in many short steps with frequent course corrections. If we can get accurate feedback at each step (and that’s a big “if”) this approach lets us adapt to changing circumstances and new realizations more easily.</p>
+<h2 data-number="17.4" id="agile"><span class="header-section-number">17.4</span> Agile</h2>
+<p>The term <a href="../glossary/index.html#agile">agile</a><!-- "agile development" --> was coined in 2001 to describe a bottom-up approach to software project management based on very short iterations and frequent feedback from both developers and customers. <span class="citation" data-cites="Masood2018">(<a href="../bibliography/index.html#ref-Masood2018" role="doc-biblioref">Masood et al. 2018</a>)</span> and many others have found it to be effective for student projects; we will look at one form called <a href="../glossary/index.html#scrum">Scrum</a><!-- "Scrum" -->.</p>
+<div>
+<blockquote>
+<p><strong>Right place, right time</strong></p>
+<p>Agile development practices are almost as old as programming, but they came into their own with the rise of the web in the late 1990s. First, the web made it possible to release software weekly, daily, or even hourly, since updating a server is a lot faster, and a lot less expensive, than shipping CDs to thousands of people. Second, during the 1990s and early 2000s it seemed as if web programming tools were changing every single day. Multi-year development plans didn’t make a lot of sense when everything they depended on would be obsolete by the time work started, much less by the time it finished.</p>
+<p>Third, the growth of the web was aided by, and fuelled, the growth of the open source movement. People couldn’t help noticing that most open source projects didn’t have long-range plans, but nevertheless produced high-quality software faster than many closed-source commercial projects.</p>
+</blockquote>
+</div>
+<p>Scrum breaks development down into short <a href="../glossary/index.html#sprint">sprints</a><!-- "sprint" -->, typically no more than two weeks long, and sometimes as short as a single day. In each sprint, the team decides what to build next, designs it, builds it, tests it, and delivers it.</p>
+<p>Users often don’t know what they want until they see it, so short sprints are a way to avoid spending too much time building what turns out to be the wrong thing. In addition, most people can keep track of what they’re doing for a few days at a time without elaborate Gantt charts, so short cycles allow them to spend proportionally less time coordinating with one another. And finally, finding bugs becomes easier: instead of looking through weeks’ or months’ worth of software to find out where the problem is, developers usually only have to look at what’s been written in the last few days.</p>
+<p>A typical working day starts with a <a href="../glossary/index.html#stand_up_meeting">stand-up meeting</a><!-- "stand-up meeting" --> where everyone in the team reports what they did the day before, what they’re planning to do that day, and what’s blocking them (if anything). It’s called a stand-up because it’s usually held standing up, which encourages people to stay focused; each day, the team gets feedback on the progress they’re making, whether they’re still on track to meet the iteration’s goals, whether the technical decisions they’re making are paying off, and so on.</p>
+<p>For example, suppose your team is building a static site generator. Your stand-up report might be:</p>
+<dl>
+<dt>Yesterday</dt>
+<dd>
+Fixed the bug that was making the message file reader crash on accented characters, and added code to the HTML producer to display accented characters properly.
+</dd>
+<dt>Today</dt>
+<dd>
+Will get the message file reader to recognize links to images and load those images.
+</dd>
+<dt>Blockers</dt>
+<dd>
+What should the message file reader do if the image can’t be found? Should it link to the ones it has, halt with an error message, or something else?
+</dd>
+</dl>
+<p>The key to making this work is that each task is at most a day long. Anything longer is broken into sub-tasks so that there’s something substantial to report at every meeting. Without this rule, it’s all too easy for someone to say, “Still working on X,” several days in a row, which means that feedback, and the possibility of early course correction, are lost.</p>
+<p>Scrum and other agile processes work best<!-- "agile development!conditions for
+success" --> when:</p>
+<ol type="1">
+<li><p>Requirements are constantly changing, i.e., long-range planning simply isn’t possible. This is often true of student projects, since the people on the team may not have worked in this domain or with these tools before.</p></li>
+<li><p>Developers and users can communicate continuously, or at worst daily or weekly. This varies widely from one student project to another: if you are your own customers it’s not a problem, but if you have a real external client, you may only be able to meet with them every few weeks.</p></li>
+<li><p>The team is small, so that everyone can take part in a single stand-up meeting. This is usually true for student projects, though getting everyone to show up for a morning meeting can be a challenge.</p></li>
+<li><p>Team members are disciplined enough not to use “agile” as an excuse for chaotic coding.</p></li>
+<li><p>Everyone on the team can make some progress every day.</p></li>
+</ol>
+<p>The last two points are the most important. Most developers don’t like writing plans before they code, or documentation when they’re done. Coincidentally, agile doesn’t require them to do much of either. It’s therefore all too common for developers to say “we’re agile” when what they mean is “we’re not going to bother doing anything we don’t want to”. In reality, agile requires <em>more</em> discipline, not less, just as improvising well requires even more musical talent than playing a score exactly.</p>
+<p>In addition, most students can’t put an hour or two into their project every working day because of the other courses they’re juggling. Anyone trying to work on five Scrum projects simultaneously in industry would wonder what the hell management was thinking; since we can’t fix that, the best most students can hope for is two or three focused sessions a week.</p>
+<h2 data-number="17.5" id="planning-and-scheduling"><span class="header-section-number">17.5</span> Planning and Scheduling</h2>
+<p>If you’re going to spend three days driving across the country, it makes sense to spend half an hour figuring out a good route. Equally, if you’re going to spend several months building a complex piece of software, <em>and you know what the final result is supposed to look like</em>, it makes sense to spend some time figuring out what you’re going to do and how long it ought to take. Since most students have never had to do this kind of scheduling many find it the most valuable part of their first project course. In order to explain how to go about it, I need to describe two important roles in real software projects.</p>
+<p>The <a href="../glossary/index.html#product_manager">product manager</a><!-- "product manager" --> is the person who owns the spec <span class="citation" data-cites="Perri2018">(<a href="../bibliography/index.html#ref-Perri2018" role="doc-biblioref">Perri 2018</a>)</span>. While developers are building Version N, she is talking to customers to find out what should go into Version N+1. She doesn’t ask them what features they want; if she does, she’ll get a mish-mash of conversations overheard in frequent flyer lounges and buzzwords plucked from recent Twitter threads. Instead, she asks:</p>
+<ol type="1">
+<li><p>What can’t you do right now that you want to?</p></li>
+<li><p>What do you find irritating in the current product?</p></li>
+<li><p>Why are you using our competitor’s software instead of ours?</p></li>
+</ol>
+<p>She then translates the answers into a list of features to be considered for Version N+1. The product manager usually also talks to developers to find out what they don’t like about the current software and adds their wishes to the pile. Typically, these are things like “refactor the persistence layer”, “clean up the build”, and “upgrade to the latest version of Node”.</p>
+<p>So, it’s Monday morning. Version N shipped last Thursday; the team has had a weekend to catch its collective breath and is ready to start work once again. (If people are so burned out from the previous round that they need a whole week to recover, go back and re-read <a href="../important/index.html" class="quarto-xref"><span>Chapter 2</span></a>.) At this point the product manager divides up the list of desired features and assigns them to the developers. Each developer then has some time—typically a few days to a couple of weeks—to do a little research, write some throwaway prototype code, and most importantly <em>think</em>. How could this feature be implemented? Is there an alternative that would take a tenth the time but only deliver half of what was asked for? What impact will each alternative have on the build? On deployment? How will the feature be tested? And so on.</p>
+<p>This process is called <a href="../glossary/index.html#ae">analysis &amp; estimation</a><!-- "analysis & estimation" --> (A&amp;E). The result is a short document, typically 1–5 pages long. There’s no set form for this, but they usually include whatever background information a well-informed developer is unlikely to already know, a discussion of the alternatives, lessons learned from any prototyping that was done, and an estimate of how much time would be needed to build each alternative. This time includes estimates from QA (for testing), the technical writer (for documenting), the dev ops team responsible for managing deployment, and so on.</p>
+<p>So now it’s Monday morning again. Three weeks have gone by and all the A&amp;E’s are done. When the time estimates are totaled, they come to 700 developer-days. Unfortunately, there are only 240 available: the size of the team is fixed and the next release has to be available in May. This is normal: there is <em>never</em> enough time to add everything that everyone wants to a piece of software, and even if there was, it probably shouldn’t be done anyway.</p>
+<p>FIXME: back ref to <a href="../important/index.html" class="quarto-xref"><span>Chapter 2</span></a>.</p>
+<p>It can take several sessions to sort this out; the most important thing is that people don’t start shaving estimates to make things fit. If they do, estimators will start padding their numbers in self-defense. Since managers aren’t stupid, they’ll shave the estimates even more, so developers will add even more padding, at which point you might as well abandon the whole exercise.</p>
+<p>The hardest step in this process for beginners is coming up with time estimates for particular tasks. How can you possibly guess how long it will take to write a database persistence layer for some JavaScript classes if you have never used a persistence layer before?</p>
+<ol type="1">
+<li><p>You’re not expected to pull an number out of thin air (at least, not by managers who know what they’re doing). Instead, you should budget enough time to write some throwaway code or download and mess around with an open source tool in order to get a feel for it.</p></li>
+<li><p>You’ve had to learn other new technologies before and then apply them in courses. A guess based on that experience might be off by a factor of two or three, but it probably won’t be off by a factor of ten. Even if it is, it’s better than no guess at all.</p></li>
+</ol>
+<p>The more estimating you do the better you’ll get, but only if you compare what actually happened to what you predicted. No feedback: no improvement.</p>
+<h2 data-number="17.6" id="cutting-corners"><span class="header-section-number">17.6</span> Cutting Corners</h2>
+<p>A schedule’s primary purpose is not to tell you what you’re supposed to be doing on any given day, but to tell you when you should start cutting corners<!-- "cutting
+corners" -->. Suppose that you have ten weeks in order to accomplish some task. Five weeks after you start, you’ve only done the first four weeks’ worth of work. You have several options:</p>
+<dl>
+<dt>Denial.</dt>
+<dd>
+This is very popular but doesn’t actually solve the problem.
+</dd>
+<dt>Start working evenings and weekends.</dt>
+<dd>
+This is also very popular, but is quickly self-defeating. As <a href="../important/index.html" class="quarto-xref"><span>Chapter 2</span></a> explained, the quality of your work goes down when you’re tired, so any ground you gain by working until three a.m. you lose to extra debugging and rewriting.
+</dd>
+<dt>Ask for more time.</dt>
+<dd>
+Groups working in industry often do this (often in combination with the previous solution), but it usually isn’t an option in an academic setting. Instructors have to submit marks at the end of the term; as far as the university is concerned, whatever hasn’t been done by then might as well not be done at all.
+</dd>
+<dt>Do less work.</dt>
+<dd>
+You can either do less testing (which is quickly self-defeating) or update the schedule to reflect the rate at which you’re actually working and drop features if it now shows that you won’t be able to finish in time.
+</dd>
+</dl>
+<p>Let’s return to our example. At the start of the project you believed it would take ten weeks. You’re now at week five through, but you’ve done only the first four weeks’ worth of work. Looking at it another way, your estimates for how long tasks would take were too optimistic by about 25%. You should therefore go back to your schedule and add 25% to each task’s estimate. That means some of the things you originally planned to do will now spill off the end of your ten-week window. That’s OK: it’s a shame you won’t get to them, but at least you know it now and can start taking action (like lowering your instructor’s expectations) well in advance of delivery.</p>
+<p>In the real world these calculations are the responsibility of the <a href="../glossary/index.html#project_manager">project manager</a><!-- "project manager" -->. Her job is to make sure everyone is doing what they’re supposed to, to handle interruptions (there are <em>always</em> interruptions), and to track the team’s progress. After a few weeks, the project manager should compare how much has actually been done with how much was supposed to be done and adjust plans accordingly.</p>
+<p>Real customers will thank you for doing this provided you do it early. “I’m sorry, we’re not going to have the frobnosticator for May 1” is OK on October 1, or even January 1, since it gives whoever was counting on the frobnosticator time to make other plans. It is <em>not</em> OK on April 30; neither is saying (or worse, not saying) that it’s “done” but full of bugs.</p>
+<p>It’s more problematic in student projects, particularly if the instructor has specified the full feature set needed for an A. In that case the best you can do is ask which features are worth the fewest marks and cut those.</p>
+<p>Taking scheduling seriously is one of the things that distinguishes good software development teams from bad ones. It’s unfortunate that you’ll only get to do it once or twice during your project course, since you only really see the benefits with practice, but I hope that even once will be enough to convince you of its value.</p>
+<h2 data-number="17.7" id="triage"><span class="header-section-number">17.7</span> Triage</h2>
+<p>When disaster strikes, doctors do triage to determine who will survive without immediate treatment, who won’t even with treatment, and who can only be saved if they are treated right away. Similarly, one of a project manager’s main responsibilities is to <a href="../glossary/index.html#triage">triage</a><!-- "triage" --> the issues in a project’s issue tracker<!-- "issue tracker!helping triage" "triage!using issue
+tracker" --> (<a href="../communicate/index.html" class="quarto-xref"><span>Chapter 9</span></a>) periodically and adjust the schedule accordingly. The effort-importance grid<!-- "effort-importance grid!helping
+triage" --> that you drew at the start will help with this: by the time you are a few weeks into your project, you should be able to update the effort estimates, add newly-discovered issues, and draw up a more realistic plan.</p>
+<p>But as well as cutting features, you can use what you have learned about the users’ needs to revise the spec. What features do you now believe are unlikely to be used? Which ones could be consolidated? Most importantly, which of the users’ needs that your original plan <em>wouldn’t</em> satisfy could you help with? Figuring this out is one of a project manager’s most important responsibilities <span class="citation" data-cites="Perri2018">(<a href="../bibliography/index.html#ref-Perri2018" role="doc-biblioref">Perri 2018</a>)</span>; whatever you do, don’t fall into the trap of thinking that you have to build something because you originally thought you should, or keep it because you have it. As <a href="#fig-feature-usage" class="quarto-xref">Figure&nbsp;<span>17.3</span></a> shows using data from <a href="https://twistedsquare.com/">Neil Brown</a><!-- "Brown, Neil" --> and the <a href="https://bluej.org/blackbox/">Blackbox</a> project<!-- "Blackbox
+project" -->, the frequency with which features are used drops off pretty quickly; sometimes only the tool’s own developers use those in the <a href="../glossary/index.html#long_tail">long tail</a>.</p>
+<div id="fig-feature-usage" class="quarto-float quarto-figure quarto-figure-center" alt="Distribution of feature usage">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-feature-usage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="./feature-usage.svg" alt="Distribution of feature usage">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-feature-usage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.3: Distribution of feature usage in BlueJ (data courtesy of Neil Brown).
+</figcaption>
+</figure>
+</div>
+<h2 data-number="17.8" id="which-process-should-you-use"><span class="header-section-number">17.8</span> Which Process Should You Use?</h2>
+<p>In practice, the differences between these processes are a lot smaller than their advocates would have you believe. Regardless of what which one they’re officially using, most developers do some long-range planning at the start of the project (if only because customers and instructors are usually not willing to sign a blank check) and then revise their plans and aims as they go along.</p>
+<p>Which process makes the most sense for an undergraduate course project? The odds are that the question won’t even come up: your instructor will probably tell you to follow the analyze-design-code-test-deploy cycle of the classical (sturdy) model or to work in two- or three-week agile iterations. I usually use the former in courses, since:</p>
+<ul>
+<li><p>you’re very likely to encounter it after you graduate;</p></li>
+<li><p>it gives you more chance to hone your planning and scheduling skills; and</p></li>
+<li><p>close interaction with customers is a central tenet of most agile processes, but isn’t really possible in a classroom setting.</p></li>
+</ul>
+<p>Since your project has to fit in one or two terms, you’ll probably be asked to go around the loop once or twice, which in turn determines how much you’ll be expected to deliver in each iteration. This is called <a href="../glossary/index.html#time_boxing">time boxing</a><!-- "time boxing" -->: you specify how long a cycle will last, then see how much work you can fit into that interval. The alternative is <a href="../glossary/index.html#feature_boxing">feature boxing</a><!-- "feature boxing" -->: you decide what you want to do and then build a schedule that gives you enough time to do it. Most people believe that time boxing works better, since it encourages developers to take smaller steps and allows them to give customers more frequent demos (which serve as course corrections).</p>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-DiBella2013" class="csl-entry" role="listitem">
+Bella, Enrico di, Ilenia Fronza, Nattakarn Phaphoom, Alberto Sillitti, Giancarlo Succi, and Jelena Vlasenko. 2013. <span>“Pair Programming and Software Defects: <span>A</span> Large, Industrial Case Study.”</span> <em>TSE</em> 39 (7). <a href="https://doi.org/10.1109/TSE.2012.68">https://doi.org/10.1109/TSE.2012.68</a>.
+</div>
+<div id="ref-Boehm1981" class="csl-entry" role="listitem">
+Boehm, Barry. 1981. <em>Software Engineering Economics</em>. Prentice-Hall. ISBN 978-0138221225.
+</div>
+<div id="ref-Dawson2010" class="csl-entry" role="listitem">
+Dawson, Maurice, Darrell Burrell, Emad Rahim, and Stephen Brewster. 2010. <span>“Integrating Software Assurance into the Software Development Life Cycle.”</span> <em>Information Systems Technology and Planning</em> 3 (6).
+</div>
+<div id="ref-Erdogmus2005" class="csl-entry" role="listitem">
+Erdogmus, Hakan, Maurizio Morisio, and Marco Torchiano. 2005. <span>“On the Effectiveness of Test-First Approach to Programming.”</span> <em>TSE</em> 31 (3). <a href="https://doi.org/10.1109/TSE.2005.37">https://doi.org/10.1109/TSE.2005.37</a>.
+</div>
+<div id="ref-Fucci2017" class="csl-entry" role="listitem">
+Fucci, Davide, Hakan Erdogmus, Burak Turhan, Markku Oivo, and Natalia Juristo. 2017. <span>“A Dissection of the Test-Driven Development Process: <span>Does</span> It Really Matter to Test-First or to Test-Last?”</span> <em>TSE</em> 43 (7). <a href="https://doi.org/10.1109/tse.2016.2616877">https://doi.org/10.1109/tse.2016.2616877</a>.
+</div>
+<div id="ref-Fucci2016" class="csl-entry" role="listitem">
+Fucci, Davide, Giuseppe Scanniello, Simone Romano, et al. 2016. <span>“An External Replication on the Effects of Test-Driven Development Using a Multi-Site Blind Analysis Approach.”</span> <em>Proc. ESEM’16</em>. <a href="https://doi.org/10.1145/2961111.2962592">https://doi.org/10.1145/2961111.2962592</a>.
+</div>
+<div id="ref-Hannay2009" class="csl-entry" role="listitem">
+Hannay, Jo E., Tore Dybå, Erik Arisholm, and Dag I. K. Sjøberg. 2009. <span>“The Effectiveness of Pair Programming: <span>A</span> Meta-Analysis.”</span> <em>Information and Software Technology</em> 51 (7). <a href="https://doi.org/10.1016/j.infsof.2009.02.001">https://doi.org/10.1016/j.infsof.2009.02.001</a>.
+</div>
+<div id="ref-Masood2018" class="csl-entry" role="listitem">
+Masood, Zainab, Rashina Hoda, and Kelly Blincoe. 2018. <span>“Adapting Agile Practices in University Contexts.”</span> <em>Journal of Systems and Software</em> 144. <a href="https://doi.org/10.1016/j.jss.2018.07.011">https://doi.org/10.1016/j.jss.2018.07.011</a>.
+</div>
+<div id="ref-Perri2018" class="csl-entry" role="listitem">
+Perri, Melissa. 2018. <em>Escaping the Build Trap: How Effective Product Management Creates Real Value</em>. O’Reilly Media. ISBN 978-1491973790.
+</div>
+<div id="ref-Royce1970" class="csl-entry" role="listitem">
+Royce, Winston. 1970. <span>“Managing the Development of Large Software Systems.”</span> <em>Proc. IEEE WESCON</em>.
+</div>
+<div id="ref-Weinstein2018" class="csl-entry" role="listitem">
+Weinstein, Yana, Megan Sumeracki, and Oliver Caviglioli. 2018. <em>Understanding How We Learn: A Visual Guide</em>. Routledge. ISBN 978-1138561724.
+</div>
+<div id="ref-Williams2001" class="csl-entry" role="listitem">
+Williams, Laurie, and Richard L. Upchurch. 2001. <span>“In Support of Student Pair-Programming.”</span> <em>Proc. SIGCSE’01</em>. <a href="https://doi.org/10.1145/364447.364614">https://doi.org/10.1145/364447.364614</a>.
+</div>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../tooling/index.html">← Tooling</a>
+    <a class="pager-link next" href="../research/index.html">Research →</a>
+  </nav>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

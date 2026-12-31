@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Teams</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../important/index.html">The Important Stuff</a></li><li><a href="../starting/index.html">Starting</a></li><li><a href="../teams/index.html">Teams</a></li><li><a href="../conflict/index.html">Managing Conflict</a></li><li><a href="../git-solo/index.html">Using Git On Your Own</a></li><li><a href="../git-team/index.html">Using Git Together</a></li><li><a href="../ip/index.html">Intellectual Property</a></li><li><a href="../communicate/index.html">Communicating</a></li><li><a href="../testing/index.html">Testing</a></li><li><a href="../design/index.html">Software Design</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../errors/index.html">Error Handling</a></li><li><a href="../debugging/index.html">Debugging</a></li><li><a href="../automation/index.html">Automation</a></li><li><a href="../tooling/index.html">Tooling</a></li><li><a href="../process/index.html">Process</a></li><li><a href="../research/index.html">Research</a></li><li><a href="../fairness/index.html">Fair Play</a></li><li><a href="../delivery/index.html">Wrapping Up</a></li><li><a href="../finale/index.html">Conclusion</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../thinking/index.html">Thinking</a></li><li><a href="../methods/index.html">Research Methods</a></li><li><a href="../onboarding/index.html">Onboarding Checklist</a></li><li><a href="../eval-project/index.html">Project Evaluation</a></li><li><a href="../eval-personal/index.html">Personal Evaluation</a></li><li><a href="../reading/index.html">Recommended Reading</a></li><li><a href="../rules-persuade/index.html">How to Talk People Into Things</a></li><li><a href="../rules-comfortable/index.html">How to Make Yourself Comfortable</a></li><li><a href="../rules-joining/index.html">How to Join an Existing Project</a></li><li><a href="../rules-newcomers/index.html">How to Welcome Newcomers</a></li><li><a href="../rules-research/index.html">How to be a Good Research Partner</a></li><li><a href="../rules-fired/index.html">How to Handle Being Fired</a></li><li><a href="../rules-handover/index.html">How to Hand Over and Move On</a></li><li><a href="../rules-freelance/index.html">How to Get Started Freelancing</a></li><li><a href="../rules-change/index.html">How to Change the World</a></li><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#picking-teams" id="toc-picking-teams"><span class="header-section-number">4.1</span> Picking Teams</a></li>
+<li><a href="#who-does-what" id="toc-who-does-what"><span class="header-section-number">4.2</span> Who Does What</a></li>
+<li><a href="#division-of-labor" id="toc-division-of-labor"><span class="header-section-number">4.3</span> Division of Labor</a></li>
+<li><a href="#team-contracts" id="toc-team-contracts"><span class="header-section-number">4.4</span> Team Contracts</a></li>
+<li><a href="#problems-and-solutions" id="toc-problems-and-solutions"><span class="header-section-number">4.5</span> Problems and Solutions</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/buildtogether.tech">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Teams</h1>
+<p>Most people learn better together than they do on their own <span class="citation" data-cites="Michaelson2004">(<a href="../bibliography/index.html#ref-Michaelson2004" role="doc-biblioref">Michaelson et al. 2004</a>)</span>. As long as their teams work well<!-- "teams!learning
+benefits of" -->, they achieve higher grades, retain information longer, are less likely to drop out of school, and graduate with better communication skills and a better understanding of what will be expected of them in their subsequent careers.</p>
+<p>But that “as long as” is important. A badly-run team is worse than no team at all, since people will waste hours or days arguing with one another, duplicating or undoing each other’s work, and wishing that they had gone into gardening instead. These conflicts are more wearying than any number of buffer overruns or accidentally erased files, which is why most computer science courses stick to individual assignments.</p>
+<p>It doesn’t take much to make a team work smoothly, though. The rules in <a href="../important/index.html" class="quarto-xref"><span>Chapter 2</span></a> for running meetings, making decisions, and resolving conflicts are a good start; this chapter will look at what else you can do.</p>
+<h2 data-number="4.1" id="picking-teams"><span class="header-section-number">4.1</span> Picking Teams</h2>
+<p>I once heard an anthropologist ask, “How big is a sports team?” When people said it depends on the sport, she explained that in fact they all have about half a dozen members<!-- "teams!effective size of" -->. Anything larger than that splits into smaller groups: the forwards and backs in rugby, the infield and outfield in baseball, and so on. She went on to explain that hunting parties in non-agricultural societies are usually that size as well, as are basic military units around the world (a platoon is two squads of six people). Since we can only keep a handful of things in our short-term memory at once (<a href="../thinking/index.html" class="quarto-xref"><span>Appendix A</span></a>) that’s as big as a team can practically be.</p>
+<p>The same observation applies to software development. Three or four people can work tightly on a single piece of code, but when there are more they define some interfaces and develop in parallel. Collaborative tools like software portals (<a href="../git-solo/index.html" class="quarto-xref"><span>Chapter 6</span></a>) help groups coordinate more effectively, but the groups themselves stay the same size.</p>
+<p>Teams of three to five provide a good balance between skills and accountability. A team of two may not have enough breadth and background to tackle a large piece of work; more importantly, one or the other person is likely to take a dominant role. If you put six or eight people in a team, on the other hand, you may not be able to divide up the work in a way that will keep everyone engaged and busy. Teams that size or larger also increase the odds that at least one member will be a hitchhiker<!-- "hitchhiker" -->, and make scheduling meetings much more difficult.</p>
+<p>Many students prefer to select<!-- "teams!selecting" --> their teammates, and students with high grades tend to want teammates with a similar profile. <span class="citation" data-cites="Post2020">(<a href="../bibliography/index.html#ref-Post2020" role="doc-biblioref">Post et al. 2020</a>)</span> found that matching students by grade led to a small improvement in outcomes, with a larger impact on team grades than on individual ones. The same study found that members of self-selected teams were more likely to already have friends<!-- "teams!effect of having friends on" --> on their team, but that this was <em>negatively</em> correlated with outcomes (possibly because people are less willing to hold friends accountable for missed work).</p>
+<p>One surprising finding is that having students with a range of grades<!-- "teams!benefits of
+diverse ability levels" --> in the same team either has no effect or improves outcomes <em>for everyone</em> <span class="citation" data-cites="Mosher2013 Donovan2018 Farland2019 Auvinen2020">(<a href="../bibliography/index.html#ref-Mosher2013" role="doc-biblioref">Mosher 2013</a>; <a href="../bibliography/index.html#ref-Donovan2018" role="doc-biblioref">Donovan et al. 2018</a>; <a href="../bibliography/index.html#ref-Farland2019" role="doc-biblioref">Farland et al. 2019</a>; <a href="../bibliography/index.html#ref-Auvinen2020" role="doc-biblioref">Auvinen et al. 2020</a>)</span>. It’s easy to see how this benefits teams of weak students: they are likely to get coaching from their stronger teammates. One theory for why it also helps stronger students is that the best way to learn something is to explain it to someone else; bringing a weaker teammate up to speed will usually do more for your grade than spending those same hours hacking or reading.</p>
+<p>In my experience, teams of strong students are also more likely to use a divide and conquer strategy, effectively reducing the project to a set of parallel sub-projects handled by one person each. This may feel more efficient, but most of the benefits of working in a team are lost: there’s less back-and-forth discussion of design issues, and little improvement in communication skills. Those may not be important to you at first, but if there is a final exam in your course with questions about the project work, your mark on it may depend on how much you know about your teammates’ work (<a href="../delivery/index.html" class="quarto-xref"><span>Chapter 20</span></a>).</p>
+<p>The most powerful argument for instructors selecting teams, though, is that’s how it works in the real world <span class="citation" data-cites="Oakley2004">(<a href="../bibliography/index.html#ref-Oakley2004" role="doc-biblioref">Oakley et al. 2004</a>)</span>. You probably won’t get to pick your colleagues if you join a company or an academic research group. Instead, you’ll be put on a project and expected to work well with whoever else is on it. Your performance will depend as much on your ability to get along with others as it will on your raw technical ability, so you might as well start practicing those skills now.</p>
+<p>If instructors create teams, they should avoid isolating at-risk students<!-- "teams!isolating at-risk
+students" -->. Women and members of racial minority groups are more likely to drop out of computer science than other students, particularly in first and second year, and one of the main reasons is feeling isolated or out of place. Research has shown that putting at-risk students together in the first couple of years can mitigate this problem <span class="citation" data-cites="Margolis2002">(<a href="../bibliography/index.html#ref-Margolis2002" role="doc-biblioref">Margolis and Fisher 2002</a>)</span>. It is less necessary in upper years, since by then students have a stronger commitment to whatever program they’re in, but it still helps to prevent some of the problems discussed in the next section.</p>
+<p>The biggest headache when instructors select teams is scheduling<!-- "teams!taking
+schedules into account" -->. COVID-19 has made distributed work more normal, but the last university I taught at had three campuses spread across a large metropolitan area, and some students commuted an hour and a half each way to get to classes. Instructors should therefore take students’ schedules into account when forming teams. If the class is small, the simplest way is to get each student to fill in a weekly timesheet showing when they’re available, and then group people who have large blocks of overlap. If the class is larger, a web-based calendaring tool may be easier. Instructors can even try to use whatever software the university uses to figure out course timetables, although that usually doesn’t scale down to in-class scheduling.</p>
+<p>Another factor to take into account is that some people are naturally early birds, while others are night owls. Putting the two on the same team pretty much guarantees that someone will miss meetings, or sleep through them, no matter when they’re held. Simply asking people, “Do you prefer to work in the morning, or the evening?” can be surprisingly effective.</p>
+<p>However you form teams, each team should have at least one block of two hours to work together each week outside of class. Teams should also try to find a second block that’s half an hour long for a weekly meeting. Try to keep the two blocks separate so that it’s clear to everyone when they’re supposed to be talking about the project and when they’re supposed to be doing design, writing code, testing, and so on. If the two are scheduled back-to-back, the meeting will drag on into working time or vice versa.</p>
+<h2 data-number="4.2" id="who-does-what"><span class="header-section-number">4.2</span> Who Does What</h2>
+<p>All right, you’ve formed a team: now what? How do you decide who does what<!-- "teams!allocating work" "allocating work!in teams" -->? How do you make sure that everyone actually does what they’re supposed to? And most importantly, how do you do this fairly?</p>
+<p>Some jobs have higher social status<!-- "allocating work!effect of social status" --> than others, and what is or isn’t considered important usually reflects racial and gender divides within society—so much so that sociologists use the phrase “<a href="https://en.wikipedia.org/wiki/Women%27s_work">women’s work</a>” to describe the phenomenon. It is also known as “<a href="https://en.wikipedia.org/wiki/Racial_issues_faced_by_black_quarterbacks">quarterback syndrome</a>”: two thirds of NFL players overall in the United States are Black, but only 17% of quarterbacks, which is the position on a team with the highest social status.</p>
+<p>Among programmers, writing operating systems or other software that is close to the hardware has higher status than building user interfaces; people doing the former are both paid more and more likely to be male than people doing the latter, regardless of ability or value delivered to the employer. This creates a feedback loop: white and Asian men pursue certain career paths because they have high status (they want to be “real programmers”), and the fact that they are pursuing those careers is what maintains their higher status. It also creates a <a href="../glossary/index.html#confirmation_loop">confirmation loop</a><!-- "allocating work!confirmation loop" "confirmation loop!allocating work" -->: since women and people of color get fewer chances to do certain tasks, they are less good at them, which “confirms” the initial bias.</p>
+<p>All of this starts in the classroom. In mixed-gender teams, for example, female students are more likely to be given responsibility for taking notes, writing documentation, and other low-status tasks. Some have experienced this so often that they have come to accept it as the price they have to pay for being in tech. Others protest, but those who do are often dismissed as being “difficult” (<a href="../important/index.html" class="quarto-xref"><span>Chapter 2</span></a>). Many take a third path and decide to leave programming—after all, why play a game that’s unfair?</p>
+<div>
+<blockquote>
+<p><strong>In the beginning</strong></p>
+<p>Programming<!-- "history of computing" --> was originally considered a female occupation, but as it became more lucrative it came to be viewed as “naturally” male. <span class="citation" data-cites="Abbate2012">(<a href="../bibliography/index.html#ref-Abbate2012" role="doc-biblioref">Abbate 2012</a>)</span> and <span class="citation" data-cites="Ensmenger2012">(<a href="../bibliography/index.html#ref-Ensmenger2012" role="doc-biblioref">Ensmenger 2012</a>)</span> describe how this happened, while <span class="citation" data-cites="Hicks2018">(<a href="../bibliography/index.html#ref-Hicks2018" role="doc-biblioref">Hicks 2018</a>)</span> looks at how Britain lost its early dominance in computing by systematically discriminating against its most qualified workers: women. Some men become quite uncomfortable whenever this is brought up, but we need to learn how to discuss our own history if we want to be able to think clearly about how the things we’re doing today might change society tomorrow.</p>
+</blockquote>
+</div>
+<h2 data-number="4.3" id="division-of-labor"><span class="header-section-number">4.3</span> Division of Labor</h2>
+<p>There are many ways to divide project work between team members, and as <span class="citation" data-cites="Conway1968">(<a href="../bibliography/index.html#ref-Conway1968" role="doc-biblioref">Conway 1968</a>)</span> observed, the software you get will reflect the division of labor, a phenomenon known as <a href="../glossary/index.html#conways_law">Conway's Law</a><!-- "Conway's Law" --> or <a href="../glossary/index.html#sociotechnical_congruence">socio-technical congruence</a><!-- "sociotechnical congruence" --> <span class="citation" data-cites="Cataldo2008">(<a href="../bibliography/index.html#ref-Cataldo2008" role="doc-biblioref">Cataldo et al. 2008</a>)</span>. In a <a href="../glossary/index.html#modular_decomposition">modular decomposition</a><!-- "modular decomposition" "allocating work!modular decomposition" -->, each person is responsible for one part of the program. For example, one person might design and build the GUI, while another writes the database interface, and a third implements the business rules. Having people own parts of the code like this produces lower failure rates in industry <span class="citation" data-cites="Bird2011">(<a href="../bibliography/index.html#ref-Bird2011" role="doc-biblioref">Bird et al. 2011</a>)</span>, but is generally a bad strategy in a course project:</p>
+<ol type="1">
+<li><p>It increases the risk of people from marginalized groups being assigned lower-status work.</p></li>
+<li><p>It leads to <a href="../glossary/index.html#big_bang">big bang integration</a><!-- "big bang integration" -->, in which all the components meet each other for the first time right at the end of the project. Big bang almost always fails.</p></li>
+<li><p>Each team member only really understands one aspect of the project. This can hurt a lot if there’s a final exam that checks for overall understanding.</p></li>
+<li><p>If someone drops out or fails to complete their module, the project as a whole will fail.</p></li>
+</ol>
+<p><a href="../glossary/index.html#functional_decomposition">Functional decomposition</a><!-- "functional decomposition" "allocating work!functional decomposition" -->, in which each person is responsible for one type of task, is usually more successful. With this strategy, one person does the testing, another handles the documentation, a third does the bulk of the coding, and the fourth takes care of build and deployment. This guarantees that everyone understands most of the project by the end of the term. The obvious drawback is that each person only gets to hone one set of skills.</p>
+<p>Another drawback stems from the fact mentioned above that some activities are viewed as being more prestigious than others. If the team decomposes work functionally, the self-appointed <a href="../glossary/index.html#alpha_geek">alpha geeks</a> will usually snag the plum jobs like architecture and coding, leaving less appealing work to people who aren’t as pushy, privileged, or self-confident. This tends to reinforce existing inequities; it also tends to lower the team’s overall grade, since there’s often little relationship between how outspoken people are and how well they work.</p>
+<div>
+<blockquote>
+<p><strong>The Dunning-Kruger effect<!-- "Dunning-Kruger effect" --></strong></p>
+<p><span class="citation" data-cites="Kruger1999">(<a href="../bibliography/index.html#ref-Kruger1999" role="doc-biblioref">Kruger and Dunning 1999</a>)</span> reported that people who know a subject well can usually estimate their knowledge accurately, but people who don’t will often overestimate their competence because they don’t know what they don’t know. More recent work has cast doubt on this finding: it could simply be an artifact of the way the original researchers did their statistics <span class="citation" data-cites="Jarry2020">(<a href="../bibliography/index.html#ref-Jarry2020" role="doc-biblioref">Jarry 2020</a>)</span>. Either way, you should never trust self-reported expertise, as there’s no easy way to tell if someone really knows what they’re talking about or if what they’re actually reporting is their self-esteem.</p>
+</blockquote>
+</div>
+<p><a href="../glossary/index.html#feature_decomposition">Feature decomposition</a><!-- "feature decomposition" "allocating work!feature decomposition" --> is a variation on modular decomposition that works well in practice. Instead of owning an entire subsystem for the life of the project, each team member handles the design, coding, testing, and documentation for one small feature after another. Working this way is central to agile development (<a href="../process/index.html" class="quarto-xref"><span>Chapter 17</span></a>)) and is a good way to cope with the never-ending timeslicing of student life.</p>
+<p>Finally, there is <a href="../glossary/index.html#rotating_decomposition">rotating decomposition</a><!-- "rotating decomposition" "allocating work!rotating decomposition" -->: everyone does one task for a few weeks, then a different task for the new few, and so on. This is initially less productive in absolute terms than either of the preceding strategies, since the team has to pay for ramp-up several times over. In the long term, though, it outperforms the alternatives: it is more robust (having a team member drop out is less harmful), and if everyone on the team is familiar with every aspect of the software, they can all contribute to design and debugging sessions.</p>
+<p>Any of these strategies is better than <a href="../glossary/index.html#chaotic_decomposition">chaotic decomposition</a><!-- "chaotic decomposition" "allocating work!chaotic decomposition" -->, which unfortunately is the most common approach. If people have different ideas about who’s supposed to do what, some things won’t be done at all while others will be done several times over. (You can tell if your decomposition is chaotic by counting how many times people says, “I thought <em>you</em> were doing that!” or “But I’ve already done that!” The more often you hear this, the more trouble you’re in.) All other decompositions tend toward chaos under pressure, so it’s important to establish rules early and stick to them when the going is easy so that the instinct to do the right thing will be there when you need it.</p>
+<div>
+<blockquote>
+<p><strong>Clarity</strong></p>
+<p>No matter how you allocate work, make sure that everyone understands who is doing what, when. As <span class="citation" data-cites="Barke2019">(<a href="../bibliography/index.html#ref-Barke2019" role="doc-biblioref">Barke and Prechelt 2019</a>)</span> found, actual roles can be fluid; what matters most is that team members understand and accept their responsibilities and everyone else’s at any particular moment.</p>
+</blockquote>
+</div>
+<h2 data-number="4.4" id="team-contracts"><span class="header-section-number">4.4</span> Team Contracts</h2>
+<p>No matter what decomposition you use, your team should write, sign, and submit a <a href="../glossary/index.html#team_contract">team contract</a><!-- "team contract" --> outlining what everyone has agreed to do to make the project a success. In my experience, this is most effective if each team creates their own as part of their first assignment so that they actually have to think about what they’re promising their teammates. Here’s an example:</p>
+<blockquote>
+<p>We, the members of Team 12, agree that:</p>
+<ol type="1">
+<li><p>Work on each assignment will divided according to role. Two people will code, one will test, and one will be responsible for documentation. One of the coders will run the weekly meeting; the other will take minutes and post them to the project wiki on the same day as the meeting. These roles will rotate for each assignment; no one will code two assignments in a row.</p></li>
+<li><p>The tester will be responsible for submitting the assignment. A team member will only be listed as contributing to that assignment if at least two other members of the team agree they completed, or made significant progress on, at least one work item.</p></li>
+<li><p>We will aim to get at least 80% on each assignment.</p></li>
+<li><p>We will hold a half-hour status meeting every week on Thursdays at 4:00 pm. Everyone will be in the meeting by 4:05 pm; if someone cannot attend, they will let the rest of the team know by email no later than 2:00 pm that day.</p></li>
+<li><p>Everyone will add a brief point-form summary of their progress that week to the project wiki no later than 12:00 noon on Thursday. Everyone will read everyone else’s summary before the 4:00 meeting.</p></li>
+<li><p>All discussion about the project will take place on the team’s Slack channel so that everyone can see it and search through it later.</p></li>
+<li><p>No one will check code into version control that fails to compile. No one will check in code that fails to pass existing tests without first getting the permission of that round’s tester. No one will change the database schema or add dependencies on new libraries without first getting permission from the whole team.</p></li>
+</ol>
+</blockquote>
+<p>It may sound a little silly, like the contracts that some parents and children make up regarding chores and allowances, but it’s very effective. First, people may have very different ideas about what being in a team means: some may be happy with a bare pass, while others may want the team to shoot for an A+ on everything. Knowing who wants what won’t make these tensions go away, but it helps focus the argument.</p>
+<p>Drawing up a contract also prevents later disagreements about who actually promised or agreed to what. As with meetings, people often remember things differently; having a signed record is everyone’s second-best defense.</p>
+<div>
+<blockquote>
+<p><strong>Who’s it for?</strong></p>
+<p>I still don’t know if teams should have to give copies of their contracts to their instructors or not. On the one hand, it’s a great way to let your instructor know how you’re planning to operate, and what you’re planning to achieve. Given that she probably has a lot more experience than you, it gives her a chance to tell you if you’ve forgotten anything or that your teammate’s really cool idea is unlikely to work in practice. On the other hand, as soon as something has to be handed in, some students will write what they think the instructor wants to read, rather than what they actually think.</p>
+</blockquote>
+</div>
+<p>Most software development teams in industry and open source don’t bother with contracts like these. There may be corporate guidelines on good citizenship, or performance metrics written into job descriptions, but in general people expect that if you’re doing this for a living, you know what others can reasonably expect of you, and you will live up to those expectations.</p>
+<p>If your instructor has you draw up a team contract at the start of the project, then she can and should base part of your team’s grade on how well you stuck to it. If she handed you a team contract, she should definitely base part of the grade on compliance. If there was no contract at all, though, it’s unfair to turn around at the end of the project and ask people to rate one another, since they won’t have known while they were working what they were going to be rated on.</p>
+<p>Asking people on a team to rate their peers<!-- "peer evaluation" --> is a common practice in industry. Instructors sometimes shy away from it because they’re afraid students will gives everyone in the team a high rating in order to boost grades. However, this actually occurs fairly infrequently <span class="citation" data-cites="Kaufman2000">(<a href="../bibliography/index.html#ref-Kaufman2000" role="doc-biblioref">Kaufman and Felder 2000</a>)</span>.</p>
+<p>What’s more, as long as evaluation is based on observables, rather than personality traits, peer assessment can actually be as accurate as assessment by the instructors and other outsiders. “Observables” means that instead of asking if the person is outgoing or if they have a positive attitude, assessments should ask if they listen attentively during meeting or attempt to solve problems before asking for help. The performance review guidelines in <a href="../eval-personal/index.html" class="quarto-xref"><span>Appendix E</span></a> are a useful starting point.</p>
+<h2 data-number="4.5" id="problems-and-solutions"><span class="header-section-number">4.5</span> Problems and Solutions</h2>
+<p>When I first put these notes together fifteen years ago, I wrote a section titled “People to Watch Out For” that described a dozen people who make teams less productive in different ways. As several reviewers have pointed out since, it was arrogant and harmful: arrogant because what I was really saying was, “If you don’t work the way I do then you’re wrong,” and harmful because it would make people who already doubt themselves do so even more.</p>
+<p>If you read one of those earlier versions, I apologize. What I’ve tried to do below is describe ways in which I’ve seen people undermine themselves. If you go through this list with your teammates and tell them what you’d like to get better at, they’ll probably help you. And if what you want to get better at isn’t on this list, please see <a href="../contributing/index.html" class="quarto-xref"><span>Appendix R</span></a>.</p>
+<dl>
+<dt>Not everything needs to be completely correct.</dt>
+<dd>
+Before correcting a factual error, ask yourself whether it really matters. If it’s the name of the configuration file the program reads on startup, the answer is probably yes; if it’s the name of a minor villain from the Marvel Cinematic Universe, the answer is probably no.
+</dd>
+<dt>The devil doesn’t need more advocates.</dt>
+<dd>
+We remember when contrarians<!-- "contrarian (why not to be)" --> turn out to be right because it happens so infrequently, but because those moments are memorable, some people fall into the habit of taking the opposite point of view no matter what is being discussed.
+</dd>
+<dt>You wouldn’t have gotten this far if you weren’t good at this.</dt>
+<dd>
+Some people have so little confidence<!-- "self-confidence (lack of)" --> in their ability despite their good grades that they won’t make any decision, no matter how small, until they have checked with someone else. This is often a result of social conditioning: in particular, women are more likely to doubt themselves, while men often over-estimate their ability.
+</dd>
+<dt>Not everything worth doing should be done.</dt>
+<dd>
+For many years my favorite phrase was, “Why don’t we?” Why don’t we write a GUI to help people edit the program’s configuration files? Hey, why don’t we invent our own little language for designing GUIs? This energy and enthusiasm are hard to argue with, but argue you must. Otherwise, for every step you move forward, the project’s goalposts will recede by two. This is called <a href="../glossary/index.html#feature_creep">feature creep</a><!-- "feature creep (danger of)" -->, and has ruined many projects that might otherwise have delivered something small but useful. My solution these days is to keep a <a href="../glossary/index.html#to_dont_list">to-don't</a> list of things that would be fun and worthwhile, but that I’m <em>not</em> going to tackle.
+</dd>
+<dt>Success is a habit.</dt>
+<dd>
+The more you follow a routine, the more your brain will be able to focus on the right things at the right time. <span class="citation" data-cites="Gawande2011">(<a href="../bibliography/index.html#ref-Gawande2011" role="doc-biblioref">Gawande 2011</a>)</span> found that checklists<!-- "checklists!benefits of" --> improve results even for experts, and <a href="../important/index.html" class="quarto-xref"><span>Chapter 2</span></a> talked about the value of to-do lists for managing your time. Making these a habit reduce cognitive load<!-- "cognitive
+load!impact of checklists" --> (<a href="../thinking/index.html" class="quarto-xref"><span>Appendix A</span></a>) and gives you more mental capacity for dealing with the work itself.
+</dd>
+<dt>Acting like an asshole doesn’t make you cool—it just makes you an asshole.</dt>
+<dd>
+I had a teammate once whose favorite phrase was, “That’s stupid.” If anyone complained, he said, “It’s just the way I talk.” The problem with people using vulgar or aggressive language in everyday conversation is that for many other people, that language has often been followed by bullying or discrimination. They’re right not to trust you if those are the signals you choose to send. (And no, calling someone out for being vulgar or aggressive is not the same as tone policing<!-- "tone policing" -->.)
+</dd>
+<dt>Sometimes it’s hard to care.</dt>
+<dd>
+You have a teammate who doesn’t read the assignment specs, hasn’t bothered to learn the tools and libraries you’re supposed to be using, and commits code that doesn’t even compile. Before treating them like a hitchhiker, try to find out if there’s a reason for their behavior: if he’s caring for a family member or struggling with mental health<!-- "mental health" --> issues, the most compassionate thing to do is to help them get back on their feet.
+</dd>
+</dl>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Abbate2012" class="csl-entry" role="listitem">
+Abbate, Janet. 2012. <em>Recoding Gender: Women’s Changing Participation in Computing</em>. MIT Press. ISBN 978-0262534536.
+</div>
+<div id="ref-Auvinen2020" class="csl-entry" role="listitem">
+Auvinen, Tapio, Nickolas Falkner, Arto Hellas, Petri Ihantola, Ville Karavirta, and Otto Seppala. 2020. <span>“Relation of Individual Time Management Practices and Time Management of Teams.”</span> <em>FIE’20</em>. <a href="https://doi.org/10.1109/fie44824.2020.9274203">https://doi.org/10.1109/fie44824.2020.9274203</a>.
+</div>
+<div id="ref-Barke2019" class="csl-entry" role="listitem">
+Barke, Helena, and Lutz Prechelt. 2019. <span>“Role Clarity Deficiencies Can Wreck Agile Teams.”</span> <em>PeerJ Computer Science</em> 5. <a href="https://doi.org/10.7717/peerj-cs.241">https://doi.org/10.7717/peerj-cs.241</a>.
+</div>
+<div id="ref-Bird2011" class="csl-entry" role="listitem">
+Bird, Christian, Nachiappan Nagappan, Brendan Murphy, Harald Gall, and Premkumar Devanbu. 2011. <span>“Don’t Touch My Code!”</span> <em>Proc. FSE’11</em>. <a href="https://doi.org/10.1145/2025113.2025119">https://doi.org/10.1145/2025113.2025119</a>.
+</div>
+<div id="ref-Cataldo2008" class="csl-entry" role="listitem">
+Cataldo, Marcelo, James D. Herbsleb, and Kathleen M. Carley. 2008. <span>“Socio-Technical Congruence: <span>A</span> Framework for Assessing the Impact of Technical and Work Dependencies on Software Development Productivity.”</span> <em>ESEM’08</em>. <a href="https://doi.org/10.1145/1414004.1414008">https://doi.org/10.1145/1414004.1414008</a>.
+</div>
+<div id="ref-Conway1968" class="csl-entry" role="listitem">
+Conway, Melvin E. 1968. <span>“How Do Committees Invent.”</span> <em>Datamation</em> 14 (4).
+</div>
+<div id="ref-Donovan2018" class="csl-entry" role="listitem">
+Donovan, Deborah A., Georgianne L. Connell, and Daniel Z. Grunspan. 2018. <span>“Student Learning Outcomes and Attitudes Using Three Methods of Group Formation in a Nonmajors Biology Class.”</span> <em>CBE—Life Sciences Education</em> 17 (4). <a href="https://doi.org/10.1187/cbe.17-12-0283">https://doi.org/10.1187/cbe.17-12-0283</a>.
+</div>
+<div id="ref-Ensmenger2012" class="csl-entry" role="listitem">
+Ensmenger, Nathan L. 2012. <em>The Computer Boys Take over: Computers, Programmers, and the Politics of Technical Expertise</em>. MIT Press. ISBN 978-0262517966.
+</div>
+<div id="ref-Farland2019" class="csl-entry" role="listitem">
+Farland, Michelle Z., Xiaoying Feng, Linda S. Behar-Horenstein, and Diane E. Beck. 2019. <span>“Impact of Team Formation Method on Student Team Performance Across Multiple Courses Incorporating Team-Based Learning.”</span> <em>American Journal of Pharmaceutical Education</em> 83 (6). <a href="https://doi.org/10.5688/ajpe7030">https://doi.org/10.5688/ajpe7030</a>.
+</div>
+<div id="ref-Gawande2011" class="csl-entry" role="listitem">
+Gawande, Atul. 2011. <em>The Checklist Manifesto: How to Get Things Right</em>. Picador. ISBN 978-0312430009.
+</div>
+<div id="ref-Hicks2018" class="csl-entry" role="listitem">
+Hicks, Marie. 2018. <em>Programmed Inequality: How Britain Discarded Women Technologists and Lost Its Edge in Computing</em>. MIT Press. ISBN 978-0262535182.
+</div>
+<div id="ref-Jarry2020" class="csl-entry" role="listitem">
+Jarry, Jonathan. 2020. <em>The <span>Dunning-Kruger</span> Effect Is Probably Not Real</em>. <a href="https://www.mcgill.ca/oss/article/critical-thinking/dunning-kruger-effect-probably-not-real">https://www.mcgill.ca/oss/article/critical-thinking/dunning-kruger-effect-probably-not-real</a>.
+</div>
+<div id="ref-Kaufman2000" class="csl-entry" role="listitem">
+Kaufman, Deborah B., and Richard M. Felder. 2000. <span>“Accounting for Individual Effort in Cooperative Learning Teams.”</span> <em>Engineering Education</em> 89 (2). <a href="https://doi.org/10.1002/j.2168-9830.2000.tb00507.x">https://doi.org/10.1002/j.2168-9830.2000.tb00507.x</a>.
+</div>
+<div id="ref-Kruger1999" class="csl-entry" role="listitem">
+Kruger, Justin, and David Dunning. 1999. <span>“Unskilled and Unaware of It: <span>How</span> Difficulties in Recognizing Incompetence Lead to Inflated Self-Assessment.”</span> <em>Personality and Social Psychology</em> 77 (6). <a href="https://doi.org/10.1037/0022-3514.77.6.1121">https://doi.org/10.1037/0022-3514.77.6.1121</a>.
+</div>
+<div id="ref-Margolis2002" class="csl-entry" role="listitem">
+Margolis, Jane, and Allan Fisher. 2002. <em>Unlocking the Clubhouse: Women in Computing</em>. MIT Press. ISBN 978-0262632690.
+</div>
+<div id="ref-Michaelson2004" class="csl-entry" role="listitem">
+Michaelson, Larry K., Arletta Bauman Knight, and L. Dee Fink, eds. 2004. <em>Team-Based Learning: A Transformative Use of Small Groups in College Teaching</em>. Stylus Publishing. ISBN 978-1579220860.
+</div>
+<div id="ref-Mosher2013" class="csl-entry" role="listitem">
+Mosher, Gretchen A. 2013. <span>“Formation and Development of Effective Student Teams to Facilitate Team-Based Learning.”</span> <em>Proc. ASEE North Midwest Section Conference</em>.
+</div>
+<div id="ref-Oakley2004" class="csl-entry" role="listitem">
+Oakley, Barbara, Richard M. Felder, Rebecca Brent, and Imad Elhajj. 2004. <span>“Turning Student Groups into Effective Teams.”</span> <em>Journal of Student Centered Learning</em> 2 (1).
+</div>
+<div id="ref-Post2020" class="csl-entry" role="listitem">
+Post, Martiqua L, Anthony Barrett, Marlyse Williams, and Lauren Scharff. 2020. <span>“Impact of Team Formation Method on Student Performance, Attitudes, and Behaviors.”</span> <em>JSTL</em> 20 (1). <a href="https://doi.org/10.14434/josotl.v20i1.24128">https://doi.org/10.14434/josotl.v20i1.24128</a>.
+</div>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../starting/index.html">← Starting</a>
+    <a class="pager-link next" href="../conflict/index.html">Managing Conflict →</a>
+  </nav>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>The Important Stuff</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../important/index.html">The Important Stuff</a></li><li><a href="../starting/index.html">Starting</a></li><li><a href="../teams/index.html">Teams</a></li><li><a href="../conflict/index.html">Managing Conflict</a></li><li><a href="../git-solo/index.html">Using Git On Your Own</a></li><li><a href="../git-team/index.html">Using Git Together</a></li><li><a href="../ip/index.html">Intellectual Property</a></li><li><a href="../communicate/index.html">Communicating</a></li><li><a href="../testing/index.html">Testing</a></li><li><a href="../design/index.html">Software Design</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../errors/index.html">Error Handling</a></li><li><a href="../debugging/index.html">Debugging</a></li><li><a href="../automation/index.html">Automation</a></li><li><a href="../tooling/index.html">Tooling</a></li><li><a href="../process/index.html">Process</a></li><li><a href="../research/index.html">Research</a></li><li><a href="../fairness/index.html">Fair Play</a></li><li><a href="../delivery/index.html">Wrapping Up</a></li><li><a href="../finale/index.html">Conclusion</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../thinking/index.html">Thinking</a></li><li><a href="../methods/index.html">Research Methods</a></li><li><a href="../onboarding/index.html">Onboarding Checklist</a></li><li><a href="../eval-project/index.html">Project Evaluation</a></li><li><a href="../eval-personal/index.html">Personal Evaluation</a></li><li><a href="../reading/index.html">Recommended Reading</a></li><li><a href="../rules-persuade/index.html">How to Talk People Into Things</a></li><li><a href="../rules-comfortable/index.html">How to Make Yourself Comfortable</a></li><li><a href="../rules-joining/index.html">How to Join an Existing Project</a></li><li><a href="../rules-newcomers/index.html">How to Welcome Newcomers</a></li><li><a href="../rules-research/index.html">How to be a Good Research Partner</a></li><li><a href="../rules-fired/index.html">How to Handle Being Fired</a></li><li><a href="../rules-handover/index.html">How to Hand Over and Move On</a></li><li><a href="../rules-freelance/index.html">How to Get Started Freelancing</a></li><li><a href="../rules-change/index.html">How to Change the World</a></li><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#crunch-mode" id="toc-crunch-mode"><span class="header-section-number">2.1</span> Crunch Mode</a></li>
+<li><a href="#time-management" id="toc-time-management"><span class="header-section-number">2.2</span> Time Management</a></li>
+<li><a href="#meetings" id="toc-meetings"><span class="header-section-number">2.3</span> Meetings</a></li>
+<li><a href="#air-time" id="toc-air-time"><span class="header-section-number">2.4</span> Air Time</a></li>
+<li><a href="#making-decisions" id="toc-making-decisions"><span class="header-section-number">2.5</span> Making Decisions</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/buildtogether.tech">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">The Important Stuff</h1>
+<p>The worst mistakes people make are related to people, not software, so before we look at version control or testing, we need to talk about overwork, meetings, and resolving arguments.</p>
+<div>
+<blockquote>
+<p><strong>Not writing software takes less time</strong></p>
+<p><span class="citation" data-cites="Sedano2017">(<a href="../bibliography/index.html#ref-Sedano2017" role="doc-biblioref">Sedano et al. 2017</a>)</span> found that software development projects have nine types of waste<!-- "waste (in software development)" -->: building the wrong feature or product, mismanaging the backlog, rework, unnecessarily complex solutions, extraneous cognitive load<!-- "cognitive load" --> (<a href="../thinking/index.html" class="quarto-xref"><span>Appendix A</span></a>), psychological distress, waiting and multitasking<!-- "multitasking" -->, knowledge loss, and ineffective communication. <em>None of these are software issues,</em> so if you only think about the code in your project and not about the people writing it, everything will take longer and hurt more than it needs to.</p>
+</blockquote>
+</div>
+<h2 data-number="2.1" id="crunch-mode"><span class="header-section-number">2.1</span> Crunch Mode</h2>
+<p>I used to brag about the hours I was working. Not in so many words, of course—I had <em>some</em> social skills—but I’d show up for work around noon, unshaven and yawning, and casually mention how I’d been up until 6:00 a.m. working on some monster bug.</p>
+<p>Looking back, I can’t remember who I was trying to impress. Instead, what I remember is how much of the code I wrote in those all-nighters I threw away once I’d had some sleep. My mistake was to confuse “long hours” with “getting things done”. You can’t produce software (or anything else) without doing some work, but you can easily do lots of work without producing anything of value. Scientific study of overwork<!-- "overwork" --> goes back to at least the 1890s—see <span class="citation" data-cites="Robinson2005">(<a href="../bibliography/index.html#ref-Robinson2005" role="doc-biblioref">Robinson 2005</a>)</span> for a short, readable summary. The most important results are:</p>
+<ol type="1">
+<li><p>Working more than eight hours a day for more than a couple of weeks of time lowers your total productivity, not just your hourly productivity—i.e., you get less done <em>in total</em> in <a href="../glossary/index.html#crunch_mode">crunch mode</a><!-- "crunch mode" --> than when you work regular hours.</p></li>
+<li><p>Working over 21 hours in a stretch increases the odds of you making a catastrophic error just as much as being legally drunk.</p></li>
+</ol>
+<p>These facts have been verified through hundreds of experiments over the course of more than a century, including some on novice software developers <span class="citation" data-cites="Fucci2020">(<a href="../bibliography/index.html#ref-Fucci2020" role="doc-biblioref">Fucci et al. 2020</a>)</span>. The data behind them is as solid as the data linking smoking to lung cancer. However, while most smokers will at least acknowledge that their habit is killing them, people in the software industry still talk and act as if they were somehow immune to science. To quote Robinson<!-- "Robinson, Evan" -->’s article:</p>
+<div>
+<blockquote>
+<p><strong>None</strong></p>
+<p>When Henry Ford<!-- "Ford, Henry" --> famously adopted a 40-hour workweek in 1926, he was bitterly criticized by members of the National Association of Manufacturers. But his experiments, which he’d been conducting for at least 12 years, showed him clearly that cutting the workday from ten hours to eight hours—and the workweek from six days to five days—increased total worker output and reduced production cost… the core of his argument was that reduced shift length meant more output.</p>
+<p>…many studies, conducted by businesses, universities, industry associations and the military, …support the basic notion that, for most people, eight hours a day, five days per week, is the best sustainable long-term balance point between output and exhaustion. Throughout the 30s, 40s, and 50s, these studies were apparently conducted by the hundreds; and by the 1960s, the benefits of the 40-hour week were accepted almost beyond question in corporate America. In 1962, the Chamber of Commerce even published a pamphlet extolling the productivity gains of reduced hours.</p>
+<p>But, somehow, Silicon Valley didn’t get the memo…</p>
+</blockquote>
+</div>
+<p>I spent two years at a data visualization startup. Three months before our first release, the head of development “asked” us to start coming in on Saturdays. We were already pulling one late night a week at that point (without overtime pay—our boss seemed to think that ten dollars’ worth of pizza was adequate compensation for four hours of work) and most of us were also working at least a couple of hours at home in the evenings. To no one’s surprise, we missed our “can’t miss” deadline by ten weeks, and had to follow up our 1.0 release with a 1.1 and then a 1.2 to fix the crash-and-lose-data bugs we’d created. We were all zombies, and zombies can’t code.</p>
+<p>Hours like these are sadly still normal in many parts of the software industry, and may actually be worse now that so many people are working from home. Designing and building software is a creative act that requires a clear head; it only takes a couple of minutes to create a bug that will take hours to track down later. As Robinson writes:</p>
+<div>
+<blockquote>
+<p><strong>None</strong></p>
+<p>Productivity<!-- "productivity" --> varies over the course of the workday, with the greatest productivity occurring in the first four to six hours. After enough hours, productivity approaches zero; eventually it becomes negative.</p>
+</blockquote>
+</div>
+<p>It’s hard to quantify the productivity of programmers, testers, and UI designers <span class="citation" data-cites="Sadowski2019b Forsgren2021">(<a href="../bibliography/index.html#ref-Sadowski2019b" role="doc-biblioref">Sadowski et al. 2019</a>; <a href="../bibliography/index.html#ref-Forsgren2021" role="doc-biblioref">Forsgren et al. 2021</a>)</span>, but five eight-hour days per week has been proven to maximize long-term total output in every industry that has ever been studied. There is no reason to believe that ours is any different.</p>
+<p>Ah, you say, but that’s <em>long-term</em> output. What about short bursts now and then, like pulling an all-nighter to meet a deadline? That’s been studied too, and the results aren’t pleasant. Your ability to think drops by 25 points for each 24 hours you’re awake. Put it another way, the average person’s IQ is only 75 after one all-nighter<!-- "all-nighters" -->, which puts them in the bottom 5% of the population. Two all nighters in a row and their effective IQ is 50—the level at which people are considered incapable of independent living.</p>
+<p>The catch in all of this is that people usually don’t notice their abilities declining. Just like drunks who think they’re still able to drive, people who are deprived of sleep don’t realize that they’re not finishing their sentences (or thoughts). They certainly don’t realize that they’re calling functions with parameters in the wrong order or that the reason the tests are failing is that they’ve forgotten to redeploy the application—again.</p>
+<p>The first and most important lesson in this chapter is therefore to think very hard about what’s more important—how much you produce or how much of a martyr you appear to be—and to pace yourself accordingly.</p>
+<h2 data-number="2.2" id="time-management"><span class="header-section-number">2.2</span> Time Management</h2>
+<p><span class="citation" data-cites="Edwards2009">(<a href="../bibliography/index.html#ref-Edwards2009" role="doc-biblioref">Edwards et al. 2009</a>)</span> found that starting assignments early and working consistently predicted good grades. However, while people in industry joke that having two bosses means living in hell, students usually answer to four or five professors whom don’t coordinate due dates across their courses.</p>
+<p>The best way to handle this situation—or more honestly, the least bad way—is to prioritize carefully. Get a piece of paper and draw <a href="../glossary/index.html#effort_importance_grid">a 3×3 grid</a><!-- "effort-importance grid" -->. The X axis is effort: label its divisions “minutes”, “hours”, and “days”. The Y axis is time: label it “low”, “medium”, and “high”. You should wind up with something like <a href="#fig-effort-importance" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>.</p>
+<div id="fig-effort-importance" class="quarto-float quarto-figure quarto-figure-center" alt="Effort/importance matrix">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-effort-importance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="./effort-importance.svg" alt="Effort/importance matrix">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-effort-importance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: An example of an effort/importance matrix.
+</figcaption>
+</figure>
+</div>
+<p>Next, put everything you need to do somewhere on the grid, and then throw away the high-effort, low-importance items in the bottom right—you aren’t going to get to those. You can then start assembling the other items into a schedule, starting with the upper-left corner. These are the things that will give the highest return on invested time; more importantly, starting with these means that if you’ve under-estimated effort, you will still deliver <em>something</em>.</p>
+<p>The tricky items are the ones on the diagonal. Should you tackle one thing that is high effort and high importance or three things that are individually less important but require the same total effort? Laying things out on a grid can’t answer that question, but at least it can tell you what the question is.</p>
+<blockquote>
+<p>How to prioritize: always finish first the tasks that will allow other people to continue/start/finish their work.</p>
+<p>— Yanina Bellini Saibene</p>
+</blockquote>
+<p>If any task on your list is more than an hour long, break it down into smaller pieces and prioritize those separately. Figuring out what those pieces are can take time, so don’t be embarrassed to make “plan XYZ” a task in its own right. And remember that the future is approaching at a rate of 24 hours per day: if something is going to take thirty hours to finish, you had better allow at least five working days for it, which means you’d better start at least that far ahead of the deadline.</p>
+<p>The point of all this organization and preparation is to be able to immerse yourself in your problem. <span class="citation" data-cites="Csikszentmihalyi1991">(<a href="../bibliography/index.html#ref-Csikszentmihalyi1991" role="doc-biblioref">Csikszentmihalyi 1991</a>)</span> popularized the term <a href="../glossary/index.html#flow">flow</a><!-- "flow" --> for this; athletes call it “being in the zone”, while musicians talk about losing themselves in what they’re playing. The good news is that you’re much more productive in this state than when you’re multi-tasking. The bad news is that it takes anywhere from several seconds to several minutes to get back into this state after an interruption <span class="citation" data-cites="Parnin2010 Borst2015">(<a href="../bibliography/index.html#ref-Parnin2010" role="doc-biblioref">Parnin and Rugaber 2010</a>; <a href="../bibliography/index.html#ref-Borst2015" role="doc-biblioref">Borst et al. 2015</a>)</span>. In other words, if you are interrupted half a dozen times per hour you are <em>never</em> at your productive peak. Ironically, the cost of self-interruptions may be even worse than the cost for external interruptions <span class="citation" data-cites="Abad2018">(<a href="../bibliography/index.html#ref-Abad2018" role="doc-biblioref">Abad et al. 2018</a>)</span>.</p>
+<div>
+<blockquote>
+<p><strong>Open offices suck</strong></p>
+<p>Open offices<!-- "open offices (evils of)" --> were created so that (mostly male) managers could keep an eye on (mostly female) office workers, and to reduce air conditioning costs <span class="citation" data-cites="Eley1995">(<a href="../bibliography/index.html#ref-Eley1995" role="doc-biblioref">Eley and Marmot 1995</a>)</span>. They lower productivity in every other way we can measure <span class="citation" data-cites="Bernstein2018">(<a href="../bibliography/index.html#ref-Bernstein2018" role="doc-biblioref">Bernstein and Turban 2018</a>)</span>; sadly, the same is true of other interruption-rich environments like your favorite coffee shop. If you really want to be productive, you should avoid both.</p>
+</blockquote>
+</div>
+<p>Finally, you will be more productive in the long run if your back doesn’t ache, and being away from the keyboard gives your brain a chance to reflect on what you’ve just been doing. You should therefore take a five-minute break<!-- "breaks (importance of regular)" --> every hour. Checking email doesn’t count: get up and stretch, refill your water bottle, or go and restack the dishwasher. You’ll be amazed at how often you can solve a problem that’s been baffling you for an hour by taking a short walk…</p>
+<h2 data-number="2.3" id="meetings"><span class="header-section-number">2.3</span> Meetings</h2>
+<p>The previous section explained how to be productive individually, but what about being productive with others? The most important thing is running meetings<!-- "meetings" --> efficiently, and the key to doing that is to distinguish between:</p>
+<ul>
+<li><p><a href="../glossary/index.html#status_meeting">Status meetings</a><!-- "meetings!status" "status meeting" --> for keeping everyone up to date on what everyone else is doing and for making simple decisions when the options are well understood.</p></li>
+<li><p><a href="../glossary/index.html#discussion_meeting">Discussion meetings</a><!-- "meetings!discussion" --> for weighing alternatives and making complex decisions.</p></li>
+<li><p>Co-working sessions like brainstorming sessions and programming sprints that are devoted to the content of the project rather than its operation.</p></li>
+</ul>
+<h3 data-number="2.3.1" id="status-meetings"><span class="header-section-number">2.3.1</span> Status Meetings</h3>
+<p>Every team should have a short weekly status meeting. For each meeting, create a table in a shared document like the one in <a href="#tbl-important-status" class="quarto-xref">Table&nbsp;<span>2.1</span></a>. Everyone adds a few bullet points to their row in the table at least half an hour before the meeting starts so that the whole team can mull everything over. If anyone wants to discuss something, they highlight it by adding a comment. The meeting moderator then goes through the highlighted items one by one, spending no more than a couple of minutes on each; anything that requires more time is deferred to a discussion meeting</p>
+<div id="tbl-important-status" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-important-status-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.1: Status Update Table
+</figcaption>
+<div aria-describedby="tbl-important-status-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 27%">
+<col style="width: 17%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Person</th>
+<th>Progress</th>
+<th>Plans</th>
+<th>Problems</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ren</td>
+<td>Parsing OCTL records</td>
+<td>Tag OCTL records in DVC</td>
+<td>Duplicate OCTL tags?</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Deployed progress bar patch</td>
+<td>Help onboard Silvia</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Mikka</td>
+<td>Refactored PostgreSQL connector</td>
+<td>#156: handle records with NULL timestamp</td>
+<td>Clarify authorship guidelines</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Patched database tests</td>
+<td>#171: auto-archive duplicate records</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Sanjay</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="even">
+<td>Jess</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div>
+<blockquote>
+<p><strong>Are you a blowfish or a clam?</strong></p>
+<p><a href="https://coast.noaa.gov/ddb/">NOAA’s guide</a> to dealing with disruptive behaviors has useful labels and even more useful advice for handling people who may send meetings off course.</p>
+</blockquote>
+</div>
+<h3 data-number="2.3.2" id="decision-meetings"><span class="header-section-number">2.3.2</span> Decision Meetings</h3>
+<p>Decision meetings are for issues that will have more long-term impact on the project or that team members disagree about. Since the stakes are higher, they need more structure:</p>
+<dl>
+<dt>Decide if there actually needs to be a meeting.</dt>
+<dd>
+If the only purpose is to share information, send a brief email instead: most people can read faster than they can speak.
+</dd>
+<dt>Write an agenda.</dt>
+<dd>
+If nobody cares enough about the meeting to prepare a point-form list of what’s to be discussed, the meeting probably doesn’t need to happen. (Note that “the agenda is all the open issues in our GitHub repo” doesn’t count.)
+</dd>
+<dt>Include timings in the agenda.</dt>
+<dd>
+Doing this helps prevent early items stealing time from later ones. The first estimates with any new group are inevitably optimistic, so expect to revise them upward for subsequent meetings. But don’t have second or third meeting just because the first one ran over time: instead, try to figure out <em>why</em> it ran over and fix the underlying problem.
+</dd>
+<dt>Select a moderator.</dt>
+<dd>
+Put one person in charge of keeping items on time, selecting the next person to speak, chiding people who are having side conversations or checking email, and asking people who are talking too much to get to the point. The moderator should <em>not</em> do all the talking: in fact, the moderator will talk less in a well-run meeting than most other participants.
+</dd>
+<dt>Prioritize.</dt>
+<dd>
+Tackle the most important issues first, even if they’re the longest, because the little ones always take more time than you expect.
+</dd>
+<dt>Require politeness.</dt>
+<dd>
+No one gets to be rude, no one gets to ramble, and if someone goes off topic, it’s the moderator’s job to say, “Let’s discuss that elsewhere.”
+</dd>
+<dt>No interruptions.</dt>
+<dd>
+This rule is a special case of the one above, since treating other people with respect is the sincerest form of politeness. Participants should raise a hand (physically or electronically) when they want to speak. The moderator should keep track of the queue and give each person time in turn.
+</dd>
+<dt>No distractions.</dt>
+<dd>
+Side conversations make meetings less efficient because nobody can actually pay attention to two things at once. More importantly, if someone is checking their email or texting a friend during a meeting, it’s a clear signal that they don’t think the speaker or their work is important. This doesn’t mean a complete ban on technology—people may need accessibility aids or be waiting for a call about childcare—but by default phones should be face down and laptops should be closed during in-person meetings.
+</dd>
+<dt>Take minutes.</dt>
+<dd>
+As discussed below, someone other than the moderator should take point-form notes<!-- "minutes (of meetings)" --> about the most important information that was shared and about every decision that was made or every task that was assigned to someone.
+</dd>
+<dt>End early.</dt>
+<dd>
+If the meeting is scheduled for 10:00–11:00, aim to end at 10:50 to give people a break before whatever they’re doing next.
+</dd>
+</dl>
+<p>As soon as the meeting is over, add the minutes to the project’s wiki, version control repository, or shared cloud drive. Please don’t email minutes to everyone: our inboxes are full enough, and the more places new team members need to search in order to find things, the more likely they are to miss something important.</p>
+<p>Sharing the minutes ensures that:</p>
+<dl>
+<dt>People who weren’t at the meeting can follow what’s going on.</dt>
+<dd>
+We all have to juggle tasks from several projects or courses, which means that sometimes we can’t make it to meetings. Checking a shared record is more accurate and more efficient than asking a colleague, “What did I miss?”
+</dd>
+<dt>Everyone can check what was actually said or promised.</dt>
+<dd>
+Accidentally or not, people often remember things differently; writing them down gives everyone a chance to correct mistakes and misinterpretations.
+</dd>
+<dt>People can be held accountable.</dt>
+<dd>
+Whoever has to draw up the agenda for the next meeting can start with the action items from the previous one.
+</dd>
+</dl>
+<p>If you would like to become better at sharing information and making decisions, there is no better place to start than <span class="citation" data-cites="Brookfield2016">(<a href="../bibliography/index.html#ref-Brookfield2016" role="doc-biblioref">Brookfield and Preskill 2016</a>)</span>, which catalogs fifty different techniques for managing discussions and explains when and how each is useful.</p>
+<h2 data-number="2.4" id="air-time"><span class="header-section-number">2.4</span> Air Time</h2>
+<p>One problem with meetings is that some people may talk far more than others. Other people may be so accustomed to this that they don’t speak up even when they have valuable points to make.</p>
+<p>You can combat this by giving everyone three sticky notes<!-- "meetings!three sticky notes" "three sticky notes (in meetings)" --> (or coins, or paperclips—anything inedible will do) at the start of the meeting. Every time someone speaks, they have to give up one sticky note. When they’re out of stickies, they aren’t allowed to speak until everyone has used at least one, at which point everyone gets all of their sticky notes back. This ensures that nobody talks more than three times as often as the quietest person in the room, which completely changes group dynamics. People who have given up trying to be heard suddenly have space to contribute, and the overly-frequent speakers realize how talkative they have been.</p>
+<p>Another useful technique is called interruption bingo<!-- "meetings!interruption bingo" "interruption bingo (in meetings)" -->. Draw a grid and label the rows and columns with the participants’ names; each time person A interrupts person B, add a tally mark to the appropriate cell. Look at the results Halfway through the meeting: in most cases it will be clear that one or two people are doing all of the interrupting, and that they’re always interrupting the same people. After that, saying, “All right, I’m adding another tally to the bingo card,” is usually enough to get them to throttle back. If it isn’t, well, you just learned something about your teammate…</p>
+<p>Online meetings provide special challenges for regulating how often individuals speak. <span class="citation" data-cites="Troy2018">(<a href="../bibliography/index.html#ref-Troy2018" role="doc-biblioref">Troy 2018</a>)</span> discusses why online meetings<!-- "meetings (online)" --> are often frustrating, and points out that in most online meetings, the first person to speak during a pause gets the floor. As a result, “If you have something you want to say, you have to stop listening to the person currently speaking and instead focus on when they’re gonna pause or finish so you can leap into that nanosecond of silence and be the first to utter something. The format…encourages participants who want to contribute to say more and listen less.”</p>
+<p>The solution is to run a text chat beside the video conference where people can signal that they want to speak; the moderator can then select people from the waiting list. Text chat is better than the “raise hand” feature most video conferencing tools offer because the person who wants to speak can indicate why. For example, they can type “question about budget” rather than just “question” so that the moderator can group related questions together.</p>
+<h2 data-number="2.5" id="making-decisions"><span class="header-section-number">2.5</span> Making Decisions</h2>
+<p>The first release of GitHub’s <a href="https://github.com/github/MVG">Minimum Viable Governance</a> guidelines included this:</p>
+<blockquote>
+<p><strong>2.1. Consensus-Based Decision Making</strong></p>
+<p>Projects make decisions through consensus of the Maintainers. While explicit agreement of all Maintainers is preferred, it is not required for consensus. Rather, the Maintainers will determine consensus based on their good faith consideration of a number of factors, including the dominant view of the Contributors and nature of support and objections. The Maintainers will document evidence of consensus in accordance with these requirements.</p>
+</blockquote>
+<p>It sounds reasonable, but it is harmfully wrong. Every team has a power structure: the question is whether it’s formal or informal—in other words, whether it’s accountable or unaccountable <span class="citation" data-cites="Freeman1972">(<a href="../bibliography/index.html#ref-Freeman1972" role="doc-biblioref">Freeman 1972</a>)</span>. In the latter case, decisions will effectively be made by the people who are the most self-confident or stubborn rather than by those with the most insight.</p>
+<p>To guard against this, groups need to spell out who has the authority to make which decisions and how to achieve consensus. In short, they need explicit <a href="../glossary/index.html#governance">governance</a><!-- "governance" -->.</p>
+<p><a href="../glossary/index.html#marthas_rules">Martha's Rules</a><!-- "Martha's Rules" --> <span class="citation" data-cites="Minahan1986">(<a href="../bibliography/index.html#ref-Minahan1986" role="doc-biblioref">Minahan 1986</a>)</span> are a practical way to do this in groups of up to a few dozen people, and work very well for smaller teams too:</p>
+<ol type="1">
+<li><p>Before each meeting, anyone who wishes may sponsor a proposal. Proposals must be filed at least 24 hours before a meeting in order to be considered, and must include:</p>
+<ul>
+<li>a one-line summary</li>
+<li>the full text of the proposal</li>
+<li>any required background information</li>
+<li>pros and cons</li>
+<li>possible alternatives</li>
+</ul></li>
+<li><p>A quorum is established in a meeting if half or more of voting members are present.</p></li>
+<li><p>Once a person has sponsored a proposal, the group may not discuss or vote on the issue unless the sponsor or their delegate is present.</p></li>
+<li><p>After the sponsor presents the proposal a <a href="../glossary/index.html#sense_vote">sense vote</a><!-- "sense vote" --> is cast:</p>
+<ul>
+<li>Thumbs up: who likes the proposal?</li>
+<li>Thumbs down: who is uncomfortable with the proposal?</li>
+<li>Thumbs sideways: who can live with?</li>
+</ul></li>
+<li><p>If everyone likes or can live with the proposal, it passes with no further discussion.</p></li>
+<li><p>If the majority is uncomfortable with the proposal, it is sent back to its sponsor for further work. (The sponsor may decide to drop it if it’s clear the majority isn’t ever going to support it.)</p></li>
+<li><p>Otherwise, the group has a brief moderated discussion. After 10 minutes, or when no one has anything further to add, the moderator calls for a straight yes-or-no vote on the proposal. If a majority votes “yes” it is adopted; otherwise, it is returned to the sponsor for further work.</p></li>
+</ol>
+<p>Every group that uses Martha’s Rules must make two procedural decisions:</p>
+<dl>
+<dt>How are proposals put forward?</dt>
+<dd>
+The easiest way to do this in a software project is to file an issue in the project’s issue tracker<!-- "issue tracker" --> tagged <em>Proposal</em>. Team members can comment on it there so that the sponsor can revise it before bringing it to a vote.
+</dd>
+<dt>Who gets to vote?</dt>
+<dd>
+In a course project the answer is “whoever is part of the team,” but a more explicit rule is needed for larger or longer-lived projects. One method is for existing members to nominate new ones, and for the team to hold a straight yes-or-no vote on each. Another is to automatically include anyone whose changes to the code were accepted by existing members, though this under-values non-programming contributions like doing code reviews or testing new releases.
+</dd>
+</dl>
+<p>Rules that people don’t know about can’t help them. Once your team agrees on a decision-making procedure, document it for newcomers (and to prevent disputes among people already in the team). You can put this in the project’s <code>README</code><!-- "README file" --> file (<a href="../starting/index.html" class="quarto-xref"><span>Chapter 3</span></a>) or in a separate file called <code>CONTRIBUTING</code><!-- "CONTRIBUTING file" -->. Wherever it goes, remember that the easier it is for people to figure out how to contribute, the more likely they are to do so <span class="citation" data-cites="Steinmacher2014">(<a href="../bibliography/index.html#ref-Steinmacher2014" role="doc-biblioref">Steinmacher et al. 2014</a>)</span>.</p>
+<div>
+<blockquote>
+<p><strong>Nothing about us without us</strong></p>
+<p>The rules laid out above were created by and for people near the middle of the bell curve with respect to focus and attention span. People who are <a href="../glossary/index.html#neurodivergent">neurodivergent</a><!-- "neurodivergence" -->, i.e., whose brains work differently from the average when it comes to sociability, learning, attention, and mood may find that other approaches work better for them.</p>
+<p>But while society accepts that people of different heights need different desks and seating to be comfortable, there is still a lot of stigma<!-- "neurodivergence (stigma associated with)" --> associated with differences in mental function, which are often classified according to <a href="https://twitter.com/NomeDaBarbarian/status/1369846245200515072">how inconvenient they are to other people</a>. One example is how tests for <a href="../glossary/index.html#adhd">attention-deficit/hyperactivity disorder</a><!-- "ADHD" --> (ADHD) are phrased. “Subject is overly talkative”: compared to who? “Subject does X when it is inappropriate”: by whose rules? “Struggles to pay attention”: in fact, most people with ADHD can pay very close attention, but not when they are in environments like noisy classrooms that are full of distractions.</p>
+<p>Decisions that affect people should only be made with the full participation of those who will be affected. If you are neurodivergent, you probably have a set of strategies for managing time and attention. If you are <a href="../glossary/index.html#neurotypical">neurotypical</a><!-- "neurotypical" --> and have neurodivergent teammates, ask them what works well for them rather than ignoring the difference or guessing what they might want. Please do the same if you have teammates who have difficulty seeing, hearing, or moving about: they have expertise you don’t.</p>
+</blockquote>
+</div>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Abad2018" class="csl-entry" role="listitem">
+Abad, Zahra Shakeri Hossein, Oliver Karras, Kurt Schneider, Ken Barker, and Mike Bauer. 2018. <span>“Task Interruption in Software Development Projects.”</span> <em>Proc. EASE’18</em>. <a href="https://doi.org/10.1145/3210459.3210471">https://doi.org/10.1145/3210459.3210471</a>.
+</div>
+<div id="ref-Bernstein2018" class="csl-entry" role="listitem">
+Bernstein, Ethan S., and Stephen Turban. 2018. <span>“The Impact of the ’Open’ Workspace on Human Collaboration.”</span> <em>Philosophical Transactions of the Royal Society B: Biological Sciences</em> 373 (1753). <a href="https://doi.org/10.1098/rstb.2017.0239">https://doi.org/10.1098/rstb.2017.0239</a>.
+</div>
+<div id="ref-Borst2015" class="csl-entry" role="listitem">
+Borst, Jelmer P., Niels A. Taatgen, and Hedderik van Rijn. 2015. <span>“What Makes Interruptions Disruptive?”</span> <em>Proc. CHI’15</em>. <a href="https://doi.org/10.1145/2702123.2702156">https://doi.org/10.1145/2702123.2702156</a>.
+</div>
+<div id="ref-Brookfield2016" class="csl-entry" role="listitem">
+Brookfield, Stephen D., and Stephen Preskill. 2016. <em>The Discussion Book: 50 Great Ways to Get People Talking</em>. Jossey-Bass. ISBN 978-1119049715.
+</div>
+<div id="ref-Csikszentmihalyi1991" class="csl-entry" role="listitem">
+Csikszentmihalyi, Mihaly. 1991. <em>Flow: The Psychology of Optimal Experience</em>. Harper. ISBN 978-0060920432.
+</div>
+<div id="ref-Edwards2009" class="csl-entry" role="listitem">
+Edwards, Stephen H., Jason Snyder, Manuel A. Pérez-Quiñones, Anthony Allevato, Dongkwan Kim, and Betsy Tretola. 2009. <span>“Comparing Effective and Ineffective Behaviors of Student Programmers.”</span> <em>Proc. ICER’09</em>. <a href="https://doi.org/10.1145/1584322.1584325">https://doi.org/10.1145/1584322.1584325</a>.
+</div>
+<div id="ref-Eley1995" class="csl-entry" role="listitem">
+Eley, Joanna, and Alexi Marmot. 1995. <em>Understanding Offices: What Every Manager Needs to Know about Office Buildings</em>. Penguin. ISBN 978-0140169126.
+</div>
+<div id="ref-Forsgren2021" class="csl-entry" role="listitem">
+Forsgren, Nicole, Margaret-Anne Storey, Chandra Maddila, Thomas Zimmermann, Brian Houck, and Jenna Butler. 2021. <span>“The SPACE of Developer Productivity.”</span> <em>ACM Queue</em> 19 (1). <a href="https://doi.org/10.1145/3454122.3454124">https://doi.org/10.1145/3454122.3454124</a>.
+</div>
+<div id="ref-Freeman1972" class="csl-entry" role="listitem">
+Freeman, Jo. 1972. <span>“The Tyranny of Structurelessness.”</span> <em>The Second Wave</em> 2 (1). <a href="https://doi.org/10.1353/wsq.2013.0072">https://doi.org/10.1353/wsq.2013.0072</a>.
+</div>
+<div id="ref-Fucci2020" class="csl-entry" role="listitem">
+Fucci, Davide, Giuseppe Scanniello, Simone Romano, and Natalia Juristo. 2020. <span>“Need for Sleep: <span>The</span> Impact of a Night of Sleep Deprivation on Novice Developers’ Performance.”</span> <em>TSE</em> 46 (1). <a href="https://doi.org/10.1109/tse.2018.2834900">https://doi.org/10.1109/tse.2018.2834900</a>.
+</div>
+<div id="ref-Minahan1986" class="csl-entry" role="listitem">
+Minahan, Anne. 1986. <span>“Martha’s Rules.”</span> <em>Affilia</em> 1 (2). <a href="https://doi.org/10.1177/088610998600100206">https://doi.org/10.1177/088610998600100206</a>.
+</div>
+<div id="ref-Parnin2010" class="csl-entry" role="listitem">
+Parnin, Chris, and Spencer Rugaber. 2010. <span>“Resumption Strategies for Interrupted Programming Tasks.”</span> <em>Software Quality Journal</em> 19 (1). <a href="https://doi.org/10.1007/s11219-010-9104-9">https://doi.org/10.1007/s11219-010-9104-9</a>.
+</div>
+<div id="ref-Robinson2005" class="csl-entry" role="listitem">
+Robinson, Evan. 2005. <em>Why Crunch Mode Doesn’t Work: 6 Lessons</em>. <a href="https://igda.org/resources-archive/why-crunch-mode-doesnt-work-six-lessons-2005/">https://igda.org/resources-archive/why-crunch-mode-doesnt-work-six-lessons-2005/</a>.
+</div>
+<div id="ref-Sadowski2019b" class="csl-entry" role="listitem">
+Sadowski, Caitlin, Margaret-Anne Storey, and Robert Feldt. 2019. <span>“A Software Development Productivity Framework.”</span> In <em>Rethinking Productivity in Software Engineering</em>, edited by Caitlin Sadowski and Thomas Zimmermann.
+</div>
+<div id="ref-Sedano2017" class="csl-entry" role="listitem">
+Sedano, Todd, Paul Ralph, and Cécile Péraire. 2017. <span>“Software Development Waste.”</span> <em>Proc. ICSE’17</em>. <a href="https://doi.org/10.1109/ICSE.2017.20">https://doi.org/10.1109/ICSE.2017.20</a>.
+</div>
+<div id="ref-Steinmacher2014" class="csl-entry" role="listitem">
+Steinmacher, Igor, Igor Scaliante Wiese, Tayana Conte, Marco Aurélio Gerosa, and David Redmiles. 2014. <span>“The Hard Life of Open Source Software Project Newcomers.”</span> <em>Proc. CHASE’14</em>. <a href="https://doi.org/10.1145/2593702.2593704">https://doi.org/10.1145/2593702.2593704</a>.
+</div>
+<div id="ref-Troy2018" class="csl-entry" role="listitem">
+Troy, Chelsea. 2018. <em>Why Do Remote Meetings Suck so Much?</em> <a href="https://chelseatroy.com/2018/03/29/why-do-remote-meetings-suck-so-much/">https://chelseatroy.com/2018/03/29/why-do-remote-meetings-suck-so-much/</a>.
+</div>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../intro/index.html">← Introduction</a>
+    <a class="pager-link next" href="../starting/index.html">Starting →</a>
+  </nav>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Using Git On Your Own</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../important/index.html">The Important Stuff</a></li><li><a href="../starting/index.html">Starting</a></li><li><a href="../teams/index.html">Teams</a></li><li><a href="../conflict/index.html">Managing Conflict</a></li><li><a href="../git-solo/index.html">Using Git On Your Own</a></li><li><a href="../git-team/index.html">Using Git Together</a></li><li><a href="../ip/index.html">Intellectual Property</a></li><li><a href="../communicate/index.html">Communicating</a></li><li><a href="../testing/index.html">Testing</a></li><li><a href="../design/index.html">Software Design</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../errors/index.html">Error Handling</a></li><li><a href="../debugging/index.html">Debugging</a></li><li><a href="../automation/index.html">Automation</a></li><li><a href="../tooling/index.html">Tooling</a></li><li><a href="../process/index.html">Process</a></li><li><a href="../research/index.html">Research</a></li><li><a href="../fairness/index.html">Fair Play</a></li><li><a href="../delivery/index.html">Wrapping Up</a></li><li><a href="../finale/index.html">Conclusion</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../thinking/index.html">Thinking</a></li><li><a href="../methods/index.html">Research Methods</a></li><li><a href="../onboarding/index.html">Onboarding Checklist</a></li><li><a href="../eval-project/index.html">Project Evaluation</a></li><li><a href="../eval-personal/index.html">Personal Evaluation</a></li><li><a href="../reading/index.html">Recommended Reading</a></li><li><a href="../rules-persuade/index.html">How to Talk People Into Things</a></li><li><a href="../rules-comfortable/index.html">How to Make Yourself Comfortable</a></li><li><a href="../rules-joining/index.html">How to Join an Existing Project</a></li><li><a href="../rules-newcomers/index.html">How to Welcome Newcomers</a></li><li><a href="../rules-research/index.html">How to be a Good Research Partner</a></li><li><a href="../rules-fired/index.html">How to Handle Being Fired</a></li><li><a href="../rules-handover/index.html">How to Hand Over and Move On</a></li><li><a href="../rules-freelance/index.html">How to Get Started Freelancing</a></li><li><a href="../rules-change/index.html">How to Change the World</a></li><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#a-review-of-the-basics" id="toc-a-review-of-the-basics"><span class="header-section-number">6.1</span> A Review of the Basics</a></li>
+<li><a href="#a-branch-based-workflow" id="toc-a-branch-based-workflow"><span class="header-section-number">6.2</span> A Branch-Based Workflow</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/buildtogether.tech">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Using Git On Your Own</h1>
+<p>Version control<!-- "version control!reasons to use" --> is the collective memory of the project. It’s what lets you move files from one machine to another without clobbering stuff you just spent three hours writing and without worrying about whether you forgot something important. It also lets you undo your mistakes: if you spend an hour or two going down the wrong path, and want to get back to where you were, version control lets you do it reliably with a single command. And if all that wasn’t enough, version control keeps track of who did what so that you know who to turn to with questions.</p>
+<p>Dozens of version control<!-- "version control!systems" --> systems exist. <a href="https://www.nongnu.org/cvs/">CVS</a><!-- "version control!CVS" "CVS (version control)" --> was the workhorse of the open source world for many years; it was replaced by <a href="https://subversion.apache.org/">Subversion</a><!-- "version control!Subversion" "Subversion (version
+control)" -->, which fixed many of its predecessor’s flaws while introducing a few minor ones of its own. Both of these were <a href="../glossary/index.html#centralized_system">centralized systems</a><!-- "version control!centralized" -->:</p>
+<ol type="1">
+<li><p>One <a href="../glossary/index.html#repository">repository</a><!-- "version control!repository" "repository (version control)" --> stored the definitive copy of the project’s files.</p></li>
+<li><p>Nobody ever edited the contents of the main repository directly. Instead, everyone worked in a local copy.</p></li>
+<li><p>In order to share files with other people (or to create a backup, which is really just a way to share files with your future self) people would <a href="../glossary/index.html#push_git">push</a> the contents of their copy to the main repository. To get other people’s work, they would <a href="../glossary/index.html#pull_git">pull</a> changes from the main repository and combine them with their own work.</p></li>
+</ol>
+<p>Centralized version control systems have largely been replaced by <a href="../glossary/index.html#decentralized_system">decentralized</a><!-- "version control!decentralized" --> ones, and in particular by <a href="https://git-scm.com/">Git</a><!-- "version control!Git" "Git" -->. In theory, Git doesn’t need a main repository: developers can merge the contents of any repository into any other. In practice, almost every project designates one repository as the master copy so that people know where to look to find the current state of the project.</p>
+<p>Unfortunately, Git has a needlessly complicated interface. <span class="citation" data-cites="PerezDeRosso2013">(<a href="../bibliography/index.html#ref-PerezDeRosso2013" role="doc-biblioref">Rosso and Jackson 2013</a>)</span> found that even experienced users have a <a href="../glossary/index.html#mental_model">mental model</a><!-- "mental model!Git" --> of how it works that contradicts its actual operation in important ways, and each of those contradictions produces a steady stream of “what the hell?” moments. Other distributed version control systems like <a href="https://www.mercurial-scm.org/">Mercurial</a><!-- "version control!Mercurial" "Mercurial (version control)" --> are proof that this complexity and pain are unnecessary. The fact that most people don’t immediately realize that [the random Git manual page generator][git-man-page-generator] is a hoax<!-- "Git!interface
+(indistinguishable from hoax)" --> says a lot as well.</p>
+<p>So why do people keep using Git<!-- "Git!reasons for popularity" -->? The answer these days is, “Because it’s the tax they have to pay in order to use <a href="https://github.com/">GitHub</a>.” At the time of writing, GitHub has over 40 million users and hosts over 28 million public repositories, including those for many well-known open source projects. It is easily the most popular <a href="../glossary/index.html#software_portal">software portal</a><!-- "software portal!GitHub" --> in existence, and offers all of the tools a small software team needs. Other portals exist, such as <a href="https://bitbucket.org/">Bitbucket</a><!-- "Bitbucket" "software portal!Bitbucket" --> and <a href="https://gitlab.com/">GitLab</a><!-- "GitLab" "software portal!GitLab" -->, but GitHub’s share of the educational market is even larger than its share among professional developers. If you’re using anything in class, you’re almost certainly using it, and it’s probably helping you become a better programmer <span class="citation" data-cites="Hsing2019">(<a href="../bibliography/index.html#ref-Hsing2019" role="doc-biblioref">Hsing and Gennarelli 2019</a>)</span>.</p>
+<div>
+<blockquote>
+<p><strong>Why can’t we fix it?</strong></p>
+<p>If Git’s interface is a problem, why can’t we build a new one? <span class="citation" data-cites="PerezDeRosso2016">(<a href="../bibliography/index.html#ref-PerezDeRosso2016" role="doc-biblioref">Rosso and Jackson 2016</a>)</span> tried, but as they report, the gravity of the existing interface is simply too powerful: as soon as people run into a problem and start searching online for solutions, they’re thrown back into the world of original Git.</p>
+</blockquote>
+</div>
+<p>This chapter won’t try to teach you Git from scratch: [GitHub’s guides][github-guides] and <a href="https://www.atlassian.com/git/tutorials">the Atlassian Git tutorial</a> do an excellent job of that, as does <a href="https://swcarpentry.github.io/git-novice/">the Carpentries lesson on Git</a>. Instead, we will review the basics that we hope you have learned previously, then look at how to use Git and GitHub to collaborate in <a href="../git-team/index.html" class="quarto-xref"><span>Chapter 7</span></a>. We will show the commands as if you were running them in the Unix shell, but we recommend that you use a graphical interface<!-- "Git!graphical interface" --> like <a href="https://www.gitkraken.com/">GitKraken</a>, <a href="https://www.sourcetreeapp.com/">SourceTree</a>, or the one that comes with your IDE<!-- "IDE" --> (<a href="../tooling/index.html" class="quarto-xref"><span>Chapter 16</span></a>). These are layered on top of the commands we are going to discuss, so they (should) all work the same way.</p>
+<h2 data-number="6.1" id="a-review-of-the-basics"><span class="header-section-number">6.1</span> A Review of the Basics</h2>
+<p>When I am working on a solo project or in a small team, seven commands<!-- "Git!basic
+commands" --> account for roughly 85% of my Git activity. Adding two more commands to set things up produces a toolkit that uses Git as a file backup system.</p>
+<p>The first step is to make sure that Git knows who we<!-- "Git!configuring" --> are by telling it our name and email address:</p>
+<div class="sourceCode" id="cb1" data-file="git-solo/git_config.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git config <span class="at">--global</span> user.name <span class="st">"Peggy Springsteen"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git config <span class="at">--global</span> user.email <span class="st">"peggy@wolframhart.org"</span></span></code></pre></div>
+<p>Breaking this down:</p>
+<ul>
+<li><p>Git commands are written as <code>git <em>verb</em></code>, where <code><em>verb</em></code> is a sub-command telling Git exactly what we want to do.</p></li>
+<li><p>The <code>--global</code> option is used to specify a value for the command in the same way that parameters are used to pass values to functions. In this case, we’re telling Git that we want to configure things globally (i.e., for every project we have on this computer). We can also configure things repository-by-repository if we want to have a different name or email address for different projects.</p></li>
+<li><p><code>user.name</code> is the thing we want to configure. There are a lot of these; <code>git config --list</code> displays them all.</p></li>
+<li><p>Finally, we specify the values we want <code>user.name</code> and <code>user.email</code> to have. We wrap these in quotes because they contain spaces and the <code>@</code> symbol, which might otherwise confuse the shell.</p></li>
+</ul>
+<p>Now that Git knows who we are, let’s set up a project<!-- "Git!creating project" -->. If we are starting from scratch, we create a directory, go into it, and run <code>git init</code>. This may or may not print out some messages depending on what version of Git you have and how much of its output your GUI shows (if you’re using one). Either way, this command creates a sub-directory called <code>.git</code> inside your project directory. That special sub-directory is what makes something a project: it stores the data Git uses to keep track of what files you have and how they’ve changed.</p>
+<div>
+<blockquote>
+<p><strong>Don’t mess</strong></p>
+<p>Don’t edit the files in your <code>.git</code> directory yourself—it will have the same unfortunate effect as editing a spreadsheet or an image as if it was a text file. If you’d like to know more about what they’re for and how Git uses them, please see <span class="citation" data-cites="Chacon2014">(<a href="../bibliography/index.html#ref-Chacon2014" role="doc-biblioref">Chacon and Straub 2014</a>)</span> or <span class="citation" data-cites="Cook2019">(<a href="../bibliography/index.html#ref-Cook2019" role="doc-biblioref">Cook 2016</a>)</span>.</p>
+</blockquote>
+</div>
+<p>If your instructor or one of your teammates has already created a project, you won’t use <code>git init</code>. Instead, you will use <code>git clone</code> followed by the project’s URL to get a local copy called a <a href="../glossary/index.html#clone_git">clone</a><!-- "Git!cloning project" -->. For example, if you want a clone of this book, you can do this:</p>
+<div class="sourceCode" id="cb2" data-file="git-solo/git_clone.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git clone https://github.com/gvwilson/buildtogether.tech.git</span></code></pre></div>
+<p>This will create a directory with the same name as the project, create a <code>.git</code> sub-directory inside it, and download the project’s history so that you can start work.</p>
+<p>Regardless of how you create your repository, you can use <code>git log</code> to look at its history<!-- "Git!history" -->. If I run this command right now for this book, I get:</p>
+<div class="sourceCode" id="cb3" data-file="git-solo/git_log.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git log</span></code></pre></div>
+<pre data-file="git-solo/git_log.out"><code>commit d4351c4f093f60d03f303737b66b28ebb6b9ed45
+Author: Greg Wilson &lt;gvwilson@third-bit.com&gt;
+Date:   Fri Feb 19 09:48:37 2021 -0500
+    Writing the first section of the chapter on version control.
+commit 80d38a8cbf650431fe4719ec768bd890e00c7431
+Author: Greg Wilson &lt;gvwilson@third-bit.com&gt;
+Date:   Thu Feb 18 11:21:00 2021 -0500
+    Adding more citations to the description of team formation.
+commit 6e30bd5e5af2c3491f25f014c03d5e9ff5c79879
+Author: Greg Wilson &lt;gvwilson@third-bit.com&gt;
+Date:   Wed Feb 17 20:48:04 2021 -0500
+    Moving the discussion of code review into its own chapter.
+…</code></pre>
+<p>Each entry has:</p>
+<ul>
+<li><p>A line labeled <code>commit</code> followed by a large hexadecimal number. This number is a unique label<!-- "Git!commit ID" --> for the state of the project’s files at that point in time. if we want to refer to a particular version of our project, we can use this or its first half-dozen digits (such as <code>6e30bd</code>) so long as the latter is unambiguous.</p></li>
+<li><p>Two lines showing who saved the state of the project and when. The name and email address in the <code>Author</code> field are the ones we set up with <code>git config</code>; the <a href="../glossary/index.html#timestamp">timestamp</a><!-- "timestamp!of Git commit" --> is accurate to the second, and includes time zone information like the <code>-0500</code> showing that I’m in Eastern time so that anyone in the world can tell exactly when these files were saved.</p></li>
+<li><p>A short comment called a <a href="../glossary/index.html#commit_message">commit message</a><!-- "commit message (version control)" "Git!commit message" --> that tells us what this change is all about. We will take a look in <a href="../git-team/index.html" class="quarto-xref"><span>Chapter 7</span></a> at how to write a good commit message; for now, just remember that if you and your teammates have made a hundred changes to the project over the course of ten or twelve weeks, you’re going to want something more informative than “Fixed stuff.”</p></li>
+</ul>
+<p>All right: what are <a href="../glossary/index.html#commit">commits</a><!-- "commit (version control)" "Git!commit" --> and where do they come from? A commit is a snapshot of the project at a particular moment in time; we create them using a command like:</p>
+<div class="sourceCode" id="cb5" data-file="git-solo/git_commit_with_message.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git commit <span class="at">-m</span> <span class="st">"Made the status bar display the user name"</span></span></code></pre></div>
+<p>Here, <code>commit</code> is the verb and the <code>-m</code> (short for “message”) option is followed by the comment we want to save in the log.</p>
+<div>
+<blockquote>
+<p><strong>The most popular question on Stack Overflow</strong></p>
+<p>If you use Git on the command line and you <em>don’t</em> provide a message using the <code>-m</code> option, it will launch an editor so that you can write a longer message. This is a good thing, except that the default editor on most Unix systems is something called Vim<!-- "Vim editor!exiting" -->, whose interface is no more intuitive than Git’s. (In fact, one of the most frequently-viewed questions on <a href="https://stackoverflow.com/">Stack Overflow</a> is “[How do I exit the Vim editor?][so-exit-vim]”. Unsurprisingly, another frequently-viewed question<!-- "Git!configuring" --> on Stack Overflow is “<a href="https://stackoverflow.com/questions/2596805/how-do-i-make-git-use-the-editor-of-my-choice-for-commits">How do I make Git use the editor of my choice for my commits?</a>” One of the many reasons you should interact with Git through a GUI is to avoid this issue.</p>
+</blockquote>
+</div>
+<p>Before we run <code>git commit</code>, though, we need to tell Git which files we want to save in the commit, which we do using <code>git add</code>:</p>
+<div class="sourceCode" id="cb6" data-file="git-solo/git_add.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git add version-control.md _data/glossary.yml</span></code></pre></div>
+<p>One way to think about this<!-- "Git!difference between add and commit" --> is that <code>git add</code> puts things in a box to be shipped, while <code>git commit</code> actually sends the package. Git requires us to do this in two steps because we might change our mind about what we want to store: for example, we might <code>git add</code> a file, then realize we need to make a few more edits, <code>git add</code> it again, and then <code>git commit</code>. Alternatively, we might add a bunch of files, then realize that some of them (like editor backup files or temporary files created by the compiler) shouldn’t be saved, so we take them out before committing.</p>
+<div>
+<blockquote>
+<p><strong>Teach us to care and not to care</strong></p>
+<p>You can tell Git to ignore certain kinds of files<!-- "Git!ignoring files" --> by putting their names, or patterns that match multiple names, in a file called <code>.gitignore</code>. For example, the <code>.gitignore</code> file for this project includes:</p>
+<pre data-file="git-solo/git_ignore.txt"><code>*.pyc
+*~
+.DS_Store
+.jekyll-cache
+.jekyll-metadata
+.sass-cache
+__pycache__
+_site</code></pre>
+<p>Be careful not to put files containing passwords or <a href="../glossary/index.html#api_key">API keys</a> for web services into version control: even if the repository is private now, it might be public in future, or the team might grow to include someone who shouldn’t have access (<a href="../security/index.html" class="quarto-xref"><span>Chapter 12</span></a>).</p>
+</blockquote>
+</div>
+<p>We can keep track of which changes haven’t yet been added and which ones have using <code>git status</code><!-- "Git!showing status" -->. If I run this command right now in this book’s project I get:</p>
+<div class="sourceCode" id="cb8" data-file="git-solo/git_status.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git status</span></code></pre></div>
+<pre data-file="git-solo/git_status.out"><code>On branch main
+Your branch is up to date with 'origin/main'.
+Changes to be committed:
+  (use "git restore --staged &lt;file&gt;..." to unstage)
+	modified:   _includes/links.md
+	modified:   bibliography.md
+	modified:   version-control.md
+Changes not staged for commit:
+  (use "git add &lt;file&gt;..." to update what will be committed)
+  (use "git restore &lt;file&gt;..." to discard changes in working directory)
+	modified:   version-control.md</code></pre>
+<p>The first paragraph titled “Changes to be committed” tells me which files I have asked Git to save using <code>git add</code>. The second paragraph, “Changes not staged for commit”, shows that I have modified <code>version-control.md</code> (this chapter) since I last asked Git to save a snapshot. Both paragraphs tell me that I can use <code>git restore</code> with or without the <code>--staged</code> option to put a file back the way it was if I decide I don’t want to save the changes I’ve made.</p>
+<p>I can use <code>git restore</code><!-- "Git!recovering old files" --> to recover an old version of a file from any previous commit. Being able to do this was the original motivation for version control systems, and is still one of the main reasons people use them. For example, if I want to get the version of this file from two days ago, I can use <code>git log</code> to find the commit ID <code>2be70844</code>, and then run:</p>
+<div class="sourceCode" id="cb10" data-file="git-solo/git_restore.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git restore <span class="at">--source</span> 2be70844 version-control.md</span></code></pre></div>
+<p>I can also count backward from where I am now. The most recent commit has the special symbolic name <code>HEAD</code><!-- "Git!HEAD" -->; the expression <code>HEAD~1</code> means “the one before it”, while <code>HEAD~2</code> goes back two commits and so on. Regardless of how I specify what I want, restoring an old version doesn’t erase any of the ones I have saved since then: the project’s history stays intact.</p>
+<p>Finally, I should make sure there’s a second physical copy of my work so that if my drive fails or my laptop is stolen I don’t lose everything I’ve done. If I created the repository by cloning something on GitHub, then Git will automatically have created a bookmark called a <a href="../glossary/index.html#remote_git">remote</a><!-- "Git!remote" "remote (in Git)" --> that points at the original repository. I can get a list of remotes like this:</p>
+<div class="sourceCode" id="cb11" data-file="git-solo/git_remote.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git remote <span class="at">-v</span></span></code></pre></div>
+<pre data-file="git-solo/git_remote.out"><code>origin	https://github.com/gvwilson/buildtogether.tech.git (fetch)
+origin	https://github.com/gvwilson/buildtogether.tech.git (push)</code></pre>
+<p>The <code>-v</code> option (short for “verbose”) tells Git to print more than just the remote’s name. The remote itself is called <code>origin</code>, and Git lists two URLs for it because in theory you can download (or “fetch”) from one and upload (or “push”) to another. (I have been using Git for sixteen years, and have never once needed this feature.)</p>
+<p>One of the differences between a version control system like Git and a file backup tool like <a href="https://dropbox.com">Dropbox</a> is that Git <em>doesn’t</em> automatically synchronize local changes to the remote repository. If I want to save<!-- "Git!saving changes remotely" --> everything I’ve done locally on GitHub, I have to push them explicitly:</p>
+<div class="sourceCode" id="cb13" data-file="git-solo/git_push_origin_main.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git push origin main</span></code></pre></div>
+<p>The verb is <code>push</code>; the word <code>origin</code> identifies where I want to send things, and the word <code>main</code> identifies the branch I’m on. We’ll discuss branches in the next section, but for now, you can run <code>git branch</code> to see which ones you have and which one you’re working in.</p>
+<p>The counterpart of <code>git push</code> is <code>git pull</code>. It downloads changes from the remote repository and merges them into your local copy:</p>
+<div class="sourceCode" id="cb14" data-file="git-solo/git_pull_origin_main.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git pull origin main</span></code></pre></div>
+<p>Pushing and pulling changes allows you and your teammates to synchronize your work. They’re also very useful operations if you’re working on your own and using two or more computers (such as a personal laptop and your school’s servers).</p>
+<div>
+<blockquote>
+<p><strong>Clean and build</strong></p>
+<p>Many instructors require learners to submit work by committing it to a Git repository. One way to check that what works for you will work for whoever is grading it is to clone a fresh copy of the project in a temporary directory and make sure that everything builds and runs there. Doing that will tell you if you or one of your teammates has forgotten to commit a key file. In an advanced course, you might be asked to do this automatically every time someone commits changes; we’ll explore this in <a href="../tooling/index.html" class="quarto-xref"><span>Chapter 16</span></a>.</p>
+</blockquote>
+</div>
+<h2 data-number="6.2" id="a-branch-based-workflow"><span class="header-section-number">6.2</span> A Branch-Based Workflow</h2>
+<p>So far we have only used a sequential timeline with Git: each change builds on the one before, and <em>only</em> on the one before. However, there are times when we want to work on several things at once. To do this, we can use <a href="../glossary/index.html#branch_git">branches</a><!-- "branch (in Git)" "Git!branch" --> to work on separate tasks in parallel. Each branch is like a parallel timeline: changes made to one branch have no effect on other branches unless and until we explicitly merge them.</p>
+<p>We can see what branches exist in a repository like this:</p>
+<div class="sourceCode" id="cb15" data-file="git-solo/git_branch.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git branch</span></code></pre></div>
+<pre data-file="git-solo/git_branch.out"><code>* main</code></pre>
+<p>When we initialize a repository, Git automatically creates a branch called <code>master</code>; most people now rename this to <code>main</code> by running:</p>
+<div class="sourceCode" id="cb17" data-file="git-solo/git_branch_rename.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git branch <span class="at">-m</span> main</span></code></pre></div>
+<p>immediately after running <code>git init</code>. The <code>main</code> branch<!-- "Git!branch names" --> is usually considered the “official” version of the repository, i.e., the version of the project that should be graded or published for other people to use. The asterisk <code>*</code> indicates that it is currently active, i.e., that all changes we make will take place in this branch by default.</p>
+<p>To create a new branch called <code>homework3</code> we run:</p>
+<div class="sourceCode" id="cb18" data-file="git-solo/git_branch_create.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git branch homework3</span></code></pre></div>
+<p>The name of the branch should indicate what it’s for, just like the names of files and variables. We can check that the branch exists by running <code>git branch</code> again:</p>
+<div class="sourceCode" id="cb19" data-file="git-solo/git_branch_2.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git branch</span></code></pre></div>
+<pre data-file="git-solo/git_branch_2.out"><code>* main
+  homework3</code></pre>
+<p>Our branch is there, but the <code>*</code> shows that we are still in the <code>main</code> branch. To switch to our new branch we use the <code>checkout</code> command:</p>
+<div class="sourceCode" id="cb21" data-file="git-solo/git_checkout.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git checkout homework3</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git branch</span></code></pre></div>
+<pre data-file="git-solo/git_checkout.out"><code>  main
+* homework3</code></pre>
+<p>We haven’t made any changes since switching to the <code>homework3</code> branch, so at this point <code>main</code> and <code>homework3</code> are at the same point in the repository’s history. Commands like <code>ls</code> and <code>git log</code> therefore show that the files and history haven’t changed.</p>
+<div>
+<blockquote>
+<p><strong>Where branches are saved</strong></p>
+<p>Git saves every version of every file in the repository’s <code>.git</code> directory. When we switch from one branch to another, it copies files out of there and rearranges directories to restore that state of the world.</p>
+</blockquote>
+</div>
+<p>Why go to all this trouble? Because it allows us to work on several things at once without stepping on our own toes, just as putting variables inside objects and classes allows us to ignore the details of <em>this</em> when we’re working on <em>that</em>. For example, if we are close to finishing homework 3 but want to get an early start on homework 4, we can create a new branch from <code>main</code> called <code>homework4</code> and start setting things up in there.</p>
+<p>When we are done, we can <a href="../glossary/index.html#merge_git">merge</a><!-- "merge (in Git)" "Git!merge" --> the state of one branch back into another. Merging doesn’t change the source branch, but once it’s done, all of the changes made there are in the destination branch.</p>
+<p>To see what the differences are between two branches, we use <code>git diff</code><!-- "Git!viewing differences" --> with those branches’ names:</p>
+<div class="sourceCode" id="cb23" data-file="git-solo/git_diff_branch.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git diff homework3..main</span></code></pre></div>
+<p>More generally, we can use <code>git diff</code> to compare any two states of the repository, including old versions with current ones:</p>
+<div class="sourceCode" id="cb24" data-file="git-solo/git_diff_head.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git diff HEAD~3..HEAD</span></code></pre></div>
+<pre data-file="git-solo/git_diff_head.out"><code>diff --git a/bin/html2tex.py b/bin/html2tex.py
+index 4c756f4..10efe1c 100755
+--- a/bin/html2tex.py
++++ b/bin/html2tex.py
+@@ -35,10 +35,13 @@ def html2tex(options):
+     '''Main driver.'''
+     update_numbering(options.numbering)
+     config = utils.read_yaml(options.config)
+-    filenames = get_filenames(options.site, config)
++    entries = get_filenames(options.site, config)
+     accum = []
+-    for f in filenames:
+-        convert_file(f, accum)
++    for [kind, filename] in entries:
++        if kind == 'entry':
++            convert_file(filename, accum)
++        elif kind == 'appendix':
++            accum.append('\n\\appendix\n')
+     result = ''.join(accum)
+     display(options, config, result)</code></pre>
+<p>The output marks additions with a <code>+</code> and deletions with a <code>-</code>. A line that has changed is shown as a deletion followed by an addition, and the lines marked with <code>@@</code> show where in the file the change occurred.</p>
+<div>
+<blockquote>
+<p><strong>See the difference</strong></p>
+<p>You have to be a bit of a masochist to read diffs like this; it’s a lot easier using a GUI<!-- "Git!graphical interface" --> like <a href="https://sourcegear.com/diffmerge/">DiffMerge</a>. You can <a href="https://git-scm.com/docs/git-difftool">use other tools to view diffs</a> between files that aren’t plain text, but only if such tools exist. They don’t for many common file formats: for example, there isn’t an easy way to see the differences between two version of an SVG diagram or between two spreadsheets. If you are looking for projects to work on that people will actually use, these would be good ones.</p>
+</blockquote>
+</div>
+<p>Once we’re sure we actually want to merge changes, we do so like this:</p>
+<div class="sourceCode" id="cb26" data-file="git-solo/git_merge.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git merge homework3 main</span></code></pre></div>
+<p>Git automatically creates a new commit to represent the merge. If we now run <code>git diff main..homework3</code>, Git doesn’t print anything because there aren’t any differences to show.</p>
+<p>After we merge the changes from <code>homework3</code> into <code>main</code> there is no need to keep the <code>homework3</code> branch, so we can delete it:</p>
+<div class="sourceCode" id="cb27" data-file="git-solo/git_branch_delete.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git branch <span class="at">-d</span> homework3</span></code></pre></div>
+<pre data-file="git-solo/git_branch_delete.out"><code>Deleted branch homework3 (was 1577404).</code></pre>
+<p>Merging <code>homework3</code> into <code>main</code> went smoothly, but if we are going to use branches, we must learn how to merge <a href="../glossary/index.html#conflict_git">conflicts</a><!-- "conflict (in Git)" "Git!conflict" -->. These occur when a line has been changed in different ways in two branches or when a file has been deleted in one branch but edited in the other.</p>
+<p>If the file <code>README.md</code> has been changed in both <code>main</code> and <code>homework4</code>, <code>git diff</code> will show the conflict:</p>
+<div class="sourceCode" id="cb29" data-file="git-solo/git_diff_conflict.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git diff homework4..main</span></code></pre></div>
+<p>When we try to merge <code>homework4</code> into <code>main</code>, Git doesn’t know which of these changes to keep:</p>
+<div class="sourceCode" id="cb30" data-file="git-solo/git_merge_conflict.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git merge homework4 main</span></code></pre></div>
+<p>After we run this command, Git has put both sets of changes into <code>README.md</code>, but has marked which came from where:</p>
+<div class="sourceCode" id="cb31" data-file="git-solo/cat_readme.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> cat README.md</span></code></pre></div>
+<p>The lines from <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> to <code>=======</code> are what was in <code>main</code>, while the lines from there to <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; docs</code> show what was in <code>homework4</code>. If there were several conflicting regions in the same file, Git would mark each one this way. Once again, you have to hate yourself a little to view these conflicts as raw text files; even legacy text editors like <a href="https://www.gnu.org/software/emacs/">Emacs</a> will highlight them, and Git GUIs will help you view and edit these regions.</p>
+<p>We have to decide what to do next: keep the <code>main</code> changes, keep those from <code>homework4</code>, edit this part of the file to combine them, or write something new. Whatever we do, we must remove the <code>&gt;&gt;&gt;</code>, <code>===</code>, and <code>&lt;&lt;&lt;</code> markers. Once we are done, we can add the file and commit the change like we would any other edit:</p>
+<div class="sourceCode" id="cb32" data-file="git-solo/git_resolve.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git add README.md</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git commit <span class="at">-m</span> <span class="st">"Merging README additions"</span></span></code></pre></div>
+<p>Our branch’s history will now show a single sequence of commits with the <code>main</code> changes on top of the earlier <code>homework4</code> changes:</p>
+<div class="sourceCode" id="cb33" data-file="git-solo/git_log_oneline.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git log <span class="at">--oneline</span> <span class="at">-n</span> 4</span></code></pre></div>
+<p>If we want to see what happened, we can add the <code>--graph</code> option to <code>git log</code>:</p>
+<div class="sourceCode" id="cb34" data-file="git-solo/git_log_graph.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git log <span class="at">--oneline</span> <span class="at">--graph</span> <span class="at">-n</span> 4</span></code></pre></div>
+<p>At this point we can delete the <code>homework</code> branch or switch back to it and do some more work. Each time we switch to it, we merge changes <em>from</em> <code>main</code> <em>into</em> <code>homework4</code>, do our editing (while switching back to <code>main</code> or other branches as needed to work on the code), and then merge <em>from</em> <code>homework4</code> <em>to</em> <code>main</code> once the documentation is updated.</p>
+<div>
+<blockquote>
+<p><strong>Rebasing</strong></p>
+<p>One way to make the history of a repository easier to read is to squash several consecutive commits into one. This is called <a href="../glossary/index.html#rebase_git">rebasing</a><!-- "Git!rebase; rebasing (in version control)" -->, and can be done using:</p>
+<div class="sourceCode" id="cb35" data-file="git-solo/git_rebase.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> git rebase <span class="at">-i</span> START</span></code></pre></div>
+<p>where <code>START</code> identifies the commit <em>before</em> the ones you want to start merging (i.e., the last one <em>not</em> to modify). Rebasing can go wrong in a lot of confusing ways, particularly if you have merged changes from another branch into the one you’re squashing, so we recommend that you avoid it for schoolwork.</p>
+</blockquote>
+</div>
+<p>Branches can be confused, but this workflow<!-- "Git!workflow" "workflow (in
+Git)" --> will help you keep track of what you are doing:</p>
+<ol type="1">
+<li><p><code>git checkout main</code> to make sure you are in the <code>main</code> branch.</p></li>
+<li><p><code>git checkout -b name-of-feature</code> to create a new branch. <em>Always</em> create a branch when making changes, since you never know what else might come up. The branch name should be as descriptive as a variable name or filename would be.</p></li>
+<li><p>Make your changes. If something occurs to you along the way—for example, if we are writing a new function and realize that the documentation for some other function should be updated—<em>don’t</em> do that work in this branch. Instead, commit our changes, switch back to <code>main</code>, and create a new branch for the other work.</p></li>
+<li><p>When the new feature is complete, use <code>git merge</code> to get any changes you merged into <code>main</code> after creating <code>name-of-feature</code> and resolve any conflicts. This is an important step: you want to test that everything works while you are in your feature branch, not in <code>main</code>.</p></li>
+<li><p>Finally, switch back to <code>main</code> and <code>git merge name-of-feature main</code> to merge your changes into <code>main</code>. You should not have any conflicts, and all of your tests should pass.</p></li>
+</ol>
+<p>Most developers use this <a href="../glossary/index.html#branch_per_feature_workflow">branch-per-feature workflow</a>, but what exactly is a “feature”? These rules make sense for small projects:</p>
+<ol type="1">
+<li><p>Anything cosmetic that is only one or two lines long can be done in <code>main</code> and committed right away. “Cosmetic” means changes to comments or documentation: nothing that affects how code runs, not even a simple variable renaming.</p></li>
+<li><p>A pure addition that doesn’t change anything else is a feature and goes into a branch. For example, if you are adding a feature to the user interfaces, that should be done on its own branch because it might take several tries to get right, and you might interrupt yourself to fix things you discover along the way.</p></li>
+<li><p>Every bug fix is also done in a separate branch</p></li>
+</ol>
+<p>The hardest thing about using a branch-per-feature workflow is sticking to it for small changes. As the first point in the list above suggests, most people are pragmatic about this on small projects; on large ones, where dozens of people might be committing, even the smallest and most innocuous change needs to be in its own branch so that it can be reviewed (which we discuss below).</p>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Chacon2014" class="csl-entry" role="listitem">
+Chacon, Scott, and Ben Straub. 2014. <em>Pro Git</em>. Apress. ISBN 978-1484200773.
+</div>
+<div id="ref-Cook2019" class="csl-entry" role="listitem">
+Cook, Mary Rose. 2016. <em>Gitlet</em>. <a href="http://gitlet.maryrosecook.com/">http://gitlet.maryrosecook.com/</a>.
+</div>
+<div id="ref-Hsing2019" class="csl-entry" role="listitem">
+Hsing, Courtney, and Vanessa Gennarelli. 2019. <span>“Using GitHub in the Classroom Predicts Student Learning Outcomes and Classroom Experiences.”</span> <em>Proc. SIGCSE’19</em>. <a href="https://doi.org/10.1145/3287324.3287460">https://doi.org/10.1145/3287324.3287460</a>.
+</div>
+<div id="ref-PerezDeRosso2013" class="csl-entry" role="listitem">
+Rosso, Santiago Perez De, and Daniel Jackson. 2013. <span>“What’s Wrong with <span>Git</span>?”</span> <em>Proc. Onward!’13</em>. <a href="https://doi.org/10.1145/2509578.2509584">https://doi.org/10.1145/2509578.2509584</a>.
+</div>
+<div id="ref-PerezDeRosso2016" class="csl-entry" role="listitem">
+Rosso, Santiago Perez De, and Daniel Jackson. 2016. <span>“Purposes, Concepts, Misfits, and a Redesign of <span>Git</span>.”</span> <em>Proc. OOPSLA’16</em>. <a href="https://doi.org/10.1145/2983990.2984018">https://doi.org/10.1145/2983990.2984018</a>.
+</div>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../conflict/index.html">← Managing Conflict</a>
+    <a class="pager-link next" href="../git-team/index.html">Using Git Together →</a>
+  </nav>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

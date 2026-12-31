@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Research Methods</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../important/index.html">The Important Stuff</a></li><li><a href="../starting/index.html">Starting</a></li><li><a href="../teams/index.html">Teams</a></li><li><a href="../conflict/index.html">Managing Conflict</a></li><li><a href="../git-solo/index.html">Using Git On Your Own</a></li><li><a href="../git-team/index.html">Using Git Together</a></li><li><a href="../ip/index.html">Intellectual Property</a></li><li><a href="../communicate/index.html">Communicating</a></li><li><a href="../testing/index.html">Testing</a></li><li><a href="../design/index.html">Software Design</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../errors/index.html">Error Handling</a></li><li><a href="../debugging/index.html">Debugging</a></li><li><a href="../automation/index.html">Automation</a></li><li><a href="../tooling/index.html">Tooling</a></li><li><a href="../process/index.html">Process</a></li><li><a href="../research/index.html">Research</a></li><li><a href="../fairness/index.html">Fair Play</a></li><li><a href="../delivery/index.html">Wrapping Up</a></li><li><a href="../finale/index.html">Conclusion</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../thinking/index.html">Thinking</a></li><li><a href="../methods/index.html">Research Methods</a></li><li><a href="../onboarding/index.html">Onboarding Checklist</a></li><li><a href="../eval-project/index.html">Project Evaluation</a></li><li><a href="../eval-personal/index.html">Personal Evaluation</a></li><li><a href="../reading/index.html">Recommended Reading</a></li><li><a href="../rules-persuade/index.html">How to Talk People Into Things</a></li><li><a href="../rules-comfortable/index.html">How to Make Yourself Comfortable</a></li><li><a href="../rules-joining/index.html">How to Join an Existing Project</a></li><li><a href="../rules-newcomers/index.html">How to Welcome Newcomers</a></li><li><a href="../rules-research/index.html">How to be a Good Research Partner</a></li><li><a href="../rules-fired/index.html">How to Handle Being Fired</a></li><li><a href="../rules-handover/index.html">How to Hand Over and Move On</a></li><li><a href="../rules-freelance/index.html">How to Get Started Freelancing</a></li><li><a href="../rules-change/index.html">How to Change the World</a></li><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#controlled-experiments" id="toc-controlled-experiments"><span class="header-section-number">B.1</span> Controlled Experiments</a></li>
+<li><a href="#data-mining" id="toc-data-mining"><span class="header-section-number">B.2</span> Data Mining</a></li>
+<li><a href="#qualitative-methods" id="toc-qualitative-methods"><span class="header-section-number">B.3</span> Qualitative Methods</a></li>
+<li><a href="#the-fourth-tradition" id="toc-the-fourth-tradition"><span class="header-section-number">B.4</span> The Fourth Tradition</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/buildtogether.tech">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Research Methods</h1>
+<p>Back in 2016 <a href="https://twitter.com/gvwilson/status/776733301419630592">I tweeted</a>, “If anyone has data showing Excel<!-- "Excel" --> is <em>more</em> error-prone than MATLAB<!-- "MATLAB" -->/Python<!-- "Python" -->/R<!-- "R (programming
+language)" --> once you normalize for hours spent learning it, please post.” It was clear from the responses and from other discussion online that most programmers believe this, but I’m not really sure what “this” is:</p>
+<dl>
+<dt>There are more errors in published results created with Excel than in results created with scripting languages like MATLAB, Python, and R.</dt>
+<dd>
+Given that many more people use Excel, that’s like saying that people in China have more heart attacks than people in Luxembourg.
+</dd>
+<dt>Results calculated with Excel are more likely to be wrong than results calculated with scripting languages.</dt>
+<dd>
+This is what I had in mind when I tweeted, and I don’t think the answer is obvious. Yes, there are lots of examples of people botching spreadsheets, but there’s also a lot of buggy code out there. (Flon’s Axiom<!-- "Flon's
+Axiom" --> states, “There is not now, nor has there ever been, nor will there ever be, any programming language in which it is the least bit difficult to write bad code.”) And even if this claim is true, correlation isn’t causation. I think that people who do statistics programmatically have probably invested more time in mastering their tools than people who use spreadsheets. Any differences in error rates could easily be due to differences in time spent in reflective practice.
+</dd>
+<dt>People who are equally proficient in Excel and scripting languages are more likely to make mistakes in Excel.</dt>
+<dd>
+This formulation corrects the flaw identified above, but is nonsensical, since the only meaningful definition of “equally proficient” is “use equally well”.
+</dd>
+<dt>Spreadsheets are intrinsically more error-prone than scripting languages</dt>
+<dd>
+I have heard people claim that spreadsheets don’t show errors as clearly, they’re harder to test, it’s harder to figure out what calculations are actually being done, or they themselves are buggier than scripting languages’ math libraries. These are all plausible, but may all be red herrings. Yes, it’s hard to write unit tests for spreadsheets, but it’s possible: <span class="citation" data-cites="Hermans2016">(<a href="../bibliography/index.html#ref-Hermans2016" role="doc-biblioref">Hermans et al. 2016</a>)</span> found that 8% of spreadsheets included tests like <code>if(A1&lt;&gt;5, "ERROR", "OK")</code>. I’d be surprised if more than 8% of people who do statistics in Python or R regularly write unit tests for their scripts, so the fact that they <em>could</em> is irrelevant.
+</dd>
+</dl>
+<p>To be clear, I’m not defending or recommending spreadsheets. But if programming really is a better way to do crunch numbers, we ought to be able to use science to prove it. And to do that, we have to know what methods we have at our disposal and what they’re good for.</p>
+<h2 data-number="B.1" id="controlled-experiments"><span class="header-section-number">B.1</span> Controlled Experiments</h2>
+<p>The first method that empirical research uses is controlled experiments<!-- "controlled
+experiments" -->: subjects are given a task and some aspect of their performance is measured. Subjects are typically divided into a <a href="../glossary/index.html#control_group">control group</a><!-- "control group" --> (who do things as normal) and a <a href="../glossary/index.html#treatment_group">treatment group</a><!-- "treatment group" --> (who do things in an alternative way). If the difference between the groups is large enough statistically, the experimenter can say that the treatment probably has an effect on outcomes.</p>
+<p>There are several traps in this for the unwary <span class="citation" data-cites="DeOliveiraNeto2019">(<a href="../bibliography/index.html#ref-DeOliveiraNeto2019" role="doc-biblioref">Oliveira Neto et al. 2019</a>)</span>:</p>
+<dl>
+<dt>Experimenter bias<!-- "experimenter bias" -->.</dt>
+<dd>
+People have many biases, both conscious and unconscious. In order to make sure that these don’t inadvertently affect the results, subjects should be assigned to groups at random. Going even further, experiments in medicine are often <a href="../glossary/index.html#double_blind">double blind</a><!-- "double blind experiments" -->: neither the subject nor the person administering the treatment knows which subjects are getting the new heart medication and which are getting a <a href="../glossary/index.html#placebo">placebo</a><!-- "placebo" -->. It’s usually not possible to achieve this when doing software engineering experiments.
+</dd>
+<dt>Significance hacking<!-- "significance hacking" -->.</dt>
+<dd>
+If you measure enough things and look for enough correlations, you will almost certainly find <em>something</em> that passes a test for statistical significance. For example, there is a strong correlation between the number of letters in winning words in spelling competitions and the number of people killed by venomous spiders <span class="citation" data-cites="Vigen2015">(<a href="../bibliography/index.html#ref-Vigen2015" role="doc-biblioref">Vigen 2015</a>)</span>. To guard against this, researchers should <a href="../glossary/index.html#pre_registration">pre-register</a><!-- "pre-registration of experiments" --> their analyses, i.e., say in advance what they’re going to compare against what, and then use various statistical techniques that require a higher standard of proof when they are checking more possible combinations.
+</dd>
+<dt>Failure to publish negative results<!-- "negative results (failure to publish)" -->.</dt>
+<dd>
+An experiment isn’t a failure if it doesn’t find something that is statistically significant: ruling something out is just as useful as finding something new. However, negative results are not as exciting (and not as beneficial to a researcher’s career), so they often go unreported.
+</dd>
+</dl>
+<p>Getting a few undergraduates in a lab for an hour each is easy; getting professional programmers to do something new or different for several months is not, but this doesn’t mean that controlled experiments have to be expensive. If you have an idea you want to test, gather a little data and use that to evaluate the plausibility of your idea. If you need to be really confident, build up the evidence base over time in multiple experiments, increasing the sample size and improving the methodology each time to get a stronger answer for a more specific question.</p>
+<p>Researchers often rely on <a href="../glossary/index.html#quasi_experiment">quasi-experiments</a><!-- "quasi-experiment" --> when doing this, i.e., they look at pre-existing groups like programmers who have decided for themselves to use a new IDE against ones who have not. Quasi-experiments are cheaper and easier to set up, but researchers must be careful to account for <a href="../glossary/index.html#confounding_variables">confounding variables</a><!-- "confounding variable" -->. For example, are programmers who choose to use an IDE younger and therefore less experienced than ones who use legacy text editors? If so, how does that difference skew the results?</p>
+<h2 data-number="B.2" id="data-mining"><span class="header-section-number">B.2</span> Data Mining</h2>
+<p>Quasi-experiments blend into the second major research approach, which uses statistics and machine learning to find patterns in whatever data the researcher can get her hands on. Doing this is called <a href="../glossary/index.html#data_mining">data mining</a><!-- "data mining" -->, and most studies of this kind make use of the wealth of information available online at sites like <a href="https://github.com/">GitHub</a> and [Stack Overflow][stack-overflow] or from millions of crash reports collected online <span class="citation" data-cites="Glerum2009">(<a href="../bibliography/index.html#ref-Glerum2009" role="doc-biblioref">Glerum et al. 2009</a>)</span>. Data mining has produced many valuable insights, but has challenges of its own. The largest of these is that people who work in the open aren’t typical, so any results we get from studying them must be interpreted cautiously.</p>
+<p>One problem with data mining is that once again, correlation doesn’t imply causation. Another is that we usually don’t know whether the data we have access to is representative. In 2012, Scott Hanselman coined the term <a href="../glossary/index.html#dark_matter_developer">dark matter developers</a><!-- "dark matter developer" --> to describe programmers who don’t blog, don’t answer questions in online forums, don’t have their work in public repositories, and so on. Just as dark matter makes up most of the universe, dark matter developers make up most of our industry, and just as the matter we can see is vanishingly atypical, so too are developers who radiate information.</p>
+<p>One reason for this is that the web ranges from unwelcoming to actively hostile for people from under-represented groups <span class="citation" data-cites="Ford2016 May2019">(<a href="../bibliography/index.html#ref-Ford2016" role="doc-biblioref">Ford et al. 2016</a>; <a href="../bibliography/index.html#ref-May2019" role="doc-biblioref">May et al. 2019</a>)</span>. Unfortunately, in-person workplaces are often no better: many are filled with small signs that make many people feel out of place <span class="citation" data-cites="Cheryan2009">(<a href="../bibliography/index.html#ref-Cheryan2009" role="doc-biblioref">Cheryan et al. 2009</a>)</span>. <a href="../fairness/index.html" class="quarto-xref"><span>Chapter 19</span></a> takes a closer look at these issues.</p>
+<div>
+<blockquote>
+<p><strong>A cautionary tale</strong></p>
+<p><span class="citation" data-cites="Zeller2011">(<a href="../bibliography/index.html#ref-Zeller2011" role="doc-biblioref">Zeller et al. 2011</a>)</span> did what too many researchers in too many fields do on a regular basis: throw some data at some machine learning algorithms and then claim that whatever comes out the other end is significant. Luckily for us, they did it on purpose to make a point.</p>
+<p>They took data on code and errors for the Eclipse IDE and correlated the two to find good predictors of bugs. Which sounds sensible—except they did the correlation at the level of individual characters. It turns out that ‘i’, ‘r’, ‘o’, and ‘p’ are most strongly correlated with errors. What is a sensible researcher to do facing these findings? Take those letters out of the keyboard, of course. The authors then go over everything that’s wrong with their approach, from lack of theoretical grounding to dishonest use of statistics. Before you read too much research, make sure to read this.</p>
+</blockquote>
+</div>
+<h2 data-number="B.3" id="qualitative-methods"><span class="header-section-number">B.3</span> Qualitative Methods</h2>
+<p>The third set of approaches are called <a href="../glossary/index.html#qualitative_method">qualitative methods</a><!-- "qualitative methods" -->, and involve close analysis of a small number of cases to tease out common patterns. Articles like <span class="citation" data-cites="Sharp2016">(<a href="../bibliography/index.html#ref-Sharp2016" role="doc-biblioref">Sharp et al. 2016</a>)</span> do an excellent job of explaining how these methods work and what their strengths and limitations are.</p>
+<div>
+<blockquote>
+<p><strong>Wish I knew then what I know now</strong></p>
+<p>My classes in engineering taught me to look down on anything that wasn’t a controlled laboratory experiment whose results could be neatly displayed in a scatterplot or bar chart. It wasn’t until I was in my thirties that I accepted that the “fuzzy” methods of the social sciences were just as rigorous when used properly, and the only ones that could produce certain valuable insights.</p>
+</blockquote>
+</div>
+<p><span class="citation" data-cites="Washburn2016">(<a href="../bibliography/index.html#ref-Washburn2016" role="doc-biblioref">Washburn et al. 2016</a>)</span> demonstrates the kinds of insights these methods can produce. They analyzed 155 postmortem reviews of game projects to identify characteristics of game development, link the characteristics to positive and negative experiences, and distill a set of best practices and pitfalls for game development. Their description of their method is worth repeating in full:</p>
+<blockquote>
+<p>Initially, we started with 12 categories of common aspects of development… In order to identify additional categories, we performed 3 iterations of analysis and identification. The first week, we each read and analyzed 3 postmortem reviews each, classifying the items discussed in each section into the 12 predetermined categories of common aspects that impact development. While analyzing these reviews, we identified additional categories of items that went right or wrong during development, and revisited the reviews we had already analyzed to update the categorization of items. For the next two weeks we repeated this process of analyzing postmortems and identifying categories, analyzing 10 postmortems each in week 2, and 15 postmortems each in week 3. After each iteration, we discussed the additional categories we identified, and determined if they were viable.</p>
+<p>After our initial iterations for identifying additional categories, we had completed the analysis of 60 postmortem reviews. We then stopped identifying new categories, and began analyzing postmortems at a combined rate of about 40 postmortem reviews per week. After each week we reviewed what we had done to ensure we both had the same understanding of each category. This continued until we had analyzed all the postmortem reviews.</p>
+</blockquote>
+<h2 data-number="B.4" id="the-fourth-tradition"><span class="header-section-number">B.4</span> The Fourth Tradition</h2>
+<blockquote>
+<p>“Once the rockets are up, who cares where they come down? <br> That’s not my department!” says Wernher von Braun</p>
+<p>— Tom Lehrer<!-- "Lehrer, Tom" --></p>
+</blockquote>
+<p><span class="citation" data-cites="Tedre2008">(<a href="../bibliography/index.html#ref-Tedre2008" role="doc-biblioref">Tedre and Sutinen 2008</a>)</span> describes three traditions that have shaped how we think about computing: the mathematical<!-- "mathematical tradition in
+computing" -->, which focuses on algorithms and proofs; the scientific<!-- "scientific tradition in computing" -->, which studies programs and programmers empirically; and the engineering tradition<!-- "engineering tradition in
+computing" -->, which centers the fact that computing matters because we can actually build useful things.</p>
+<p>That paper changed how I think about our field, but in the past few years I have realized that another point of view<!-- "humanist tradition in computing" --> is just as important, though not as well respected. It draws on humanities and social sciences to explore questions like, “Who does this help?”, “Who does this hurt?”, and, “Who decides?” Just as the most interesting software engineering research these days is look at how the way we think interacts with the way we program (<a href="../research/index.html" class="quarto-xref"><span>Chapter 18</span></a>), the most interesting thinking about computing as a whole is coming from people who have outgrown the “Wernher von Braun” mentality of Lehrer’s song.</p>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Cheryan2009" class="csl-entry" role="listitem">
+Cheryan, Sapna, Victoria C. Plaut, Paul G. Davies, and Claude M. Steele. 2009. <span>“Ambient Belonging: <span>How</span> Stereotypical Cues Impact Gender Participation in Computer Science.”</span> <em>Journal of Personality and Social Psychology</em> 97 (6). <a href="https://doi.org/10.1037/a0016239">https://doi.org/10.1037/a0016239</a>.
+</div>
+<div id="ref-Ford2016" class="csl-entry" role="listitem">
+Ford, Denae, Justin Smith, Philip J. Guo, and Chris Parnin. 2016. <span>“Paradise Unplugged: <span>Identifying</span> Barriers for Female Participation on Stack Overflow.”</span> <em>Proc. FSE’16</em>. <a href="https://doi.org/10.1145/2950290.2950331">https://doi.org/10.1145/2950290.2950331</a>.
+</div>
+<div id="ref-Glerum2009" class="csl-entry" role="listitem">
+Glerum, Kirk, Kinshuman Kinshumann, Steve Greenberg, et al. 2009. <span>“Debugging in the (Very) Large: <span>Ten</span> Years of Implementation and Experience.”</span> <em>Proc. SOSP’09</em>. <a href="https://doi.org/10.1145/1629575.1629586">https://doi.org/10.1145/1629575.1629586</a>.
+</div>
+<div id="ref-Hermans2016" class="csl-entry" role="listitem">
+Hermans, Felienne, Bas Jansen, Sohon Roy, Efthimia Aivaloglou, Alaaeddin Swidan, and David Hoepelman. 2016. <span>“Spreadsheets Are Code: <span>An</span> Overview of Software Engineering Approaches Applied to Spreadsheets.”</span> <em>Proc. SANER’16</em>. <a href="https://doi.org/10.1109/saner.2016.86">https://doi.org/10.1109/saner.2016.86</a>.
+</div>
+<div id="ref-May2019" class="csl-entry" role="listitem">
+May, Anna, Johannes Wachs, and Anikó Hannák. 2019. <span>“Gender Differences in Participation and Reward on Stack Overflow.”</span> <em>ESE</em> 24 (4). <a href="https://doi.org/10.1007/s10664-019-09685-x">https://doi.org/10.1007/s10664-019-09685-x</a>.
+</div>
+<div id="ref-DeOliveiraNeto2019" class="csl-entry" role="listitem">
+Oliveira Neto, Francisco Gomes de, Richard Torkar, Robert Feldt, Lucas Gren, Carlo A. Furia, and Ziwei Huang. 2019. <span>“Evolution of Statistical Analysis in Empirical Software Engineering Research: <span>Current</span> State and Steps Forward.”</span> <em>JSS</em> 156. <a href="https://doi.org/10.1016/j.jss.2019.07.002">https://doi.org/10.1016/j.jss.2019.07.002</a>.
+</div>
+<div id="ref-Sharp2016" class="csl-entry" role="listitem">
+Sharp, Helen, Yvonne Dittrich, and Cleidson R. B. de Souza. 2016. <span>“The Role of Ethnographic Studies in Empirical Software Engineering.”</span> <em>TSE</em> 42 (8). <a href="https://doi.org/10.1109/tse.2016.2519887">https://doi.org/10.1109/tse.2016.2519887</a>.
+</div>
+<div id="ref-Tedre2008" class="csl-entry" role="listitem">
+Tedre, Matti, and Erkki Sutinen. 2008. <span>“Three Traditions of Computing: <span>What</span> Educators Should Know.”</span> <em>CSE</em> 18 (3). <a href="https://doi.org/10.1080/08993400802332332">https://doi.org/10.1080/08993400802332332</a>.
+</div>
+<div id="ref-Vigen2015" class="csl-entry" role="listitem">
+Vigen, Tyler. 2015. <em>Spurious Correlations</em>. Hachette Books. ISBN 978-0316339438.
+</div>
+<div id="ref-Washburn2016" class="csl-entry" role="listitem">
+Washburn, Michael, Pavithra Sathiyanarayanan, Meiyappan Nagappan, Thomas Zimmermann, and Christian Bird. 2016. <span>“What Went Right and What Went Wrong: <span>An</span> Analysis of 155 Postmortems from Game Development.”</span> <em>Proc. ICSE’16</em>. <a href="https://doi.org/10.1145/2889160.2889253">https://doi.org/10.1145/2889160.2889253</a>.
+</div>
+<div id="ref-Zeller2011" class="csl-entry" role="listitem">
+Zeller, Andreas, Thomas Zimmermann, and Christian Bird. 2011. <span>“Failure Is a Four-Letter Word.”</span> <em>Proc. PROMISE’11</em>. <a href="https://doi.org/10.1145/2020390.2020395">https://doi.org/10.1145/2020390.2020395</a>.
+</div>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../thinking/index.html">← Thinking</a>
+    <a class="pager-link next" href="../onboarding/index.html">Onboarding Checklist →</a>
+  </nav>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

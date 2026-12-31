@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Using Git Together</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../important/index.html">The Important Stuff</a></li><li><a href="../starting/index.html">Starting</a></li><li><a href="../teams/index.html">Teams</a></li><li><a href="../conflict/index.html">Managing Conflict</a></li><li><a href="../git-solo/index.html">Using Git On Your Own</a></li><li><a href="../git-team/index.html">Using Git Together</a></li><li><a href="../ip/index.html">Intellectual Property</a></li><li><a href="../communicate/index.html">Communicating</a></li><li><a href="../testing/index.html">Testing</a></li><li><a href="../design/index.html">Software Design</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../errors/index.html">Error Handling</a></li><li><a href="../debugging/index.html">Debugging</a></li><li><a href="../automation/index.html">Automation</a></li><li><a href="../tooling/index.html">Tooling</a></li><li><a href="../process/index.html">Process</a></li><li><a href="../research/index.html">Research</a></li><li><a href="../fairness/index.html">Fair Play</a></li><li><a href="../delivery/index.html">Wrapping Up</a></li><li><a href="../finale/index.html">Conclusion</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../thinking/index.html">Thinking</a></li><li><a href="../methods/index.html">Research Methods</a></li><li><a href="../onboarding/index.html">Onboarding Checklist</a></li><li><a href="../eval-project/index.html">Project Evaluation</a></li><li><a href="../eval-personal/index.html">Personal Evaluation</a></li><li><a href="../reading/index.html">Recommended Reading</a></li><li><a href="../rules-persuade/index.html">How to Talk People Into Things</a></li><li><a href="../rules-comfortable/index.html">How to Make Yourself Comfortable</a></li><li><a href="../rules-joining/index.html">How to Join an Existing Project</a></li><li><a href="../rules-newcomers/index.html">How to Welcome Newcomers</a></li><li><a href="../rules-research/index.html">How to be a Good Research Partner</a></li><li><a href="../rules-fired/index.html">How to Handle Being Fired</a></li><li><a href="../rules-handover/index.html">How to Hand Over and Move On</a></li><li><a href="../rules-freelance/index.html">How to Get Started Freelancing</a></li><li><a href="../rules-change/index.html">How to Change the World</a></li><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#using-git-together" id="toc-using-git-together"><span class="header-section-number">7.1</span> Using Git Together</a></li>
+<li><a href="#commit-messages" id="toc-commit-messages"><span class="header-section-number">7.2</span> Commit Messages</a></li>
+<li><a href="#code-reviews" id="toc-code-reviews"><span class="header-section-number">7.3</span> Code Reviews</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/buildtogether.tech">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Using Git Together</h1>
+<p>Version control<!-- "version control!collaboration" --> really comes into its own when we are working with other people. People can share work through a Git repository in one of two ways <span class="citation" data-cites="Irving2021">(<a href="../bibliography/index.html#ref-Irving2021" role="doc-biblioref">Irving et al. 2019</a>)</span>:</p>
+<ol type="1">
+<li><p>Everyone has read and write access to a single shared repository<!-- "version
+control!using a shared repository" -->.</p></li>
+<li><p>Everyone can read from the project’s main repository, but only a few people can commit changes to it. The project’s other contributors <a href="../glossary/index.html#fork_git">fork</a><!-- "version control!using forked repositories" --> the main repository to create one that they own, do their work in that, and then submit their changes to the main repository.</p></li>
+</ol>
+<p>The first approach works well for teams of up to half a dozen people, so we will focus on it. If the project is larger, or if contributors are worried that they might make a mess in the <code>main</code> branch, the second approach is safer.</p>
+<div>
+<blockquote>
+<p><strong>When to commit</strong></p>
+<p>When you’re working on your own, it’s natural to fall into a rhythm of updating your laptop from your repository in the morning and committing whatever you’ve managed to accomplish when you wrap up for the day. You need to break this habit when you become part of a team. Instead, you should commit<!-- "version control!when to
+commit" --> when you finish a chunk of work that moves the project forward or is fit for someone else to review. A good rule is “never break the build” (<a href="../automation/index.html" class="quarto-xref"><span>Chapter 15</span></a>), i.e., never commit anything that doesn’t run well enough to pass all existing tests.</p>
+</blockquote>
+</div>
+<h2 data-number="7.1" id="using-git-together"><span class="header-section-number">7.1</span> Using Git Together</h2>
+<p>Suppose Amira and Sami are working together on a course. They decided at the start of semester that Sami would host the project repository in her GitHub account, so they created <code>https://github.com/sami/bst</code> and gave Amira permission to push to it. They have both cloned that repository to their laptops to start work on homework 5.</p>
+<p>We will modify Amira’s prompt to include her desktop user ID (<code>amira</code>) and working directory (initially <code>~</code>, meaning “home directory”) to make it easier to follow what’s happening. First, she updates her desktop repository to make sure she is starting with the most recent set of files:</p>
+<div class="sourceCode" id="cb1" data-file="git-team/git_pull.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">amira:~</span> $ cd bst</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">amira:~/bst</span> $ git pull origin main</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">amira:~/bst</span> $ ls</span></code></pre></div>
+<pre data-file="git-team/git_pull.out"><code>LICENSE.md   README.md    hw1/    hw2/    hw3/    hw4/</code></pre>
+<p>Amira creates a new directory for homework 5 and adds a copy of the assignment spec:</p>
+<div class="sourceCode" id="cb3" data-file="git-team/first_commit.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">amira:~/bst</span> $ mkdir hw5</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">amira:~/bst</span> $ cd hw5</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">amira:~/bst</span> $ cp ~/Downloads/Assignment5.txt hw5/spec.txt</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">amira:~/bst</span> $ git add .</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">amira:~/bst</span> $ git commit <span class="at">-m</span> <span class="st">"Adding homework 5 spec"</span></span></code></pre></div>
+<pre data-file="git-team/first_commit.out"><code>[main f5f7d30] Adding homework 5 spec
+ 1 files changed, 132 insertions(+)</code></pre>
+<p>She then pushes her changes to the shared repository:</p>
+<div class="sourceCode" id="cb5" data-file="git-team/first_push.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">amira:~/bst</span> $ git push origin main</span></code></pre></div>
+<pre data-file="git-team/first_push.out"><code>Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (4/4), 485 bytes | 485.00 KiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To github.com:sami/bst.git
+   f5f7d30..433a2d5  main -&gt; main</code></pre>
+<p>And no, Git’s output<!-- "Git!interface (indistinguishable from hoax)" --> here isn’t particularly useful to anyone except people who are debugging Git’s internals.</p>
+<p>Amira’s changes are now on her desktop computer and in the GitHub repository but not on Sami’s laptop. They can get them by running:</p>
+<div class="sourceCode" id="cb7" data-file="git-team/second_pull.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sami:~/bst</span> $ git pull origin main</span></code></pre></div>
+<p>But what if Sami is working on some changes to homework 4 (which homework 5 builds on)? She could just make her changes and push, but that would lead to a lot of merge conflicts. Instead, almost everyone uses <a href="../glossary/index.html#pull_request">pull requests</a><!-- "pull request" "Git!pull request" --> (PR). A PR is essentially a note saying, “Someone would like to merge branch A into branch B”. The PR does not contain the changes, but instead points at two particular branches. That way, the difference displayed is always up to date if either branch changes.</p>
+<p>But a PR can store more than just the source and destination branches: it can also store comments<!-- "Git!comments" --> people have made about the proposed merge. Users can comment on the PR as a whole, or on particular lines, and mark comments as out of date if the author of the PR updates the code that the comment is attached to. Complex changes can go through several rounds of review and revision before being merged, which makes PRs the review system we all wish journals actually had.</p>
+<p>To see this in action, suppose Sami wants to add their email address to <code>README.md</code>. They create a new branch and switch to it:</p>
+<div class="sourceCode" id="cb8" data-file="git-team/create_branch.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sami:~/bst</span> $ git checkout <span class="at">-b</span> adding-email</span></code></pre></div>
+<p>then make a change and commit it:</p>
+<div class="sourceCode" id="cb9" data-file="git-team/commit_branch.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sami:~/bst</span> $ git commit <span class="at">-a</span> <span class="at">-m</span> <span class="st">"Adding my email address"</span></span></code></pre></div>
+<p>(Notice that Sami uses the <code>-a</code> option to <code>git commit</code> to add all changes and commit them in a single step. This is both convenient and dangerous.)</p>
+<p>Sami’s changes are only in their local repository. They cannot create a pull request until those changes are on GitHub, so they push their new branch to their repository on GitHub:</p>
+<div class="sourceCode" id="cb10" data-file="git-team/git_push_branch.sh"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sami:~/bst</span> $ git push origin adding-email</span></code></pre></div>
+<p>When Sami views their repository in the browser, GitHub notices that they have just pushed a new branch and asks them if they want to create a PR. When they click on the button, GitHub displays a page showing the default source and destination of the PR and a pair of editable boxes for the pull request’s title and a longer comment.</p>
+<p>If they scroll down, Sami can see a summary of the changes that will be in the PR. When they click “Create Pull Request”, Git gives it a unique serial number<!-- "pull
+request!serial number" -->. This is <em>not</em> a commit ID; instead, each PR in a particular repository is given a sequential ID.</p>
+<p>Clicking on the “Pull requests” tab in the repository brings up a list of PRs and clicking on the PR link itself displays its details. Since there are no conflicts in this PR, GitHub will let Sami or Amira merge it immediately using the “Merge pull request” button. They could also discard or reject it without merging using the “Close pull request” button.</p>
+<p>But instead, the next time Amira has a few minutes to work on the assignment she clicks the “Files changed” tab in the PR to see what Sami has changed. She can review the changes line-by-line and suggest changes; we’ll discuss this more in the next section. Once they are both happy with the changes, either of them can merge the PR into the main branch. They can both then update their local copies and be sure that they are synchronized.</p>
+<p>If there are any conflicts along the way, Sami and Amira can resolve them just as they would resolve conflicts between branches in a single repository. GitHub and other portals do allow people to merge conflicts through their browser-based interfaces, but doing it on our desktop means we can use our favorite editor to resolve the conflict. It also means that if the change affects the project’s code, we can run everything to make sure it still works.</p>
+<p>But what if Sami merges another PR while Amira is resolving this one? In theory this cycle<!-- "conflict (in Git)!repeating" --> could go on forever; in practice, it reveals a communication problem that the team needs to address. If two or more people are constantly making incompatible changes to the same files, they should discuss who’s supposed to be doing what, or rearrange the project’s contents so that they aren’t stepping on each other’s toes.</p>
+<div>
+<blockquote>
+<p><strong>Trust but verify</strong></p>
+<p><a href="../automation/index.html" class="quarto-xref"><span>Chapter 15</span></a> describes how to configure Git to run tests each time someone tries to commit a change. The commit only takes effect if those tests pass, so the team can ensure that the software is always as good as its tests.</p>
+</blockquote>
+</div>
+<h2 data-number="7.2" id="commit-messages"><span class="header-section-number">7.2</span> Commit Messages</h2>
+<p>A <a href="https://duckduckgo.com/">DuckDuckGo</a> search for “how to write a good commit message<!-- "Git!commit
+message" -->” turns up several thousand articles. Most are variations on the sample shown below; as with programming style (<a href="../research/index.html" class="quarto-xref"><span>Chapter 18</span></a>), the most important thing is being consistent rather than the particular rules you follow.</p>
+<pre data-file="git-team/commit_message.txt"><code>One-line summary
+Detailed explanatory text separated from the summary by a blank line.  (If you
+do this, many tools will treat the first line like the subject of an email and
+the rest of the text as the body.)
+Be brief but specific and write your message in the imperative voice, i.e.,
+"Handle indentation in configuration files correctly" rather than "Config file
+indentation."
+- Bullet points are OK (GitHub will format them as a list).  Some other Markdown
+  conventions work too.
+If this commit fixes an open issue, refer to it like as shown below. GitHub
+automatically turns things like `#123` into links.
+Closes: #123</code></pre>
+<p>The most important thing to remember when writing a commit message is that its purpose is to make work easier to find and understand in the future. You shouldn’t transcribe large chunks of code or duplicate whatever documentation or tests you wrote for the feature you added; instead, you should give people enough information to figure out whether this is the commit they’re looking for or not.</p>
+<h2 data-number="7.3" id="code-reviews"><span class="header-section-number">7.3</span> Code Reviews</h2>
+<p>There’s no point creating PRs if they are all merged as-is. The reason they exist is to allow <a href="../glossary/index.html#code_review">code review</a><!-- "code review!effectiveness of" -->. One study after another since the mid-1970s has proven that code review is the most cost-effective way to find bugs in software <span class="citation" data-cites="Cohen2010">(<a href="../bibliography/index.html#ref-Cohen2010" role="doc-biblioref">Cohen 2010</a>)</span>. It is also the most effective way to share knowledge between team members: if you read someone else’s code, you have a chance to learn all the things that you didn’t know to ask and they didn’t realize they should tell you.</p>
+<div>
+<blockquote>
+<p><strong>Do more eyes make for fewer bugs?</strong></p>
+<p>Some people have claimed that many eyes make all bugs shallow (i.e., easy to find), but the evidence doesn’t support that claim: <span class="citation" data-cites="Meneely2014">(<a href="../bibliography/index.html#ref-Meneely2014" role="doc-biblioref">Meneely et al. 2014</a>)</span> reports that, “…source code files reviewed by more developers are, counter-intuitively, more likely to be vulnerable (even after accounting for file size). However, files are less likely to be vulnerable if they were reviewed by developers who had experience participating on prior vulnerability-fixing reviews.” In short, <em>whose</em> eyes matters more than how many.</p>
+</blockquote>
+</div>
+<p>There are lots of guides online for doing code reviews, most of them based on their authors’ personal experience. A notable exception is the [SmartBear guide][smartbear-code-review], which draws on a large study of code review in industry. The rules below<!-- "code review!procedure" --> present some of their findings with modifications for students’ situations.</p>
+<dl>
+<dt>Have the instructor do a demonstration review.</dt>
+<dd>
+Even if you have done code reviews before, you may not know what’s expected for this class. The instructor can show you by putting up some sample code and going through it, thinking aloud as they notice things worth commenting on so that you have an idea of how much detail they expected.
+</dd>
+<dt>Authors should clean up code before review.</dt>
+<dd>
+If the person creating the PR goes through and adds some more comments, cleans up some variable names, and does a bit of refactoring<!-- "refactoring!for
+code review" --> (<a href="../design/index.html" class="quarto-xref"><span>Chapter 11</span></a>), they won’t just make reviewing easier: the odds are very good that they will find and fix a few problems on their own.
+</dd>
+<dt>Review at most 200 lines of a code at a time.</dt>
+<dd>
+The SmartBear guide recommends reviewing at most 400 lines at a time, which should take 60–90 minutes. You will probably get there eventually, but in our experience it’s better to start with something smaller and work up to that. A corollary of this rule is that no PR should be more than 200 lines long. If one is, the odds are that reviewers won’t be able to hold it all in their head at once (<a href="../thinking/index.html" class="quarto-xref"><span>Appendix A</span></a>) and so will miss things.
+</dd>
+<dt>Use checklists.</dt>
+<dd>
+<span class="citation" data-cites="Gawande2011">(<a href="../bibliography/index.html#ref-Gawande2011" role="doc-biblioref">Gawande 2011</a>)</span> popularized the idea that using checklists<!-- "checklists!use in code review" --> improves results even for experts. While <span class="citation" data-cites="Hatton2008">(<a href="../bibliography/index.html#ref-Hatton2008" role="doc-biblioref">Hatton 2008</a>)</span> found no evidence that they made a difference to code reviews by professionals, I have found them very useful as a starter for students. If you are new to code reviews, ask the instructor for a list of the dozen most common problems to check for, since anything more than that is likely to be overwhelming. (The code quality rubric developed in <span class="citation" data-cites="Stegeman2014 Stegeman2016">(<a href="../bibliography/index.html#ref-Stegeman2014" role="doc-biblioref">Stegeman et al. 2014</a>, <a href="../bibliography/index.html#ref-Stegeman2016" role="doc-biblioref">2016</a>)</span> is a good starting point.) If you and your teammates have been working together for a while, look at your own code reviews and make a list of the things that keep coming up. Having the list will make you more aware of the issues while you’re coding, which in turn will make you less likely to keep making the same mistakes.
+</dd>
+<dt>Look for algorithmic problems first.</dt>
+<dd>
+Code review isn’t just (or even primarily) about style: its real purpose is to find bugs before they can affect anyone. The first pass over any change should therefore look for algorithmic problems. Are the calculations right? Are any rare cases going to be missed? Are errors being caught and handled? Using a consistent style helps reviewers focus on these issues.
+</dd>
+<dt>Offer alternatives.</dt>
+<dd>
+Telling authors that something is wrong is helpful; telling them what they might do instead is more so.
+</dd>
+<dt>Don’t <a href="../glossary/index.html#feigning_surprise">feign surprise</a> or pass judgment.</dt>
+<dd>
+“Gosh, didn’t you know [some obscure fact]?” isn’t helpful; neither is, “Geez, why don’t you [some clever trick] here?”
+</dd>
+<dt>Don’t overwhelm people with details.</dt>
+<dd>
+If someone has used the letter <code>x</code> as a variable name in several places, and they shouldn’t have, comment on the first two or three and simply put a check beside the others—the reader won’t need the comment repeated.
+</dd>
+<dt>Don’t try to sneak in feature requests.</dt>
+<dd>
+Nobody enjoys fixing bugs and style violations. Asking them to add entirely new functionality while they’re at it is rude.
+</dd>
+<dt>Follow up.</dt>
+<dd>
+The author of the code doesn’t have to accept every suggestion, but should have a better reason than “I don’t want to” for rejecting any of them. GitHub and other platforms allow people to create discussion threads for each comment, and will mark threads as being out of date when the pull request is updated. Whoever did the review should then scan the changes to make sure their points have been addressed, and to give themselves a chance to learn a few more things from the author.
+</dd>
+<dt>Don’t tolerate rudeness.</dt>
+<dd>
+Most code review guidelines say, “Be respectful.” The problem is that if you are, you probably don’t need to be told that, and if you aren’t, those two works alone won’t change your behavior. What <em>will</em> is teammates defending the victims of rudeness by telling the offender, “That’s not how we speak to each other.” We’ll talk about this more in
+<ol class="example" type="1">
+<li></li>
+</ol>
+</dd>
+</dl>
+<p>How we respond<!-- "code review!responding to" --> to reviews is just as important:</p>
+<dl>
+<dt>Be specific in replies to reviewers.</dt>
+<dd>
+If someone has suggested a better variable name, you can probably simply fix it. If someone has suggested a major overhaul to an algorithm, you should reply to their comment to point at the commit that includes the fix.
+</dd>
+<dt>Thank your reviewers.</dt>
+<dd>
+If someone has taken the time to read your code carefully, thank them for doing it.
+</dd>
+</dl>
+<p>So what does a code review actually look like? Here’s a Python program that searches for duplicated files. <a href="#tbl-collaborate-code-review" class="quarto-xref">Table&nbsp;<span>7.1</span></a> shows the comments I left when reviewing it.</p>
+<div class="sourceCode" id="cb12" data-file="git-team/dup.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env python                                       # 01</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 02</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib  <span class="co"># 05</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os  <span class="co"># 04</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys  <span class="co"># 03</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 06</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>IGNORES <span class="op">=</span> [</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">".git"</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"node_modules"</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">".cache"</span>,  <span class="co"># 07</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">".DS_Store"</span>,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">".dropbox"</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Thumbs.db"</span>,</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>]  <span class="co"># 08</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>SENSES <span class="op">=</span> {<span class="st">"--unique"</span>: <span class="va">True</span>, <span class="st">"--duplicate"</span>: <span class="va">False</span>}  <span class="co"># 09</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 10</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main():  <span class="co"># 11</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> sys.argv[<span class="dv">1</span>] <span class="op">==</span> <span class="st">"--unique"</span>:  <span class="co"># 12</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>        unique <span class="op">=</span> <span class="va">True</span>  <span class="co"># 13</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> sys.argv[<span class="dv">1</span>] <span class="op">==</span> <span class="st">"--duplicate"</span>:  <span class="co"># 14</span></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>        unique <span class="op">=</span> <span class="va">False</span>  <span class="co"># 15</span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:  <span class="co"># 16</span></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Unknown sense"</span>, sys.argv[<span class="dv">1</span>])  <span class="co"># 17</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>        sys.exit(<span class="dv">1</span>)  <span class="co"># 18</span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 19</span></span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>    roots <span class="op">=</span> sys.argv[<span class="dv">2</span>:]  <span class="co"># 20</span></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> roots:  <span class="co"># 21</span></span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>        roots <span class="op">=</span> [os.curdir]  <span class="co"># 22</span></span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 23</span></span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>    found <span class="op">=</span> {}  <span class="co"># 24</span></span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> <span class="dv">0</span>  <span class="co"># 25</span></span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> r <span class="kw">in</span> roots:  <span class="co"># 26</span></span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>        count <span class="op">=</span> find(r, found, count)  <span class="co"># 27</span></span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 28</span></span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>    report(unique, found)  <span class="co"># 29</span></span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 30</span></span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 31</span></span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find(root, found, count):  <span class="co"># 32</span></span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (dirpath, dirnames, filenames) <span class="kw">in</span> os.walk(root):  <span class="co"># 33</span></span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>        ignore <span class="op">=</span> <span class="va">False</span>  <span class="co"># 34</span></span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> i <span class="kw">in</span> IGNORES:  <span class="co"># 35</span></span>
+<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> i <span class="kw">in</span> dirpath:  <span class="co"># 36</span></span>
+<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a>                ignore <span class="op">=</span> <span class="va">True</span>  <span class="co"># 37</span></span>
+<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> ignore:  <span class="co"># 38</span></span>
+<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span>  <span class="co"># 39</span></span>
+<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a>        count <span class="op">+=</span> <span class="dv">1</span>  <span class="co"># 40</span></span>
+<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (count <span class="op">%</span> <span class="dv">10</span>) <span class="op">==</span> <span class="dv">0</span>:  <span class="co"># 41</span></span>
+<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(count, <span class="bu">file</span><span class="op">=</span>sys.stderr)  <span class="co"># 42</span></span>
+<span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> f <span class="kw">in</span> filenames:  <span class="co"># 43</span></span>
+<span id="cb12-50"><a href="#cb12-50" aria-hidden="true" tabindex="-1"></a>            path <span class="op">=</span> os.path.join(dirpath, f)  <span class="co"># 44</span></span>
+<span id="cb12-51"><a href="#cb12-51" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> os.path.isfile(path):  <span class="co"># 45</span></span>
+<span id="cb12-52"><a href="#cb12-52" aria-hidden="true" tabindex="-1"></a>                <span class="cf">continue</span>  <span class="co"># 46</span></span>
+<span id="cb12-53"><a href="#cb12-53" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> <span class="bu">open</span>(path, <span class="st">"r"</span>) <span class="im">as</span> reader:  <span class="co"># 47</span></span>
+<span id="cb12-54"><a href="#cb12-54" aria-hidden="true" tabindex="-1"></a>                data <span class="op">=</span> reader.read()  <span class="co"># 48</span></span>
+<span id="cb12-55"><a href="#cb12-55" aria-hidden="true" tabindex="-1"></a>                digest <span class="op">=</span> hashlib.md5(data).digest()  <span class="co"># 49</span></span>
+<span id="cb12-56"><a href="#cb12-56" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> digest <span class="kw">not</span> <span class="kw">in</span> found:  <span class="co"># 50</span></span>
+<span id="cb12-57"><a href="#cb12-57" aria-hidden="true" tabindex="-1"></a>                    found[digest] <span class="op">=</span> <span class="bu">set</span>()  <span class="co"># 51</span></span>
+<span id="cb12-58"><a href="#cb12-58" aria-hidden="true" tabindex="-1"></a>                found[digest].add(path)  <span class="co"># 52</span></span>
+<span id="cb12-59"><a href="#cb12-59" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> count  <span class="co"># 53</span></span>
+<span id="cb12-60"><a href="#cb12-60" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 54</span></span>
+<span id="cb12-61"><a href="#cb12-61" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 55</span></span>
+<span id="cb12-62"><a href="#cb12-62" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> report(unique, found):  <span class="co"># 56</span></span>
+<span id="cb12-63"><a href="#cb12-63" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> digest <span class="kw">in</span> found:  <span class="co"># 57</span></span>
+<span id="cb12-64"><a href="#cb12-64" aria-hidden="true" tabindex="-1"></a>        paths <span class="op">=</span> found[digest]  <span class="co"># 58</span></span>
+<span id="cb12-65"><a href="#cb12-65" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> unique <span class="kw">and</span> (<span class="bu">len</span>(paths) <span class="op">==</span> <span class="dv">1</span>):  <span class="co"># 59</span></span>
+<span id="cb12-66"><a href="#cb12-66" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(paths.pop())  <span class="co"># 60</span></span>
+<span id="cb12-67"><a href="#cb12-67" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> (<span class="kw">not</span> unique) <span class="kw">and</span> (<span class="bu">len</span>(paths) <span class="op">&gt;</span> <span class="dv">1</span>):  <span class="co"># 61</span></span>
+<span id="cb12-68"><a href="#cb12-68" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="st">", "</span>.join(<span class="bu">sorted</span>(paths)))  <span class="co"># 62</span></span>
+<span id="cb12-69"><a href="#cb12-69" aria-hidden="true" tabindex="-1"></a>            <span class="co"># 63</span></span>
+<span id="cb12-70"><a href="#cb12-70" aria-hidden="true" tabindex="-1"></a>            <span class="co"># 64</span></span>
+<span id="cb12-71"><a href="#cb12-71" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:  <span class="co"># 65</span></span>
+<span id="cb12-72"><a href="#cb12-72" aria-hidden="true" tabindex="-1"></a>    main()  <span class="co"># 66</span></span></code></pre></div>
+<div id="tbl-collaborate-code-review" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-collaborate-code-review-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.1: Code Review
+</figcaption>
+<div aria-describedby="tbl-collaborate-code-review-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Line(s)</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>02</td>
+<td>Add a docstring describing the program.</td>
+</tr>
+<tr class="even">
+<td>03</td>
+<td>Put imports in alphabetical order.</td>
+</tr>
+<tr class="odd">
+<td>07</td>
+<td>Use a set instead of a list for faster lookup.</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>One entry per line will be easier to read.</td>
+</tr>
+<tr class="odd">
+<td>09</td>
+<td><code>SENSES</code> isn’t used anywhere: delete.</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Add a docstring describing this function.</td>
+</tr>
+<tr class="odd">
+<td>12-22</td>
+<td>Use <code>argparse</code> to handle options.</td>
+</tr>
+<tr class="even">
+<td>12-22</td>
+<td>Put option handling in its own function.</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Print error message to <code>sys.stderr</code>.</td>
+</tr>
+<tr class="even">
+<td>33</td>
+<td>Add a docstring describing this function.</td>
+</tr>
+<tr class="odd">
+<td>34-39</td>
+<td>Use <code>any</code> instead of a loop to check this.</td>
+</tr>
+<tr class="even">
+<td>41</td>
+<td>Magic number 10.</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td>Provide option to control progress reporting.</td>
+</tr>
+<tr class="even">
+<td>47</td>
+<td>Use <code>'rb'</code> to read files as binary.</td>
+</tr>
+<tr class="odd">
+<td>57</td>
+<td>Add a docstring describing this function.</td>
+</tr>
+<tr class="even">
+<td>60</td>
+<td>Why <code>paths.pop()</code>?</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Cohen2010" class="csl-entry" role="listitem">
+Cohen, Jason. 2010. <span>“Modern Code Review.”</span> In <em>Making Software</em>, edited by Andy Oram and Greg Wilson.
+</div>
+<div id="ref-Gawande2011" class="csl-entry" role="listitem">
+Gawande, Atul. 2011. <em>The Checklist Manifesto: How to Get Things Right</em>. Picador. ISBN 978-0312430009.
+</div>
+<div id="ref-Hatton2008" class="csl-entry" role="listitem">
+Hatton, Les. 2008. <span>“Testing the Value of Checklists in Code Inspections.”</span> <em>IEEE Software</em> 25 (4). <a href="https://doi.org/10.1109/ms.2008.100">https://doi.org/10.1109/ms.2008.100</a>.
+</div>
+<div id="ref-Irving2021" class="csl-entry" role="listitem">
+Irving, Damien, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, and Greg Wilson. 2019. <em>Research Software Engineering with Python: Building Software That Makes Research Possible</em>. Chapman &amp; Hall/CRC Press. ISBN 978-0367698348.
+</div>
+<div id="ref-Meneely2014" class="csl-entry" role="listitem">
+Meneely, Andrew, Alberto C. Rodriguez Tejeda, Brian Spates, et al. 2014. <span>“An Empirical Investigation of Socio-Technical Code Review Metrics and Security Vulnerabilities.”</span> <em>Proc. SSE’14</em>. <a href="https://doi.org/10.1145/2661685.2661687">https://doi.org/10.1145/2661685.2661687</a>.
+</div>
+<div id="ref-Stegeman2014" class="csl-entry" role="listitem">
+Stegeman, Martijn, Erik Barendsen, and Sjaak Smetsers. 2014. <span>“Towards an Empirically Validated Model for Assessment of Code Quality.”</span> <em>Proc. Koli’14</em>. <a href="https://doi.org/10.1145/2674683.2674702">https://doi.org/10.1145/2674683.2674702</a>.
+</div>
+<div id="ref-Stegeman2016" class="csl-entry" role="listitem">
+Stegeman, Martijn, Erik Barendsen, and Sjaak Smetsers. 2016. <span>“Designing a Rubric for Feedback on Code Quality in Programming Courses.”</span> <em>Proc. Koli’16</em>. <a href="https://doi.org/10.1145/2999541.2999555">https://doi.org/10.1145/2999541.2999555</a>.
+</div>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../git-solo/index.html">← Using Git On Your Own</a>
+    <a class="pager-link next" href="../ip/index.html">Intellectual Property →</a>
+  </nav>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

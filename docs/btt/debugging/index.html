@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Debugging</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../important/index.html">The Important Stuff</a></li><li><a href="../starting/index.html">Starting</a></li><li><a href="../teams/index.html">Teams</a></li><li><a href="../conflict/index.html">Managing Conflict</a></li><li><a href="../git-solo/index.html">Using Git On Your Own</a></li><li><a href="../git-team/index.html">Using Git Together</a></li><li><a href="../ip/index.html">Intellectual Property</a></li><li><a href="../communicate/index.html">Communicating</a></li><li><a href="../testing/index.html">Testing</a></li><li><a href="../design/index.html">Software Design</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../errors/index.html">Error Handling</a></li><li><a href="../debugging/index.html">Debugging</a></li><li><a href="../automation/index.html">Automation</a></li><li><a href="../tooling/index.html">Tooling</a></li><li><a href="../process/index.html">Process</a></li><li><a href="../research/index.html">Research</a></li><li><a href="../fairness/index.html">Fair Play</a></li><li><a href="../delivery/index.html">Wrapping Up</a></li><li><a href="../finale/index.html">Conclusion</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../thinking/index.html">Thinking</a></li><li><a href="../methods/index.html">Research Methods</a></li><li><a href="../onboarding/index.html">Onboarding Checklist</a></li><li><a href="../eval-project/index.html">Project Evaluation</a></li><li><a href="../eval-personal/index.html">Personal Evaluation</a></li><li><a href="../reading/index.html">Recommended Reading</a></li><li><a href="../rules-persuade/index.html">How to Talk People Into Things</a></li><li><a href="../rules-comfortable/index.html">How to Make Yourself Comfortable</a></li><li><a href="../rules-joining/index.html">How to Join an Existing Project</a></li><li><a href="../rules-newcomers/index.html">How to Welcome Newcomers</a></li><li><a href="../rules-research/index.html">How to be a Good Research Partner</a></li><li><a href="../rules-fired/index.html">How to Handle Being Fired</a></li><li><a href="../rules-handover/index.html">How to Hand Over and Move On</a></li><li><a href="../rules-freelance/index.html">How to Get Started Freelancing</a></li><li><a href="../rules-change/index.html">How to Change the World</a></li><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#build-habits" id="toc-build-habits"><span class="header-section-number">14.1</span> Build Habits</a></li>
+<li><a href="#common-errors" id="toc-common-errors"><span class="header-section-number">14.2</span> Common Errors</a></li>
+<li><a href="#using-a-debugger" id="toc-using-a-debugger"><span class="header-section-number">14.3</span> Using a Debugger</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/buildtogether.tech">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Debugging</h1>
+<p>Finding errors is good; fixing them is better, so learning how to debug is as important as learning how to program in the first place. However, while most schools teach defensive programming and unit testing, only a handful offer a course on debugging<!-- "debugging!why schools don't teach" -->, which is weird when you consider that most programmers spend anywhere from a quarter to three quarters of their time finding and fixing bugs. A single chapter can’t make up for that, but I hope the guidance below will help make you more efficient.</p>
+<p>Debugging depends on being able to read code, which is the single most effective way known to find bugs <span class="citation" data-cites="Basili1987 Kemerer2009 Bacchelli2013">(<a href="../bibliography/index.html#ref-Basili1987" role="doc-biblioref">Basili and Selby 1987</a>; <a href="../bibliography/index.html#ref-Kemerer2009" role="doc-biblioref">Kemerer and Paulk 2009</a>; <a href="../bibliography/index.html#ref-Bacchelli2013" role="doc-biblioref">Bacchelli and Bird 2013</a>)</span>. However, most schools don’t offer courses on that either, and of the thousands of books that have been written about writing code, only a handful have been written about how to read<!-- "reading code" --> it (<span class="citation" data-cites="Spinellis2003">(<a href="../bibliography/index.html#ref-Spinellis2003" role="doc-biblioref">Spinellis 2003</a>)</span> being my favorite). As <a href="../rules-joining/index.html" class="quarto-xref"><span>Appendix I</span></a> says, reading other people’s code is one of the best ways to learn how to be a better programmer; tracking down a bug may not be when you want to broaden your knowledge, but if you’re there anyway, you might as well.</p>
+<h2 data-number="14.1" id="build-habits"><span class="header-section-number">14.1</span> Build Habits</h2>
+<p>Software can fail in many different ways, but the process for diagnosing and fixing problems is consistent from one bug to the next. The first rule of debugging is therefore to make good practices a habit<!-- "debugging!importance of good
+habits" -->. You are more likely to make mistakes or overlook things when you’re tired or under pressure; if writing assertions and unit testing aren’t automatic by then, the odds are that you’ll be at your worst when it matters most.</p>
+<p>What habits should you have?</p>
+<dl>
+<dt>Make sure you are trying to build the right thing.</dt>
+<dd>
+<a href="../glossary/index.html#requirements_error">Requirements errors</a><!-- "requirements error" --> are a major cause of software projects failing in the real world, and every instructor has horror stories about students misinterpreting assignments and spending days building the wrong thing. When in doubt, ask, and to make your question and its answer clear, provide an example and describe what you think the code is supposed to do in that case.
+</dd>
+<dt>Make sure you understand what the bug actually is.</dt>
+<dd>
+“It doesn’t work” isn’t good enough: what exactly is going wrong and how do you know? If I can’t spot a problem in less than a minute, I jot down a note to myself like, “shouldn’t recurse into footer elements”. Without this, I often find myself <a href="../glossary/index.html#rabbit_hole">going down a rabbit hole</a> and losing sight of what I was originally trying to fix.
+Writing down what’s supposed to be happening also helps you check that you are actually exercising the problem that you think you are. Are you giving it the right test data? Is it configured the way you think it is? Is it the version you think it is? Has the feature actually been implemented yet? Are you sure? Maybe the reason you can’t isolate the problem is that it’s not there—a couple of minutes talking it through with a teammate can save you an hour of trying to fix something that isn’t actually broken.
+</dd>
+<dt>Make it fail.</dt>
+<dd>
+You can only debug things when you can see them going wrong, so as we discussed in <a href="../communicate/index.html" class="quarto-xref"><span>Chapter 9</span></a>, you should try to create a minimal reproducible example<!-- "reproducible example (reprex)" --> or reprex. Doing this finds the problem in a surprising number of cases, since each time you throw out part of the original program or dataset because the bug reoccurs without it, you are also throwing out a bunch of possible causes.
+The easiest way to create a reprex is to divide and conquer. The <a href="../glossary/index.html#fault">fault</a><!-- "fault" --> responsible for a <a href="../glossary/index.html#failure">failure</a><!-- "failure" --> has to occur before the failure, so check the input to the function where the bug is showing up. If that’s wrong, check the function that’s calling it, and so on.
+</dd>
+</dl>
+<p>Instrument your code. Add assertions<!-- "assertion" --> to make the checks in your code explicit: they’ll help you keep track of what you have looked at for this bug, and if you leave them in, they will help prevent others in future. (This is a form of after-the-fact defensive programming<!-- "defensive programming" -->.)</p>
+<dl>
+<dt>Alternate between exploration and confirmation.</dt>
+<dd>
+I often don’t know what assertions to write until I’ve looked at the state of the program, so I go back and forth between adding logging statements (or just <code>print</code> statements if the code is small and I’m reasonably sure I can find the bug quickly) and adding assertions. Logging<!-- "logging!during
+debugging" --> gives me new information to help me formulate hypotheses; assertions either confirm or refute those hypotheses.
+</dd>
+<dt>Change one thing at a time.</dt>
+<dd>
+Replacing random pieces of code in the hope of fixing a bug is unlikely to solve your problem: if you got something wrong the first time, what are the odds you’ll get it right the second? (Or ninth, or twenty-third?) Instead, change one thing and then re-run your tests to see if the program works, breaks in the same way, or breaks in a new way.
+This is another place where version control helps: if you have made a change and it hasn’t fixed things, <code>git restore</code> will put your code back exactly the way it was so that you’re not trying to fix something that is mutating while you work.
+</dd>
+</dl>
+<div>
+<blockquote>
+<p><strong>Programs concurrent to debug hard are</strong></p>
+<p>Concurrent systems<!-- "concurrent systems!difficult of debugging" "debugging!concurrent
+systems" --> in which many things are happening simultaneously are much harder to debug than sequential systems. It’s not just that the order of events is unpredictable; it’s often not repeatable, so creating a reliable reprex may be impossible. What’s worse, the act of observing can hide the bug: a <code>print</code> statement or a breakpoint can change timing in a way that makes the bug disappear. Modeling tools can help (<a href="../tooling/index.html" class="quarto-xref"><span>Chapter 16</span></a>), as can the use of immutable data structures, but the best solutions are to test components in isolation using mock objects<!-- "mock object" --> in place of the things they communicate with (<a href="../testing/index.html" class="quarto-xref"><span>Chapter 10</span></a>) and to add <em>lots</em> of assertions to check the consistency of data structures. In particular, giving every class a method called <code>isOK</code> to check that it’s in good shape can save hours of later debugging, as well as helping the next programmer understand what the data is supposed to look like.</p>
+</blockquote>
+</div>
+<h2 data-number="14.2" id="common-errors"><span class="header-section-number">14.2</span> Common Errors</h2>
+<p>What mistakes do programmers make most often<!-- "common programming errors" "error!common" -->? The largest study of this for novices is <span class="citation" data-cites="Brown2017">(<a href="../bibliography/index.html#ref-Brown2017" role="doc-biblioref">Brown and Altadmri 2017</a>)</span>, which found that mismatched quotes and parentheses are the most common type of errors in novice Java programs, but also the easiest to fix, while some mistakes (like putting the condition of an <code>if</code> in <code>{…}</code> instead of <code>(…)</code> are most often made only once. Unsurprisingly, mistakes that produce compiler errors are fixed much faster than ones that don’t. Some mistakes, however, are made many times, like invoking methods with the wrong arguments (e.g., passing a string instead of an integer).</p>
+<p><span class="citation" data-cites="Brown2017">(<a href="../bibliography/index.html#ref-Brown2017" role="doc-biblioref">Brown and Altadmri 2017</a>)</span> also compared the mistakes novices actually make<!-- "error!misperception of
+frequency" --> with what their teachers thought they made. They found that, “…educators formed only a weak consensus about which mistakes are most frequent, that their rankings bore only a moderate correspondence to the students in the…data, and that educators’ experience had no effect on this level of agreement.” For example, mistaking <code>=</code> (assignment) and <code>==</code> (equality) wasn’t nearly as common as most teachers believed.</p>
+<p>For experienced programmers, <span class="citation" data-cites="Pritchard2015">(<a href="../bibliography/index.html#ref-Pritchard2015" role="doc-biblioref">Pritchard 2015</a>)</span> reported that the most common errors in Python programs were (in order):</p>
+<ol type="1">
+<li>SyntaxError: invalid syntax</li>
+<li>NameError: name <em>name</em> is not defined</li>
+<li>EOFError: EOF when reading a line</li>
+<li>SyntaxError: unexpected EOF while parsing</li>
+<li>IndentationError: unindent does not match any outer indentation level</li>
+</ol>
+<p>while the most common in Java were:</p>
+<ol type="1">
+<li>cannot find symbol - variable NAME</li>
+<li>‘;’ expected</li>
+<li>cannot find symbol - method NAME</li>
+<li>cannot find symbol - class NAME</li>
+<li>incompatible types</li>
+</ol>
+<p>Complex errors are one of a kind: that’s part of what makes them complex. But some simple errors crop up again and again, and you can use those patterns as a checklist for finding problems. A useful initial checklist for novices’ programs includes:</p>
+<dl>
+<dt>Numbers</dt>
+<dd>
+Zero; smallest number; smallest magnitude; most negative; largest number; off by one in a loop.
+</dd>
+<dt>Structure Errors</dt>
+<dd>
+<code>null</code>; empty string; empty collection; contains exactly one element; contains maximum number of elements; has duplicate elements; contains one element multiple times.
+</dd>
+<dt>Searching</dt>
+<dd>
+Match not found; matching element not present; matching element just outside search range; exactly one match found; match element on search boundary; multiple matches found; multiple references to a single object found; all objects match.
+</dd>
+<dt>Trees and graphs</dt>
+<dd>
+Empty; minimal non-empty (e.g.&nbsp;tree with just root); circular; self-referential (head points to head); circular sub-structure; depth greater than one.
+</dd>
+</dl>
+<p>As <a href="../git-team/index.html" class="quarto-xref"><span>Chapter 7</span></a> said, the longer list in <span class="citation" data-cites="Stegeman2014 Stegeman2016">(<a href="../bibliography/index.html#ref-Stegeman2014" role="doc-biblioref">Stegeman et al. 2014</a>, <a href="../bibliography/index.html#ref-Stegeman2016" role="doc-biblioref">2016</a>)</span> can be adapted for more advanced students’ programs.</p>
+<p>One of the most common errors programmers make is to assume that their first attempt at fixing a problem actually worked. <span class="citation" data-cites="Yin2011">(<a href="../bibliography/index.html#ref-Yin2011" role="doc-biblioref">Yin et al. 2011</a>)</span> found that 14–25% of bug “fixes” released for major operating systems didn’t actually fix the bug (a figure that rose to 39% for concurrency-related bugs), while <span class="citation" data-cites="Park2012">(<a href="../bibliography/index.html#ref-Park2012" role="doc-biblioref">Park et al. 2012</a>)</span> found that up to a third of bugs required more than one attempt to fix.</p>
+<p>But there is good news as well. <span class="citation" data-cites="Pan2008">(<a href="../bibliography/index.html#ref-Pan2008" role="doc-biblioref">Pan et al. 2008</a>)</span> identified 27 patterns for bug fixes by inspecting the history of seven large open source Java projects and found that the five most common are:</p>
+<ol type="1">
+<li><p>changing the condition in an <code>if</code> statement (e.g., replacing <code>==</code> with <code>&gt;=</code> or vice versa);</p></li>
+<li><p>adding a pre-condition check to an <code>if</code> statement (e.g., checking that a variable is not <code>null</code> before comparing its value to a constant);</p></li>
+<li><p>changing the values passed to a method call (e.g., converting a case-sensitive string match to a case-insensitive match);</p></li>
+<li><p>changing the number of parameters to a method call (e.g., adding a non-default value for a parameter where the default value was previously being used); and</p></li>
+<li><p>changing the value assigned to a variable <em>without</em> changing the variable being assigned to.</p></li>
+</ol>
+<p>Wherever we find patterns we can try to write programs to spot them and act on them. The goal of research in <a href="../glossary/index.html#automated_program_repair">automated program repair</a><!-- "automated program repair" --> is to build tools that can fix common bugs on their own <span class="citation" data-cites="Monperrus2018 LeGoues2019">(<a href="../bibliography/index.html#ref-Monperrus2018" role="doc-biblioref">Monperrus 2018</a>; <a href="../bibliography/index.html#ref-LeGoues2019" role="doc-biblioref">Goues et al. 2019</a>)</span>. These tools use several approaches:</p>
+<dl>
+<dt>Generate and validate.</dt>
+<dd>
+Given a set of test cases and a set of rules for modifying programs (e.g., adding or removing checks for empty lists in <code>if</code> statements), a tool can generate a mutated version of a program and see if it still fails or not.
+</dd>
+<dt>Machine learning.</dt>
+<dd>
+Given a large enough set of bugs and bug fixes to learn from, machine learning algorithms can be trained to match problem with solutions based on past experience. This approach still requires test cases to validate particular changes.
+</dd>
+<dt>Symbolic execution.</dt>
+<dd>
+Rather than a program on a particular set of inputs, a tool can simulate execution to build constraints, then check if those constraints can be satisfied. For example, if a program contains the statements shown below, then symbolic execution can determine that the final value of <code>longest</code> is either the empty string or the first string in the list that belongs to the set containing the longest strings in the list. The complexity of that sentence is a sign of how complex symbolic execution can be, but when combined with the modeling tools discussed in <a href="../tooling/index.html" class="quarto-xref"><span>Chapter 16</span></a>, this approach can find bugs that would otherwise escape detection for years.
+</dd>
+</dl>
+<div class="sourceCode" id="cb1" data-file="debugging/find_longest.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>    longest <span class="op">=</span> <span class="st">''</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name <span class="kw">in</span> all_names:</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(name) <span class="op">&gt;</span> <span class="bu">len</span>(longest):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>            longest <span class="op">=</span> name</span></code></pre></div>
+<p>Most <a href="https://program-repair.org/">program repair tools</a> are still research prototypes, but one particularly interesting use case is repairing student programs as a way of giving feedback on assignments <span class="citation" data-cites="Hu2019">(<a href="../bibliography/index.html#ref-Hu2019" role="doc-biblioref">Hu et al. 2019</a>)</span>. If you are looking for an ambitious course project that might lead to graduate research, this is a good place to start.</p>
+<p>Another semi-automated technique for finding bugs is <a href="../glossary/index.html#delta_debugging">delta debugging</a><!-- "delta debugging" --> <span class="citation" data-cites="Zeller2009 Zeller2021">(<a href="../bibliography/index.html#ref-Zeller2009" role="doc-biblioref">Zeller 2009</a>, <a href="../bibliography/index.html#ref-Zeller2021" role="doc-biblioref">2021</a>)</span>. Fuzz testing<!-- "fuzz testing" --> can automatically generate inputs that make programs fail (<a href="../testing/index.html" class="quarto-xref"><span>Chapter 10</span></a>), but since those inputs are partly or entirely random, and can be quite long, it is sometimes hard to figure out why they make the software fail. Delta debugging repeatedly tests subsets of the original fixture, then subsets of those subsets, to produce a minimal reprex<!-- "reproducible example (reprex)" -->.</p>
+<h2 data-number="14.3" id="using-a-debugger"><span class="header-section-number">14.3</span> Using a Debugger</h2>
+<p>The tools described above will make you more productive, but sooner or later you’re going to have to track a bug down yourself. A <a href="../glossary/index.html#symbolic_debugger">symbolic debugger</a><!-- "debugging!symbolic debugger" "symbolic debugger" --> is a program that allows you to control and inspect the execution of another program. Some, like <a href="https://www.gnu.org/software/gdb/">GDB</a>, are standalone programs; others are built into IDEs, but they all have the same basic capabilities. (Depending on the language you’re using, you may have to compile or run your program with specific options to make it debuggable.)</p>
+<dl>
+<dt><a href="../glossary/index.html#breakpoint">Breakpoints</a><!-- "breakpoint" "debugger!breakpoint" -->.</dt>
+<dd>
+You can tell the debugger to pause the program whenever it reaches a certain line. You can also create a <a href="../glossary/index.html#conditional_breakpoint">conditional breakpoint</a> that only pauses on that line if some test is true, e.g., if a list is empty or a loop index is zero.
+</dd>
+<dt>Inspection.</dt>
+<dd>
+While the program is paused, you can ask the debugger to show you the values of variables in both the current active function call and in the call stack. This is why we use the word “symbolic”: instead of displaying the bytes at particular addresses in memory, the debugger uses the names you wrote.
+</dd>
+<dt>Single-stepping<!-- "single-stepping" "debugger!single-stepping" -->.</dt>
+<dd>
+Rather than requiring you to set breakpoints on several successive lines, the debugger allows you to step through the program a line at a time to see which branches of <code>if</code>/<code>else</code> statements are taken or how the values of variables change. You can also tell it to step into function calls or just step over them so that you can stay focused on one particular problem.
+</dd>
+</dl>
+<p>Using a debugger generally takes less time than adding <code>print</code> statements to your program and re-running it. It’s also very easy to make a mistake in the <code>print</code> statement: few things are as frustrating as wasting an afternoon debugging a problem, only to realize that the <code>print</code> you copied and pasted isn’t displaying the values you thought it was.</p>
+<p>That said, a page or two of printed output showing which functions are being called and what state the data is in at the start and end of each can be less cognitive load<!-- "cognitive load!in debugging" --> than holding that same information in your head while stepping through the program’s execution. Again, if you <em>are</em> going to print things, using a logging<!-- "logging!during
+debugging" --> library to give yourself more control.</p>
+<div>
+<blockquote>
+<p><strong>If it was important, it would be on the exam</strong></p>
+<p>Over the years I’ve been surprised by how few programmers know how to use a debugger <span class="citation" data-cites="Beller2018">(<a href="../bibliography/index.html#ref-Beller2018" role="doc-biblioref">Beller et al. 2018</a>)</span>. The reason can’t be the five or ten minutes it takes to learn how to use one—that pays for itself almost immediately. The best explanation I’ve been able to come up with relates to <a href="https://en.wikipedia.org/wiki/Goodhart%27s_law">Goodhart’s Law</a><!-- "Goodhart's
+Law" -->, which says that as soon as you use some measure to evaluate people it ceases to be a good measure because people will start to game the system.</p>
+<p>The inverse of that is that if something <em>isn’t</em> being evaluated, it isn’t important—or rather, if you’re juggling five or six courses, you can’t afford to put time into things that aren’t going to affect your grades. Most students have to learn version control because it’s the only way to submit their work, but “show that you can use the debugger” is (almost) never part of gradable work. As a result, there’s no point at which students have to master it. I think this could now be fixed by having students submit screencasts of themselves setting breakpoints, inspecting variables, and so on; if you ever try this in your class, please let me know how it goes.</p>
+</blockquote>
+</div>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Bacchelli2013" class="csl-entry" role="listitem">
+Bacchelli, Alberto, and Christian Bird. 2013. <span>“Expectations, Outcomes, and Challenges of Modern Code Review.”</span> <em>Proc. ICSE’13</em>.
+</div>
+<div id="ref-Basili1987" class="csl-entry" role="listitem">
+Basili, Victor R., and Richard W. Selby. 1987. <span>“Comparing the Effectiveness of Software Testing Strategies.”</span> <em>TSE</em> SE-13 (12). <a href="https://doi.org/10.1109/tse.1987.232881">https://doi.org/10.1109/tse.1987.232881</a>.
+</div>
+<div id="ref-Beller2018" class="csl-entry" role="listitem">
+Beller, Moritz, Niels Spruit, Diomidis Spinellis, and Andy Zaidman. 2018. <span>“On the Dichotomy of Debugging Behavior Among Programmers.”</span> <em>Proc. ICSE’18</em>. <a href="https://doi.org/10.1145/3180155.3180175">https://doi.org/10.1145/3180155.3180175</a>.
+</div>
+<div id="ref-Brown2017" class="csl-entry" role="listitem">
+Brown, Neil C. C., and Amjad Altadmri. 2017. <span>“Novice Java Programming Mistakes.”</span> <em>TCE</em> 17 (2). <a href="https://doi.org/10.1145/2994154">https://doi.org/10.1145/2994154</a>.
+</div>
+<div id="ref-LeGoues2019" class="csl-entry" role="listitem">
+Goues, Claire Le, Michael Pradel, and Abhik Roychoudhury. 2019. <span>“Automated Program Repair.”</span> <em>CACM</em> 62 (12). <a href="https://doi.org/10.1145/3318162">https://doi.org/10.1145/3318162</a>.
+</div>
+<div id="ref-Hu2019" class="csl-entry" role="listitem">
+Hu, Yang, Umair Z. Ahmed, Sergey Mechtaev, Ben Leong, and Abhik Roychoudhury. 2019. <span>“Re-Factoring Based Program Repair Applied to Programming Assignments.”</span> <em>Proc. ASE’19</em>.
+</div>
+<div id="ref-Kemerer2009" class="csl-entry" role="listitem">
+Kemerer, Chris F., and Mark C. Paulk. 2009. <span>“The Impact of Design and Code Reviews on Software Quality: <span>An</span> Empirical Study Based on PSP Data.”</span> <em>TSE</em> 35 (4). <a href="https://doi.org/10.1109/tse.2009.27">https://doi.org/10.1109/tse.2009.27</a>.
+</div>
+<div id="ref-Monperrus2018" class="csl-entry" role="listitem">
+Monperrus, Martin. 2018. <span>“Automatic Software Repair.”</span> <em>ACM Computing Surveys</em> 51 (1). <a href="https://doi.org/10.1145/3105906">https://doi.org/10.1145/3105906</a>.
+</div>
+<div id="ref-Pan2008" class="csl-entry" role="listitem">
+Pan, Kai, Sunghun Kim, and E. James Whitehead. 2008. <span>“Toward an Understanding of Bug Fix Patterns.”</span> <em>ESE</em> 14 (3). <a href="https://doi.org/10.1007/s10664-008-9077-5">https://doi.org/10.1007/s10664-008-9077-5</a>.
+</div>
+<div id="ref-Park2012" class="csl-entry" role="listitem">
+Park, Jihun, Miryung Kim, Baishakhi Ray, and Doo-Hwan Bae. 2012. <span>“An Empirical Study of Supplementary Bug Fixes.”</span> <em>Proc. MSR’12</em>. <a href="https://doi.org/10.1109/msr.2012.6224298">https://doi.org/10.1109/msr.2012.6224298</a>.
+</div>
+<div id="ref-Pritchard2015" class="csl-entry" role="listitem">
+Pritchard, David. 2015. <span>“Frequency Distribution of Error Messages.”</span> <em>Proc. PLATEAU’15</em>. <a href="https://doi.org/10.1145/2846680.2846681">https://doi.org/10.1145/2846680.2846681</a>.
+</div>
+<div id="ref-Spinellis2003" class="csl-entry" role="listitem">
+Spinellis, Diomidis. 2003. <em>Code Reading: The Open Source Perspective</em>. Addison-Wesley Professional. ISBN 978-0201799408.
+</div>
+<div id="ref-Stegeman2014" class="csl-entry" role="listitem">
+Stegeman, Martijn, Erik Barendsen, and Sjaak Smetsers. 2014. <span>“Towards an Empirically Validated Model for Assessment of Code Quality.”</span> <em>Proc. Koli’14</em>. <a href="https://doi.org/10.1145/2674683.2674702">https://doi.org/10.1145/2674683.2674702</a>.
+</div>
+<div id="ref-Stegeman2016" class="csl-entry" role="listitem">
+Stegeman, Martijn, Erik Barendsen, and Sjaak Smetsers. 2016. <span>“Designing a Rubric for Feedback on Code Quality in Programming Courses.”</span> <em>Proc. Koli’16</em>. <a href="https://doi.org/10.1145/2999541.2999555">https://doi.org/10.1145/2999541.2999555</a>.
+</div>
+<div id="ref-Yin2011" class="csl-entry" role="listitem">
+Yin, Zuoning, Ding Yuan, Yuanyuan Zhou, Shankar Pasupathy, and Lakshmi Bairavasundaram. 2011. <span>“How Do Fixes Become Bugs?”</span> <em>Proc. SIGSOFT/FSE’11</em>. <a href="https://doi.org/10.1145/2025113.2025121">https://doi.org/10.1145/2025113.2025121</a>.
+</div>
+<div id="ref-Zeller2009" class="csl-entry" role="listitem">
+Zeller, Andreas. 2009. <em>Why Programs Fail: A Guide to Systematic Debugging</em>. Morgan Kaufmann. ISBN 978-0080923000.
+</div>
+<div id="ref-Zeller2021" class="csl-entry" role="listitem">
+Zeller, Andreas. 2021. <em>The <span>Debugging</span> <span>Book</span></em>. <a href="https://www.debuggingbook.org/">https://www.debuggingbook.org/</a>.
+</div>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../errors/index.html">← Error Handling</a>
+    <a class="pager-link next" href="../automation/index.html">Automation →</a>
+  </nav>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

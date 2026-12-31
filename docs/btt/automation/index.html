@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Automation</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../important/index.html">The Important Stuff</a></li><li><a href="../starting/index.html">Starting</a></li><li><a href="../teams/index.html">Teams</a></li><li><a href="../conflict/index.html">Managing Conflict</a></li><li><a href="../git-solo/index.html">Using Git On Your Own</a></li><li><a href="../git-team/index.html">Using Git Together</a></li><li><a href="../ip/index.html">Intellectual Property</a></li><li><a href="../communicate/index.html">Communicating</a></li><li><a href="../testing/index.html">Testing</a></li><li><a href="../design/index.html">Software Design</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../errors/index.html">Error Handling</a></li><li><a href="../debugging/index.html">Debugging</a></li><li><a href="../automation/index.html">Automation</a></li><li><a href="../tooling/index.html">Tooling</a></li><li><a href="../process/index.html">Process</a></li><li><a href="../research/index.html">Research</a></li><li><a href="../fairness/index.html">Fair Play</a></li><li><a href="../delivery/index.html">Wrapping Up</a></li><li><a href="../finale/index.html">Conclusion</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../thinking/index.html">Thinking</a></li><li><a href="../methods/index.html">Research Methods</a></li><li><a href="../onboarding/index.html">Onboarding Checklist</a></li><li><a href="../eval-project/index.html">Project Evaluation</a></li><li><a href="../eval-personal/index.html">Personal Evaluation</a></li><li><a href="../reading/index.html">Recommended Reading</a></li><li><a href="../rules-persuade/index.html">How to Talk People Into Things</a></li><li><a href="../rules-comfortable/index.html">How to Make Yourself Comfortable</a></li><li><a href="../rules-joining/index.html">How to Join an Existing Project</a></li><li><a href="../rules-newcomers/index.html">How to Welcome Newcomers</a></li><li><a href="../rules-research/index.html">How to be a Good Research Partner</a></li><li><a href="../rules-fired/index.html">How to Handle Being Fired</a></li><li><a href="../rules-handover/index.html">How to Hand Over and Move On</a></li><li><a href="../rules-freelance/index.html">How to Get Started Freelancing</a></li><li><a href="../rules-change/index.html">How to Change the World</a></li><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#build-manager" id="toc-build-manager"><span class="header-section-number">15.1</span> Build Manager</a></li>
+<li><a href="#checking-style" id="toc-checking-style"><span class="header-section-number">15.2</span> Checking Style</a></li>
+<li><a href="#continuous-integration" id="toc-continuous-integration"><span class="header-section-number">15.3</span> Continuous Integration</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/buildtogether.tech">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Automation</h1>
+<p>Everyone is talking about <a href="../glossary/index.html#devops">DevOps</a><!-- "DevOps" --> these days, even though (or perhaps because) no one can quite agree what it is. The term mostly seems to refer to practices that minimize the time between a developer implementing a change and that change being tested, integrated, tested again, and deployed. Those practices have one thing in common: automating<!-- "automation" --> as many steps as possible to make them fast and reliable. You may not be required to do this for your project, but if you have time, you should try to do a little—it will save time when you are up against the end-of-term deadline, and more importantly, prevent mistakes when you are stretched thin.</p>
+<h2 data-number="15.1" id="build-manager"><span class="header-section-number">15.1</span> Build Manager</h2>
+<p>The foundation for almost all automation in software development is a <a href="../glossary/index.html#build_manager">build manager</a><!-- "build manager" -->—a tool that will transform what you’ve typed into what you want to deliver. The origin build manager is <a href="https://www.gnu.org/software/make/">Make</a><!-- "Make" "build manager!Make" -->, which was invented in 1975 by a summer intern at Bell Labs to compile programs in which some modules depended on others. To use it, you create a Makefile that specifies the dependencies between the files in your project and the commands needed to update them. For example:</p>
+<pre data-file="automation/example_makefile.txt"><code>game.exe : game.bc graphics.bc utils.bc
+        tx -E -o game.exe game.bc graphics.bc utils.bc
+%.bc : %.grace
+        tx -C $&lt;</code></pre>
+<p>tells Make that <code>game.exe</code> can’t be built until <code>game.bc</code>, <code>graphics.bc</code>, and <code>utils.bc</code> exist, and that once they do, the way to create <code>game.exe</code> is to run the <code>tx</code> compiler with several options. Below that is a <a href="../glossary/index.html#pattern_rule">pattern rule</a><!-- "Make!pattern rule" --> telling Make how to create any <code>.bc</code> file from a <code>.grace</code> file with the same root name; the cryptic expression <code>$&lt;</code> is Make’s way of saying “the first thing the target depends on”.</p>
+<p>Make has been used by hundreds of thousands of programmers for more than thirty years, but has some fundamental flaws<!-- "Make!shortcomings" -->. The first is its syntax, which looks like something produced by a cat dancing on the keyboard. The second is that it runs commands by handing them over to whatever operating system it is running on, which make portability a constant headache. (Quick, should you use <code>rm</code> or <code>del</code> to delete a file?) Third, Make doesn’t have a debugger: the only way to track down problems in your build configuration is to stare at the configuration file until little drops of blood form on your forehead.</p>
+<p>I could live with ugly syntax—if Ie kan lurn Inglish speling, Ie kan lurn eneething. But the lack of a debugger is a never-ending headache, because real build systems aren’t just configured: they’re programmed. For example, this book’s Makefile checks the consistency of cross-references and glossary entries, makes sure all the bibliography citations are in place, and copies files to my web site, and is more complex than many programs I’ve written. Thinking of it as a “configuration” file is a mistake: you <em>have</em> to approach builds as a programming problem<!-- "automation!as programming" -->.</p>
+<p>The current generation of build managers dispense with custom configuration file syntax, but most still don’t have debuggers. The <code>package.json</code> file used by <a href="https://nodejs.org/en/">Node.js</a> serves as both a <a href="../glossary/index.html#package_manifest">package manifest</a><!-- "package manifest" "Node.js!package.json file" --> and a build file—as the example below shows, some of its entries describe the package or its dependencies, while others store commands that can be re-run by typing things like <code>npm run test</code>:</p>
+<div class="sourceCode" id="cb2" data-file="automation/example_npm.json"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"name"</span><span class="fu">:</span> <span class="st">"stjs"</span><span class="fu">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"version"</span><span class="fu">:</span> <span class="st">"1.0.0"</span><span class="fu">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"description"</span><span class="fu">:</span> <span class="st">"Software Design by Example"</span><span class="fu">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"module"</span><span class="fu">,</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"main"</span><span class="fu">:</span> <span class="st">"index.js"</span><span class="fu">,</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"scripts"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ejslint"</span><span class="fu">:</span> <span class="st">"ejslint inc/*.html *.md */*.md"</span><span class="fu">,</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"serve"</span><span class="fu">:</span> <span class="st">"http-server docs -p 4000 --utc"</span><span class="fu">,</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"test"</span><span class="fu">:</span> <span class="st">"mocha */test/test-*.js"</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"dependencies"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"argparse"</span><span class="fu">:</span> <span class="st">"^2.0.1"</span><span class="fu">,</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"caller"</span><span class="fu">:</span> <span class="st">"^1.0.1"</span><span class="fu">,</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"csv"</span><span class="fu">:</span> <span class="st">"^5.3.2"</span><span class="fu">,</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="er">..</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p><code>package.json</code> files have two flaws: there is no standard way to write comments (since <a href="../glossary/index.html#json">JSON</a> itself doesn’t have this) and there is no way to express dependencies between tasks, i.e., there’s no way to say, “A depends on B which depends on C”.</p>
+<p><a href="https://snakemake.readthedocs.io/en/stable/">Snakemake</a><!-- "build manager!Snakemake" "Snakemake" --> and <a href="https://ruby.github.io/rake/">Rake</a><!-- "build manager!Rake" "Rake" --> take the idea of “build file as data structure” one step further. Their users describe dependencies as small Python or Ruby programs respectively, making use of an extensive support library that handles dependencies, invokes appropriate compilers, and so on. Debugging is still problematic, but at least it’s possible. Unfortunately, like front-end JavaScript frameworks and static site generators, a simple build tool is so simple to create that hundreds have proliferated. As a result, none has achieved <a href="../glossary/index.html#critical_mass">critical mass</a>.</p>
+<p>Whatever you choose or are told to use, please follow these rules<!-- "build manager!rules for
+using" -->:</p>
+<dl>
+<dt>Pick something that plays nicely with your other tools.</dt>
+<dd>
+For example, most Java editors and IDEs integrate with a build tool called <a href="https://ant.apache.org/">Ant</a><!-- "build manager!Ant" "Ant" "Java!build manager" -->, which means they can jump directly to compilation errors when they occur.
+</dd>
+<dt>Be very cautious about adding dependencies.</dt>
+<dd>
+“Reduce, re-use, recycle” is as important for software as it is for daily life, but every library you depend on is one more way for your project to accumulate technical debt<!-- "technical debt" -->. Recent research shows that we are all biased toward solving problems by adding things instead of taking them away <span class="citation" data-cites="Meyvis2021">(<a href="../bibliography/index.html#ref-Meyvis2021" role="doc-biblioref">Meyvis and Yoon 2021</a>)</span>; checking the packages your project depends on before every release and cutting any you can will prevent a lot of future headaches.
+</dd>
+<dt>Always use the build manager—never compile or copy things by hand.</dt>
+<dd>
+This isn’t just for efficiency’s sake: if any of the things you need to do to get your application up on your web site have to be done by hand, the odds are that you’ll forget a crucial step right before your end-of-term demo.
+</dd>
+<dt>Always use the build manager—never compile or copy things by hand.</dt>
+<dd>
+Yes, I’m repeating myself, but this time the reason is different. If you do something by hand, one of your teammates might do it differently. “But it works on my machine!” isn’t something you want to hear an hour before a deadline…
+</dd>
+</dl>
+<p>A good way to start using a build manager is to create a “version zero” of the project. Set up the build and make sure it works even when there isn’t anything to compile, run, test, or copy. Now add something—anything. Does the build still work? If it does, you’re on your way.</p>
+<div>
+<blockquote>
+<p><strong>Never break the build</strong></p>
+<p>Once you have a build system in place, never commit anything to version control that breaks the build<!-- "version control!and build manager" "build manager!and
+version control" -->. This is one of the golden rules of working in a team: if your code won’t compile, or doesn’t pass whatever automated tests you have, then putting it into the repository means putting every other person on your team into exactly the same broken state you’re in. When you’re working on your own, it’s OK to use version control as a way to transfer files from one machine to another, or as a way to back things up at the end of the day. Do <em>not</em> carry this habit over to teamwork.</p>
+</blockquote>
+</div>
+<h2 data-number="15.2" id="checking-style"><span class="header-section-number">15.2</span> Checking Style</h2>
+<p>One task you should add to your build system right at the start of the project is something that runs a <a href="../glossary/index.html#style_checker">style checker</a><!-- "style checker" --> to make sure your code follows the team’s formatting rules. (Style checkers are often called <a href="../glossary/index.html#linter">linters</a><!-- "linter" --> because an early one called <code>lint</code> looked for problems in C programs.) Some of these rules are as simple as “no method can be longer than 100 lines” or “class names must be written in CamelCase”. Modern tools like <a href="https://eslint.org/">ESLint</a><!-- "style
+checker!ESLint" "ESLint" --> for JavaScript<!-- "JavaScript!style
+checker" -->, <a href="https://checkstyle.org/">Checkstyle</a><!-- "Checkstyle" "style
+checker!Checkstyle" --> for Java<!-- "Java!style
+checker" -->, or <a href="https://pypi.org/project/black/">Black</a><!-- "style checker!Black" "Black" --> for Python<!-- "Python!style checker" --> can do a lot more: they can find code that is never called, parameters that are never used, duplicated code that could be refactored, and a lot more. Code reviews are much more straightforward when the code you’re looking at is guaranteed to be clean, so if something violates style rules, treat it as a broken build.</p>
+<p>Style checkers are just one kind of <a href="../glossary/index.html#static_analysis">static analysis</a><!-- "static analysis" --> tool, since they work by parsing the source code for your program rather than by watching the program run. Compilers also do a lot of static analysis; the non-fatal warnings they produce are a lot more useful than many students realize, and a “zero warnings” policy can prevent a lot of subtle bugs. As we’ll see in <a href="../research/index.html" class="quarto-xref"><span>Chapter 18</span></a>, requiring type definitions in code helps programmers understand software as well.</p>
+<h2 data-number="15.3" id="continuous-integration"><span class="header-section-number">15.3</span> Continuous Integration</h2>
+<p>Build tools will do a lot more for you if you adopt some kind of <a href="../glossary/index.html#ci">continuous integration</a><!-- "continuous integration" --> system such as <a href="https://travis-ci.org/">Travis CI</a><!-- "Travis CI" "continuous integration!Travis CI" --> or [GitHub Actions][github-actions]<!-- "GitHub Actions" "continuous integration!GitHub Actions" -->. These can be set up to run either at regular intervals (e.g., every hour or at three a.m.), or every time someone checks into version control (which I find more useful). Each time they run, they check a fresh copy of the project out of version control, build it, re-run all the tests, and post the results to the project’s blog, web site, and mailing list.</p>
+<p>Research has proven the benefits of CI <span class="citation" data-cites="Hilton2016">(<a href="../bibliography/index.html#ref-Hilton2016" role="doc-biblioref">Hilton et al. 2016</a>)</span>. It acts as a “heartbeat” for the project: as soon as anything goes wrong, everyone knows. It also encourages good development practices: if someone checks something in that doesn’t compile, run, or pass the project’s tests, everyone will know very quickly. (Funnily enough, after the system has shamed you a couple of times, you’ll stop checking in broken code…)</p>
+<p>For example, we can check every attempt to push changes to the repository for a Python project, and every pull request created for that repository, by putting these commands in a file called <code>.github/workflows/check.yml</code>:</p>
+<pre data-file="automation/check.yml"><code>name: Check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Setup Python
+        uses: actions/setup-python@v1
+        with:
+          python-version: 3.9
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+      - run: black --check .
+      - run: flake8
+      - run: pytest</code></pre>
+<p>From top to bottom:</p>
+<ul>
+<li><p>The <code>name</code> key tells GitHub what this action is called, while the values associated with the <code>on</code> key determine when the action runs.</p></li>
+<li><p>An action can have many jobs (or tasks); in this case there’s just one called <code>check</code>. We want it to run on the latest version of Ubuntu Linux.</p></li>
+<li><p>The <code>uses</code> key tells GitHub to run the steps in another action before running the steps for this one; <code>actions/checkout@v2</code> points at steps in GitHub’s own <code>actions</code> repository, but there are lots of others.</p></li>
+<li><p>Similarly, we can use a pre-defined action to set up Python 3.9, and then use <code>pip</code> to install our project’s requirements (which are listed in a file called <code>requirements.txt</code>). This ensures that we have a brand-new environment every time we run our checks.</p></li>
+<li><p>We can now run our checks: <code>black</code> to check code style, <code>flake8</code> to look for common errors, and <code>pytest</code> to run our tests. If any of these fail (i.e., if any return a non-zero exit status), the overall action fails and the push or pull request doesn’t go through.</p></li>
+</ul>
+<p>Configuring actions like these is a programming task like any other, except for the fact that you specify what you want in YAML rather than in Python, JavaScript, or some other language. <span class="citation" data-cites="Zampetti2020">(<a href="../bibliography/index.html#ref-Zampetti2020" role="doc-biblioref">Zampetti et al. 2020</a>)</span> looks at how <em>not</em> to use CI, and can serve as a good checklist of things to avoid.</p>
+<p>If you don’t want to go this far, you can add <a href="../glossary/index.html#pre_commit_hook">pre-commit</a><!-- "pre-commit hook" "Git!pre-commit hook" --> or <a href="../glossary/index.html#post_commit_hook">post-commit hooks</a><!-- "post-commit hook" "Git!post-commit hook" --> to your repository to specify actions to run on your machine before and after each commit. When I set these up, I almost always have them run commands via the build manager so that I can also run checks whenever I want.</p>
+<div>
+<blockquote>
+<p><strong>Getting past the dip</strong></p>
+<p>Any new tool or practice initially makes you less productive, so if you’re up against a deadline (as you almost always will be), the safest course of action is often to keep doing things the “wrong” way because there isn’t time to learn how to do it more efficiently. This is why I think that lab exams should be part of project courses, i.e., that you should be required to demonstrate to your instructor that you’re able to use a build manager or a debugger. People learn how to use version control because they’re required to in order to submit work for grading; if you are required to submit a screen recording of you using particular tools as part of an assignment, it will help you in the long run.</p>
+</blockquote>
+</div>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Hilton2016" class="csl-entry" role="listitem">
+Hilton, Michael, Timothy Tunnell, Kai Huang, Darko Marinov, and Danny Dig. 2016. <span>“Usage, Costs, and Benefits of Continuous Integration in Open-Source Projects.”</span> <em>Proc. ASE’16</em>. <a href="https://doi.org/10.1145/2970276.2970358">https://doi.org/10.1145/2970276.2970358</a>.
+</div>
+<div id="ref-Meyvis2021" class="csl-entry" role="listitem">
+Meyvis, Tom, and Heeyoung Yoon. 2021. <span>“Adding Is Favoured over Subtracting in Problem Solving.”</span> <em>Nature</em> 592 (7853). <a href="https://doi.org/10.1038/d41586-021-00592-0">https://doi.org/10.1038/d41586-021-00592-0</a>.
+</div>
+<div id="ref-Zampetti2020" class="csl-entry" role="listitem">
+Zampetti, Fiorella, Carmine Vassallo, Sebastiano Panichella, Gerardo Canfora, Harald Gall, and Massimiliano Di Penta. 2020. <span>“An Empirical Characterization of Bad Practices in Continuous Integration.”</span> <em>ESE</em> 25 (2). <a href="https://doi.org/10.1007/s10664-019-09785-8">https://doi.org/10.1007/s10664-019-09785-8</a>.
+</div>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../debugging/index.html">← Debugging</a>
+    <a class="pager-link next" href="../tooling/index.html">Tooling →</a>
+  </nav>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>

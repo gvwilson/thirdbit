@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Security</title>
+  <link rel="stylesheet" href="../../mccole/mccole.css">
+  <link rel="stylesheet" href="../../mccole/mccole-book.css">
+  <link rel="stylesheet" href="../../mccole/tango.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async=""></script>
+<script defer data-domain="third-bit.com" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="topnav">
+    <a class="topnav-item" href="../index.html">Home</a>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Chapters</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../intro/index.html">Introduction</a></li><li><a href="../important/index.html">The Important Stuff</a></li><li><a href="../starting/index.html">Starting</a></li><li><a href="../teams/index.html">Teams</a></li><li><a href="../conflict/index.html">Managing Conflict</a></li><li><a href="../git-solo/index.html">Using Git On Your Own</a></li><li><a href="../git-team/index.html">Using Git Together</a></li><li><a href="../ip/index.html">Intellectual Property</a></li><li><a href="../communicate/index.html">Communicating</a></li><li><a href="../testing/index.html">Testing</a></li><li><a href="../design/index.html">Software Design</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../errors/index.html">Error Handling</a></li><li><a href="../debugging/index.html">Debugging</a></li><li><a href="../automation/index.html">Automation</a></li><li><a href="../tooling/index.html">Tooling</a></li><li><a href="../process/index.html">Process</a></li><li><a href="../research/index.html">Research</a></li><li><a href="../fairness/index.html">Fair Play</a></li><li><a href="../delivery/index.html">Wrapping Up</a></li><li><a href="../finale/index.html">Conclusion</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Appendices</summary>
+      <div class="topnav-menu"><ul class="topnav-list"><li><a href="../thinking/index.html">Thinking</a></li><li><a href="../methods/index.html">Research Methods</a></li><li><a href="../onboarding/index.html">Onboarding Checklist</a></li><li><a href="../eval-project/index.html">Project Evaluation</a></li><li><a href="../eval-personal/index.html">Personal Evaluation</a></li><li><a href="../reading/index.html">Recommended Reading</a></li><li><a href="../rules-persuade/index.html">How to Talk People Into Things</a></li><li><a href="../rules-comfortable/index.html">How to Make Yourself Comfortable</a></li><li><a href="../rules-joining/index.html">How to Join an Existing Project</a></li><li><a href="../rules-newcomers/index.html">How to Welcome Newcomers</a></li><li><a href="../rules-research/index.html">How to be a Good Research Partner</a></li><li><a href="../rules-fired/index.html">How to Handle Being Fired</a></li><li><a href="../rules-handover/index.html">How to Hand Over and Move On</a></li><li><a href="../rules-freelance/index.html">How to Get Started Freelancing</a></li><li><a href="../rules-change/index.html">How to Change the World</a></li><li><a href="../license/index.html">License</a></li><li><a href="../conduct/index.html">Code of Conduct</a></li><li><a href="../contributing/index.html">Contributing</a></li><li><a href="../bibliography/index.html">Bibliography</a></li><li><a href="../glossary/index.html">Glossary</a></li></ul></div>
+    </details>
+    <details class="topnav-dropdown">
+      <summary class="topnav-item">Contents</summary>
+      <div class="topnav-menu"><ul>
+<li><a href="#threat-models" id="toc-threat-models"><span class="header-section-number">12.1</span> Threat Models</a></li>
+<li><a href="#authentication" id="toc-authentication"><span class="header-section-number">12.2</span> Authentication</a></li>
+<li><a href="#dont-open-that" id="toc-dont-open-that"><span class="header-section-number">12.3</span> Don’t Open That</a></li>
+<li><a href="#delete-before-discarding" id="toc-delete-before-discarding"><span class="header-section-number">12.4</span> Delete Before Discarding</a></li>
+<li><a href="#fighting-back" id="toc-fighting-back"><span class="header-section-number">12.5</span> Fighting Back</a></li>
+<li><a href="#an-example-attack" id="toc-an-example-attack"><span class="header-section-number">12.6</span> An Example Attack</a></li>
+</ul></div>
+    </details>
+    <a class="topnav-item source" href="https://github.com/gvwilson/buildtogether.tech">Source</a>
+  </nav>
+</header>
+<main class="content"><header id="title-block-header" class="quarto-title-block"></header>
+<h1 class="title">Security</h1>
+<p>Companies, universities, and other institutions have mostly failed to protect us from online threats: nothing happens to them if they don’t, and as Bruce Schneier<!-- "Schneier, Bruce" --> has pointed out, their business models are designed to put the cost of security failures on users <span class="citation" data-cites="Schneier2021">(<a href="../bibliography/index.html#ref-Schneier2021" role="doc-biblioref">Schneier 2021</a>)</span>. As a result, much of what we are forced to go through is <a href="../glossary/index.html#security_theater">security theater</a><!-- "security theater" --> intended to make us believe something is being done rather than to actually make us safer: forcing people to change passwords every three months encourages people to choose memorable (and therefore easy-to-guess) passwords, while all that random searches of backpacks and bags at the entrance to the subway do is encourage a would-be attacker to go to another entrance.</p>
+<p>It doesn’t have to be like this. As <span class="citation" data-cites="Schneier2019">(<a href="../bibliography/index.html#ref-Schneier2019" role="doc-biblioref">Schneier 2019</a>)</span> points out, most security breaches are a result of poor design and rather than Hollywood-style hacking. If we think about the threats people actually face, we can build systems that are safer to use <span class="citation" data-cites="Smalls2021">(<a href="../bibliography/index.html#ref-Smalls2021" role="doc-biblioref">Smalls and Wilson 2021</a>)</span>.</p>
+<div>
+<blockquote>
+<p><strong>Privacy is a right</strong></p>
+<p>Software doesn’t just need to be secure to prevent fraud: it is also an essential to protecting your <a href="https://en.wikipedia.org/wiki/Right_to_privacy">right to privacy</a>, which is guaranteed by the <a href="https://en.wikipedia.org/wiki/Universal_Declaration_of_Human_Rights">Universal Declaration of Human Rights</a>. There are many situations in which governments and law enforcement agencies have legitimate reasons to violate that right, but we have learned the hard way that the more access we give them, the more likely that access is to be abused, both by them and by others.</p>
+</blockquote>
+</div>
+<h2 data-number="12.1" id="threat-models"><span class="header-section-number">12.1</span> Threat Models</h2>
+<p>The first step is to realize that digital security is usually not the weakest link. At an airport several years ago, I heard a professor of computer science try to reset an online account over the phone. In just a couple of minutes, everyone within a few meters knew their full name, their date of birth, their credit card number (including three-digit verification code on the back), and what was almost certainly their mother’s maiden name.</p>
+<p><a href="../glossary/index.html#social_engineering">Social engineering</a><!-- "social engineering" --> is far more common than hacking: it is much easier to trick someone into giving you their password than to break into their devices digitally. The defense against this is to pay attention to what’s happening and respond accordingly. However, being on guard all the time is exhausting; Edward Snowden<!-- "Snowden, Edward" --> and the journalists who worked with him took extraordinary measures to safeguard themselves against <a href="../glossary/index.html#state_level_actor">state-level actors</a> <span class="citation" data-cites="Snowden2019">(<a href="../bibliography/index.html#ref-Snowden2019" role="doc-biblioref">Snowden 2019</a>)</span>, but most of us aren’t involved in issues of national security and don’t need to take those kinds of precautions. Instead, we typically face one of three kinds of threat:</p>
+<ul>
+<li><p><a href="../glossary/index.html#casual_threat">Casual threats</a><!-- "casual threat" "threat!casual" --> are opportunistic. For example, Monica, a professor, is targeted by Mohan, an undergraduate who spends hours every day in online echo chambers complaining about how “SJW bullshit” is ruining tech. He thinks it would be a laugh to make her the target of anonymous abuse online; he is unlikely to invest significant effort in his attack, but his attack may be backed up by more knowledgeable allies in online forums.</p></li>
+<li><p><a href="../glossary/index.html#intimate_threat">Intimate threats</a><!-- "intimate threat" "threat!intimate" --> come from people who know their targets’ passwords or have a chance to install spyware on their targets’ devices (which abusers frequently do <span class="citation" data-cites="Leitao2019">(<a href="../bibliography/index.html#ref-Leitao2019" role="doc-biblioref">Leitão 2019</a>)</span>). For example, Elena has ended an unhappy relationship and is rebuilding her life. Her ex, Eric, is obsessed with the idea that she left him for someone else and is now stalking her. He knows the IDs she uses on social media, some of her old passwords, and the PIN for phone.</p></li>
+<li><p><a href="../glossary/index.html#insider_threat">Insider threats</a><!-- "insider threat" "threat!insider" --> come from people who abuse legitimate access to accounts and devices. For example, Boris, a professor, has agreed to serve as an expert witness in an upcoming lawsuit; Bethany, a sys admin in his department, has been asked by a former colleague to find out what he is going to say in order to discredit his testimony.</p></li>
+</ul>
+<p>How can you help counter these threats?</p>
+<ol type="1">
+<li><p>Have and enforce a Code of Conduct (<a href="../important/index.html" class="quarto-xref"><span>Chapter 2</span></a>) for any site you build so that people who are abusing the system can be shut down quickly. Requiring a 24-hour waiting period for creation of new accounts helps as well: if casual abusers can’t get their kicks right away, many of them will move on.</p></li>
+<li><p>Notify a device’s owner when you send data from their device to someone else. (Doing this should be required by law for the same reason that everyone who manufactures packaged food is required to list its ingredients.)</p></li>
+<li><p>Keep a log<!-- "logging!for security" --> of every administrative action (<a href="../errors/index.html" class="quarto-xref"><span>Chapter 13</span></a>) so that there will be a record if someone uses their privileges inappropriately. They might be able to delete that record, but if it is <a href="../glossary/index.html#digital_signature">digitally signed</a><!-- "digital signature!for activity logs" --> there will still be evidence of tampering.</p></li>
+<li><p>Do code reviews to ensure that programmers aren’t inserting <a href="../glossary/index.html#back_door">back doors</a><!-- "code review!for security" --> in software <span class="citation" data-cites="Sharma2021">(<a href="../bibliography/index.html#ref-Sharma2021" role="doc-biblioref">Sharma 2021</a>)</span> or accidentally leaving access points intended solely for testing.</p></li>
+</ol>
+<h2 data-number="12.2" id="authentication"><span class="header-section-number">12.2</span> Authentication</h2>
+<p>Using a weak password is a good way to ensure that your account will eventually be compromised, in part because <a href="../glossary/index.html#dictionary_attack">dictionary attacks</a><!-- "dictionary attack" --> can be run offline against stored passwords to find ones that match common patterns. Using a clever password scheme, such as the name of the site plus a word only you know, does not make you more secure: whatever scheme you have thought of, attackers have seen before. And since people are often identified on multiple sites by the same email address, as soon as one site where you’ve used that scheme is compromised, attackers can guess the scheme and use it elsewhere.</p>
+<p>As a programmer, you should therefore require users to create strong passwords. This does <em>not</em> mean requiring upper-case letters, digits, punctuation characters, Egyptian hieroglyphics, and emoji; as [this XKCD cartoon][xkcd-passwords] points out, a phrase containing four random words is more secure and easier to remember.</p>
+<p>Another solution is to use a password manager that generates strong passwords and saves them all under a master passphrase (which again should be several words long and hard to forget). Doing this does create a single point of attack, but is still safer than choosing passwords yourself. In addition, password managers aren’t fooled by sites with names like <code>paypaI.com</code>.</p>
+<div>
+<blockquote>
+<p><strong>I know how to do that</strong></p>
+<p>Writing passwords down and keeping them in your wallet is not necessarily a bad practice—it depends on who is doing it. For example, an elderly person who finds tech confusing might well choose simple, easy-to-guess passwords for their accounts if they have to be remembered. On the other hand, they have a lifetime of practice keeping track of bits of paper, and will probably notice if their purse or wallet is stolen.</p>
+</blockquote>
+</div>
+<p>Passwords are just one form of authentication<!-- "authentication" -->. In general, proving your identity relies on something you know (like a password), something you have (like a swipe card), or something you are (like your fingerprints). <a href="../glossary/index.html#2fa">Two-factor authentication</a><!-- "two-factor authentication" "authentication!two-factor" --> (2FA) requires two of these together to establish your identity, e.g., a password (which can be stolen electronically) plus a random code generated by an app on your phone (which means attackers need access to you).</p>
+<p>It is more secure to use an app for 2FA instead of text messages or email, but either is a big advance on single-factor authentication. Many security experts now recommend using a physical 2FA key such as a YubiKey<!-- "YubiKey" --> that fits on a keychain and plugs into a standard USB port. Sites like <a href="https://techsolidarity.org/">Tech Solidarity</a><!-- "Tech Solidarity" --> have easy-to-follow instructions explaining how to set them up for a range of popular social networking sites.</p>
+<p>What you should <em>never</em> do is share a confirmation code, since a common attack is to trigger a password reset and then call the victim pretending to be from the IT department and ask them to read the code back to “verify” your account. As soon as you do this, the attacker can change your password and get into your account.</p>
+<p>The advice above leads directly to some recommendations for developers:</p>
+<ol type="1">
+<li><p>Require strong passwords, but don’t require people to change them frequently.</p></li>
+<li><p>Support two-factor authentication. (Use a library rather than building it yourself.)</p></li>
+<li><p>Include a health warning with every confirmation code you send to your users telling them not to share the code with anyone, ever.</p></li>
+</ol>
+<h2 data-number="12.3" id="dont-open-that"><span class="header-section-number">12.3</span> Don’t Open That</h2>
+<p>Much of the software we use was designed in more innocent times, and since companies are almost never held liable for the damage caused by their software, they have consistently prioritized convenience for the many over harm to the few. One common example is documents that contain code that automatically runs when the document is opened. Used for good, these macros<!-- "macro" --> can check that an address field has been filled in correctly. Used for evil, it can email everyone in your address book, or send a copy of it to anyone in the world. Microsoft Word and various game mods are particularly notorious for this vulnerability.</p>
+<p>Attempts to get you to open an email attachment, click on a link, install software, or log into a website are called <a href="../glossary/index.html#phishing">phishing</a><!-- "phishing" --> attacks. The strongest defense is to never do these things, but that would make most work impossible. The second-best defense is to invest in a virus scanner<!-- "virus scanner" --> to check email attachments and downloads before you open them.</p>
+<p>Similarly, don’t click links in emails without checking them first: instead, hover over the link and see if it matches the site it claims to be. You can also log into the site manually rather than following the provided link: it may take a few extra seconds, but is still faster than fixing your credit rating. And when you go to a web site, check the real domain name in the URL: <code>paypaI.com</code> with an upper-case “I” instead of a lower-case “l” is not the site it pretends to be, and <code>wwwpaypal.com</code> is a different domain than <code>www.paypal.com</code>.</p>
+<div>
+<blockquote>
+<p><strong>Trained to do the wrong thing</strong></p>
+<p>Many sites send an email with a random URL to confirm your identity when you are resetting your password. On the one hand, this means that an attacker has to get access to your email in order to break into your account. On the other hand, random URLs are hard to type in, so these emails encourage us to click on links in emails. If you are not expecting a password reset email, <em>don’t click on the link</em>, even if it includes your name or other details: <a href="../glossary/index.html#spearphishing">spearphishing</a><!-- "spearphishing" --> uses data harvested from previous victims to attack specific targets.</p>
+<p>Similarly, if someone from your bank calls you up and asks for information to confirm your identity, you should ask <em>them</em> for information to confirm theirs, such as, “What were the dates of my last two transactions?” If they say they’re unable to answer because that’s another department, end the conversation and then call your bank directly to either complete the operation or report the attack.</p>
+</blockquote>
+</div>
+<p>How can you support these safety rules with software?</p>
+<ol type="1">
+<li><p>I really want to say, “Don’t send attachments,” but that’s not practical. What you <em>can</em> do is send email telling people that there’s a document for them to download, then require them to log in to your site in order to download it.</p></li>
+<li><p>Notify people immediately of any data breaches so that they can warn others. Don’t wait until a breach happens before figuring out how to do this: build an emergency notification system directly into your product.</p></li>
+</ol>
+<h2 data-number="12.4" id="delete-before-discarding"><span class="header-section-number">12.4</span> Delete Before Discarding</h2>
+<p>Moving files into the trash and then emptying it does not actually erase the data: it just tells the computer that the space is available for reuse. (This is why reporters and private investigators regularly go <a href="../glossary/index.html#dumpster_diving">dumpster diving</a><!-- "dumpster diving" -->.) The best way to address this problem is to encrypt your hard drive, which is a quick setup option for all major operating systems these days.</p>
+<p>Even with that, you should act as if any device you throw away might fall into unfriendly hands. (The odds of this happening by accident are low, but it won’t be by accident: attackers have been known to get jobs in electronics recycling depots in order to collect the raw material for attacks.) Use a secure deletion tool<!-- "secure
+deletion tool" --> like <a href="https://www.bleachbit.org/">BleachBit</a> (for Linux or Windows) or <a href="https://voidtech.net/apps/fileshredder/">FileShredder</a> (for MacOS) before selling, recycling, or discarding your hardware, but keep in mind that this doesn’t affect backups or files stored online on sites like <a href="https://dropbox.com">Dropbox</a>. And keep in mind that it is practically impossible to truly delete data from social networking sites: in most cases, their “delete” usually means “don’t show any more” rather than “erase all past record of”.</p>
+<p>That brings us to the fact that many tech companies who offer free products and services make money by selling targeted advertising to you using the data they have about you, or by selling the data you’ve given them to third parties. (As they saying goes, if you’re not paying for the service, you are probably the product.) Companies do give users some control over personal data, but they frequently change their terms of service in opaque ways. Seemingly-innocuous information can give attackers valuable clues: restaurant “likes” reveal where you were at specific times, while funny stories about childhood birthday parties reveal likely answers to security questions. Again, it’s a good practice to get into the habit of checking your privacy settings every time you do some other regular task.</p>
+<p>Unfortunately, even if you do this, information may leak through other means. For example, attackers can friend your friends in an attempt to get information about you, such as the name of your first school. And as bad as social media sites are for social engineering in this way, cell phone apps are often worse. If a game wants access to your camera and address book, you should probably find a different game to play.</p>
+<p>Since social media is a fact of life for most of us, you should check your settings periodically, just as you would take your car in for an oil change. (I do these things at the same time in order to remember both.) Turn off everything you can and then use a tracking blocker such as <a href="https://www.ghostery.com/">Ghostery</a> to reduce information leakage.</p>
+<p>Here are some things you can do as a developer to support these rules:</p>
+<ol type="1">
+<li><p>Don’t store any information you don’t have to, or only store it in encrypted form <span class="citation" data-cites="Wayner2009">(<a href="../bibliography/index.html#ref-Wayner2009" role="doc-biblioref">Wayner 2009</a>)</span>.</p></li>
+<li><p>Charge people for your software or the service you provide rather than relying on ads or selling their data. You won’t see the kind of growth that Facebook did in its early days, but on the other hand, you won’t be [fueling genocide][facebook-rohingya].</p></li>
+<li><p>Make your terms of service as clear as possible, and provide a translation into everyday language. For example, look up the license for your favorite social media site on <a href="https://tldrlegal.com/">TLDRlegal</a> and compare the legal language to the plain English description.</p></li>
+<li><p>Allow people to actually delete personal information.</p></li>
+</ol>
+<p>The last of these rules shows why security is hard. On the one hand, people should be able to erase themselves from your records. On the other, abusers will use this to cover their tracks. You may not get to decide how to balance these two needs: legislation like the EU’s <a href="https://en.wikipedia.org/wiki/General_Data_Protection_Regulation">General Data Protection Regulation</a><!-- "General Data Protection Regulation
+(GDPR)" --> (GDPR) includes a <a href="https://www.gdpreu.org/right-to-be-forgotten/">right to be forgotten</a>.</p>
+<div>
+<blockquote>
+<p><strong>When you travel</strong></p>
+<p>Many experts recommend using separate devices or accounts for work and personal life, but this is unrealistic for most people: everyone checks their personal email from their work device eventually, and everyone uses their personal phone for 2FA. However, you should consider getting a second phone for international travel: the legalities around who can take your devices and/or force you to unlock them are complicated and frequently overstepped, so you should assume that anything on or connected to the devices you are traveling with will be compromised.</p>
+</blockquote>
+</div>
+<h2 data-number="12.5" id="fighting-back"><span class="header-section-number">12.5</span> Fighting Back</h2>
+<p>Casual attackers may eventually get bored and move on, but like all bullies, they will sometimes revisit previous victims. Even if they don’t, they are likely to pick new ones. It’s unjust to ask the victim of an attack to do extra work, but please consider taking these four steps:</p>
+<dl>
+<dt>Do not engage directly.</dt>
+<dd>
+Casual attackers are often seeking attention, so a direct response often encourages further attacks (and can draw attention from like-minded attackers).
+</dd>
+<dt>Find support.</dt>
+<dd>
+Being targeted is frightening and wearying, particularly if you belong to one of the many groups that are targeted in real life as well as online. Let family, friends, and colleagues know what is happening so that they can support you. They may also be able to offer advice if they have been in similar situations.
+</dd>
+<dt>Use anti-harassment apps like <a href="https://www.blockpartyapp.com/">Block Party</a>.</dt>
+<dd>
+And document everything: save emails and take screenshots of sites like Facebook and Twitter in case attackers delete or alter material.
+</dd>
+<dt>Report the attack.</dt>
+<dd>
+Social media sites have done everything they can to avoid legal accountability for online attacks, but companies and universities will usually (eventually) take what steps they can once they know there is a problem. They are more inclined to take real action against the attacker if they believe that you might speak publicly about what has happened and thereby damage their reputation, so never agree to a non-disclosure agreement<!-- "non-disclosure
+agreement!abuse of" --> that would prevent you from doing so (<a href="../fairness/index.html" class="quarto-xref"><span>Chapter 19</span></a>).
+</dd>
+</dl>
+<p>Above all, remember that it’s not just about you. We don’t just wear masks to prevent ourselves from becoming infected: we also wear them so that we will not infect others. Similarly, if you do not take precautions with online security then you are putting others at risk. Simple steps like putting passwords on PDFs that contain sensitive information can go a long way to deter attackers, in the same way that a sturdy-looking bike lock encourages would-be thieves to go after some other bike.</p>
+<p>The only long-term way to improve everyone’s online safety is to pressure politicians to strengthen legislation so that companies, universities, and other institutions have real incentives to take meaningful action. Cars and drugs are as safe as they are because their manufacturers are liable for negligence and harm. The sooner software companies and social media sites are liable as well, the safer all of us will be. As a programmer, you can push for this:</p>
+<ol type="1">
+<li><p>The next time there is an election in your area, ask the candidates whether they support meaningful liability for privacy breaches and online abuse. In my experience, if three people ask about something in quick succession, candidates will decide that they need to have some sort of answer.</p></li>
+<li><p>The next time your college or university is updating its curriculum, petition for a full-semester course on computer security—one that focuses on common exploits rather than the minutiae of cryptography.</p></li>
+<li><p>Add your voice to campaigns to get companies to clean up their act, and if you have a choice, don’t work for the worst of them (<a href="../fairness/index.html" class="quarto-xref"><span>Chapter 19</span></a>).</p></li>
+</ol>
+<blockquote>
+<p>If you are currently in…an undergraduate software engineering or computer science course, the first thing you need to understand is that you will spend your career working alongside equally competent professionals who had a completely different educational pathway from yours. They may have come to development from another field entirely; they may have come to development through a focused educational experience such as a code academy; and they may have fallen into development for the fun of it with no formal web education whatsoever…</p>
+<p>So if you’re assuming that there will be a common set of knowledge of practices, procedures, and processes regarding privacy for you to draw upon throughout your career, you need to adjust your expectations… Don’t look towards your management and leadership either, as they’re none the wiser. If privacy is a factor in your future workplaces, it’s likely to be driven by the legal department as a strictly reactive, scary, and deeply resented legal compliance obligation whose purpose is to cover your company’s backside rather than protect the people in your data.</p>
+<p>All of that means that someone in your workplaces, and on your career journeys, needs to show leadership in privacy, and it might as well be you.</p>
+<p>— <a href="https://webdevlaw.uk/2021/03/21/privacy-curriculum-developers/">Heather Burns</a><!-- "Burns, Heather" --></p>
+</blockquote>
+<h2 data-number="12.6" id="an-example-attack"><span class="header-section-number">12.6</span> An Example Attack</h2>
+<p>Dozens of books have been written about the mechanics of computer security <span class="citation" data-cites="Easttom2019 McDonald2020 Seitz2021">(<a href="../bibliography/index.html#ref-Easttom2019" role="doc-biblioref">Easttom 2019</a>; <a href="../bibliography/index.html#ref-McDonald2020" role="doc-biblioref">McDonald 2020</a>; <a href="../bibliography/index.html#ref-Seitz2021" role="doc-biblioref">Seitz and Arnold 2021</a>)</span>. We won’t try to cover all of that here, but it wouldn’t feel right to wrap up this chapter without showing you at least one software exploit that’s unfortunately still quite common.</p>
+<p>Suppose your application lets the user type in their ID, then uses that to look up their account details in a database:</p>
+<div class="sourceCode" id="cb1" data-file="security/get_account.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_account(database_connection):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    username <span class="op">=</span> <span class="bu">input</span>(<span class="st">'Username:'</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    query <span class="op">=</span> <span class="st">'select * from User where username="</span><span class="sc">{}</span><span class="st">";'</span>.<span class="bu">format</span>(username)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> database_connection.run(query)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result</span></code></pre></div>
+<p>It’s simple, and the programmer has even remembered to wrap the username in quotes. But suppose a malicious user enters this as their username:</p>
+<pre data-file="security/malicious_input.txt"><code>"; drop table User; select "</code></pre>
+<p>Once this is inserted, the query becomes:</p>
+<div class="sourceCode" id="cb3" data-file="security/get_account_query.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>select <span class="op">*</span> <span class="im">from</span> User where username<span class="op">=</span><span class="st">""</span><span class="op">;</span> drop table User<span class="op">;</span> select <span class="st">""</span><span class="op">;</span><span class="st">'</span></span></code></pre></div>
+<p>which looks up a user without a name, erases all of the data in the <code>User</code> table, and then returns an empty string (the final <code>select</code>). This is called an <a href="../glossary/index.html#sql_injection">SQL injection attack</a><!-- "SQL injection attack" -->, and with a few modifications, it can be used to exfiltrate<!-- "exfiltrate" --> data rather than delete it.</p>
+<p>You defend against this by always <a href="../glossary/index.html#sanitizing_data">sanitizing user input</a><!-- "sanitizing data" --> before using it. In this case, the query can be written as:</p>
+<div class="sourceCode" id="cb4" data-file="security/sanitize_input.py"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>query <span class="op">=</span> <span class="st">'select * from User where username=?;'</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> database_connection.run(query, username)</span></code></pre></div>
+<p>The database connection library will escape special characters like the quotes and semi-colons in the user’s input and then use the result in place of the question mark <code>?</code> in the query.</p>
+<p>A <a href="../glossary/index.html#xss">cross-site scripting</a> attack works in the same way. Suppose an online chat system displays whatever the user types as a message. If the user types in something that looks like a <code>&lt;script&gt;</code> tag containing some JavaScript, then whoever views the message will run that JavaScript in their browser. Again, the defense is to sanitize input; as with SQL, use a well-tested library (preferably one whose source code you can check) rather than trying to figure out the details yourself.</p>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Easttom2019" class="csl-entry" role="listitem">
+Easttom, Chuck. 2019. <em>Computer Security Fundamentals</em>. Pearson. ISBN 978-0135774779.
+</div>
+<div id="ref-Leitao2019" class="csl-entry" role="listitem">
+Leitão, Roxanne. 2019. <span>“Technology-Facilitated Intimate Partner Abuse: <span>A</span> Qualitative Analysis of Data from Online Domestic Abuse Forums.”</span> <em>Human–Computer Interaction</em>, ahead of print. <a href="https://doi.org/10.1080/07370024.2019.1685883">https://doi.org/10.1080/07370024.2019.1685883</a>.
+</div>
+<div id="ref-McDonald2020" class="csl-entry" role="listitem">
+McDonald, Malcolm. 2020. <em>Web Security for Developers: Real Threats, Practical Defense</em>. No Starch Press. ISBN 978-1593279943.
+</div>
+<div id="ref-Schneier2019" class="csl-entry" role="listitem">
+Schneier, Bruce. 2019. <em>Click Here to Kill Everybody: Security and Survival in a Hyper-Connected World</em>. WW Norton. ISBN 978-0393357448.
+</div>
+<div id="ref-Schneier2021" class="csl-entry" role="listitem">
+Schneier, Bruce. 2021. <em>National Security Risks of Late-Stage Capitalism</em>. <a href="https://www.schneier.com/blog/archives/2021/03/national-security-risks-of-late-stage-capitalism.html">https://www.schneier.com/blog/archives/2021/03/national-security-risks-of-late-stage-capitalism.html</a>.
+</div>
+<div id="ref-Seitz2021" class="csl-entry" role="listitem">
+Seitz, Justin, and Tim Arnold. 2021. <em>Black Hat Python: Python Programming for Hackers and Pentesters</em>. No Starch Press. ISBN 978-1718501126.
+</div>
+<div id="ref-Sharma2021" class="csl-entry" role="listitem">
+Sharma, Ax. 2021. <em><span>PHP</span>’s <span>Git</span> Server Hacked to Add Backdoors to <span>PHP</span> Source Code</em>. <a href="https://www.bleepingcomputer.com/news/security/phps-git-server-hacked-to-add-backdoors-to-php-source-code/">https://www.bleepingcomputer.com/news/security/phps-git-server-hacked-to-add-backdoors-to-php-source-code/</a>.
+</div>
+<div id="ref-Smalls2021" class="csl-entry" role="listitem">
+Smalls, Danielle, and Greg Wilson. 2021. <span>“Ten Quick Tips for Staying Safe Online.”</span> <em><span>PLoS</span> Computational Biology</em> 17 (3). <a href="https://doi.org/10.1371/journal.pcbi.1008563">https://doi.org/10.1371/journal.pcbi.1008563</a>.
+</div>
+<div id="ref-Snowden2019" class="csl-entry" role="listitem">
+Snowden, Edward. 2019. <em>Permanent Record</em>. Metropolitan Books. ISBN 978-1250237231.
+</div>
+<div id="ref-Wayner2009" class="csl-entry" role="listitem">
+Wayner, Peter. 2009. <em>Translucent Databases</em>. CreateSpace. ISBN 978-1441421340.
+</div>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="pager">
+    <a class="pager-link prev" href="../design/index.html">← Software Design</a>
+    <a class="pager-link next" href="../errors/index.html">Error Handling →</a>
+  </nav>
+</footer>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a');
+  document.querySelectorAll('details.topnav-dropdown[open]').forEach(function (d) {
+    if (!d.contains(e.target) || (link && d.contains(link))) d.removeAttribute('open');
+  });
+});
+</script>
+
+
+</body></html>
