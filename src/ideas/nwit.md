@@ -1017,5 +1017,8 @@ Bardsiri et al 2026: "On the GitHub Actions Language: Usage, Evolution, and Work
 Sihler et al 2026: "Mostly Stable: On the Health and Evolution of the 28 Year Old R Ecosystem" <https://arxiv.org/abs/2612.45205>
 :   Analyzes the evolution of all R packages on CRAN from 1998 to 2026; too many interesting findings to summarize easily here, so please do read the abstract or the whole paper.
 
+Miranda-Pena et al 2026: "Impossible Requests: Eliciting Library Hallucinations in Python Code" <https://arxiv.org/abs/2612.47694>
+:   The authors measure how often LLMs hallucinate on coding tasks by prompting them to do things that are impossible.
+
 [nwit]: https://neverworkintheory.org/
 [postmortem]: https://www.computer.org/csdl/magazine/so/5555/01/10424425/1Ulj1Qa8tJ6
